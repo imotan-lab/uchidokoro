@@ -1339,7 +1339,8 @@
     "note": "設定変更後は天井596G+αに短縮。0G〜100Gから狙える。",
     "ceiling": 596,
     "target": 100
-   }
+   },
+   "coinRate": 31.4
   },
   "limit": 996,
   "aliases": [
@@ -1354,7 +1355,9 @@
    "search": "甲鉄城のカバネリ Blu-ray"
   },
   "series": "",
-  "release_date": "2026-03-02"
+  "release_date": "2026-03-02",
+  "tenjo_games": 996,
+  "tenjo_display": "ST間996G+α"
  },
  {
   "slug": "enen2",
