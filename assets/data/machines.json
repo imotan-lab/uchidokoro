@@ -9873,12 +9873,14 @@
      },
      "rate45": {
       "caution": 650,
-      "excellent": 1200,
+      "excellent": 1100,
       "target": 800,
       "good": 800,
       "note": "7.0枚交換ではBIG後800Gまで待つ方が安全です。"
      }
-    }
+    },
+    "ceiling": 1100,
+    "target": 620
    },
    "reg": {
     "excellent": 800,
@@ -9909,12 +9911,14 @@
      },
      "rate45": {
       "caution": 450,
-      "excellent": 1000,
+      "excellent": 900,
       "target": 600,
       "good": 600,
       "note": "7.0枚交換ではREG後600G前後まで待つ方が安全です。"
      }
-    }
+    },
+    "ceiling": 900,
+    "target": 450
    },
    "suru": {
     "suruMax": 7,
@@ -9949,7 +9953,7 @@
        },
        "rate45": {
         "caution": 650,
-        "excellent": 1200,
+        "excellent": 1100,
         "target": 800,
         "good": 800,
         "note": "7.0枚交換の0スルーは800Gまで待つ方が安全です。"
@@ -10215,7 +10219,8 @@
        }
       }
      }
-    ]
+    ],
+    "ceiling": 1100
    },
    "reset": {
     "excellent": 500,
@@ -10251,7 +10256,9 @@
       "good": 320,
       "note": "7.0枚交換ではリセット320Gからが実戦ラインです。"
      }
-    }
+    },
+    "ceiling": 800,
+    "target": 200
    },
    "defaultRate": "eq56",
    "exchangeRates": [
@@ -10274,7 +10281,8 @@
    ],
    "limit": 1100,
    "hasSuru": true,
-   "suruMax": 7
+   "suruMax": 7,
+   "coinRate": 31.0
   },
   "limit": 1100,
   "tenjo_display": "BIG後1100G+α／REG後900G+α",
