@@ -7446,7 +7446,9 @@
    "search": "アズールレーン"
   },
   "tenjo_games": 350,
-  "tenjo_display": "ボーナス間350G+α"
+  "tenjo_display": "ボーナス間350G+α",
+  "release_date": "2025-08-04",
+  "series": "アズールレーン"
  },
  {
   "slug": "darlifra",
