@@ -13690,9 +13690,13 @@
   "seo": {
    "title": "Lアサルトリリィ スペック・基本情報"
   },
-  "info": "",
+  "info": "スマスロAT",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "アサルトリリィ",
+   "アサリリ",
+   "スマスロアサルトリリィ"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -13736,7 +13740,8 @@
     "p-town.dmm.com",
     "pachiseven.jp"
    ]
-  }
+  },
+  "series": ""
  },
  {
   "slug": "dmm_5100",
