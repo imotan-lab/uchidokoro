@@ -13835,5 +13835,59 @@
    "market_release_date": "2027-01-12"
   },
   "series": "モンキーターン"
+ },
+ {
+  "slug": "dmm_5147",
+  "name": "Lアサルトリリィ",
+  "seo": {
+   "title": "Lアサルトリリィ スペック・基本情報"
+  },
+  "info": "",
+  "strategy": "",
+  "aliases": [],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [
+    "gameplay"
+   ],
+   "pending_topics": [
+    "cz",
+    "ceiling",
+    "spec",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "CLAIMS_LT_3",
+    "CATEGORIES_LT_2"
+   ],
+   "claims": [
+    "at:MAIN_AT"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-29",
+   "input_digest": "sha256:bf5f55e624b49665a8bf7430e5f266f561519de86e4175519bab06f2fac00093"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "dmm:スパイキー",
+   "official_product_url": "https://p-town.dmm.com/machines/5147",
+   "announced_name": "Lアサルトリリィ",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5147 型式=LアサルトリリィNA メーカー=スパイキー 導入=2026-12-07 確認日=2026-11-29",
+   "market_release_date": "2026-12-07",
+   "regulatory_model_code": "LアサルトリリィNA",
+   "_model_code_sources": [
+    "p-town.dmm.com",
+    "pachiseven.jp"
+   ]
+  }
  }
 ]
