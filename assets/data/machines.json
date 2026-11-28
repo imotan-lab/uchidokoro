@@ -11354,7 +11354,9 @@
     "excellent": 900,
     "good": 700,
     "caution": 600,
-    "note": "天井は通常時最大999G+α。チェリー最大45回でもボーナス当選。"
+    "note": "天井は通常時最大999G+α。チェリー最大45回でもボーナス当選。",
+    "ceiling": 999,
+    "target": 700
    },
    "reset": {
     "excellent": 200,
@@ -11410,7 +11412,8 @@
      "key": "rate45",
      "label": "7.0枚"
     }
-   ]
+   ],
+   "coinRate": 27.9
   },
   "limit": 999,
   "aliases": [
@@ -11423,7 +11426,10 @@
    "rate50": "通常700G〜 / リセット150G〜",
    "rate45": "通常700G〜 / リセット200G〜"
   },
-  "series": "チバリヨ"
+  "series": "チバリヨ",
+  "tenjo_games": 999,
+  "tenjo_display": "ボーナス間999G+α",
+  "release_date": "2024-03-04"
  },
  {
   "slug": "code_geass",
