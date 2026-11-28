@@ -7026,7 +7026,9 @@
   "aliases": [
    "鬼武者",
    "オニムシャ",
-   "新鬼武者"
+   "新鬼武者",
+   "新鬼武者3",
+   "鬼武者3"
   ],
   "checker": {
    "unit": "G",
@@ -7166,7 +7168,10 @@
    "kind": "ゲーム",
    "search": "鬼武者 ゲーム"
   },
-  "release_date": "2025-10-06"
+  "release_date": "2025-10-06",
+  "tenjo_games": 1000,
+  "tenjo_display": "通常時1000G+α",
+  "series": "鬼武者"
  },
  {
   "slug": "kurea_bt",
