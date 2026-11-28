@@ -14,7 +14,7 @@
   "azurlane": {
    "release": "2025-08-04",
    "url": "https://p-town.dmm.com/machines/4847",
-   "checked": "2026-11-10"
+   "checked": "2026-11-29"
   },
   "babel": {
    "release": "2025-10-06",
@@ -575,7 +575,7 @@
  "tries": {
   "akudama": "2026-11-13",
   "animal_dotch": "2026-11-10",
-  "azurlane": "2026-11-10",
+  "azurlane": "2026-11-29",
   "babel": "2026-11-21",
   "bakemonogatari": "2026-11-27",
   "baki": "2026-11-11",
