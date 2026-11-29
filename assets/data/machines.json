@@ -962,7 +962,9 @@
    "rate50": "通常650G〜 / リセット400G〜",
    "rate45": "通常710G〜 / リセット440G〜"
   },
-  "series": "戦国乙女"
+  "series": "戦国乙女",
+  "tenjo_games": 999,
+  "tenjo_display": "通常時999G+α"
  },
  {
   "slug": "dmm_5104",
