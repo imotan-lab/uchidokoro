@@ -121,6 +121,56 @@ _ZW = re.compile("[​-‏‪-‮⁠-⁤﻿­᠎]")
 _MD = re.compile(r"[*_`~]")
 _KANJI = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6}
 _ENUM = re.compile(r"設定\s*" + _SET1 + r"(?:\s*[・、,／/･]\s*(?:設定\s*)?" + _SET1 + r"){1,5}")
+# ★★中身全体が「はっきりした数」のセル★★（2026-11-29・Codex review343〜345）＝2けた以上の数（114.9・12）・小数（1.5）・
+#   %（5%・114.9%）・分母が2けた以上か小数の分数（1/6694・1 / 5.92）。★セルの一部だけが数のもの（12月は…・4/5．以上・
+#   6.6のみ有効）と、1けたどうしの分数（4/5・6/6・1/5）は含めない★＝直す前と同じに読む
+_NUMVAL_CELL = re.compile(r"\s*([0-9０-９]+(?:[.．][0-9０-９]+)?)\s*(?:([%％])|[/／]\s*([0-9０-９]+(?:[.．][0-9０-９]+)?))?\s*")
+
+
+def _numval_cell(x) -> bool:
+    m = re.fullmatch(_NUMVAL_CELL, x) if isinstance(x, str) else None
+    if not m:
+        return False
+    whole, pct, den = m.groups()
+    if pct:
+        return True
+    if den is not None:
+        return len(den) >= 2
+    return len(whole) >= 2
+
+
+class _Joined(str):
+    """★つないだ原子★＝文字は直す前と同じ「 / 」つなぎ。★設定の並びの判定だけ★ enum_text（数のセルを「＃」に置き換えた文）を使う"""
+    enum_text = None
+
+
+def _join(parts) -> str:
+    """★表の行をつないだ原子を作る★＝★文字は直す前と1文字も同じ★（ほかの判定＝計算断定などは今までどおりこの文で見る・
+    review347 の3）。★設定の並びの判定にだけ★、中身全体がはっきりした数のセル（1/6694・114.9%・5%）を「＃」に置き換えた文を
+    持たせる（2026-11-29・gates.enum_join と同じ決まり＝「設定3 / 1/6694」を設定3・1・6の並びと読み、設定の非存在断定にしていた）"""
+    xs = [str(p) for p in parts]
+    j = _Joined(" / ".join(xs))
+    j.enum_text = " / ".join(re.sub(r"[0-9０-９]", "＃", x) if _numval_cell(x) else x for x in xs)
+    return j
+
+
+def _setting_ng(raw, variants) -> bool:
+    """★設定段階の非存在断定か（機種行・記事の両方の1か所）★＝並びの欠番は数のセルを置き換えた文、直接の断定は直す前の文で見る"""
+    masks = _enum_variants(raw, variants)
+    if masks is variants:
+        return any(_enum_missing(v) for v in variants) or any(_absent_direct(v) for v in variants)
+    return any(_enum_missing(v, mask=e) for v, e in zip(variants, masks)) or any(_absent_direct(v) for v in variants)
+
+
+def _enum_variants(raw, variants) -> tuple:
+    """★設定の並びの判定に使う文★＝つないだ原子なら数のセルを「＃」に置き換えた文（とその変形）、そうでなければ今までの変形"""
+    et = getattr(raw, "enum_text", None)
+    if et is None:
+        return variants
+    shown = as_displayed(et)
+    return (shown, re.sub(r"\s*[/／|｜]\s*", " ", shown), re.sub(r"\s*[/／|｜]\s*", "", shown))
+
+
 _ONE = re.compile(_SET1)
 # ★数値の表記は算用数字だけではない（Codex 22巡目 #8）★
 #   漢数字・丸数字・上付き/下付き・ローマ数字も数値情報として扱う。
@@ -218,10 +268,18 @@ def html_violation(s) -> str | None:
     return None
 
 
-def _enum_gap(text: str) -> bool:
+def _enum_nums(text: str, m, mask=None) -> list:
+    """★並びの中の設定の番号★＝mask（数のセルの数字だけを「＃」にした同じ長さの文）で「＃」になった字は数えない（gates と同じ）"""
+    if mask is not None and len(mask) != len(text):
+        mask = None                        # ★位置がずれたら除かない（直す前と同じ＝守りを弱めない側）★
+    return sorted({_KANJI.get(text[i]) or int(text[i].translate(str.maketrans("１２３４５６", "123456")))
+                   for i in range(m.start(), m.end())
+                   if _ONE.fullmatch(text[i]) and (mask is None or mask[i] == text[i])})
+
+
+def _enum_gap(text: str, mask=None) -> bool:
     for m in _ENUM.finditer(text):
-        nums = sorted({_KANJI.get(c) or int(str(c).translate(str.maketrans("１２３４５６", "123456")))
-                       for c in _ONE.findall(m.group(0))})
+        nums = _enum_nums(text, m, mask)
         if len(nums) >= 2 and set(range(nums[0], nums[-1] + 1)) - set(nums):
             return True
     return False
@@ -232,14 +290,23 @@ _ONLY_RE = re.compile(r"のみ|だけ|に限[らりる]")
 
 def _asserts_missing_setting(text: str) -> bool:
     """設定の非存在を主張しているか。挙動の否定・引用の否定は「その主張ごとに」除外する。"""
-    if _enum_gap(text):
+    return _enum_missing(text) or _absent_direct(text)
+
+
+def _enum_missing(text: str, mask=None) -> bool:
+    """★設定の並びの欠番★（並びの中の欠番と、端の欠番＋「のみ」）。★並びは元の文で探し、番号に数えるときだけ mask を使う★"""
+    if _enum_gap(text, mask):
         return True
     # 端の欠番でも「のみ」が続けば非搭載の主張（設定1/2/3/4/5のみ）
     for m in _ENUM.finditer(text):
-        nums = sorted({_KANJI.get(c) or int(str(c).translate(str.maketrans("１２３４５６", "123456")))
-                       for c in _ONE.findall(m.group(0))})
+        nums = _enum_nums(text, m, mask)
         if len(nums) >= 2 and set(nums) != {1, 2, 3, 4, 5, 6} and _ONLY_RE.search(text[m.end():m.end() + 8]):
             return True
+    return False
+
+
+def _absent_direct(text: str) -> bool:
+    """★設定の存在を打ち消す直接の断定★。★直す前と同じ文で呼ぶ★（数のセルを置き換えた文で見ない＝Codex review348 の2）"""
     # ★1件目で判断せず、全ての一致を個別に見る★
     #   （「設定3は非搭載。設定4がないとの声もありますが公式では6段階」で
     #     後半の打ち消しが前半の断定まで免罪してしまうのを防ぐ）
@@ -276,7 +343,7 @@ def _atoms(node, path, out):
                 if cell:
                     joined.append(cell)
         if len(joined) >= 2:
-            out.append((path, " / ".join(joined)))
+            out.append((path, _join(joined)))
         for i, v in enumerate(node):
             _atoms(v, f"{path}[{i}]", out)
     elif isinstance(node, dict):
@@ -321,13 +388,13 @@ def _atoms(node, path, out):
                                        for c in cells]
                                 parts = [head, sub_label, *(head_txt if sub == "rows" else []), *txt]
                                 out.append((f"{path}.{field}[{i}].{sub}[{j}]",
-                                            " / ".join(p for p in parts if p)))
+                                            _join([p for p in parts if p])))
                     elif isinstance(el, list):
                         cells = [str(x) if not isinstance(x, dict)
                                  else " ".join(str(x[k]) for k in ("badge", "text")
                                                if isinstance(x.get(k), str))
                                  for x in el]
-                        out.append((f"{path}.{field}[{i}]", " / ".join([head, *cells])))
+                        out.append((f"{path}.{field}[{i}]", _join([head, *cells])))
         for k, v in node.items():
             _atoms(v, f"{path}.{k}", out)
 
@@ -927,7 +994,7 @@ def audit_machine(pub: dict, seen_slugs: set | None = None) -> list[str]:
                     re.sub(r"\s*[/／|｜]\s*", "", shown))
         if any(asserts_forbidden(v) for v in variants):
             problems.append(f"{slug}: 計算断定の残存 {path}")
-        if any(_asserts_missing_setting(v) for v in variants):
+        if _setting_ng(raw, variants):
             problems.append(f"{slug}: 設定段階の非存在断定 {path}")
         if (_NUM.search(shown)
                 and not path.startswith(tuple(f"machine.{k}" for k in _NOT_A_SURFACE))
@@ -1100,7 +1167,7 @@ def audit_detail(slug: str, detail: dict, has_disclaimer: bool,
                     re.sub(r"\s*[/／|｜]\s*", "", shown))
         if any(asserts_forbidden(v) for v in variants):
             problems.append(f"{slug}: 計算断定の残存 {path}")
-        if any(_asserts_missing_setting(v) for v in variants):
+        if _setting_ng(raw, variants):
             problems.append(f"{slug}: 設定段階の非存在断定 {path}")
         if _NUM.search(shown):
             has_number = True
@@ -1273,6 +1340,50 @@ def selftest() -> int:
         {**ok, "info": "本機は設定3が実質存在しない仕様です。"})))
     t("設定列挙の欠番も検出",
       any("設定段階" in p for p in audit_machine({**ok, "info": "スマスロ（設定1/2/4/5/6）"})))
+    # ★★表の行の「設定3 / 1/6694」を設定の並び（3・1・6）と読まない★★（2026-11-29・gates と同じ決まり）
+    def _tbl_setting_ng(title, headers, row):
+        return any("設定段階" in p for p in audit_detail(
+            "zzz", {"sections": [{"title": title, "type": "table",
+                                  "tables": [{"headers": headers, "rows": [row]}]}]}, has_disclaimer=True))
+    t("★★表の行の分数（設定3｜1/6694・設定6｜114.9%・設定6｜1/5.92）を設定の並びと読まない★★"
+      "（セルをまたいで並びを読まない）",
+      not _tbl_setting_ng("ボーナス直撃確率", ["設定", "赤BB", "合算"], ["設定3", "1/6694", "1/5970"])
+      and not _tbl_setting_ng("機械割", ["設定", "機械割"], ["設定6", "114.9%"])
+      and not _tbl_setting_ng("ぶどう確率", ["設定", "確率"], ["設定6", "1/5.92"]))
+    t("　1つのセルの中の並びの欠番は今までどおり止める（設定1/2/4/5/6・設定1/2/3/4/6/114.9%・設定1/2/3/4/6 / 114.9%）",
+      _tbl_setting_ng("基本スペック", ["項目", "内容"], ["設定段階", "設定1/2/4/5/6"])
+      and _tbl_setting_ng("基本スペック", ["項目", "内容"], ["設定段階と最高機械割", "設定1/2/3/4/6/114.9%"])
+      and _tbl_setting_ng("基本スペック", ["項目", "内容"], ["設定段階と最高機械割", "設定1/2/3/4/6 / 114.9%"])
+      and _asserts_missing_setting("スマスロ（設定1/2/4/5/6）"))
+    t("　★隣のセルの「上記の設定のみ」も見る★（設定1・2・3・4・5｜上記の設定のみ＝Codex review341 の4）",
+      _tbl_setting_ng("設定段階", ["設定", "搭載範囲"], ["設定1・2・3・4・5", "上記の設定のみ"]))
+    t("　★直す前と同じに見る★（Codex review342＝5つの設定段階のみ搭載・設定｜1・2・4・5・6 は止め、設定1/2｜選択時にのみ出現 は通す）",
+      _tbl_setting_ng("設定段階", ["設定", "備考"], ["設定1・2・3・4・5", "5つの設定段階のみ搭載"])
+      and _tbl_setting_ng("基本スペック", ["項目", "内容"], ["設定", "1・2・4・5・6"])
+      and not _tbl_setting_ng("演出", ["条件", "出現"], ["設定1/2", "選択時にのみ出現"]))
+    t("　★つないだ原子の文字は直す前と同じ（数のセルを置き換えるのは設定の並びの判定だけ）★（Codex review347 の3）",
+      any("計算断定" in p for p in audit_detail("zzz", {"sections": [{"title": "目安", "type": "table", "tables": [
+          {"headers": ["金額", "内容"], "rows": [["2000", "円以上の期待値"]]}]}]}, has_disclaimer=True)))
+    t("　★1けたどうしの「/」で始まるセルは直す前と同じに読む★（Codex review343）",
+      _tbl_setting_ng("搭載設定", ["前半", "後半"], ["設定1/2", "4/5/6"])
+      and not _tbl_setting_ng("対象設定", ["対象設定", "適用日"], ["設定1/2/3/4/5", "6/6のみ有効"])
+      and _tbl_setting_ng("搭載設定", ["前半", "後半"], ["設定1/2", "4/5．以上の4段階を搭載"])
+      and _tbl_setting_ng("搭載設定", ["搭載設定", "備考"], ["設定1/2/3/4/5", "12月は5段階のみ搭載"])
+      and _tbl_setting_ng("搭載設定", ["前半", "後半"], ["設定1/2", "4/5"])
+      and _tbl_setting_ng("搭載設定", ["前半", "後半"], ["設定1/2", "4"])
+      and not _tbl_setting_ng("対象設定", ["対象設定", "適用日"], ["設定1/2/3/4/5", "6.6のみ有効"])
+      and not _tbl_setting_ng("出現率", ["設定", "割合"], ["設定3", "5%"])
+      and _tbl_setting_ng("搭載設定", ["前半", "後半", "出現率", "適用日"], ["設定1/2", "4/5", "0.25%", "3月6日"])
+      and not _tbl_setting_ng("演出", ["対象", "出現率", "備考"], ["設定1/2", "0.25%", "終了時のみ出現"])
+      and not _tbl_setting_ng("演出", ["対象", "出現率", "備考"], ["設定1・2", "0.25%", "終了時のみ出現"])
+      and _tbl_setting_ng("設定", ["項目", "値", "備考"], ["設定", "3.0", "は非搭載"])
+      and _tbl_setting_ng("搭載設定", ["設定", "確率", "備考"], ["設定1・2・3・4・5", "1/30", "上記に限る"])
+      and _tbl_setting_ng("搭載設定", ["設定", "確率", "備考"], ["設定1・2・3・4・5", " 0.25% ", "のみ搭載"])
+      and _tbl_setting_ng("搭載設定", ["設定", "確率", "備考"], ["設定1・2・3・4、", "4%", "上記の設定のみ搭載"])
+      and _tbl_setting_ng("搭載設定", ["前半", "後半"], ["設定1/2", "4<br>5"])
+      and not _tbl_setting_ng("搭載設定", ["設定", "確率"], ["設定1・2・", "4%"])
+      and _tbl_setting_ng("設定", ["項目", "内容"],
+                          ["設定1", "2/3/4/5/6はメーカーが公表したこの機種の仕様上の区分として明確に存在しない"]))
     # info にも数値があるので表示要件へ含める（実装が求める正しい形）
     ok_info = {**ok, "display_requirements": {"disclaimer": EXPECTED_DISCLAIMER,
                                               "surfaces": ["strategy", "info"]}}

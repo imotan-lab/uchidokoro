@@ -63,6 +63,22 @@ OPS = ("add_section", "add_rows", "add_line", "add_fact")
 # ★設定示唆の札に書ける数字は「設定1〜6」だけ★＝その形の後ろに数字・単位・記号が続くものは数字として残す
 #   ★後ろに続いてよい語を決める★（「設定6割」のような数量を番号として通さない＝Codexの7回目）
 _SETTEI_N = r"設定[1-6](?=以上|以下|濃厚|否定|示唆|確定|期待|優遇|が|の|を|は|と|・|、|。|）|\)|$)"
+# ★★本文・表の「設定6濃厚」「設定4以上」の番号は、「設定6が濃厚」と同じ単位なしの数として読む★★（2026-11-29・朝の更新タスク＝
+#   bakemonogatari で「6濃」と読まれて断られた）。★照合は今までと同じ★（記事・機種行・名指しした確定値にその数があること）。
+#   後ろの語は _SETTEI_N の漢字で始まるものだけ（「設定6割」は 6割 のまま数として読む）。
+#   ★設定の番号に新しい裏付けを求める照合は作らない★（Codex review337〜341 で5往復、作った照合の穴を塞ぎ続けた＝鉄則0z。
+#   その番号がその機種にあるかは2AIが決める）
+_SETTEI_WORD = re.compile(r"(設定\s*[1-6１-６])(?=以上|以下|濃厚|否定|示唆|確定|期待|優遇)")
+# ★★「7揃」「7図」は直さず、断るときに書き方を案内する★★（2026-11-29）＝数のすぐ後ろの1字を単位と読む決まり
+#   （decide_now._num_spans）は名簿を持たない。「揃」「図」が単位でないと機械に教えるには語の名簿が要るので作らない
+_UNIT_HINT = ("。★数字のすぐ後ろの1字は単位として読みます★（「赤7揃い」は 7揃 と読む）。"
+              "図柄の名前など数でないものは「赤7が揃う」「7の図柄」のように助詞を挟むと、単位なしの数として照合します")
+
+
+def _numbers_in(text) -> list:
+    """★足す文の数の読み方（1か所）★＝設定の番号の後ろの語を単位と読まないようにしてから decide_now で読む"""
+    import decide_now as _dn
+    return _dn.numbers_with_unit(_SETTEI_WORD.sub(r"\1 ", text) if isinstance(text, str) else text)
 # ★漢数字・大字（数字の判定 numerals.is_numeral_char が拾わないものも含む）★＝札では使えない（Codexの6回目）
 _KANJI_DIGITS = set("〇一二三四五六七八九十百千万零壱弐貳参參肆伍陸漆柒捌玖拾佰仟萬")
 # ★基本情報表に1行足す（昔の機種だけ）★（2026-11-10・洗い出し4回目＝導入日・メーカーの行が92機種で無かった）
@@ -205,11 +221,10 @@ def _numbers_ok(texts: list, pool: tuple, rec_toks=frozenset(), items=()) -> lis
 
     ★item_values の数は、表示値がまるごと文に在るときだけ★（items＝item_strings の戻り値）
     """
-    import decide_now as _dn
     pairs, toks = pool
     bad = []
     for t in [mask_items(t0, items) for t0 in texts]:
-        for nu in _dn.numbers_with_unit(t):
+        for nu in _numbers_in(t):
             if nu in pairs or (nu[1] == "" and nu[0] in toks) or nu[0] in rec_toks or _canon(nu[0]) in rec_toks:
                 continue
             bad.append(f"{nu[0]}{nu[1]}")
@@ -359,7 +374,7 @@ def plan(detail: dict, row: dict, dec: dict, confirmed: dict) -> dict:
             made = _numbers_ok([x for x in rw if isinstance(x, str)], _pool_f, rec_toks,
                                item_strings(a.get("fields") or [], confirmed))
             if made:
-                p.append(f"{w}: 確定値にも記事にも無い数字があります: {'・'.join(made)}")
+                p.append(f"{w}: 確定値にも記事にも無い数字があります: {'・'.join(made)}" + _UNIT_HINT)
             if not p:
                 if _mine:
                     fix_facts[rw[0]] = list(rw)
@@ -441,7 +456,7 @@ def plan(detail: dict, row: dict, dec: dict, confirmed: dict) -> dict:
                 a["_number_sources"] = sorted({
                     f"{nu[0]}{nu[1]}|" + ("fields" if (nu[0] in rec_toks or _canon(nu[0]) in rec_toks)
                                           else "article")
-                    for t0 in texts for nu in _dn0.numbers_with_unit(t0)}
+                    for t0 in texts for nu in _numbers_in(t0)}
                     # ★★どの item_values の表示値で照合したかも控える★★（Codex review311 の3＝確定値を訂正・取り消しても、
                     #   別の欄に同じ数があると古い欄が持ち越されていた）。持ち越すとき、その表示値がまだ控えにあるかを見る
                     # ★どの項目の表示値かも控える★（Codex review315 の3＝別の項目の同じ値が、訂正を隠していた）
@@ -577,7 +592,7 @@ def plan(detail: dict, row: dict, dec: dict, confirmed: dict) -> dict:
         made = _numbers_ok(texts, pool, rec_toks, item_strings(fields, confirmed))
         if made:
             p.append(f"{w}: 確定値にも記事にも無い数字があります: {'・'.join(made)}"
-                     "（独立2出典で確かめて confirmed_values.py --record し、fields に名指しする）")
+                     "（独立2出典で確かめて confirmed_values.py --record し、fields に名指しする）" + _UNIT_HINT)
     if p:
         return {"problems": p}
     out = {"problems": [], "sections": secs, "done": done}
@@ -815,6 +830,24 @@ def selftest() -> int:
     r = plan(detail, row, dec({"op": "add_section", "title": "有利区間",
                                "body": ["有利区間は最大3500Gまでです。"], "fields": ["ceiling#yuuri"]}), conf)
     t("★★確定値にも記事にも無い数字は断る（数字を作らない）★★", any("無い数字" in x for x in r["problems"]))
+    # ★★本文の「設定6濃厚」の6を「6濃」と読まない★★（2026-11-29・朝の更新タスク＝bakemonogatari で断られた）
+    _d6 = dict(detail, sections=[dict(detail["sections"][0], body=["通常時の天井は999Gです。設定6と設定4は高設定です。"])]
+               + detail["sections"][1:])
+    _dec6 = dec({"op": "add_section", "title": "終了画面の示唆",
+                 "body": ["金は設定6濃厚、銀は設定4以上濃厚、銅は設定 6濃厚の示唆です。"]})
+    r = plan(_d6, row, _dec6, conf)
+    t("★★本文の「設定6濃厚」「設定4以上濃厚」「設定 6濃厚」は「設定6が濃厚」と同じ単位なしの数として読む★★", not r["problems"])
+    _src6 = _dec6["additions"][0].get("_number_sources") or []
+    t("　控える出どころも同じ読み方（6濃|article と控えない）",
+      "6|article" in _src6 and not any("濃|" in x or "以|" in x for x in _src6))
+    r = plan(detail, row, dec({"op": "add_section", "title": "終了画面の示唆",
+                               "body": ["金のトロフィーは設定6濃厚です。"]}), conf)
+    t("　照合は今までと同じ（記事のどこにも6が無ければ断る）", any("無い数字" in x for x in r["problems"]))
+    r = plan(_d6, row, dec({"op": "add_section", "title": "終了画面の示唆", "body": ["設定6割で出現します。"]}), conf)
+    t("　「設定6割」は番号ではなく数（6割）として読む", any("6割" in x for x in r["problems"]))
+    r = plan(detail, row, dec({"op": "add_section", "title": "揃い目", "body": ["赤7揃いで確定です。"]}), conf)
+    t("★数字のすぐ後ろの字を単位と読んで断ったときは、助詞を挟む書き方を案内する★",
+      any("7揃" in x and "助詞" in x for x in r["problems"]))
     r = plan(detail, row, dec({"op": "add_section", "title": "有利区間",
                                "body": ["有利区間は最大3000Gまでです。"]}), conf)
     t("　確定値を名指ししなければ、その数字は使えない", any("無い数字" in x for x in r["problems"]))
@@ -1080,6 +1113,15 @@ def selftest() -> int:
                                   "rows": [{"trigger": "REG中キャラ紹介：カヲル", "hint": "設定6濃厚"}]}), conf)
     t("　記事に「設定6濃厚」の文字が無くても「設定6濃厚」は書ける（Codexの7回目＝濃を単位と読んで断っていた）",
       not _ok6b["problems"])
+    # ★札の番号は照合から外す（記事のどこにも6が無くても書ける）★＝本文の読み方（_numbers_in）は番号を単位なしの数として
+    #   照合するので、札の側の外し方（_SETTEI_N）だけが効く材料にする（2026-11-29・二重の守りで壊し方が捕まらなくなった）
+    _st_c = {"slug": "zzz_g", "sections": [
+        {"title": "天井・恩恵", "body": ["天井は非搭載です。"]},
+        {"title": "設定示唆まとめ", "type": "settei", "rows": [{"trigger": "終了画面：アスカ", "hint": "高設定示唆"}]}]}
+    _ok6c = plan(_st_c, {"slug": "zzz_g", "name": "試験機G"},
+                 dec({"op": "add_rows", "section": "設定示唆まとめ",
+                      "rows": [{"trigger": "REG中キャラ紹介：カヲル", "hint": "設定6濃厚"}]}), conf)
+    t("　記事のどこにも6が無くても、札の「設定6濃厚」は書ける（札の番号は照合から外す）", not _ok6c["problems"])
     _rs18 = plan(_st, row, dec({"op": "add_rows", "section": "設定示唆まとめ",
                                 "rows": [{"trigger": "終了画面 加賀&赤城", "hint": "高設定示唆"},
                                          {"trigger": "終了画面  加賀&赤城", "hint": "高設定示唆"}]}), conf)

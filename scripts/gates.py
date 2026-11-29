@@ -110,14 +110,68 @@ _SET_ONLY = re.compile(r"のみ|だけ|に限[らりる]")
 
 def _implies_missing_setting(text: str) -> bool:
     """設定の列挙・断定から「その設定は無い」という主張を読み取る。"""
+    return _enum_missing_setting(text) or _absent_long_setting(text)
+
+
+def _enum_missing_setting(text: str, mask=None) -> bool:
+    """★設定の並びの欠番★（「設定1/2/4/5/6」「設定1/2/3/4/5のみ」）。
+
+    ★★表の行は mask＝enum_join の文（数のセルの数字だけを「＃」にした、元の文と同じ長さの文）を渡す★★（classify_atom・2026-11-29）。
+    ★並びは元の文で探す（位置も「のみ」の8字の見張りも直す前と完全に同じ）★。★設定の番号に数えるときだけ、mask で「＃」に
+    なった字（数のセルの数字）を除く★＝「設定3 / 1/6694」を設定3・1・6の並びと読み、設定の非存在断定にしていた（Codex review337〜350）。
+    """
+    if mask is not None and len(mask) != len(text):
+        mask = None                        # ★位置がずれたら除かない（直す前と同じ＝守りを弱めない側）★
     for m in _SET_ENUM_PAT.finditer(text):
-        nums = sorted({_num_of(c) for c in re.findall(_ONE, m.group(0))})
+        nums = sorted({_num_of(text[i]) for i in range(m.start(), m.end())
+                       if re.fullmatch(_ONE, text[i]) and (mask is None or mask[i] == text[i])})
         if len(nums) >= 2 and set(range(nums[0], nums[-1] + 1)) - set(nums):
             return True                    # 列挙の内部に欠番（例: 1/2/4/5/6）
         # 端の欠番でも「のみ」が続けば非搭載の主張（例: 設定1/2/3/4/5のみ）
         tail = text[m.end():m.end() + 8]
         if len(nums) >= 2 and set(nums) != {1, 2, 3, 4, 5, 6} and _SET_ONLY.search(tail):
             return True
+    return False
+
+
+# ★★中身全体が「はっきりした数」のセル★★（2026-11-29・Codex review343〜345）＝2けた以上の数（114.9・12）・小数（1.5）・
+#   %（5%・114.9%）・分母が2けた以上か小数の分数（1/6694・1 / 5.92）。★セルの一部だけが数のもの（12月は…・4/5．以上・
+#   6.6のみ有効）と、1けたどうしの分数（4/5・6/6・1/5）は含めない★＝直す前と同じに読む
+_NUMVAL_CELL = re.compile(r"\s*([0-9０-９]+(?:[.．][0-9０-９]+)?)\s*(?:([%％])|[/／]\s*([0-9０-９]+(?:[.．][0-9０-９]+)?))?\s*")
+
+
+NUM_MARK = "＃"
+
+
+def _numval_cell(x) -> bool:
+    m = re.fullmatch(_NUMVAL_CELL, x) if isinstance(x, str) else None
+    if not m:
+        return False
+    whole, pct, den = m.groups()
+    if pct:
+        return True
+    if den is not None:
+        return len(den) >= 2
+    return len(whole) >= 2
+
+
+def enum_join(parts) -> str:
+    """★設定の並びを探すためのつなぎ方★＝normalize_atom と同じ「 / 」でつなぐ。ただし★中身全体がはっきりした数のセル
+    （1/6694・114.9%・5%）は「＃」（数でも並びの区切りでもない字）に置き換える★（2026-11-29・Codex review337〜347）。
+
+    ★なぜ★＝表の行の「設定3 / 1/6694」の分数を並びの続きと読み、設定の非存在断定にして節ごと止めていた。
+    ★外さずに、数字だけを「＃」に変える★（「/」「.」「%」「空白」は残す）＝どの形に詰めても字数と位置が直す前と同じ
+    （外す・縮める・全部を「＃」にすると「のみ」の8字の見張りがずれる＝review347 の1・2・review348 の1・review349 の1・3）。
+    ★直す前と違うのは、数のセルの数字を設定の番号として並びに数えていた所だけ★（6% の 6 を設定6と数えない＝review349 の2）。
+    ★区切りも「のみ」の見張りも直す前と同じ★。★数のセルかは生の中身で見る★（「4<br>5」を「45」にしてから数と見なさない）。
+    """
+    xs = [x for x in ((re.sub(r"[0-9０-９]", NUM_MARK, _to_display(p)) if _numval_cell(p) else _to_display(p))
+                      for p in (parts if isinstance(parts, (list, tuple)) else [parts]) if _is_str(p)) if x]
+    return " / ".join(xs)
+
+
+def _absent_long_setting(text: str) -> bool:
+    """★設定の存在を打ち消す直接の断定★（介在語が長いもの）"""
     # 介在語が長い直接断定（「設定3はメーカー資料上の仕様として明確に存在しない」）。
     # ただし「設定1では出現しない」のような挙動の否定は対象外。
     for m in _SET_ABSENT_LONG.finditer(text):
@@ -492,8 +546,14 @@ def classify_atom(parts, ledger: dict | None, profile: str | None = None,
                 re.sub(_sep + "+", "", text))
     if profile == "preview_basic" and any(PREVIEW_FORBIDDEN_PAT.search(v) for v in variants):
         return DROP
+    # ★設定の並びの欠番は、直す前と同じ文（variants）で並びを探し、番号に数えるときだけ enum_join の文（数のセルの数字を「＃」に
+    #   した同じ長さの文）で数のセルの数字を除く★（_enum_missing_setting の mask）
+    #   ★数のセルが無い原子では作り直さない★（点検の時間を延ばさない＝Codex review351。mask が無ければ直す前と同じ数え方）
+    _has_num = any(_is_str(p) and _numval_cell(p) for p in (parts if isinstance(parts, (list, tuple)) else [parts]))
+    _et = enum_join(parts) if _has_num else None
+    _evars = (_et, re.sub(r"\s*[/／|｜]\s*", "", _et), re.sub(r"\s*[/／|｜]\s*", " ", _et), re.sub(_sep + "+", "", _et)) if _has_num else (None,) * 4
     if any(_asserts_profit(v) or SETTING_DENY_PAT.search(v)
-           or _implies_missing_setting(v) for v in variants):
+           or _absent_long_setting(v) for v in variants) or any(_enum_missing_setting(v, mask=e) for v, e in zip(variants, _evars)):
         return DROP
     entry = (ledger or {}).get(atom_id(text, profile))
     verdict = entry.get("verdict") if isinstance(entry, dict) else None
@@ -2524,6 +2584,66 @@ def selftest() -> int:
     t("★設定段階の非存在断定はDROP",
       classify_atom(["設定3なし"], None, "legacy_safe") == DROP
       and classify_atom(["設定3は存在しない"], None, "legacy_safe") == DROP)
+    # ★★表の行の「設定3 / 1/6694」を設定の並び（3・1・6）と読まない★★（2026-11-29・朝の更新タスク＝
+    #   iza_bancho の設定別の直撃確率の表で、設定3・設定4の行が「設定2・4・5が無い」と読まれ節ごと止まった）
+    t("★★表の行の分数（設定3 / 1/6694）を設定の並びと読まない★★",
+      all(classify_atom(["ボーナス直撃確率", "設定", "赤BB", "合算", f"設定{n}", f"1/{d}", "1/2247"],
+                        {atom_id(normalize_atom(["ボーナス直撃確率", "設定", "赤BB", "合算", f"設定{n}",
+                                                 f"1/{d}", "1/2247"]), "legacy_safe"): {"verdict": ALLOW}},
+                        "legacy_safe") == ALLOW
+          for n, d in ((3, "6694"), (4, "2940"), (6, "606.2"))))
+    t("　設定6 / 114.9% も並びと読まない（機械割の表）",
+      classify_atom(["機械割", "設定", "機械割", "設定6", "114.9%"],
+                    {atom_id(normalize_atom(["機械割", "設定", "機械割", "設定6", "114.9%"]), "legacy_safe"):
+                     {"verdict": ALLOW}}, "legacy_safe") == ALLOW)
+    t("　本物の並びの欠番（設定1/2/4/5/6）は今までどおりDROP（表の行の後ろに分数があっても）",
+      classify_atom(["スマスロ（設定1/2/4/5/6）"], None, "legacy_safe") == DROP
+      and classify_atom(["設定段階", "設定1/2/4/5/6", "1/300"], None, "legacy_safe") == DROP
+      and classify_atom(["設定段階", "設定1・2・4・5・6"], None, "legacy_safe") == DROP)
+    t("　★セルの区切りの手前の字は並びに数える★（設定1/2/3/4/6 / 114.9% の設定5の欠番を見逃さない＝Codex review337 の1）",
+      classify_atom(["基本スペック", "項目", "内容", "設定段階と最高機械割", "設定1/2/3/4/6", "114.9%"],
+                    {atom_id(normalize_atom(["基本スペック", "項目", "内容", "設定段階と最高機械割",
+                                             "設定1/2/3/4/6", "114.9%"]), "legacy_safe"): {"verdict": ALLOW}},
+                    "legacy_safe") == DROP)
+    def _allow_row(parts):
+        return classify_atom(parts, {atom_id(normalize_atom(parts), "legacy_safe"): {"verdict": ALLOW}},
+                             "legacy_safe")
+    t("　★小数の分母の分数もセルをまたいで並びと読まない★（設定6｜1/5.92・1 / 5.92＝Codex review337 の3）",
+      all(_allow_row(["ぶどう確率", "設定", "確率", "設定6", c]) == ALLOW for c in ("1/5.92", "1 / 5.92")))
+    t("　★1けたどうしの「/」で始まるセルは直す前と同じに読む★（設定1/2｜4/5/6 は止め、設定1/2/3/4/5｜6/6のみ有効 は通す＝review343）",
+      _allow_row(["搭載設定", "前半", "後半", "設定1/2", "4/5/6"]) == DROP
+      and _allow_row(["対象設定", "適用日", "設定1/2/3/4/5", "6/6のみ有効"]) == ALLOW
+      and _allow_row(["搭載設定", "前半", "後半", "設定1/2", "4/5．以上の4段階を搭載"]) == DROP)
+    t("　★区切りを変えるのは、中身全体がはっきりした数のセルの前だけ★（Codex review344・345）",
+      _allow_row(["搭載設定", "設定1/2/3/4/5", "12月は5段階のみ搭載"]) == DROP
+      and _allow_row(["搭載設定", "前半", "後半", "設定1/2", "4/5<br>4段階を搭載"]) == DROP
+      and _allow_row(["搭載設定", "前半", "後半", "設定1/2", "4/5"]) == DROP
+      and _allow_row(["搭載設定", "前半", "後半", "設定1/2", "4"]) == DROP
+      and _allow_row(["対象設定", "適用日", "設定1/2/3/4/5", "6.6のみ有効"]) == ALLOW
+      and _allow_row(["出現率", "設定", "割合", "設定3", "5%"]) == ALLOW)
+    t("　★数のセルは「＃」に置き換える（外さない・距離は直す前と同じ）・数のセルかは生の中身で見る★（Codex review346・347）",
+      _allow_row(["搭載設定", "前半", "後半", "設定1/2", "4<br>5"]) == DROP
+      and _allow_row(["搭載設定", "前半", "後半", "確率", "設定1/2", "4<br>5", "1/6694"]) == DROP
+      and _allow_row(["搭載設定", "設定", "確率", "設定1・2・", "4%"]) == ALLOW
+      and _allow_row(["搭載設定", "前半", "後半", "出現率", "適用日", "設定1/2", "4/5", "0.25%", "3月6日"]) == DROP
+      and _allow_row(["演出", "対象", "出現率", "備考", "設定1/2", "0.25%", "終了時のみ出現"]) == ALLOW
+      and _allow_row(["演出", "対象", "出現率", "備考", "設定1・2", "0.25%", "終了時のみ出現"]) == ALLOW
+      and _allow_row(["設定", "項目", "値", "設定", "3.0", "は非搭載"]) == DROP
+      and _allow_row(["搭載設定", "設定", "確率", "備考", "設定1・2・3・4・5", "1/30", "上記に限る"]) == DROP
+      and _allow_row(["搭載設定", "設定", "確率", "備考", "設定1・2・3・4・5", " 0.25% ", "のみ搭載"]) == DROP
+      and _allow_row(["搭載設定", "設定", "確率", "備考", "設定1・2・3・4、", "4%", "上記の設定のみ搭載"]) == DROP)
+    t("　★1つのセルの中は今までどおり★（設定1/2/3/4/6/114.9% は設定5の欠番でDROP＝review338 の1）",
+      _allow_row(["基本スペック", "項目", "内容", "設定段階と最高機械割", "設定1/2/3/4/6/114.9%"]) == DROP)
+    t("　★並びの隣のセルの「のみ」も見る★（設定1・2・3・4・5｜上記のみ＝Codex review339 の3）",
+      _allow_row(["設定段階", "設定", "搭載範囲", "設定1・2・3・4・5", "上記のみ"]) == DROP)
+    t("　★空白だけのセルを挟んでも「のみ」を見る★（Codex review340 の3）",
+      _allow_row(["設定段階", "設定1/2/3/4/5", " ", "上記のみ"]) == DROP)
+    t("　★隣のセルの「上記の設定のみ」も見る★（設定1・2・3・4・5｜上記の設定のみ＝Codex review341 の4）",
+      _allow_row(["設定段階", "設定1・2・3・4・5", "上記の設定のみ"]) == DROP)
+    t("　★直す前と同じに見る★（Codex review342＝5つの設定段階のみ搭載・設定｜1・2・4・5・6 は止め、設定1/2｜選択時にのみ出現 は通す）",
+      _allow_row(["設定段階", "設定1・2・3・4・5", "5つの設定段階のみ搭載"]) == DROP
+      and _allow_row(["設定段階", "設定", "1・2・4・5・6"]) == DROP
+      and _allow_row(["演出", "設定1/2", "選択時にのみ出現"]) == ALLOW)
     t("台帳キーはprofileを含む（previewとlegacyの判断を混同しない）",
       atom_id("同じ文", "preview_basic") != atom_id("同じ文", "legacy_safe"))
 
