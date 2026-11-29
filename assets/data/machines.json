@@ -280,19 +280,20 @@
      },
      "rate50": {
       "caution": 50,
-      "excellent": 220,
+      "excellent": 200,
       "target": 120,
       "good": 120,
       "note": "6.5枚交換ではリセット120G前後を目安にします。"
      },
      "rate45": {
       "caution": 100,
-      "excellent": 280,
+      "excellent": 200,
       "target": 180,
       "good": 180,
       "note": "7.0枚交換ではリセット180Gが基準です。"
      }
-    }
+    },
+    "ceiling": 200
    },
    "defaultRate": "eq56",
    "exchangeRates": [
