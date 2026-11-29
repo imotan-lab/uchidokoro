@@ -30,12 +30,12 @@
   },
   "baki": {
    "stores": 16,
-   "checked": "2026-11-25",
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4242"
   },
   "banchou4": {
-   "stores": 1145,
-   "checked": "2026-11-25",
+   "stores": 1149,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4553"
   },
   "bandori": {
@@ -84,8 +84,8 @@
    "url": "https://p-town.dmm.com/machines/5016"
   },
   "darlifra": {
-   "stores": 744,
-   "checked": "2026-11-25",
+   "stores": 742,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4855"
   },
   "dmc5_st": {
@@ -99,13 +99,13 @@
    "url": "https://p-town.dmm.com/machines/5073"
   },
   "dmm_5079": {
-   "stores": 3551,
-   "checked": "2026-11-24",
+   "stores": 3559,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/5079"
   },
   "dmm_5086": {
-   "stores": 938,
-   "checked": "2026-11-25",
+   "stores": 940,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/5086"
   },
   "dmm_5090": {
@@ -149,8 +149,8 @@
    "url": "https://p-town.dmm.com/machines/4555"
   },
   "enen2": {
-   "stores": 4310,
-   "checked": "2026-11-25",
+   "stores": 4311,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4926"
   },
   "garei_zero_re": {
@@ -160,7 +160,7 @@
   },
   "gineiden_dnt": {
    "stores": 403,
-   "checked": "2026-11-24",
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4895"
   },
   "goblin": {
@@ -174,8 +174,8 @@
    "url": "https://p-town.dmm.com/machines/4602"
   },
   "goji_eva": {
-   "stores": 797,
-   "checked": "2026-11-24",
+   "stores": 796,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4501"
   },
   "gundam_seed": {
@@ -254,13 +254,13 @@
    "url": "https://p-town.dmm.com/machines/4745"
   },
   "mhrise": {
-   "stores": 3986,
-   "checked": "2026-11-24",
+   "stores": 3985,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4676"
   },
   "midoridon_viva": {
-   "stores": 295,
-   "checked": "2026-11-24",
+   "stores": 296,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4763"
   },
   "milliongod_kiseki": {
@@ -269,8 +269,8 @@
    "url": "https://p-town.dmm.com/machines/4961"
   },
   "monkeyv": {
-   "stores": 4921,
-   "checked": "2026-11-25",
+   "stores": 4918,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4450"
   },
   "nanatsuma": {
@@ -310,7 +310,7 @@
   },
   "onepunchman": {
    "stores": 52,
-   "checked": "2026-11-25",
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4623"
   },
   "onimusha3": {
@@ -339,8 +339,8 @@
    "url": "https://p-town.dmm.com/machines/5061"
   },
   "pw_10523": {
-   "stores": 1278,
-   "checked": "2026-11-25",
+   "stores": 1272,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/5059"
   },
   "pw_10543": {
@@ -364,8 +364,8 @@
    "url": "https://p-town.dmm.com/machines/4706"
   },
   "rotis": {
-   "stores": 908,
-   "checked": "2026-11-25",
+   "stores": 902,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/5029"
   },
   "sao": {
@@ -379,13 +379,13 @@
    "url": "https://p-town.dmm.com/machines/5025"
   },
   "sengoku_collection6": {
-   "stores": 3762,
-   "checked": "2026-11-24",
+   "stores": 3768,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/5010"
   },
   "sengoku_otome4": {
-   "stores": 3514,
-   "checked": "2026-11-25",
+   "stores": 3511,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4395"
   },
   "sengoku_otome5": {
@@ -399,8 +399,8 @@
    "url": "https://p-town.dmm.com/machines/4719"
   },
   "ssb1": {
-   "stores": 3315,
-   "checked": "2026-11-25",
+   "stores": 3317,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/5064"
   },
   "super_blackjack": {
@@ -409,8 +409,8 @@
    "url": "https://p-town.dmm.com/machines/4712"
   },
   "super_rio_ace2": {
-   "stores": 3205,
-   "checked": "2026-11-25",
+   "stores": 3199,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/4984"
   },
   "takt_opus": {
@@ -434,8 +434,8 @@
    "url": "https://p-town.dmm.com/machines/4405"
   },
   "toaru_index2": {
-   "stores": 3534,
-   "checked": "2026-11-25",
+   "stores": 3537,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/5053"
   },
   "tokyo_ghoul": {
@@ -449,8 +449,8 @@
    "url": "https://p-town.dmm.com/machines/4571"
   },
   "ultraman_final": {
-   "stores": 702,
-   "checked": "2026-11-25",
+   "stores": 704,
+   "checked": "2026-11-29",
    "url": "https://p-town.dmm.com/machines/5048"
   },
   "umineko2": {
@@ -510,8 +510,8 @@
   "azurlane": "2026-11-29",
   "babel": "2026-11-26",
   "bakemonogatari": "2026-11-27",
-  "baki": "2026-11-25",
-  "banchou4": "2026-11-25",
+  "baki": "2026-11-29",
+  "banchou4": "2026-11-29",
   "bandori": "2026-11-25",
   "basilisk_tenzen": "2026-11-27",
   "bigdream_pusher": "2026-11-26",
@@ -521,11 +521,11 @@
   "burning_express": "2026-11-28",
   "chibaryo2": "2026-11-29",
   "dark_haibi": "2026-11-25",
-  "darlifra": "2026-11-25",
+  "darlifra": "2026-11-29",
   "dmc5_st": "2026-11-26",
   "dmm_5073": "2026-11-28",
-  "dmm_5079": "2026-11-24",
-  "dmm_5086": "2026-11-25",
+  "dmm_5079": "2026-11-29",
+  "dmm_5086": "2026-11-29",
   "dmm_5090": "2026-11-28",
   "dmm_5095": "2026-11-28",
   "dmm_5113": "2026-11-25",
@@ -534,12 +534,12 @@
   "dmm_5121": "2026-11-25",
   "dumbbell": "2026-11-26",
   "enen": "2026-11-27",
-  "enen2": "2026-11-25",
+  "enen2": "2026-11-29",
   "garei_zero_re": "2026-11-27",
-  "gineiden_dnt": "2026-11-24",
+  "gineiden_dnt": "2026-11-29",
   "goblin": "2026-11-28",
   "godeater": "2026-11-28",
-  "goji_eva": "2026-11-24",
+  "goji_eva": "2026-11-29",
   "gundam_seed": "2026-11-26",
   "gundam_uc2": "2026-11-27",
   "hanma_baki": "2026-11-26",
@@ -555,10 +555,10 @@
   "lupin_daikokaisha": "2026-11-25",
   "madomagi_forte": "2026-11-25",
   "magireco": "2026-11-27",
-  "mhrise": "2026-11-24",
-  "midoridon_viva": "2026-11-24",
+  "mhrise": "2026-11-29",
+  "midoridon_viva": "2026-11-29",
   "milliongod_kiseki": "2026-11-26",
-  "monkeyv": "2026-11-25",
+  "monkeyv": "2026-11-29",
   "nanatsuma": "2026-11-26",
   "nangoku_special": "2026-11-26",
   "neoplanet": "2026-11-26",
@@ -566,35 +566,35 @@
   "okidoki_encore": "2026-11-26",
   "okidoki_gold": "2026-11-27",
   "okidoki_gorgeous": "2026-11-27",
-  "onepunchman": "2026-11-25",
+  "onepunchman": "2026-11-29",
   "onimusha3": "2026-11-29",
   "prismnana": "2026-11-26",
   "prskkm": "2026-11-28",
   "pw_10503": "2026-11-28",
   "pw_10521": "2026-11-28",
-  "pw_10523": "2026-11-25",
+  "pw_10523": "2026-11-29",
   "pw_10543": "2026-11-28",
   "railgun2": "2026-11-28",
   "revengers": "2026-11-29",
   "revue_starlight": "2026-11-27",
-  "rotis": "2026-11-25",
+  "rotis": "2026-11-29",
   "sao": "2026-11-27",
   "sao2": "2026-11-27",
-  "sengoku_collection6": "2026-11-24",
-  "sengoku_otome4": "2026-11-25",
+  "sengoku_collection6": "2026-11-29",
+  "sengoku_otome4": "2026-11-29",
   "sengoku_otome5": "2026-11-28",
   "shaman_king": "2026-11-26",
-  "ssb1": "2026-11-25",
+  "ssb1": "2026-11-29",
   "super_blackjack": "2026-11-27",
-  "super_rio_ace2": "2026-11-25",
+  "super_rio_ace2": "2026-11-29",
   "takt_opus": "2026-11-28",
   "tekken6": "2026-11-26",
   "tenken": "2026-11-27",
   "tensura": "2026-11-25",
-  "toaru_index2": "2026-11-25",
+  "toaru_index2": "2026-11-29",
   "tokyo_ghoul": "2026-11-27",
   "tolove_darkness": "2026-11-27",
-  "ultraman_final": "2026-11-25",
+  "ultraman_final": "2026-11-29",
   "umineko2": "2026-11-26",
   "valvrave2": "2026-11-25",
   "world_dai_star": "2026-11-28",
