@@ -130,7 +130,7 @@
   },
   "dmm_5120": {
    "stores": 3124,
-   "checked": "2026-11-28",
+   "checked": "2026-11-30",
    "url": "https://p-town.dmm.com/machines/5120"
   },
   "dmm_5121": {
@@ -149,8 +149,8 @@
    "url": "https://p-town.dmm.com/machines/4555"
   },
   "enen2": {
-   "stores": 4311,
-   "checked": "2026-11-29",
+   "stores": 4312,
+   "checked": "2026-11-30",
    "url": "https://p-town.dmm.com/machines/4926"
   },
   "garei_zero_re": {
@@ -530,11 +530,11 @@
   "dmm_5095": "2026-11-30",
   "dmm_5113": "2026-11-25",
   "dmm_5119": "2026-11-30",
-  "dmm_5120": "2026-11-28",
+  "dmm_5120": "2026-11-30",
   "dmm_5121": "2026-11-25",
   "dumbbell": "2026-11-26",
   "enen": "2026-11-27",
-  "enen2": "2026-11-29",
+  "enen2": "2026-11-30",
   "garei_zero_re": "2026-11-27",
   "gineiden_dnt": "2026-11-29",
   "goblin": "2026-11-28",
