@@ -13477,12 +13477,12 @@
    "ceiling_state": "UNKNOWN",
    "confirmed_topics": [
     "gameplay",
+    "setting",
     "spec"
    ],
    "pending_topics": [
     "cz",
     "ceiling",
-    "setting",
     "strategy",
     "reset"
    ],
@@ -13490,11 +13490,12 @@
    "claims": [
     "at:MAIN_AT",
     "games_per_50",
-    "payout_range"
+    "payout_range",
+    "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-03",
-   "input_digest": "sha256:a1470f2f51870ddcb1fd9d46a7de980ce2af92ee4cb971d037aa4dc640dc8f20"
+   "decided_at": "2026-11-30",
+   "input_digest": "sha256:4b9280e489d25dbc3570576f47836fb43ca0ea5a94efdf13c9ee3ade8a9acf5b"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -13508,7 +13509,7 @@
    "market_release_date": "2026-12-07"
   },
   "checker": {
-   "coinRate": 35.0,
+   "coinRate": 35,
    "unit": "G",
    "modes": [
     {
