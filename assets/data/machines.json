@@ -13712,30 +13712,30 @@
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
-   "indexable": false,
+   "indexable": true,
    "machine_profile": "AT_CZ",
    "ceiling_state": "UNKNOWN",
    "confirmed_topics": [
-    "gameplay"
+    "gameplay",
+    "setting",
+    "spec"
    ],
    "pending_topics": [
     "cz",
     "ceiling",
-    "spec",
-    "setting",
     "strategy",
     "reset"
    ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2"
-   ],
+   "reason_codes": [],
    "claims": [
-    "at:MAIN_AT"
+    "at:MAIN_AT",
+    "at_prob",
+    "payout_range",
+    "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-29",
-   "input_digest": "sha256:bf5f55e624b49665a8bf7430e5f266f561519de86e4175519bab06f2fac00093"
+   "decided_at": "2026-11-30",
+   "input_digest": "sha256:e0c1fff63b52a1ab297fe170826872d861d8f0537a3ca3acd6d4912af347d5d1"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -13747,11 +13747,11 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5147 型式=LアサルトリリィNA メーカー=スパイキー 導入=2026-12-07 確認日=2026-11-29",
    "market_release_date": "2026-12-07",
-   "regulatory_model_code": "LアサルトリリィNA",
    "_model_code_sources": [
     "p-town.dmm.com",
     "pachiseven.jp"
-   ]
+   ],
+   "regulatory_model_code": "LアサルトリリィNA"
   },
   "series": ""
  },
