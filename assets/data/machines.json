@@ -427,96 +427,6 @@
   "targetProjection": "a39769cb5ba2151d"
  },
  {
-  "slug": "dmm_5073",
-  "name": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
-  "seo": {
-   "title": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ガンゲイル",
-   "ガンゲイル・オンライン",
-   "GGO",
-   "がんげいる",
-   "SAOオルタナティブ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "ceiling:GAME:",
-    "ceiling:THROUGH:ボーナス",
-    "cz:イエスマム",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-23",
-   "input_digest": "sha256:4bf3f470689215d5a05c28be561c27f2a5e2bfdd4f87c7ee04022139466cff6d"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
-  "identity": {
-   "manufacturer_id": "kyoraku",
-   "official_product_url": "https://p-town.dmm.com/machines/5073",
-   "announced_name": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5073 型式=Lガンゲイル・オンラインMD メーカー=京楽 導入=2026-11-02 確認日=2026-10-26",
-   "market_release_date": "2026-11-02",
-   "_model_code_sources": [
-    "vote:dmm-ptown"
-   ],
-   "regulatory_model_code": "Lガンゲイル・オンラインMD"
-  },
-  "checker": {
-   "coinRate": 31.0,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
-    }
-   ],
-   "normal": {
-    "ceiling": 975,
-    "caution": 700,
-    "good": 800,
-    "excellent": 900,
-    "target": 800
-   },
-   "reset": {
-    "caution": 150,
-    "good": 200,
-    "excellent": 250,
-    "target": 200
-   }
-  },
-  "series": "ソードアート・オンライン",
-  "targetProjection": "6a7d10edf22193c9"
- },
- {
   "slug": "sao2",
   "name": "スマスロ ソードアート・オンラインⅡ",
   "release_date": "2026-06-08",
@@ -623,19 +533,19 @@
   "series": "ソードアート・オンライン"
  },
  {
-  "slug": "dmm_5104",
-  "name": "L聖闘士星矢 黄金十二宮",
+  "slug": "dmm_5073",
+  "name": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
   "seo": {
-   "title": "L聖闘士星矢 黄金十二宮 天井・狙い目"
+   "title": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
   "aliases": [
-   "聖闘士星矢",
-   "星矢",
-   "星矢黄金十二宮",
-   "黄金十二宮",
-   "せいんとせいや"
+   "ガンゲイル",
+   "ガンゲイル・オンライン",
+   "GGO",
+   "がんげいる",
+   "SAOオルタナティブ"
   ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
@@ -646,66 +556,71 @@
    "confirmed_topics": [
     "ceiling",
     "cz",
-    "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
+    "gameplay",
     "strategy",
     "reset"
    ],
    "reason_codes": [],
    "claims": [
-    "at:MAIN_AT",
-    "at:UPPER_AT",
-    "at_prob",
-    "ceiling:CYCLE:",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:CZ間",
-    "cz:whoareyou",
-    "cz:影ノ襲来",
+    "ceiling:GAME:",
+    "ceiling:THROUGH:ボーナス",
+    "cz:イエスマム",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-17",
-   "input_digest": "sha256:269f0352e1d7d1c33011477e86f602dafb642f9f070e46d1c3c0ec0c7029c9ec"
+   "decided_at": "2026-11-23",
+   "input_digest": "sha256:4bf3f470689215d5a05c28be561c27f2a5e2bfdd4f87c7ee04022139466cff6d"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-11-02",
   "identity": {
-   "manufacturer_id": "sanslay",
-   "official_product_url": "https://p-town.dmm.com/machines/5104",
-   "announced_name": "L聖闘士星矢 黄金十二宮",
-   "identity_tier": "CATALOG_BOUND",
+   "manufacturer_id": "kyoraku",
+   "official_product_url": "https://p-town.dmm.com/machines/5073",
+   "announced_name": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
+   "identity_tier": "CATALOG_CODE_MATCHED",
    "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5104 型式=L聖闘士星矢黄金十二宮TG メーカー=サンスリー 導入=2026-11-02 確認日=2026-10-20",
+   "identity_evidence_ref": "dmm:5073 型式=Lガンゲイル・オンラインMD メーカー=京楽 導入=2026-11-02 確認日=2026-10-26",
    "market_release_date": "2026-11-02",
-   "observed_model_code": "L聖闘士星矢黄金十二宮TG",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
+   "_model_code_sources": [
+    "vote:dmm-ptown"
+   ],
+   "regulatory_model_code": "Lガンゲイル・オンラインMD"
   },
   "checker": {
-   "coinRate": 31.3,
+   "coinRate": 31.0,
    "unit": "G",
    "modes": [
     {
      "key": "normal",
-     "label": "AT間"
+     "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後"
     }
    ],
    "normal": {
-    "ceiling": 1200,
-    "caution": 860,
-    "good": 860,
-    "excellent": 860,
-    "target": 860
+    "ceiling": 975,
+    "caution": 700,
+    "good": 800,
+    "excellent": 900,
+    "target": 800
+   },
+   "reset": {
+    "caution": 150,
+    "good": 200,
+    "excellent": 250,
+    "target": 200
    }
   },
-  "series": "",
-  "targetProjection": "a91974b73f2ffe5c"
+  "series": "ソードアート・オンライン",
+  "targetProjection": "6a7d10edf22193c9"
  },
  {
   "slug": "pw_10521",
@@ -915,85 +830,6 @@
   "targetProjection": "cf663efe2b860baa"
  },
  {
-  "slug": "dmm_5120",
-  "name": "スロット Vivy -Fluorite Eye’s Song-",
-  "seo": {
-   "title": "スロット Vivy -Fluorite Eye’s Song- 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "Vivy",
-   "ヴィヴィ",
-   "ゔぃゔぃ",
-   "ビビ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at_prob",
-    "ceiling:CYCLE:規定ポイント到達",
-    "ceiling:GAME:AT間",
-    "cz:アクセスチャンスex",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-24",
-   "input_digest": "sha256:72475a1dd0d0fdcb08cf5d736ad955d457a2b493263b6da52e623bb07fc9fbff"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
-  "identity": {
-   "manufacturer_id": "daitogiken",
-   "official_product_url": "https://p-town.dmm.com/machines/5120",
-   "announced_name": "スロット Vivy -Fluorite Eye’s Song-",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5120 型式=L/Vivy/A5 メーカー=大都技研 導入=2026-11-02 確認日=2026-10-15",
-   "market_release_date": "2026-11-02",
-   "observed_model_code": "L/Vivy/A5",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 31,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 800,
-    "caution": 450,
-    "good": 550,
-    "target": 550
-   }
-  },
-  "series": "",
-  "targetProjection": "d9017d3adaea3f1b"
- },
- {
   "slug": "sengoku_otome5",
   "name": "L戦国乙女5 業火を穿つ宿焔の双刃",
   "release_date": "2026-06-08",
@@ -1125,17 +961,19 @@
   "series": "戦国乙女"
  },
  {
-  "slug": "dmm_5079",
-  "name": "スマスロ ラグナドール",
+  "slug": "dmm_5104",
+  "name": "L聖闘士星矢 黄金十二宮",
   "seo": {
-   "title": "スマスロ ラグナドール 天井・狙い目"
+   "title": "L聖闘士星矢 黄金十二宮 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
   "aliases": [
-   "ラグナドール",
-   "らぐなどーる",
-   "ラグナ"
+   "聖闘士星矢",
+   "星矢",
+   "星矢黄金十二宮",
+   "黄金十二宮",
+   "せいんとせいや"
   ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
@@ -1159,73 +997,53 @@
     "at:MAIN_AT",
     "at:UPPER_AT",
     "at_prob",
+    "ceiling:CYCLE:",
     "ceiling:GAME:AT間",
     "ceiling:GAME:CZ間",
-    "cz:ラグナドールバトル",
+    "cz:whoareyou",
+    "cz:影ノ襲来",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-18",
-   "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
+   "decided_at": "2026-11-17",
+   "input_digest": "sha256:269f0352e1d7d1c33011477e86f602dafb642f9f070e46d1c3c0ec0c7029c9ec"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-11-02",
   "identity": {
-   "manufacturer_id": "universal",
-   "official_product_url": "https://p-town.dmm.com/machines/5079",
-   "announced_name": "スマスロ ラグナドール",
+   "manufacturer_id": "sanslay",
+   "official_product_url": "https://p-town.dmm.com/machines/5104",
+   "announced_name": "L聖闘士星矢 黄金十二宮",
    "identity_tier": "CATALOG_BOUND",
    "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5079 型式=未掲載 メーカー=ミズホ 導入=2026-11 確認日=2026-09-03",
+   "identity_evidence_ref": "dmm:5104 型式=L聖闘士星矢黄金十二宮TG メーカー=サンスリー 導入=2026-11-02 確認日=2026-10-20",
    "market_release_date": "2026-11-02",
-   "observed_model_code": "LラグナドールZI",
+   "observed_model_code": "L聖闘士星矢黄金十二宮TG",
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
   },
   "checker": {
-   "coinRate": 31.0,
+   "coinRate": 31.3,
    "unit": "G",
    "modes": [
     {
      "key": "normal",
      "label": "AT間"
-    },
-    {
-     "key": "cz",
-     "label": "CZ間"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
     }
    ],
    "normal": {
-    "ceiling": 999,
-    "caution": 720,
-    "good": 720,
-    "excellent": 720,
-    "target": 720
-   },
-   "cz": {
-    "caution": 390,
-    "good": 390,
-    "excellent": 390,
-    "ceiling": 500,
-    "target": 390
-   },
-   "reset": {
-    "caution": 120,
-    "good": 120,
-    "excellent": 120,
-    "ceiling": 500,
-    "target": 120
+    "ceiling": 1200,
+    "caution": 860,
+    "good": 860,
+    "excellent": 860,
+    "target": 860
    }
   },
   "series": "",
-  "targetProjection": "b49a6d3a08dc2560"
+  "targetProjection": "a91974b73f2ffe5c"
  },
  {
   "slug": "kabaneri",
@@ -1415,6 +1233,188 @@
   "release_date": "2026-02-02",
   "tenjo_games": 850,
   "tenjo_display": "ボーナス間850G+α"
+ },
+ {
+  "slug": "dmm_5120",
+  "name": "スロット Vivy -Fluorite Eye’s Song-",
+  "seo": {
+   "title": "スロット Vivy -Fluorite Eye’s Song- 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "Vivy",
+   "ヴィヴィ",
+   "ゔぃゔぃ",
+   "ビビ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at_prob",
+    "ceiling:CYCLE:規定ポイント到達",
+    "ceiling:GAME:AT間",
+    "cz:アクセスチャンスex",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-24",
+   "input_digest": "sha256:72475a1dd0d0fdcb08cf5d736ad955d457a2b493263b6da52e623bb07fc9fbff"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "daitogiken",
+   "official_product_url": "https://p-town.dmm.com/machines/5120",
+   "announced_name": "スロット Vivy -Fluorite Eye’s Song-",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5120 型式=L/Vivy/A5 メーカー=大都技研 導入=2026-11-02 確認日=2026-10-15",
+   "market_release_date": "2026-11-02",
+   "observed_model_code": "L/Vivy/A5",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 31,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 800,
+    "caution": 450,
+    "good": 550,
+    "target": 550
+   }
+  },
+  "series": "",
+  "targetProjection": "d9017d3adaea3f1b"
+ },
+ {
+  "slug": "dmm_5079",
+  "name": "スマスロ ラグナドール",
+  "seo": {
+   "title": "スマスロ ラグナドール 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ラグナドール",
+   "らぐなどーる",
+   "ラグナ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at:UPPER_AT",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:CZ間",
+    "cz:ラグナドールバトル",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-18",
+   "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "universal",
+   "official_product_url": "https://p-town.dmm.com/machines/5079",
+   "announced_name": "スマスロ ラグナドール",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5079 型式=未掲載 メーカー=ミズホ 導入=2026-11 確認日=2026-09-03",
+   "market_release_date": "2026-11-02",
+   "observed_model_code": "LラグナドールZI",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 31.0,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "AT間"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "caution": 720,
+    "good": 720,
+    "excellent": 720,
+    "target": 720
+   },
+   "cz": {
+    "caution": 390,
+    "good": 390,
+    "excellent": 390,
+    "ceiling": 500,
+    "target": 390
+   },
+   "reset": {
+    "caution": 120,
+    "good": 120,
+    "excellent": 120,
+    "ceiling": 500,
+    "target": 120
+   }
+  },
+  "series": "",
+  "targetProjection": "b49a6d3a08dc2560"
  },
  {
   "slug": "ssb1",
@@ -1900,83 +1900,6 @@
   },
   "series": "モンキーターン",
   "release_date": "2023-12-04"
- },
- {
-  "slug": "dmm_5121",
-  "name": "L牙狼 闇を照らす者",
-  "seo": {
-   "title": "L牙狼 闇を照らす者 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "牙狼",
-   "ガロ",
-   "がろ",
-   "スマスロ牙狼"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "ceiling:GAME:通常時",
-    "cz:牙狼mode",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-18",
-   "input_digest": "sha256:07294ae1b9fe175b3932b10dcbe52a032cb93b4865fa3147903f26d4f2c93a5b"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
-  "identity": {
-   "manufacturer_id": "dmm:SANSEI LAB",
-   "official_product_url": "https://p-town.dmm.com/machines/5121",
-   "announced_name": "L牙狼 闇を照らす者",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5121 型式=L牙狼闇を照らす者CJ メーカー=サンセイR&D 導入=2026-11-02 確認日=2026-10-11",
-   "market_release_date": "2026-11-02",
-   "observed_model_code": "L牙狼闇を照らす者CJ",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 32.9,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 999,
-    "good": 660,
-    "target": 660
-   }
-  },
-  "series": "",
-  "targetProjection": "1c082c0cdc071eef"
  },
  {
   "slug": "valvrave2",
@@ -2525,99 +2448,6 @@
   "release_date": "2025-11-04"
  },
  {
-  "slug": "dmm_5113",
-  "name": "L魔法少女にあこがれて",
-  "seo": {
-   "title": "L魔法少女にあこがれて 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "まほあこ",
-   "まほうしょうじょにあこがれて",
-   "魔法少女にあこがれて",
-   "スマスロまほあこ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at:UPPER_AT",
-    "at_prob",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:設定変更後のAT間",
-    "cz:まほあこチャレンジ",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-25",
-   "input_digest": "sha256:c025cb593e35f1d5a7c0762206716288f9271f355fa47cce3bbcf3accbcc57ec"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-10-19",
-  "identity": {
-   "manufacturer_id": "newgin",
-   "official_product_url": "https://p-town.dmm.com/machines/5113",
-   "announced_name": "L魔法少女にあこがれて",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5113 型式=L魔法少女にあこがれてNP メーカー=ニューギン 導入=2026-10 確認日=2026-09-24",
-   "market_release_date": "2026-10-19",
-   "observed_model_code": "L魔法少女にあこがれてNP",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 31.4,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    },
-    {
-     "key": "reset",
-     "label": "設定変更後"
-    }
-   ],
-   "normal": {
-    "ceiling": 999,
-    "caution": 400,
-    "good": 450,
-    "excellent": 600,
-    "target": 450
-   },
-   "reset": {
-    "caution": 200,
-    "good": 250,
-    "excellent": 400,
-    "target": 250,
-    "ceiling": 799
-   }
-  },
-  "series": "",
-  "targetProjection": "32d5628c83968aa8"
- },
- {
   "slug": "shinuchi_yoshimune",
   "name": "真打 吉宗",
   "seo": {
@@ -2751,6 +2581,176 @@
   },
   "release_date": "2026-04-06",
   "series": "吉宗"
+ },
+ {
+  "slug": "dmm_5121",
+  "name": "L牙狼 闇を照らす者",
+  "seo": {
+   "title": "L牙狼 闇を照らす者 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "牙狼",
+   "ガロ",
+   "がろ",
+   "スマスロ牙狼"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:通常時",
+    "cz:牙狼mode",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-18",
+   "input_digest": "sha256:07294ae1b9fe175b3932b10dcbe52a032cb93b4865fa3147903f26d4f2c93a5b"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "dmm:SANSEI LAB",
+   "official_product_url": "https://p-town.dmm.com/machines/5121",
+   "announced_name": "L牙狼 闇を照らす者",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5121 型式=L牙狼闇を照らす者CJ メーカー=サンセイR&D 導入=2026-11-02 確認日=2026-10-11",
+   "market_release_date": "2026-11-02",
+   "observed_model_code": "L牙狼闇を照らす者CJ",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 32.9,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "good": 660,
+    "target": 660
+   }
+  },
+  "series": "",
+  "targetProjection": "1c082c0cdc071eef"
+ },
+ {
+  "slug": "dmm_5113",
+  "name": "L魔法少女にあこがれて",
+  "seo": {
+   "title": "L魔法少女にあこがれて 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "まほあこ",
+   "まほうしょうじょにあこがれて",
+   "魔法少女にあこがれて",
+   "スマスロまほあこ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at:UPPER_AT",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:設定変更後のAT間",
+    "cz:まほあこチャレンジ",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-25",
+   "input_digest": "sha256:c025cb593e35f1d5a7c0762206716288f9271f355fa47cce3bbcf3accbcc57ec"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-10-19",
+  "identity": {
+   "manufacturer_id": "newgin",
+   "official_product_url": "https://p-town.dmm.com/machines/5113",
+   "announced_name": "L魔法少女にあこがれて",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5113 型式=L魔法少女にあこがれてNP メーカー=ニューギン 導入=2026-10 確認日=2026-09-24",
+   "market_release_date": "2026-10-19",
+   "observed_model_code": "L魔法少女にあこがれてNP",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 31.4,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "caution": 400,
+    "good": 450,
+    "excellent": 600,
+    "target": 450
+   },
+   "reset": {
+    "caution": 200,
+    "good": 250,
+    "excellent": 400,
+    "target": 250,
+    "ceiling": 799
+   }
+  },
+  "series": "",
+  "targetProjection": "32d5628c83968aa8"
  },
  {
   "slug": "dmm_5090",
