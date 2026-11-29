@@ -514,8 +514,11 @@
     "excellent": 180,
     "good": 120,
     "caution": 60,
-    "note": "設定変更時はCZ間天井が256G+αに短縮されます。CZ間120Gからが狙い目です。"
-   }
+    "note": "設定変更時はCZ間天井が256G+αに短縮されます。CZ間120Gからが狙い目です。",
+    "ceiling": 256,
+    "target": 120
+   },
+   "coinRate": 31
   },
   "limit": 1200,
   "tenjo_display": "CZ間499G+α／AT間1200G+α",
