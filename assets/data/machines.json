@@ -5187,7 +5187,9 @@
    "kind": "ゲーム",
    "search": "うみねこのなく頃に"
   },
-  "series": ""
+  "series": "",
+  "tenjo_games": 200,
+  "tenjo_display": "CZ間200G"
  },
  {
   "slug": "hanma_baki",
