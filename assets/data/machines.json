@@ -13499,7 +13499,7 @@
    "schema_version": "page-decision/v2",
    "indexable": true,
    "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
+   "ceiling_state": "NONE",
    "confirmed_topics": [
     "gameplay",
     "setting",
@@ -13519,8 +13519,8 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-30",
-   "input_digest": "sha256:4b9280e489d25dbc3570576f47836fb43ca0ea5a94efdf13c9ee3ade8a9acf5b"
+   "decided_at": "2026-12-01",
+   "input_digest": "sha256:7ad5e0bc3ead320482b11dfaf5d513846d721294f253385477e111be37f814ce"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
