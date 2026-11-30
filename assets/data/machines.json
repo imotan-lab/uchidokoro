@@ -38,12 +38,13 @@
     "ceiling:GAME:AT間",
     "ceiling:GAME:ボーナス間",
     "cz:集結バトル",
+    "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-29",
-   "input_digest": "sha256:fe11af33db82260632cebff7e2b2c02322e2742f6ac058ecdaee5b3d3db44968"
+   "decided_at": "2026-12-01",
+   "input_digest": "sha256:8faf0285ad421aa1efdd17be6336b7994288bcccc43e37c51998bc8fea603dcc"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-11-02",
@@ -61,6 +62,7 @@
    "regulatory_model_code": "Lゴジラ対エヴァンゲリオン2S"
   },
   "checker": {
+   "coinRate": 30,
    "unit": "G",
    "modes": [
     {
