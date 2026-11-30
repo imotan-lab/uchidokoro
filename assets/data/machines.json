@@ -13669,7 +13669,7 @@
   "slug": "dmm_5127",
   "name": "L押忍！番長番付",
   "seo": {
-   "title": "L押忍！番長番付 スペック・基本情報"
+   "title": "L押忍！番長番付 天井・スペック"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -13685,26 +13685,30 @@
    "machine_profile": "AT_CZ",
    "ceiling_state": "PRESENT",
    "confirmed_topics": [
+    "ceiling",
     "cz",
     "setting",
     "spec"
    ],
    "pending_topics": [
     "gameplay",
-    "ceiling",
     "strategy",
     "reset"
    ],
    "reason_codes": [],
    "claims": [
     "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:設定変更後のAT間",
     "cz:漢磨きチャレンジ",
     "cz:漢磨きバトル",
+    "games_per_50",
+    "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-28",
-   "input_digest": "sha256:7c402f9df6d538834aa85777e59fe07ab724c5fdd400ee38f5e027037bc719c9"
+   "decided_at": "2026-12-01",
+   "input_digest": "sha256:5ebb831e0882a30ed5e6442280001326f8d019ccc315016c3a795778ccb0ca72"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -13720,6 +13724,17 @@
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
+  },
+  "checker": {
+   "coinRate": 32,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {}
   },
   "series": "番長"
  },
