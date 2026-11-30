@@ -13734,7 +13734,9 @@
      "label": "通常"
     }
    ],
-   "normal": {}
+   "normal": {
+    "ceiling": 999
+   }
   },
   "series": "番長"
  },
