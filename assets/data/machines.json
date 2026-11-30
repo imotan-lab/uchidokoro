@@ -8248,7 +8248,9 @@
    "reset": {
     "excellent": 600,
     "good": 250,
-    "caution": 150
+    "caution": 150,
+    "ceiling": 800,
+    "target": 250
    },
    "limit": 1330,
    "coinRate": 33.2
