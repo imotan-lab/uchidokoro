@@ -54,8 +54,8 @@
    "url": "https://p-town.dmm.com/machines/4981"
   },
   "biohazard": {
-   "stores": 1728,
-   "checked": "2026-12-01",
+   "stores": 1723,
+   "checked": "2026-12-02",
    "url": "https://p-town.dmm.com/machines/4754"
   },
   "biohazard_re3": {
@@ -464,8 +464,8 @@
    "url": "https://p-town.dmm.com/machines/4885"
   },
   "world_dai_star": {
-   "stores": 2939,
-   "checked": "2026-11-28",
+   "stores": 2941,
+   "checked": "2026-12-02",
    "url": "https://p-town.dmm.com/machines/5055"
   },
   "yabachiba": {
@@ -479,8 +479,8 @@
    "url": "https://p-town.dmm.com/machines/4970"
   },
   "yoshimune": {
-   "stores": 2615,
-   "checked": "2026-12-01",
+   "stores": 2610,
+   "checked": "2026-12-02",
    "url": "https://p-town.dmm.com/machines/4778"
   },
   "youjitsu": {
@@ -515,7 +515,7 @@
   "bandori": "2026-11-30",
   "basilisk_tenzen": "2026-12-01",
   "bigdream_pusher": "2026-12-01",
-  "biohazard": "2026-12-01",
+  "biohazard": "2026-12-02",
   "biohazard_re3": "2026-12-01",
   "bofuri": "2026-12-01",
   "burning_express": "2026-11-28",
@@ -597,10 +597,10 @@
   "ultraman_final": "2026-11-29",
   "umineko2": "2026-11-30",
   "valvrave2": "2026-12-01",
-  "world_dai_star": "2026-11-28",
+  "world_dai_star": "2026-12-02",
   "yabachiba": "2026-11-27",
   "yorumungando": "2026-11-28",
-  "yoshimune": "2026-12-01",
+  "yoshimune": "2026-12-02",
   "youjitsu": "2026-11-30",
   "zenigata5": "2026-11-28",
   "zettai_shougeki4": "2026-11-30",

@@ -49,7 +49,7 @@
   "biohazard": {
    "release": "2025-03-03",
    "url": "https://p-town.dmm.com/machines/4754",
-   "checked": "2026-11-14"
+   "checked": "2026-12-02"
   },
   "biohazard_re3": {
    "release": "2026-05-11",
@@ -129,12 +129,12 @@
   "fujiko_bt": {
    "release": "2025-12-22",
    "url": "https://p-town.dmm.com/machines/4921",
-   "checked": "2026-11-19"
+   "checked": "2026-12-02"
   },
   "funky_juggler2": {
    "release": "2021-10-04",
    "url": "https://p-town.dmm.com/machines/3961",
-   "checked": "2026-11-18"
+   "checked": "2026-12-02"
   },
   "galfy": {
    "release": "2026-05-25",
@@ -531,6 +531,11 @@
    "url": "https://p-town.dmm.com/machines/4885",
    "checked": "2026-12-01"
   },
+  "world_dai_star": {
+   "release": "2026-08-03",
+   "url": "https://p-town.dmm.com/machines/5055",
+   "checked": "2026-12-02"
+  },
   "yabachiba": {
    "release": "2026-07-06",
    "url": "https://p-town.dmm.com/machines/5047",
@@ -549,7 +554,7 @@
   "yoshimune": {
    "release": "2025-04-21",
    "url": "https://p-town.dmm.com/machines/4778",
-   "checked": "2026-11-14"
+   "checked": "2026-12-02"
   },
   "youjitsu": {
    "release": "2025-05-07",
@@ -582,7 +587,7 @@
   "banchou4": "2026-11-11",
   "bandori": "2026-11-15",
   "basilisk_tenzen": "2026-11-10",
-  "biohazard": "2026-11-14",
+  "biohazard": "2026-12-02",
   "biohazard_re3": "2026-11-21",
   "birdie_wing": "2026-11-20",
   "bofuri": "2026-11-13",
@@ -598,8 +603,8 @@
   "enen": "2026-11-14",
   "enen2": "2026-11-30",
   "eva_yakusoku": "2026-11-26",
-  "fujiko_bt": "2026-11-19",
-  "funky_juggler2": "2026-11-18",
+  "fujiko_bt": "2026-12-02",
+  "funky_juggler2": "2026-12-02",
   "galfy": "2026-11-21",
   "gineiden_dnt": "2026-11-14",
   "goblin": "2026-11-28",
@@ -679,10 +684,11 @@
   "umineko2": "2026-11-26",
   "valvrave": "2026-11-19",
   "valvrave2": "2026-12-01",
+  "world_dai_star": "2026-12-02",
   "yabachiba": "2026-11-27",
   "yajikita_mairu": "2026-11-26",
   "yorumungando": "2026-11-13",
-  "yoshimune": "2026-11-14",
+  "yoshimune": "2026-12-02",
   "youjitsu": "2026-11-14",
   "zenigata5": "2026-11-13",
   "zettai_shougeki4": "2026-11-20",
