@@ -8768,7 +8768,8 @@
      }
     },
     "note": "天井999G+α。天井到達後は次回99G天国濃厚です。",
-    "target": 650
+    "target": 650,
+    "ceiling": 999
    },
    "tenkoku": {
     "excellent": 99,
