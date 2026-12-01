@@ -8449,7 +8449,9 @@
    }
   },
   "limit": 999,
-  "series": "吉宗"
+  "series": "吉宗",
+  "tenjo_games": 999,
+  "tenjo_display": "999G+α"
  },
  {
   "slug": "godzilla",
