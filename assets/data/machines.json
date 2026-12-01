@@ -8846,7 +8846,9 @@
    "kind": "ゲーム",
    "search": "バイオハザード5 ゲーム"
   },
-  "series": "バイオハザード"
+  "series": "バイオハザード",
+  "tenjo_games": 999,
+  "tenjo_display": "AT間999G+α"
  },
  {
   "slug": "shaman_king",
