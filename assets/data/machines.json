@@ -13889,9 +13889,14 @@
   "seo": {
    "title": "Ｌブルーリフレクション帝 天井・スペック"
   },
-  "info": "",
+  "info": "スマスロ",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "ブルーリフレクション帝",
+   "ブルリフ帝",
+   "ブルリフ",
+   "ぶるーりふれくしょんたい"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -13947,7 +13952,8 @@
    "normal": {
     "ceiling": 300
    }
-  }
+  },
+  "series": ""
  },
  {
   "slug": "dmm_5136",
