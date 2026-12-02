@@ -6243,7 +6243,8 @@
    "coinRate": 25.3
   },
   "limit": 800,
-  "series": "沖ドキ"
+  "series": "沖ドキ",
+  "release_date": "2025-12-22"
  },
  {
   "slug": "fujiko_bt",
