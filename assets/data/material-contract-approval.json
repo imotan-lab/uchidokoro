@@ -6,7 +6,7 @@
   "assets/data/directory-catalogs.json": "71ca214aa172045200b80c05b650052b3d1349aabc1259d008ff74a5492d7f7b",
   "assets/data/maker-catalogs.json": "c1bfaa9377e999f95bcefc5d1958a88e07356d2dbb40f2e1f6ef2a68e2952308",
   "assets/data/source-registry.json": "04a755e507c115889e5b35a3c0206be3612f9dd3130113ae2c3f694b662a2341",
-  "scripts/add_machine_run.py": "036ff8c0c92c1e05375673e2598334d36a53de75fbcc08553e52ab01ce9e4132",
+  "scripts/add_machine_run.py": "e334723cf79e507003bdb4abdca2ea581279893ad3af565fe653546ef5834645",
   "scripts/adoption_basis.py": "b816e9cabae59738572420fbf6d77b888ad70fc5d6585aacf6e783ac9188c2d0",
   "scripts/at_spec_lookup.py": "74f11d27f804891ec42eba1568d500405469457ed95502396fff9f3627e084f2",
   "scripts/automation_policy.py": "241d46b1c2e2415534547c129fcae88c16456e0890df8d4129bee74fbdab9f59",
@@ -31,6 +31,7 @@
   "scripts/mode_ask.py": "aa38d97b3a27d48c8903c98ae693ac9cff30d06cfef91b75eb0a0a29f180f513",
   "scripts/mode_verdict.py": "7f313105487573ebdd4287276337805aa567d12f5730197d23a3305cbed2390a",
   "scripts/model_code_lookup.py": "b21a1a43658617cfbc536fd25e6d1526233d1bcafe56acaba1e673e8a26de9b4",
+  "scripts/model_code_same.py": "ad9b704e35387efcb9c4238978ece0918cd608e18ff5298ac7869b1ecebdb454",
   "scripts/new_machine_watch.py": "12e8f8e3efecd61c9f8426bf4663b86a6ca874de80d18edfd90403ac6f73a3ec",
   "scripts/page_corpus.py": "7019d1e19ec774a228111b7f5271324d7d5f7e6c92db8c025998f90642affa02",
   "scripts/page_probe.py": "25d0411b1552d018ab1e528a58be1ce1d53a4e47de68f84fc2f951ccaa1f182d",
@@ -62,6 +63,7 @@
    "lineage_check",
    "maker_identity_cache",
    "model_code_lookup",
+   "model_code_same",
    "new_machine_watch",
    "page_corpus",
    "page_decision",
@@ -248,6 +250,9 @@
    "source_lineage",
    "user_area"
   ],
+  "scripts/model_code_same.py": [
+   "confirmed_values"
+  ],
   "scripts/new_machine_watch.py": [
    "automation_policy",
    "blocked_hosts",
@@ -296,5 +301,6 @@
    "page_reading",
    "read_failure"
   ]
- }
+ },
+ "_deps_changed_why": "add_machine_run が新しく model_code_same を取り込む。名鑑ごとに型式名の書き方が違う（後ろを省いた形など）とき、2AIが同じ機種と控えた食い違いだけを止めないため（2026-12-03・スマスロゼーガペインETRで育成が止まっていた）。model_code_same は材料の契約（CONTRACT_INPUTS）に足した。"
 }

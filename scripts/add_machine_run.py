@@ -786,6 +786,23 @@ def benefit_target_field(mb: dict) -> str:
     return fld or "ceiling"
 
 
+def model_code_conflict_waived(slug: str, looks) -> bool:
+    """★名鑑ごとに型式名が食い違っていても、2AIが「同じ機種」と控えた食い違いなら True★（2026-12-03）
+
+    ★控えと、いま食い違っている型式名の集まりが完全に同じときだけ★（新しい書き方が増えたら止める）。
+    ★控えが読めなければ False★（止めたまま＝誤同定で別の機種を出さない）。
+    """
+    import model_code_same as _mcs
+    pairs = {(str(r.get("url") or ""), _mcs.norm(r.get("model_code")))
+             for r in (looks or []) if r.get("model_code")}
+    if len({k for _, k in pairs}) < 2:
+        return False
+    try:
+        return _mcs.accepted(slug, pairs)
+    except Exception:                                    # noqa: BLE001
+        return False
+
+
 def unanswered_benefit_rows(slug: str, rows) -> list:
     """★2AIがもう答えた候補は問いにしない★（2026-10-29）
 
@@ -1265,6 +1282,17 @@ def _gather(name: str, maker: str = "", slug: str = "",
     got["urls"] = _mrg["urls"]
     looks = _mrg["looks"]
     mv = _mc.agree(looks)
+    # ★★型式名の食い違いは、2AIが同じ機種と控えたときだけ止めない★★（2026-12-03・ゼーガペインETR）
+    #   ★直す前★＝書き方の違い（後ろを省いた型式名）でも「別の機種の資料が混ざっている」として止まり、
+    #   2AIが同じ機種と決めても答えを控える口が無かった。★機械は同じかを決めない★（model_code_same）。
+    if not mv.get("adopted") and mv.get("state") == "CONFLICT" and model_code_conflict_waived(slug, looks):
+        _log("  （型式名の書き方が名鑑ごとに違うが、2AIが同じ機種と控えてある）"
+             + str(mv.get("why", ""))[:160])
+        mv = {"model_code": None, "adopted": False, "state": "WAIVED_SAME",
+              "why": "名鑑ごとの型式名の書き方の違い（2AIが同じ機種と判断済み）"}
+    elif not mv.get("adopted") and mv.get("state") == "CONFLICT":
+        mv = dict(mv, why=str(mv.get("why", ""))[:160]
+                  + "／同じ機種なら2AIが model_code_same.py --apply で控える")
     got["model_code"] = mv.get("model_code")
     # ★採用値と観測値を分ける★（2026-08-09・依頼130 P1-2）
     #   型式を載せているのは P-WORLD だけなので、独立2出典はそろわない。
@@ -1288,7 +1316,7 @@ def _gather(name: str, maker: str = "", slug: str = "",
                 in _hosts]) >= 2:
             got["directory_release"] = _months.pop()
     if not mv["adopted"]:
-        got["problems"].append("型式名: " + str(mv.get("why", ""))[:160])
+        got["problems"].append("型式名: " + str(mv.get("why", ""))[:260])
     # ★型式の2票が成立した時だけ、使わなかった名鑑の問題を記録に落とす★
     if mv.get("adopted"):
         for m_ in unused_msgs:
@@ -1497,7 +1525,10 @@ RETRYABLE = ("名鑑の個別ページが", "HEALTHY_NO_MATCH", "CATALOG_UNHEALT
              # ★更新の途中の食い違いも待てば解ける★（Codex47回目）
              "一覧で食い違っています",
              # ★名簿に別名を足せば解ける★（Codex51回目）
-             "名鑑のメーカー欄を名簿で解決できません")
+             "名鑑のメーカー欄を名簿で解決できません",
+             # ★2AIが同じ機種と控えれば解ける★（2026-12-03・model_code_same）＝
+             #   直す前は「やり直しても意味がない」側で待ち行列から外れ、控えても新台が戻らなかった
+             "名鑑ごとに型式名が食い違っています")
 # ★やり直しても意味がない理由★（待たずに台帳へ）
 NOT_RETRYABLE = ("既に登録されている疑い", "公式ページと名前が一致しません",
                  "転載の疑い", "AMBIGUOUS_CANDIDATES",
@@ -1505,9 +1536,7 @@ NOT_RETRYABLE = ("既に登録されている疑い", "公式ページと名前�
                  "すでに扱っている機種です", "パチスロのページに見えません",
                  "登場年月が新台の範囲外です", "同じURLの機種名が変わりました",
                  "メーカーが名簿にありません", "の場所ではありません",
-                 "登場年月が公式と違います",
-                 # ★食い違いは人が見るべきもの★（機械では決められない）
-                 "名鑑ごとに型式名が食い違っています")
+                 "登場年月が公式と違います")
 
 
 def retry_later(problems: list) -> bool:
@@ -4433,6 +4462,34 @@ def _selftest_body() -> int:
         t("　（対照）設定変更と関係の無い天井は、今までどおり候補の項目名へ案内する",
           "--field ceiling#" in _qs_mode[0]
           and "reset#ceiling" not in _qs_mode[0])
+        # ★★型式名の食い違いは、2AIが同じ機種と控えたときだけ通す★★（2026-12-03・ゼーガペインETR）
+        import model_code_same as _mcs_t
+        import tempfile as _tf_mcs
+        _keep_mcs = _mcs_t.STORE
+        try:
+            _mcs_t.STORE = os.path.join(_tf_mcs.mkdtemp(prefix="mcs_amr_"), "model_code_same.json")
+            _lk2 = [{"url": "https://p-town.dmm.com/machines/1", "model_code": "LテストETRND06G"},
+                    {"url": "https://pachiseven.jp/machines/2", "model_code": "LテストETR"}]
+            t("★★型式名が食い違っていて控えが無ければ止めたまま★★",
+              model_code_conflict_waived("zzz_mc", _lk2) is False)
+            _mcs_t.record({"slug": "zzz_mc", "pages": [
+                               {"url": "https://p-town.dmm.com/machines/1", "code": "LテストETRND06G"},
+                               {"url": "https://pachiseven.jp/machines/2", "code": "LテストETR"}],
+                           "by": ["claude", "codex"], "why": "機種名・導入日・機械割が一致し同じ機種（試験）"})
+            t("★★2AIが同じ機種と控えた食い違いは止めない★★（ゼーガペインETR・2026-12-03）",
+              model_code_conflict_waived("zzz_mc", _lk2) is True)
+            t("★★控えに無い型式名が増えたら止める★★",
+              model_code_conflict_waived("zzz_mc", _lk2 + [{"url": "https://nana-press.com/x",
+                                                             "model_code": "LべつETR"}]) is False)
+            t("★★同じ略記のページが差し替わったら止める★★（Codex review_mcs の2）",
+              model_code_conflict_waived("zzz_mc", [_lk2[0], dict(_lk2[1], url="https://pachiseven.jp/machines/9")])
+              is False)
+            t("　別の機種の控えでは通さない", model_code_conflict_waived("zzz_mc2", _lk2) is False)
+            with open(_mcs_t.STORE, "w", encoding="utf-8") as _f_mc:
+                _f_mc.write("{壊れた")
+            t("　控えが読めなければ止めたまま", model_code_conflict_waived("zzz_mc", _lk2) is False)
+        finally:
+            _mcs_t.STORE = _keep_mcs
         # ★★2AIがもう答えた候補は問いにしない★★（2026-10-29・記録済み／読み違いと控え済み）
         _keep_fs = _cv.for_slug_checked
         import ceiling_dismiss as _cd_t
@@ -4999,7 +5056,10 @@ def _selftest_body() -> int:
         t("★★型式名が『まだ載っていない』と『食い違う』を分ける★★"
           "（同じ扱いで、明日には載る新台を初回で捨てていた・Codex21回目）",
           retry_later(["型式名: 型式名がまだどの名鑑にも載っていません"])
-          and not retry_later(["型式名: 名鑑ごとに型式名が食い違っています: {}"]))
+          and not retry_later(["型式名: 型式名がまだどの名鑑にも載っていません",
+                               "既に登録されている疑い"]))
+        t("★★型式名の食い違いは待ち行列に残す★★（2AIが model_code_same で控えれば翌晩に進む・2026-12-03）",
+          retry_later(["型式名: 名鑑ごとに型式名が食い違っています: {}"]))
         t("★★待ち行列は最後に試した日が古い順に回す★★"
           "（見つけた日だけで並べると6件目以降が一度も試されない・Codex21回目）",
           [x["identity_url"] for x in pick_work({"items": {

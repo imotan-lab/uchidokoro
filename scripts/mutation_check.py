@@ -9917,6 +9917,27 @@ MUTATIONS = [
         "run": ["scripts/ceiling_dismiss.py"],
     },
     {
+        "why": "★型式名の食い違いを、2AIの控えを見ずに通す（★別の機種の資料が混ざっても止まらない・2026-12-03★）★",
+        "file": "scripts/add_machine_run.py",
+        "before": "        return _mcs.accepted(slug, pairs)\n",
+        "after": "        return True\n",
+        "run": ["scripts/add_machine_run.py"],
+    },
+    {
+        "why": "★型式名の控えを、いま食い違っている集まりと比べずに効かせる（★新しい型式名が増えても止まらない・2026-12-03★）★",
+        "file": "scripts/model_code_same.py",
+        "before": "    return {(x[\"url\"], norm(x[\"code\"])) for x in rec[\"pages\"]} == pairs\n",
+        "after": "    return True\n",
+        "run": ["scripts/model_code_same.py"],
+    },
+    {
+        "why": "★型式名が同じ機種という控えを1人の判断で受け取る（★2AIの組がそろわないのに止まらない・2026-12-03★）★",
+        "file": "scripts/model_code_same.py",
+        "before": "            or _cv.judges_pair(by) is None or not _cv.judges_exact(by)):\n",
+        "after": "            or not by):\n",
+        "run": ["scripts/model_code_same.py"],
+    },
+    {
         "why": "★天井の候補の読み違いを1人の判断で控える（★2AIの組がそろわないのに問いが消える・2026-10-29★）★",
         "file": "scripts/ceiling_dismiss.py",
         "before": "    if _cv.judges_pair(dec.get(\"by\")) is None or not _cv.judges_exact(dec.get(\"by\")):\n",

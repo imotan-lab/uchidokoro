@@ -166,6 +166,9 @@ CONTRACT_INPUTS = frozenset({
     # ★2AIが「出典に無い読み違い」と決めた天井の候補の控え★（2026-10-29）＝
     #   add_machine_run が問いを出すかを決めるのに読む（問いが消える＝その候補を2AIが見なくなる）
     "scripts/ceiling_dismiss.py",
+    # ★2AIが「同じ機種」と決めた型式名の食い違いの控え★（2026-12-03）＝
+    #   add_machine_run が型式名の食い違いで止めるかを決めるのに読む（通れば別の機種の資料が混ざりうる）
+    "scripts/model_code_same.py",
     # ★昔からある機種とDMMの機種ページの結び付け★（2026-11-07）＝
     #   confirmed_values.bind_machine が「どの機種の確定値か」を決めるのに読む
     #   （取り違えれば、別の機種の値がその機種の材料になる）
