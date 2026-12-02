@@ -6242,7 +6242,8 @@
    },
    "coinRate": 25.3
   },
-  "limit": 800
+  "limit": 800,
+  "series": "沖ドキ"
  },
  {
   "slug": "fujiko_bt",
