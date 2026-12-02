@@ -2580,6 +2580,33 @@
         6
       ]
     },
+    "okidoki_encore": {
+      "fields": [
+        {
+          "id": "cherry",
+          "label": "チェリー回数",
+          "rateKey": "cherry",
+          "sub": "通常時"
+        }
+      ],
+      "note": "通常時のチェリーを数えてください。設定は1/2/3/5/6の5段階です（設定4はありません）。",
+      "rates": {
+        "cherry": {
+          "1": "1/46.8",
+          "2": "1/45.0",
+          "3": "1/43.3",
+          "5": "1/41.7",
+          "6": "1/40.3"
+        }
+      },
+      "settings": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
     "onimusha3": {
       "fields": [
         {
@@ -4586,6 +4613,10 @@
     "nangoku_special": {
       "checked": "2026-11-22",
       "result": "NONE"
+    },
+    "okidoki_encore": {
+      "checked": "2026-12-03",
+      "result": "HAS"
     },
     "onimusha3": {
       "checked": "2026-11-29",
