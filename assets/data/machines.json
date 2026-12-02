@@ -13570,7 +13570,7 @@
   "slug": "dmm_5109",
   "name": "スマスロゼーガペインETR",
   "seo": {
-   "title": "スマスロゼーガペインETR スペック・基本情報"
+   "title": "スマスロゼーガペインETR 天井・スペック"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -13587,27 +13587,30 @@
    "schema_version": "page-decision/v2",
    "indexable": true,
    "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
+   "ceiling_state": "PRESENT",
    "confirmed_topics": [
+    "ceiling",
     "cz",
     "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
-    "ceiling",
     "strategy",
     "reset"
    ],
    "reason_codes": [],
    "claims": [
     "at:MAIN_AT",
+    "ceiling:GAME:CZ間",
+    "ceiling:GAME:ボーナス・AT間",
     "cz:シズノ覚醒ゾーン",
+    "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-01",
-   "input_digest": "sha256:7807fe8477a17ea8227feb91589688c5301d70d363f59a7945a04802fe97fb4a"
+   "decided_at": "2026-12-03",
+   "input_digest": "sha256:3465f8032fa7fa1312e3fe2cea5130303d69dcf89d51ff9cb92b83550bb3106e"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -13623,6 +13626,18 @@
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 831
+   }
   },
   "series": ""
  },
