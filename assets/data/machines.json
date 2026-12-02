@@ -13520,12 +13520,12 @@
    "machine_profile": "AT_CZ",
    "ceiling_state": "NONE",
    "confirmed_topics": [
+    "cz",
     "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
-    "cz",
     "ceiling",
     "strategy",
     "reset"
@@ -13533,13 +13533,14 @@
    "reason_codes": [],
    "claims": [
     "at:MAIN_AT",
+    "cz:エンジェルチャレンジ",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-01",
-   "input_digest": "sha256:7ad5e0bc3ead320482b11dfaf5d513846d721294f253385477e111be37f814ce"
+   "decided_at": "2026-12-03",
+   "input_digest": "sha256:ff6875a4aedcd074b651e1045f96b18e6224dae2cbf3cbb3b9091987b72b3d84"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
