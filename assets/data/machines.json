@@ -10823,7 +10823,8 @@
    "coinRate": 32
   },
   "limit": 999,
-  "series": "沖ドキ"
+  "series": "沖ドキ",
+  "release_date": "2024-07-01"
  },
  {
   "slug": "sf5",
