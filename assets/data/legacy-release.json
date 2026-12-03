@@ -419,7 +419,7 @@
   "sao": {
    "release": "2023-05-15",
    "url": "https://p-town.dmm.com/machines/4352",
-   "checked": "2026-11-10"
+   "checked": "2026-12-04"
   },
   "sao2": {
    "release": "2026-06-08",
@@ -666,7 +666,7 @@
   "revue_starlight": "2026-11-11",
   "rezero2": "2026-11-19",
   "rotis": "2026-11-25",
-  "sao": "2026-11-10",
+  "sao": "2026-12-04",
   "sao2": "2026-11-30",
   "sengoku_otome4": "2026-11-13",
   "sengoku_otome5": "2026-11-30",
@@ -745,6 +745,7 @@
   "onimusha3": "2025-10-06",
   "revengers": "2025-09-08",
   "revue_starlight": "2025-03-03",
+  "sao": "2023-05-15",
   "sf5": "2024-06-03",
   "shake_bt": "2025-10-20",
   "shaman_king": "2025-02-03",
