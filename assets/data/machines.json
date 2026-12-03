@@ -10822,7 +10822,8 @@
    },
    "coinRate": 32
   },
-  "limit": 999
+  "limit": 999,
+  "series": "沖ドキ"
  },
  {
   "slug": "sf5",
