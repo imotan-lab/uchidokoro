@@ -5293,7 +5293,9 @@
       "good": 470,
       "caution": 340
      }
-    }
+    },
+    "ceiling": 700,
+    "target": 360
    },
    "suru": {
     "suru": [
@@ -5366,7 +5368,8 @@
      }
     }
    },
-   "baseRateKey": "equal"
+   "baseRateKey": "equal",
+   "coinRate": 32.1
   },
   "limit": 700,
   "original": {
@@ -5375,7 +5378,9 @@
    "search": "範馬刃牙 漫画"
   },
   "series": "バキ",
-  "release_date": "2026-02-02"
+  "release_date": "2026-02-02",
+  "tenjo_games": 700,
+  "tenjo_display": "ボーナス間700G+α"
  },
  {
   "slug": "goblin",
