@@ -4420,7 +4420,8 @@
    "limit": 1499,
    "coinRate": 30.7
   },
-  "limit": 1499
+  "limit": 1499,
+  "series": ""
  },
  {
   "slug": "super_rio_ace2",
