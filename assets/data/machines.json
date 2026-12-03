@@ -13023,12 +13023,14 @@
      },
      "rate45": {
       "caution": 350,
-      "excellent": 620,
+      "excellent": 600,
       "target": 450,
       "good": 450,
       "note": "7.0枚交換の当サイトの狙い目はCZ間450G〜です。"
      }
-    }
+    },
+    "ceiling": 600,
+    "target": 340
    },
    "suru": {
     "suruMax": 3,
