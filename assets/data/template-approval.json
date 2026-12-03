@@ -4,7 +4,7 @@
  "templates": {
   "404.html": "fc0b499373d2609412d23808cb22e63db8c10c197c78534048925fb139755e84",
   "CNAME": "327a46d0a9fe00ef4a85721fec20aa84af66049b4a2e27029773bc1927b502fa",
-  "about.html": "e8fe4acf657bff182aec9dc4991a1eb2241226b7bfa99a6178eed0107520ab68",
+  "about.html": "3b281e9be40d42b19e62878c45fd95dba261302cc9db81373a33aa5a7ef257e7",
   "ads.txt": "e652db9bd62edb46d3cb65ec2822cd510b7c1e76becce15c7e60575ddb693a52",
   "assets/css/practical.css": "a9b7072927b5fffd9522d0271d4145b34337d22c013f3eb2f5c0e8dc5a293449",
   "assets/data/claim-allowlist.json": "a9aa01b940b4f61925d176072290772e76911ae43b1cb7f39b112bdda65a8a01",
@@ -17,7 +17,7 @@
   "assets/img/icon-512.png": "355dc261d09febe62221c97c22d34f06573f524b0dd38c4f8de5c2c47f8bb9db",
   "assets/img/logo.png": "705bb2c31feb7723650596e1766e4083c9a37f73ee13fce405ae386f4a8c122c",
   "assets/img/ogp.png": "e9cdabcc41b87b7df40924e875e487336a01055ca27995c9211d3402b758886a",
-  "contact.html": "35aa6620d5a86ffe5800ea15691941e36d9984e1e27ec9002037eb410060795e",
+  "contact.html": "fbcdf45635fa4dace8a6899735bc4366be0a2f5348a0e389d10079e81a26945b",
   "favicon.ico": "f11291f4464eebccdc0242598acffe2aba30fa52ffcf9949482324a096efcdb9",
   "googleafe441235e57f84f.html": "56acd7472d367db67d5d9ec2aae04db0a1d67718b381cd82d77cf4009522bc34",
   "guide-haena.html": "8c9fc899fd454ab81cf16d3930667043ec196bdaa3425303d490a48ab5be4d38",
@@ -30,7 +30,7 @@
   "machine.html": "b5e273ef40fbdb77e98d9efc04355f6c3a7d581e280d4086016b16989de302cd",
   "manifest.json": "961d5a311e8a018e39bb33f88785df9856e8a6a228e631e325ec3624a22413a3",
   "meta-auto.js": "72cf7d674d1b6d974cd1a471fd3878def546d889915b6643d6cb01f7f66a309f",
-  "privacy.html": "9f5bd3891a013fd69d6cf6419e495588fa50ad4cd97fb3a3074b37a104355b7a",
+  "privacy.html": "b482941900307717c28ffd2735bf4ef7e57c0182681e7bce93bfc3f02fc39cf8",
   "robots.txt": "67abd065d0da87ba5c2b13c375add509a3601669f21d6c53f48360d7f271ccf1",
   "scripts/add_items.py": "b0291d2d71c5644b5f1ff755a0178f22ee42a969ffa8fdf0b857d7c04aade2cf",
   "scripts/apply_prose_dedup.py": "13c7636c1018db8c4de24d06edef76334e2bb7c1147b7a94958ffb76ca384937",
@@ -70,8 +70,8 @@
   "scripts/strip_model_code.py": "d33516022a49198a846df628298328a326b5c04a8f20d4ccc6e416daf6340c68",
   "scripts/tableize_spec.py": "199138ea598a073dc7b8b00da1615d3fd0c4a51b0e8f5d32b5725c66156c36d0",
   "scripts/target_display.py": "4a40e30d6fc0093895ff9c36d8bc8c1069b7b9b3f8ef96c36c318c3e4bfaff79",
-  "service-worker.js": "e1cc13c5e92ad7256fad23dc9b27bd1a8ac2f29b9f5d4175c8f9322dd32fa180",
+  "service-worker.js": "3c346b847727c424b584dfe37eb369acbc70c8335fd40f24ce3495febfe79439",
   "setting.html": "359f5c767c95b38c4166a76958fccb7da6cd62969a2f15623a9cc83698f6fae9",
-  "terms.html": "cfb07f039c9a57ad5c451118e31abfb7031fd9a4c98d4c0f88f76fd016711a65"
+  "terms.html": "c40acf3ac184319ca7931c407201391954880005d99cd9e67a3b585abff585a0"
  }
 }
