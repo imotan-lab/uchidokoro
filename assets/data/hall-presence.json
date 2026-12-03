@@ -39,8 +39,8 @@
    "url": "https://p-town.dmm.com/machines/4553"
   },
   "bandori": {
-   "stores": 628,
-   "checked": "2026-11-30",
+   "stores": 625,
+   "checked": "2026-12-04",
    "url": "https://p-town.dmm.com/machines/4641"
   },
   "basilisk_tenzen": {
@@ -49,8 +49,8 @@
    "url": "https://p-town.dmm.com/machines/4466"
   },
   "bigdream_pusher": {
-   "stores": 1189,
-   "checked": "2026-12-01",
+   "stores": 1158,
+   "checked": "2026-12-04",
    "url": "https://p-town.dmm.com/machines/4981"
   },
   "biohazard": {
@@ -225,7 +225,7 @@
   },
   "kizumonogatari": {
    "stores": 259,
-   "checked": "2026-12-01",
+   "checked": "2026-12-04",
    "url": "https://p-town.dmm.com/machines/4390"
   },
   "koukaku": {
@@ -512,9 +512,9 @@
   "bakemonogatari": "2026-12-02",
   "baki": "2026-12-03",
   "banchou4": "2026-12-03",
-  "bandori": "2026-11-30",
+  "bandori": "2026-12-04",
   "basilisk_tenzen": "2026-12-01",
-  "bigdream_pusher": "2026-12-01",
+  "bigdream_pusher": "2026-12-04",
   "biohazard": "2026-12-02",
   "biohazard_re3": "2026-12-01",
   "bofuri": "2026-12-01",
@@ -549,7 +549,7 @@
   "kabaneri": "2026-11-30",
   "kaguya": "2026-12-03",
   "kengan_ashura": "2026-11-30",
-  "kizumonogatari": "2026-12-01",
+  "kizumonogatari": "2026-12-04",
   "koukaku": "2026-12-02",
   "kyokousuiri": "2026-12-02",
   "lupin_daikokaisha": "2026-11-30",

@@ -39,12 +39,17 @@
   "bandori": {
    "release": "2024-11-05",
    "url": "https://p-town.dmm.com/machines/4641",
-   "checked": "2026-11-15"
+   "checked": "2026-12-04"
   },
   "basilisk_tenzen": {
    "release": "2023-12-18",
    "url": "https://p-town.dmm.com/machines/4466",
    "checked": "2026-11-10"
+  },
+  "bigdream_pusher": {
+   "release": "2026-05-11",
+   "url": "https://p-town.dmm.com/machines/4981",
+   "checked": "2026-12-04"
   },
   "biohazard": {
    "release": "2025-03-03",
@@ -194,7 +199,7 @@
   "happy_juggler_v3": {
    "release": "2022-10-24",
    "url": "https://p-town.dmm.com/machines/4230",
-   "checked": "2026-11-18"
+   "checked": "2026-12-04"
   },
   "hihou": {
    "release": "2025-12-22",
@@ -259,7 +264,7 @@
   "kizumonogatari": {
    "release": "2023-09-04",
    "url": "https://p-town.dmm.com/machines/4390",
-   "checked": "2026-11-14"
+   "checked": "2026-12-04"
   },
   "koukaku": {
    "release": "2026-02-02",
@@ -585,8 +590,9 @@
   "bakemonogatari": "2026-11-27",
   "baki": "2026-12-04",
   "banchou4": "2026-11-11",
-  "bandori": "2026-11-15",
+  "bandori": "2026-12-04",
   "basilisk_tenzen": "2026-11-10",
+  "bigdream_pusher": "2026-12-04",
   "biohazard": "2026-12-02",
   "biohazard_re3": "2026-11-21",
   "birdie_wing": "2026-11-20",
@@ -616,7 +622,7 @@
   "gundam_uc2": "2026-11-22",
   "hanabi": "2026-11-21",
   "hanma_baki": "2026-12-03",
-  "happy_juggler_v3": "2026-11-18",
+  "happy_juggler_v3": "2026-12-04",
   "hihou": "2026-11-28",
   "hokuto": "2026-11-29",
   "hokuto_tensei2": "2026-11-20",
@@ -629,7 +635,7 @@
   "kengan_ashura": "2026-11-14",
   "kerot5bt": "2026-11-22",
   "king_hanahana": "2026-11-22",
-  "kizumonogatari": "2026-11-14",
+  "kizumonogatari": "2026-12-04",
   "koukaku": "2026-11-10",
   "kurea_bt": "2026-11-26",
   "kyokousuiri": "2026-11-17",
