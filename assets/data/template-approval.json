@@ -70,7 +70,7 @@
   "scripts/strip_model_code.py": "d33516022a49198a846df628298328a326b5c04a8f20d4ccc6e416daf6340c68",
   "scripts/tableize_spec.py": "199138ea598a073dc7b8b00da1615d3fd0c4a51b0e8f5d32b5725c66156c36d0",
   "scripts/target_display.py": "4a40e30d6fc0093895ff9c36d8bc8c1069b7b9b3f8ef96c36c318c3e4bfaff79",
-  "service-worker.js": "7af9dd3c63404e440af619e40880b8cfd2f1fcc6edf63b7750f2755ba3ffcd4b",
+  "service-worker.js": "b194ef82e3157ca98b15ae05d5347b00676a7df2421139c31f4d2bab0dfd64aa",
   "setting.html": "359f5c767c95b38c4166a76958fccb7da6cd62969a2f15623a9cc83698f6fae9",
   "terms.html": "c40acf3ac184319ca7931c407201391954880005d99cd9e67a3b585abff585a0"
  }
