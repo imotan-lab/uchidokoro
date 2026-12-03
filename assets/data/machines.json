@@ -12966,7 +12966,8 @@
    "coinRate": 32
   },
   "limit": 999,
-  "series": "沖ドキ"
+  "series": "沖ドキ",
+  "release_date": "2022-12-19"
  },
  {
   "slug": "baki",
