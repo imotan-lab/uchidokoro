@@ -4593,8 +4593,8 @@
    "アニマルドッチ",
    "ドッチ",
    "どっち",
-   "animal",
-   "dotch"
+   "dotch",
+   "Lアニマルスロットドッチ"
   ],
   "checker": {
    "unit": "G",
@@ -4628,7 +4628,9 @@
   },
   "limit": 999,
   "tenjo_display": "BIG後999G／REG後499G",
-  "tenjo_games": 999
+  "tenjo_games": 999,
+  "series": "",
+  "release_date": "2026-04-20"
  },
  {
   "slug": "gundam_uc2",
