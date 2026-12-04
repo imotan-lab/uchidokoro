@@ -34,7 +34,7 @@
   "banchou4": {
    "release": "2024-04-22",
    "url": "https://p-town.dmm.com/machines/4553",
-   "checked": "2026-11-11"
+   "checked": "2026-12-05"
   },
   "bandori": {
    "release": "2024-11-05",
@@ -589,7 +589,7 @@
   "babel": "2026-11-21",
   "bakemonogatari": "2026-11-27",
   "baki": "2026-12-04",
-  "banchou4": "2026-11-11",
+  "banchou4": "2026-12-05",
   "bandori": "2026-12-04",
   "basilisk_tenzen": "2026-11-10",
   "bigdream_pusher": "2026-12-04",
@@ -707,6 +707,7 @@
   "babel": "2025-10-06",
   "bakemonogatari": "2025-12-08",
   "baki": "2022-11-21",
+  "banchou4": "2024-04-22",
   "bandori": "2024-11-05",
   "bofuri": "2024-06-03",
   "burning_express": "2025-12-01",
