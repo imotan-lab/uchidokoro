@@ -9,8 +9,8 @@
    "url": "https://p-town.dmm.com/machines/4956"
   },
   "animal_dotch": {
-   "stores": 1396,
-   "checked": "2026-12-02",
+   "stores": 1383,
+   "checked": "2026-12-05",
    "url": "https://p-town.dmm.com/machines/4964"
   },
   "azurlane": {
@@ -506,7 +506,7 @@
  },
  "tries": {
   "akudama": "2026-12-01",
-  "animal_dotch": "2026-12-02",
+  "animal_dotch": "2026-12-05",
   "azurlane": "2026-12-03",
   "babel": "2026-12-01",
   "bakemonogatari": "2026-12-02",
