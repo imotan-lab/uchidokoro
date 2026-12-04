@@ -4808,7 +4808,7 @@
    "title": "Lアクダマドライブ 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 通常530G〜",
+  "strategy": "チェッカー基準 通常530G〜 / ボーナススルー 0スルー540G〜／2スルー0G〜",
   "aliases": [
    "アクダマ",
    "アクダマドライブ",
@@ -4821,29 +4821,78 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "suru",
+     "label": "ボーナススルー",
+     "hasSuru": true
     }
    ],
    "normal": {
     "excellent": 967,
     "good": 530,
     "caution": 500,
-    "note": "天井ボーナス間967G+α。745G以降のボーナスでAT非突入時・上位AT終了後は589G+αに短縮。"
+    "note": "天井ボーナス間967G+α。745G以降のボーナスでAT非突入時・上位AT終了後は589G+αに短縮。",
+    "ceiling": 967,
+    "target": 530
    },
    "suru": {
-    "suruMax": 6,
-    "excellent": 6,
-    "good": 4,
-    "caution": 2,
-    "note": "ボーナス6スルーで7回目のボーナスがエピソードボーナス（AT濃厚）。スルー回数天井あり。",
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
-   }
+    "suru": [
+     {
+      "count": 0,
+      "caution": 480,
+      "good": 540,
+      "excellent": 640
+     },
+     {
+      "count": 1,
+      "caution": 380,
+      "good": 440,
+      "excellent": 540
+     },
+     {
+      "count": 2,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0
+     },
+     {
+      "count": 3,
+      "caution": 60,
+      "good": 110,
+      "excellent": 210
+     },
+     {
+      "count": 4,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0
+     },
+     {
+      "count": 5,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0
+     }
+    ],
+    "suruMax": 6
+   },
+   "coinRate": 31
   },
   "limit": 967,
   "original": {
    "title": "アクダマドライブ",
    "kind": "アニメ",
    "search": "アクダマドライブ Blu-ray"
-  }
+  },
+  "tenjo_games": 967,
+  "tenjo_display": "ボーナス間967G+α"
  },
  {
   "slug": "triple_crown_7",
