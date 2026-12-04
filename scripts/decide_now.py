@@ -252,6 +252,10 @@ def gather(slug: str) -> dict:
                          "rows": [list(r) for r in (t.get("rows") or []) if isinstance(r, list)]}
                         for t in (sec.get("tables") or []) if isinstance(t, dict)],
              # ★設定示唆の表（type=settei）は節の rows に札（{"text","badge"}）で入っている★
+             # ★札（{"trigger","hint"}）の形は別の鍵で渡す★（2026-12-05・Codexの指摘＝直す前はこの形の札が
+             #   0行になり、2AIが札を読めなかった）。ri は名指し sections[i].rows[ri] の番号
+             "cards": [{"ri": ri, "trigger": r.get("trigger"), "hint": r.get("hint")}
+                       for ri, r in enumerate(sec.get("rows") or []) if isinstance(r, dict)],
              "rows": [list(r) for r in (sec.get("rows") or []) if isinstance(r, list)]}
             for sec in (d.get("sections") or []) if isinstance(sec, dict)
         ],
@@ -631,6 +635,11 @@ def _elems(d: dict, where: str) -> list:
         except Exception:                                    # noqa: BLE001
             _cell = None
         return [_cell_str(_cell)] if _cell_str(_cell) is not None else []
+    # ★★設定示唆の札を名指ししたら、その行の trigger と hint だけ★★（2026-12-05）
+    if settei_target(w):
+        _sr = _settei_row_at(d, w)
+        return ([_sr[k] for k in ("trigger", "hint") if isinstance(_sr.get(k), str)]
+                if _sr is not None else [])
     # ★★本文の段落を名指ししたら、その段落1つだけ★★（2026-11-05）
     if body_target(w):
         _bx = _body_at(d, w)
@@ -774,6 +783,43 @@ def row_target(where: str):
     if not m:
         return None
     return tuple(int(x) for x in m.groups())
+
+
+_SETTEI_AT = None
+
+
+def settei_target(where: str):
+    """`where` から設定示唆の札の (節, 行) を取り出す（2026-12-05・朝タスク）。
+
+    ★汎用の指し方にしない★＝この形だけを受ける。例: "sections[7].rows[2]"
+    ★なぜ要るか★＝同じ札の文字（「設定示唆あり（詳細解析待ち）」など）が
+    1つの節に何行もあると、where="settei" ではどれを直すか決められず、
+    出典で分かった中身に書き換えられなかった（2026-12-05 の実測で24記事）。
+    ★その節が type=settei でなければ使わない★（呼ぶ側が確かめる）。
+    """
+    global _SETTEI_AT
+    if _SETTEI_AT is None:
+        import re as _re6
+        _SETTEI_AT = _re6.compile(r"\Asections\[(\d+)\]\.rows\[(\d+)\]\Z")
+    m = _SETTEI_AT.match(str(where or ""))
+    if not m:
+        return None
+    return tuple(int(x) for x in m.groups())
+
+
+def _settei_row_at(d: dict, where: str):
+    """名指しした札の行（dict）。type=settei の節の rows に無ければ None。"""
+    st = settei_target(where)
+    if not st:
+        return None
+    try:
+        sec = d["sections"][st[0]]
+        if not (isinstance(sec, dict) and sec.get("type") == "settei"):
+            return None
+        row = sec["rows"][st[1]]
+    except Exception:                                    # noqa: BLE001
+        return None
+    return row if isinstance(row, dict) else None
 
 
 _CELL_AT = None
@@ -1017,6 +1063,17 @@ def _outside_plan(d: dict, a: dict, where: str = "") -> tuple | None:
     if a.get("op") != "replace":
         return None
     before = a.get("before")
+    # ★★札の行を名指ししたら、その行だけを見る★★（2026-12-05）＝
+    #   ★trigger と hint のどちらか1つに丸ごと一致するときだけ★（一部の直しは受けない＝
+    #   一部の直しは検査を一文に広げるので、文の切れ目の作り方で数値の検査を抜けられる・Codexの指摘）
+    _st = settei_target(where)
+    if _st:
+        _sr = _settei_row_at(d, where)
+        if _sr is None or not before:
+            return None
+        keys = [k for k in ("trigger", "hint")
+                if isinstance(_sr.get(k), str) and _sr[k] == before]
+        return ("settei", _st, keys[0], a) if len(keys) == 1 else None
     if where and where not in ("fact", "summary", "lead", "settei"):
         return None
     if where == "settei":
@@ -2091,13 +2148,16 @@ def apply_decision(path: str, apply_it: bool = False, *,
         # ★本文の段落を節と番号で指す形★（2026-11-05）＝言い換えのときだけ
         elif a["op"] == "replace" and body_target(where):
             pass
+        # ★設定示唆の札の行を節と番号で指す形★（2026-12-05）＝言い換えのときだけ
+        elif a["op"] == "replace" and settei_target(where):
+            pass
         elif where and where not in ("body", "table_note", "table_label",
                                      "fact", "summary", "lead", "settei"):
             result["problems"].append(f"直す場所の指定が不明です: {where!r}")
             return result
         if a.get("op") == "replace":
             spots = _where_hits(d, a.get("before"), settei=(where == "settei"))
-            if where and (cell_target(where) or body_target(where)):
+            if where and (cell_target(where) or body_target(where) or settei_target(where)):
                 # ★セル・本文の段落は1か所を名指ししている★＝場所は確定しているので、
                 #   ここで数えない（同じ文字が他所にあっても、直すのはそのセル）
                 spots = []
@@ -3392,6 +3452,52 @@ def _selftest_body() -> int:
                                   "meaning_why": "2AIで出典を読み、画面の色の取り違えだと判断しました"}])
         t("　札の一部だけ（settei_in）も直せる", not _g6["problems"])
 
+        # ★★同じ札の文字が何行もあるときは、行を名指しして直せる★★（2026-12-05・朝タスク）
+        #   ★直す前は★ where="settei" では「3か所あります」で断られ、24記事で直せなかった
+        SR4 = {"slug": "sr4", "sections": [
+            {"title": "天井・恩恵", "body": ["設定示唆あり（詳細解析待ち）"],
+             "rows": [{"trigger": "終了画面A", "hint": "設定示唆あり（詳細解析待ち）"}]},
+            {"title": "設定示唆まとめ", "type": "settei", "rows": [
+                {"trigger": "終了画面A", "hint": "設定示唆あり（詳細解析待ち）"},
+                {"trigger": "終了画面B", "hint": "設定示唆あり（詳細解析待ち）"},
+                {"trigger": "終了画面C", "hint": "設定示唆あり（詳細解析待ち）"}]}]}
+        with io.open(os.path.join(td, "sr4.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(SR4, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+
+        def _dsr4(name, actions, apply_it=False):
+            _p = os.path.join(td, name)
+            io.open(_p, "w", encoding="utf-8").write(json.dumps(
+                {"schema_version": SCHEMA, "slug": "sr4", "source_sha256": _sha_of("sr4"),
+                 "decided_by": ["Claude", "codex"], "actions": actions}, ensure_ascii=False))
+            return apply_decision(_p, apply_it=apply_it, guard=False)
+        _MW = "2AIで出典を読み、解析待ちの約束を示唆の中身に置き換えると判断しました"
+        _g7 = _dsr4("d4a.json", [{"op": "replace", "where": "settei", "before": "設定示唆あり（詳細解析待ち）",
+                                  "after": "高設定を示唆", "why": "解析が出た", "meaning_why": _MW}])
+        t("　（回帰）同じ札が3行あると where=settei では断る", bool(_g7["problems"]))
+        _g8 = _dsr4("d4b.json", [{"op": "replace", "where": "sections[1].rows[1]",
+                                  "before": "設定示唆あり（詳細解析待ち）",
+                                  "after": "高設定を示唆", "why": "解析が出た", "meaning_why": _MW}],
+                    apply_it=True)
+        _now4 = json.loads(io.open(os.path.join(td, "sr4.json"), encoding="utf-8").read())
+        t("★★札の行を sections[i].rows[k] で名指しすると、その行だけ直る★★（2026-12-05）",
+          not _g8["problems"]
+          and [r["hint"] for r in _now4["sections"][1]["rows"]]
+          == ["設定示唆あり（詳細解析待ち）", "高設定を示唆", "設定示唆あり（詳細解析待ち）"]
+          and _now4["sections"][0]["body"] == ["設定示唆あり（詳細解析待ち）"])
+        _g9 = _dsr4("d4c.json", [{"op": "replace", "where": "sections[0].rows[0]",
+                                  "before": "設定示唆あり（詳細解析待ち）",
+                                  "after": "高設定を示唆", "why": "札でない節", "meaning_why": _MW}])
+        t("　札でない節（type が settei でない）を名指ししたら断る", bool(_g9["problems"]))
+        _g10 = _dsr4("d4d.json", [{"op": "replace", "where": "sections[1].rows[0]",
+                                   "before": "終了画面B", "after": "終了画面Z",
+                                   "why": "別の行の文字", "meaning_why": _MW}])
+        t("　名指しした行に無い文字なら断る（ほかの行を直さない）", bool(_g10["problems"]))
+        _g11 = _dsr4("d4e.json", [{"op": "replace", "where": "sections[1].rows[2]",
+                                   "before": "（詳細解析待ち）", "after": "（強）",
+                                   "why": "一部だけ", "meaning_why": _MW}])
+        t("　名指しの行は丸ごと一致だけ（一部の直しは断る＝文の切れ目で数値の検査を抜けさせない）",
+          bool(_g11["problems"]))
         # ★★同じ場所に2つあっても数える★★（2026-08-27・Codexの2回目の指摘2）
         #   ★直す前は「本文・表…という種類」を数えていた★ので、
         #   ★同じ本文に同じ行が2つあっても1と数えて素通りした★
@@ -5027,6 +5133,14 @@ def main() -> int:
     if a.command == "gather":
         if not a.slug:
             ap.error("--slug が要ります")
+        # ★表せない字だけ置き換えて、落ちないようにする★（2026-12-05・Codexの指摘＝表のセルを出すようにしたら、
+        #   出力の文字の設定が cp932 のとき「—」で落ちた・4機種で再現）。
+        #   ★文字の設定そのものは変えない★（utf-8 にすると PowerShell のパイプで読む側が化ける・Codexの2回目の指摘）
+        for _s in (sys.stdout, sys.stderr):
+            try:
+                _s.reconfigure(errors="replace")
+            except (AttributeError, ValueError, OSError):
+                pass
         g = gather(a.slug)
         if a.json:
             print(json.dumps(g, ensure_ascii=False, indent=1))
@@ -5049,13 +5163,31 @@ def main() -> int:
             print("【要約ボックス】")
             for box in art["summaryBoxes"]:
                 print(f"  {box.get('label')} ｜ {box.get('value')}")
-        for sec in art.get("sections") or []:
+        for _si, sec in enumerate(art.get("sections") or []):
             print(f"【{sec.get('title')}】"
                   + (f"（{sec['type']}）" if sec.get("type") else ""))
             for line in sec.get("body") or []:
                 print("  " + str(line))
             for note in sec.get("notes") or []:
                 print("  （表の注記）" + str(note))
+            # ★★表と札も出す★★（2026-12-05＝直す前は全文表示に表のセルも札も出ず、
+            #   2AIが「解析待ち」の札や表の数字を読めなかった）。名指し（where）の番号つき
+            for _ti, _tb in enumerate(sec.get("tables") or []):
+                if _tb.get("label"):
+                    print(f"  （表{_ti}の小見出し）{_tb['label']}")
+                if _tb.get("headers"):
+                    print(f"  （表{_ti}の見出し）" + " ｜ ".join(str(x) for x in _tb["headers"]))
+                for _ri, _row in enumerate(_tb.get("rows") or []):
+                    print(f"  [sections[{_si}].tables[{_ti}].rows[{_ri}]] "
+                          + " ｜ ".join(str(x.get("text") if isinstance(x, dict) else x) for x in _row))
+            for _row in sec.get("rows") or []:
+                print("  （札） " + " ｜ ".join(str(x.get("text") if isinstance(x, dict) else x) for x in _row))
+            for _cd in sec.get("cards") or []:
+                _ht = _cd.get("hint")
+                if isinstance(_ht, dict):
+                    # ★文字と強さの印の形の札は、文字だけを出し、直せないことを添える★（名指しは文字の札だけ）
+                    _ht = f"{_ht.get('text')}（強さの印つきの札＝名指しでは直せません）"
+                print(f"  [sections[{_si}].rows[{_cd['ri']}]] {_cd.get('trigger')} ｜ {_ht}")
         # ★★ポチポチくんが使う数値★★（読者が実際に設定推測に使う値）
         #   ★記事と食い違っていたら、外部の出典を見なくても分かる食い違い★
         _ct = g.get("counter") or {}

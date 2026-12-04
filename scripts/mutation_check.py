@@ -13486,6 +13486,27 @@ MUTATIONS = [
         "after": "    return (shown, shown, shown)\n",
         "run": ["scripts/audit_public.py"],
     },
+    {
+        "why": "★記事直し：設定示唆の札の行の名指し（sections[i].rows[k]）を読まない（同じ札の文字が何行もある記事を直せない）★",
+        "file": "scripts/decide_now.py",
+        "before": "    m = _SETTEI_AT.match(str(where or \"\"))\n",
+        "after": "    m = None\n",
+        "run": ["scripts/decide_now.py"],
+    },
+    {
+        "why": "★記事直し：札の行の名指しで、type が settei でない節の rows も直せてしまう★",
+        "file": "scripts/decide_now.py",
+        "before": "        if not (isinstance(sec, dict) and sec.get(\"type\") == \"settei\"):\n            return None\n        row = sec[\"rows\"][st[1]]\n",
+        "after": "        row = sec[\"rows\"][st[1]]\n",
+        "run": ["scripts/decide_now.py"],
+    },
+    {
+        "why": "★記事直し：札の行の名指しで一部の直しも受ける（文の切れ目で数値の検査を抜けられる）★",
+        "file": "scripts/decide_now.py",
+        "before": "                if isinstance(_sr.get(k), str) and _sr[k] == before]\n",
+        "after": "                if isinstance(_sr.get(k), str) and before in _sr[k]]\n",
+        "run": ["scripts/decide_now.py"],
+    },
 ]
 
 
