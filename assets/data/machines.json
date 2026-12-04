@@ -4612,14 +4612,19 @@
     "excellent": 999,
     "good": 850,
     "caution": 680,
-    "note": "BIG/ST後天井999G。"
+    "note": "BIG/ST後天井999G。",
+    "ceiling": 999,
+    "target": 850
    },
    "reset": {
     "excellent": 499,
     "good": 350,
     "caution": 180,
-    "note": "REG後/リセット後は天井499Gに短縮。"
-   }
+    "note": "REG後/リセット後は天井499Gに短縮。",
+    "ceiling": 499,
+    "target": 350
+   },
+   "coinRate": 33
   },
   "limit": 999,
   "tenjo_display": "BIG後999G／REG後499G",
