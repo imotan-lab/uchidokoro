@@ -13575,13 +13575,12 @@
    "claims": [
     "at:MAIN_AT",
     "cz:エンジェルチャレンジ",
-    "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-04",
-   "input_digest": "sha256:ff6875a4aedcd074b651e1045f96b18e6224dae2cbf3cbb3b9091987b72b3d84"
+   "decided_at": "2026-12-05",
+   "input_digest": "sha256:cfc8489d52408d8d277abbfda340b06b27d3fe053c64863cbbfbf33588dfdbda"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -13593,17 +13592,6 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5101 型式=未掲載 メーカー=サミー 導入=2026-12-07 確認日=2026-09-24",
    "market_release_date": "2026-12-07"
-  },
-  "checker": {
-   "coinRate": 35,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {}
   },
   "series": ""
  },
