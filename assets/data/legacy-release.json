@@ -4,7 +4,7 @@
   "akudama": {
    "release": "2026-04-06",
    "url": "https://p-town.dmm.com/machines/4956",
-   "checked": "2026-11-13"
+   "checked": "2026-12-05"
   },
   "animal_dotch": {
    "release": "2026-04-20",
@@ -583,7 +583,7 @@
   }
  },
  "tries": {
-  "akudama": "2026-11-13",
+  "akudama": "2026-12-05",
   "animal_dotch": "2026-12-05",
   "azurlane": "2026-11-29",
   "babel": "2026-11-21",
