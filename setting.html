@@ -883,6 +883,16 @@ const MACHINE_CONFIGS = {
       czHit: {1:1/124.5,2:1/121.9,3:1/118.6,4:1/112.5,5:1/107.1,6:1/103.5},
     }
   },
+  madomagi_forte: {
+    settings: [1, 2, 3, 4, 5, 6],
+    note: "通常時の弱チェリーを数えます。高設定ほど出現率が高くなります。",
+    fields: [
+      {"id": "weakCherry", "label": "弱チェリー", "sub": "通常時", "rateKey": "weakCherry"},
+    ],
+    rates: {
+      weakCherry: {1:1/79.9,2:1/79.0,3:1/77.1,4:1/75.3,5:1/73.6,6:1/72.0},
+    }
+  },
   midoridon_viva: {
     settings: [1, 2, 3, 4, 5, 6],
     fields: [

@@ -2488,6 +2488,35 @@
         6
       ]
     },
+    "madomagi_forte": {
+      "fields": [
+        {
+          "id": "weakCherry",
+          "label": "弱チェリー",
+          "rateKey": "weakCherry",
+          "sub": "通常時"
+        }
+      ],
+      "note": "通常時の弱チェリーを数えます。高設定ほど出現率が高くなります。",
+      "rates": {
+        "weakCherry": {
+          "1": "1/79.9",
+          "2": "1/79.0",
+          "3": "1/77.1",
+          "4": "1/75.3",
+          "5": "1/73.6",
+          "6": "1/72.0"
+        }
+      },
+      "settings": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
     "midoridon_viva": {
       "fields": [
         {
@@ -4856,6 +4885,10 @@
     "kyokousuiri": {
       "checked": "2026-12-06",
       "result": "NONE"
+    },
+    "madomagi_forte": {
+      "checked": "2026-12-06",
+      "result": "HAS"
     },
     "midoridon_viva": {
       "checked": "2026-11-14",
