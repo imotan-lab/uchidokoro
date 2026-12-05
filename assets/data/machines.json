@@ -14222,9 +14222,13 @@
   "seo": {
    "title": "Lガールズ＆パンツァー スペック・基本情報"
   },
-  "info": "",
+  "info": "スマスロ",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "ガルパン",
+   "がるぱん",
+   "ガールズアンドパンツァー"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -14264,7 +14268,8 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5150 型式=未掲載 メーカー=オリンピア 導入=2027-01-12 確認日=2026-12-06",
    "market_release_date": "2027-01-12"
-  }
+  },
+  "series": ""
  },
  {
   "slug": "dmm_5126",
