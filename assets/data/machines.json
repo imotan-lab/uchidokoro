@@ -6626,7 +6626,9 @@
    "rate45": "通常640G〜 / リセット後90G〜"
   },
   "release_date": "2025-12-08",
-  "series": ""
+  "series": "",
+  "tenjo_games": 899,
+  "tenjo_display": "899G+α"
  },
  {
   "slug": "gineiden_dnt",
