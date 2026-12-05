@@ -35,7 +35,7 @@
   "scripts/add_items.py": "b0291d2d71c5644b5f1ff755a0178f22ee42a969ffa8fdf0b857d7c04aade2cf",
   "scripts/apply_prose_dedup.py": "13c7636c1018db8c4de24d06edef76334e2bb7c1147b7a94958ffb76ca384937",
   "scripts/audit_public.py": "01e0bfc7407834e2fdf755df56ea7298abbb01a88336967981117ae49524a0e9",
-  "scripts/build_hub_pages.py": "7aff942788f4c49c539ac8988e835c4e8250bfc243900d208d49390655367c79",
+  "scripts/build_hub_pages.py": "0de41daaa6f1ca002946786fe3d6b7f905798514b0bf2086715004a7777493af",
   "scripts/build_ledger.py": "c51b84e0a7a6dc9b97faf29003ab617291f9c93fe0378d2c9b19dd664f783e7d",
   "scripts/build_machine_pages.py": "8cbcad8ef452236934e634cb7e7dc829a8a8d9a57c3e6e02932b4e4aba4c4464",
   "scripts/build_new_article.py": "bc3d2e7cc55b9d84bae248dc4c1660066eaf455356ffd49a6d8a4498e471b077",
@@ -57,7 +57,7 @@
   "scripts/grow_legacy.py": "e4d9bd2939367f92b5fd6167c19f53eb0baefd6d4ef87732250f21aba2c70094",
   "scripts/grow_machine.py": "5c76494638a1696af45b2320e54d583d0233a526484c48969cc14a1bfe0b626e",
   "scripts/hall_presence.py": "6c62f0b24ed9647a7126347c11dd36cac0948f93edd9cd24eb7f1dc3caf0c7ca",
-  "scripts/hub_prose.json": "83325e3a69f042c6df2e48454ac5a3918def3bf0ed285895e8ed69362fee1348",
+  "scripts/hub_prose.json": "01b46f674da8a24c43a7b0d7d1696506192828156682eb1b8421d7cd600c4050",
   "scripts/machine_meta.py": "e33a65816df008bfd0215fbbceda1409f47b6470005f0235a0e5edf6dd8388a6",
   "scripts/note_text.py": "a2b48bed0a3c49514a100432dc759ea7700ce6c3559289583375a33977671ca6",
   "scripts/page_decision.py": "295022979c68ca3756963b44934600a41f35c004f12bcee453859ff0370e8f15",
@@ -70,7 +70,7 @@
   "scripts/strip_model_code.py": "d33516022a49198a846df628298328a326b5c04a8f20d4ccc6e416daf6340c68",
   "scripts/tableize_spec.py": "199138ea598a073dc7b8b00da1615d3fd0c4a51b0e8f5d32b5725c66156c36d0",
   "scripts/target_display.py": "4a40e30d6fc0093895ff9c36d8bc8c1069b7b9b3f8ef96c36c318c3e4bfaff79",
-  "service-worker.js": "9a0f87174bf1d8246790d66fb6c8a8def3cf56562ce90fa6d9564301d9e31e93",
+  "service-worker.js": "2df052ecc19e80ec966b3a9b83f6a0c0f768377253f4be48647f2e6695bdb74d",
   "setting.html": "7b9ab22c8eb7d3b1eb87a44f1174b08af0d481099c724fb02ecbead4ca5de82c",
   "terms.html": "c40acf3ac184319ca7931c407201391954880005d99cd9e67a3b585abff585a0"
  }
