@@ -8278,7 +8278,7 @@
    "title": "スマスロ ようこそ実力至上主義の教室へ 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 AT間（通常）520G〜 / スルー天井 0スルー520G〜／6スルー0G〜 / リセット後300G〜",
+  "strategy": "チェッカー基準 AT間（通常）650G〜 / スルー天井 0スルー650G〜／6スルー0G〜 / リセット後350G〜",
   "aliases": [
    "よう実",
    "実力至上主義",
@@ -8303,11 +8303,11 @@
    ],
    "normal": {
     "excellent": 800,
-    "good": 520,
-    "caution": 400,
+    "good": 650,
+    "caution": 550,
     "note": "AT間980G+αで天井。AT当選（約50%で追加恩恵）。",
     "ceiling": 980,
-    "target": 520
+    "target": 650
    },
    "suru": {
     "suruMax": 7,
@@ -8315,9 +8315,9 @@
      {
       "count": 0,
       "excellent": 800,
-      "good": 520,
-      "caution": 400,
-      "note": "0スルー：AT間520G〜が目安。"
+      "good": 650,
+      "caution": 550,
+      "note": "0スルー：AT間650G〜が目安。"
      },
      {
       "count": 1,
@@ -8368,13 +8368,16 @@
       "caution": 0,
       "note": "7スルー：次のCZでAT当選。"
      }
-    ]
+    ],
+    "ceiling": 980
    },
    "reset": {
     "excellent": 500,
-    "good": 300,
-    "caution": 150,
-    "note": "リセット後は天井630G+αに短縮。300G〜が狙い目。"
+    "good": 350,
+    "caution": 250,
+    "note": "リセット後は天井630G+αに短縮。",
+    "ceiling": 630,
+    "target": 350
    },
    "limit": 1030,
    "coinRate": 33.9
