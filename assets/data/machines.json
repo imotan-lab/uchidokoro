@@ -4898,7 +4898,7 @@
       "count": 2,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 640
      },
      {
       "count": 3,
@@ -4910,22 +4910,24 @@
       "count": 4,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 640
      },
      {
       "count": 5,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 640
      },
      {
       "count": 6,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 0,
+      "note": "次回ボーナスでAT濃厚です。"
      }
     ],
-    "suruMax": 6
+    "suruMax": 6,
+    "ceiling": 967
    },
    "coinRate": 31
   },
