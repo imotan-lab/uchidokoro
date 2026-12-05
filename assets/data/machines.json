@@ -9856,7 +9856,10 @@
    "rate50": "通常720G〜",
    "rate45": "通常740G〜"
   },
-  "series": "モンスターハンター"
+  "series": "モンスターハンター",
+  "release_date": "2024-11-18",
+  "tenjo_games": 999,
+  "tenjo_display": "AT間999G"
  },
  {
   "slug": "bandori",
