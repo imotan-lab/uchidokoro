@@ -3229,28 +3229,27 @@
     }
    ],
    "normal": {
-    "caution": 700,
+    "caution": 600,
     "good": 700,
     "excellent": 770,
     "target": 700,
     "ceiling": 1000
    },
    "reg": {
-    "caution": 360,
-    "good": 360,
+    "caution": 400,
+    "good": 500,
     "excellent": 500,
     "ceiling": 800,
-    "target": 360
+    "target": 500
    },
    "reset": {
-    "caution": 180,
-    "good": 180,
+    "caution": 250,
+    "good": 350,
     "excellent": 350,
     "ceiling": 600,
-    "target": 180
+    "target": 350
    }
   },
-  "targetProjection": "386efba623ff3b07",
   "series": ""
  },
  {
