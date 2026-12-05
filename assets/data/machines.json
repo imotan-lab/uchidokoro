@@ -4683,7 +4683,7 @@
    "title": "ガンダムユニコーン 覚醒DRIVE 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 CZ間700G〜 / AT間1100G〜",
+  "strategy": "チェッカー基準 CZ間700G〜 / AT間1100G〜 / CZスルー 0スルー700G〜／4スルー0G〜",
   "aliases": [
    "ガンダムユニコーン",
    "ガンダムUC",
@@ -4703,6 +4703,11 @@
     {
      "key": "at",
      "label": "AT間"
+    },
+    {
+     "key": "suru",
+     "label": "CZスルー",
+     "hasSuru": true
     }
    ],
    "normal": {
@@ -4722,12 +4727,53 @@
     "target": 1100
    },
    "suru": {
-    "excellent": 6,
-    "good": 5,
-    "caution": 4,
-    "note": "CZ6スルーで7回目確定（ボーナス当選）。等価4スルー以上から狙い目。",
+    "suru": [
+     {
+      "count": 0,
+      "caution": 580,
+      "good": 700,
+      "excellent": 800
+     },
+     {
+      "count": 1,
+      "caution": 580,
+      "good": 700,
+      "excellent": 800
+     },
+     {
+      "count": 2,
+      "caution": 580,
+      "good": 700,
+      "excellent": 800
+     },
+     {
+      "count": 3,
+      "caution": 580,
+      "good": 700,
+      "excellent": 800
+     },
+     {
+      "count": 4,
+      "caution": 0,
+      "good": 0,
+      "excellent": 800
+     },
+     {
+      "count": 5,
+      "caution": 0,
+      "good": 0,
+      "excellent": 800
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "note": "次のCZでボーナス確定です。"
+     }
+    ],
     "suruMax": 6,
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    "ceiling": 800
    },
    "coinRate": 33
   },
