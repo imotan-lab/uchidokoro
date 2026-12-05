@@ -12138,7 +12138,9 @@
     "excellent": 999,
     "good": 620,
     "caution": 400,
-    "note": "BIG間999G+αで天井。プチボーナスで天井リセットなし。"
+    "note": "BIG間999G+αで天井。プチボーナスで天井リセットなし。",
+    "ceiling": 999,
+    "target": 620
    },
    "through": {
     "excellent": 6,
@@ -12153,7 +12155,8 @@
     "caution": 0,
     "note": "リセット後はBIG間の規定G数の振り分けが優遇。",
     "target": 0
-   }
+   },
+   "coinRate": 33.5
   },
   "limit": 999,
   "original": {
