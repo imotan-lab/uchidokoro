@@ -13939,13 +13939,12 @@
     "ceiling:GAME:設定変更後のAT間",
     "cz:漢磨きチャレンジ",
     "cz:漢磨きバトル",
-    "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-01",
-   "input_digest": "sha256:5ebb831e0882a30ed5e6442280001326f8d019ccc315016c3a795778ccb0ca72"
+   "decided_at": "2026-12-06",
+   "input_digest": "sha256:886387887f7a198015fdc6f9763da2239b315a09d40fe4c02f8670fe5f3bb329"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -13963,7 +13962,6 @@
    ]
   },
   "checker": {
-   "coinRate": 32,
    "unit": "G",
    "modes": [
     {
