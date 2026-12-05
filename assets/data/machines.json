@@ -11892,31 +11892,32 @@
       "count": 3,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 333
      },
      {
       "count": 4,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 333
      },
      {
       "count": 5,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 333
      },
      {
       "count": 6,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 333
      },
      {
       "count": 7,
       "caution": 0,
       "good": 0,
-      "excellent": 0
+      "excellent": 0,
+      "note": "次のBCでBT確定です。"
      }
     ],
     "suruMax": 7
