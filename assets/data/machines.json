@@ -4319,7 +4319,7 @@
    "title": "スマスロ バイオハザードRE:3 狙い目・天井・解析まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 通常500G〜 / リセット250G〜",
+  "strategy": "チェッカー基準 通常500G〜 / リセット250G〜 / CZスルー 0スルー500G〜／6スルー0G〜",
   "aliases": [
    "バイオハザードRE3",
    "バイオRE3",
@@ -4339,6 +4339,11 @@
     {
      "key": "reset",
      "label": "リセット"
+    },
+    {
+     "key": "suru",
+     "label": "CZスルー",
+     "hasSuru": true
     }
    ],
    "normal": {
@@ -4356,12 +4361,51 @@
     "note": "設定変更時は650G+αに短縮。"
    },
    "suru": {
-    "excellent": 6,
-    "good": 5,
-    "caution": 4,
-    "note": "CZ最大6スルーで7回目成功濃厚。4スルー以降から狙い目（暫定）。",
-    "suruMax": 6,
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 400,
+      "good": 500,
+      "excellent": 800
+     },
+     {
+      "count": 1,
+      "caution": 400,
+      "good": 500,
+      "excellent": 800
+     },
+     {
+      "count": 2,
+      "caution": 400,
+      "good": 500,
+      "excellent": 800
+     },
+     {
+      "count": 3,
+      "caution": 400,
+      "good": 500,
+      "excellent": 800
+     },
+     {
+      "count": 4,
+      "caution": 0,
+      "good": 500,
+      "excellent": 800
+     },
+     {
+      "count": 5,
+      "caution": 0,
+      "good": 500,
+      "excellent": 800
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 800
+     }
+    ],
+    "suruMax": 6
    },
    "coinRate": 32.8
   },
