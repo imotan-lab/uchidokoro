@@ -12165,7 +12165,9 @@
    "search": "魔法少女まどか マギカ Blu-ray"
   },
   "series": "魔法少女まどか☆マギカ",
-  "release_date": "2023-11-06"
+  "release_date": "2023-11-06",
+  "tenjo_games": 999,
+  "tenjo_display": "BIG間999G+α"
  },
  {
   "slug": "tensura",
