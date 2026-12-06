@@ -1,86 +1,5 @@
 [
  {
-  "slug": "dmm_5119",
-  "name": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２",
-  "seo": {
-   "title": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２ 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ゴジエヴァ2",
-   "ゴジエバ2",
-   "ごじえば2",
-   "ゴジラ対エヴァ2",
-   "ゴジラ対エヴァンゲリオン2"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at_prob",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:ボーナス間",
-    "cz:集結バトル",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-01",
-   "input_digest": "sha256:8faf0285ad421aa1efdd17be6336b7994288bcccc43e37c51998bc8fea603dcc"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
-  "identity": {
-   "manufacturer_id": "dmm:ビスティ",
-   "official_product_url": "https://p-town.dmm.com/machines/5119",
-   "announced_name": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5119 型式=未掲載 メーカー=ビスティ 導入=2026-11-02 確認日=2026-10-26",
-   "market_release_date": "2026-11-02",
-   "_model_code_sources": [
-    "vote:dmm-ptown"
-   ],
-   "regulatory_model_code": "Lゴジラ対エヴァンゲリオン2S"
-  },
-  "checker": {
-   "coinRate": 30,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 850,
-    "caution": 500,
-    "good": 600,
-    "target": 600
-   }
-  },
-  "series": "ゴジラ",
-  "targetProjection": "deb3b0bf03305c8f"
- },
- {
   "slug": "tokyo_ghoul",
   "name": "L 東京喰種",
   "seo": {
@@ -344,6 +263,87 @@
   },
   "release_date": "2025-02-03",
   "series": ""
+ },
+ {
+  "slug": "dmm_5119",
+  "name": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２",
+  "seo": {
+   "title": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２ 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ゴジエヴァ2",
+   "ゴジエバ2",
+   "ごじえば2",
+   "ゴジラ対エヴァ2",
+   "ゴジラ対エヴァンゲリオン2"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:ボーナス間",
+    "cz:集結バトル",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-01",
+   "input_digest": "sha256:8faf0285ad421aa1efdd17be6336b7994288bcccc43e37c51998bc8fea603dcc"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "dmm:ビスティ",
+   "official_product_url": "https://p-town.dmm.com/machines/5119",
+   "announced_name": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5119 型式=未掲載 メーカー=ビスティ 導入=2026-11-02 確認日=2026-10-26",
+   "market_release_date": "2026-11-02",
+   "_model_code_sources": [
+    "vote:dmm-ptown"
+   ],
+   "regulatory_model_code": "Lゴジラ対エヴァンゲリオン2S"
+  },
+  "checker": {
+   "coinRate": 30,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 850,
+    "caution": 500,
+    "good": 600,
+    "target": 600
+   }
+  },
+  "series": "ゴジラ",
+  "targetProjection": "deb3b0bf03305c8f"
  },
  {
   "slug": "pw_10503",
@@ -731,111 +731,6 @@
   "series": ""
  },
  {
-  "slug": "dmm_5095",
-  "name": "スマスロ モンスターハンターライズ：サンブレイク",
-  "seo": {
-   "title": "スマスロ モンスターハンターライズ：サンブレイク 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "サンブレイク",
-   "モンハンサンブレイク",
-   "モンハンサンブレ",
-   "サンブレ",
-   "もんはんさんぶれいく"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at_prob",
-    "ceiling:CYCLE:リプレイ20回（オトモ潜水艇）",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:CZ間",
-    "ceiling:THROUGH:CZの連続失敗",
-    "cz:アイルー福引",
-    "cz:ブレイクゾーン",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-24",
-   "input_digest": "sha256:c23a056948b4fb05959b43b65041de34772e4a33c1b43775db4c1f2473a9e503"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-10-05",
-  "identity": {
-   "manufacturer_id": "adelion",
-   "official_product_url": "https://p-town.dmm.com/machines/5095",
-   "announced_name": "スマスロ モンスターハンターライズ：サンブレイク",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5095 型式=L MHRサンブレイクXA メーカー=アデリオン 導入=2026-10-05 確認日=2026-09-24",
-   "market_release_date": "2026-10-05",
-   "observed_model_code": "L MHRサンブレイクXA",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "AT間"
-    },
-    {
-     "key": "cz",
-     "label": "CZ間"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
-    }
-   ],
-   "normal": {
-    "ceiling": 999,
-    "caution": 470,
-    "good": 490,
-    "excellent": 580,
-    "target": 490
-   },
-   "cz": {
-    "caution": 210,
-    "good": 210,
-    "excellent": 210,
-    "ceiling": 333,
-    "target": 210
-   },
-   "reset": {
-    "caution": 380,
-    "good": 390,
-    "excellent": 480,
-    "ceiling": 999,
-    "target": 390
-   }
-  },
-  "series": "モンスターハンター",
-  "targetProjection": "cf663efe2b860baa"
- },
- {
   "slug": "sengoku_otome5",
   "name": "L戦国乙女5 業火を穿つ宿焔の双刃",
   "release_date": "2026-06-08",
@@ -969,19 +864,19 @@
   "tenjo_display": "通常時999G+α"
  },
  {
-  "slug": "dmm_5104",
-  "name": "L聖闘士星矢 黄金十二宮",
+  "slug": "dmm_5095",
+  "name": "スマスロ モンスターハンターライズ：サンブレイク",
   "seo": {
-   "title": "L聖闘士星矢 黄金十二宮 天井・狙い目"
+   "title": "スマスロ モンスターハンターライズ：サンブレイク 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
   "aliases": [
-   "聖闘士星矢",
-   "星矢",
-   "星矢黄金十二宮",
-   "黄金十二宮",
-   "せいんとせいや"
+   "サンブレイク",
+   "モンハンサンブレイク",
+   "モンハンサンブレ",
+   "サンブレ",
+   "もんはんさんぶれいく"
   ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
@@ -1003,55 +898,75 @@
    "reason_codes": [],
    "claims": [
     "at:MAIN_AT",
-    "at:UPPER_AT",
     "at_prob",
-    "ceiling:CYCLE:",
+    "ceiling:CYCLE:リプレイ20回（オトモ潜水艇）",
     "ceiling:GAME:AT間",
     "ceiling:GAME:CZ間",
-    "cz:whoareyou",
-    "cz:影ノ襲来",
-    "games_per_50",
+    "ceiling:THROUGH:CZの連続失敗",
+    "cz:アイルー福引",
+    "cz:ブレイクゾーン",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-17",
-   "input_digest": "sha256:269f0352e1d7d1c33011477e86f602dafb642f9f070e46d1c3c0ec0c7029c9ec"
+   "decided_at": "2026-11-24",
+   "input_digest": "sha256:c23a056948b4fb05959b43b65041de34772e4a33c1b43775db4c1f2473a9e503"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
+  "release_date": "2026-10-05",
   "identity": {
-   "manufacturer_id": "sanslay",
-   "official_product_url": "https://p-town.dmm.com/machines/5104",
-   "announced_name": "L聖闘士星矢 黄金十二宮",
+   "manufacturer_id": "adelion",
+   "official_product_url": "https://p-town.dmm.com/machines/5095",
+   "announced_name": "スマスロ モンスターハンターライズ：サンブレイク",
    "identity_tier": "CATALOG_BOUND",
    "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5104 型式=L聖闘士星矢黄金十二宮TG メーカー=サンスリー 導入=2026-11-02 確認日=2026-10-20",
-   "market_release_date": "2026-11-02",
-   "observed_model_code": "L聖闘士星矢黄金十二宮TG",
+   "identity_evidence_ref": "dmm:5095 型式=L MHRサンブレイクXA メーカー=アデリオン 導入=2026-10-05 確認日=2026-09-24",
+   "market_release_date": "2026-10-05",
+   "observed_model_code": "L MHRサンブレイクXA",
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
   },
   "checker": {
-   "coinRate": 31.3,
    "unit": "G",
    "modes": [
     {
      "key": "normal",
      "label": "AT間"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後"
     }
    ],
    "normal": {
-    "ceiling": 1200,
-    "caution": 860,
-    "good": 860,
-    "excellent": 860,
-    "target": 860
+    "ceiling": 999,
+    "caution": 470,
+    "good": 490,
+    "excellent": 580,
+    "target": 490
+   },
+   "cz": {
+    "caution": 210,
+    "good": 210,
+    "excellent": 210,
+    "ceiling": 333,
+    "target": 210
+   },
+   "reset": {
+    "caution": 380,
+    "good": 390,
+    "excellent": 480,
+    "ceiling": 999,
+    "target": 390
    }
   },
-  "series": "",
-  "targetProjection": "a91974b73f2ffe5c"
+  "series": "モンスターハンター",
+  "targetProjection": "cf663efe2b860baa"
  },
  {
   "slug": "kabaneri",
@@ -1243,96 +1158,19 @@
   "tenjo_display": "ボーナス間850G+α"
  },
  {
-  "slug": "dmm_5120",
-  "name": "スロット Vivy -Fluorite Eye’s Song-",
+  "slug": "dmm_5104",
+  "name": "L聖闘士星矢 黄金十二宮",
   "seo": {
-   "title": "スロット Vivy -Fluorite Eye’s Song- 天井・狙い目"
+   "title": "L聖闘士星矢 黄金十二宮 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
   "aliases": [
-   "Vivy",
-   "ヴィヴィ",
-   "ゔぃゔぃ",
-   "ビビ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at_prob",
-    "ceiling:CYCLE:規定ポイント到達",
-    "ceiling:GAME:AT間",
-    "cz:アクセスチャンスex",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-24",
-   "input_digest": "sha256:72475a1dd0d0fdcb08cf5d736ad955d457a2b493263b6da52e623bb07fc9fbff"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
-  "identity": {
-   "manufacturer_id": "daitogiken",
-   "official_product_url": "https://p-town.dmm.com/machines/5120",
-   "announced_name": "スロット Vivy -Fluorite Eye’s Song-",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5120 型式=L/Vivy/A5 メーカー=大都技研 導入=2026-11-02 確認日=2026-10-15",
-   "market_release_date": "2026-11-02",
-   "observed_model_code": "L/Vivy/A5",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 31,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 800,
-    "caution": 450,
-    "good": 550,
-    "target": 550
-   }
-  },
-  "series": "",
-  "targetProjection": "d9017d3adaea3f1b"
- },
- {
-  "slug": "dmm_5079",
-  "name": "スマスロ ラグナドール",
-  "seo": {
-   "title": "スマスロ ラグナドール 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ラグナドール",
-   "らぐなどーる",
-   "ラグナ"
+   "聖闘士星矢",
+   "星矢",
+   "星矢黄金十二宮",
+   "黄金十二宮",
+   "せいんとせいや"
   ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
@@ -1356,73 +1194,53 @@
     "at:MAIN_AT",
     "at:UPPER_AT",
     "at_prob",
+    "ceiling:CYCLE:",
     "ceiling:GAME:AT間",
     "ceiling:GAME:CZ間",
-    "cz:ラグナドールバトル",
+    "cz:whoareyou",
+    "cz:影ノ襲来",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-18",
-   "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
+   "decided_at": "2026-11-17",
+   "input_digest": "sha256:269f0352e1d7d1c33011477e86f602dafb642f9f070e46d1c3c0ec0c7029c9ec"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-11-02",
   "identity": {
-   "manufacturer_id": "universal",
-   "official_product_url": "https://p-town.dmm.com/machines/5079",
-   "announced_name": "スマスロ ラグナドール",
+   "manufacturer_id": "sanslay",
+   "official_product_url": "https://p-town.dmm.com/machines/5104",
+   "announced_name": "L聖闘士星矢 黄金十二宮",
    "identity_tier": "CATALOG_BOUND",
    "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5079 型式=未掲載 メーカー=ミズホ 導入=2026-11 確認日=2026-09-03",
+   "identity_evidence_ref": "dmm:5104 型式=L聖闘士星矢黄金十二宮TG メーカー=サンスリー 導入=2026-11-02 確認日=2026-10-20",
    "market_release_date": "2026-11-02",
-   "observed_model_code": "LラグナドールZI",
+   "observed_model_code": "L聖闘士星矢黄金十二宮TG",
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
   },
   "checker": {
-   "coinRate": 31.0,
+   "coinRate": 31.3,
    "unit": "G",
    "modes": [
     {
      "key": "normal",
      "label": "AT間"
-    },
-    {
-     "key": "cz",
-     "label": "CZ間"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
     }
    ],
    "normal": {
-    "ceiling": 999,
-    "caution": 720,
-    "good": 720,
-    "excellent": 720,
-    "target": 720
-   },
-   "cz": {
-    "caution": 390,
-    "good": 390,
-    "excellent": 390,
-    "ceiling": 500,
-    "target": 390
-   },
-   "reset": {
-    "caution": 120,
-    "good": 120,
-    "excellent": 120,
-    "ceiling": 500,
-    "target": 120
+    "ceiling": 1200,
+    "caution": 860,
+    "good": 860,
+    "excellent": 860,
+    "target": 860
    }
   },
   "series": "",
-  "targetProjection": "b49a6d3a08dc2560"
+  "targetProjection": "a91974b73f2ffe5c"
  },
  {
   "slug": "ssb1",
@@ -1568,6 +1386,396 @@
    "coinRate": 30.8
   },
   "series": "とある"
+ },
+ {
+  "slug": "dmm_5120",
+  "name": "スロット Vivy -Fluorite Eye’s Song-",
+  "seo": {
+   "title": "スロット Vivy -Fluorite Eye’s Song- 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "Vivy",
+   "ヴィヴィ",
+   "ゔぃゔぃ",
+   "ビビ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at_prob",
+    "ceiling:CYCLE:規定ポイント到達",
+    "ceiling:GAME:AT間",
+    "cz:アクセスチャンスex",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-24",
+   "input_digest": "sha256:72475a1dd0d0fdcb08cf5d736ad955d457a2b493263b6da52e623bb07fc9fbff"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "daitogiken",
+   "official_product_url": "https://p-town.dmm.com/machines/5120",
+   "announced_name": "スロット Vivy -Fluorite Eye’s Song-",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5120 型式=L/Vivy/A5 メーカー=大都技研 導入=2026-11-02 確認日=2026-10-15",
+   "market_release_date": "2026-11-02",
+   "observed_model_code": "L/Vivy/A5",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 31,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 800,
+    "caution": 450,
+    "good": 550,
+    "target": 550
+   }
+  },
+  "series": "",
+  "targetProjection": "d9017d3adaea3f1b"
+ },
+ {
+  "slug": "dmm_5127",
+  "name": "L押忍！番長番付",
+  "seo": {
+   "title": "L押忍！番長番付 天井・スペック"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "番長番付",
+   "おすばんちょうばんづけ",
+   "ばんちょうばんづけ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:設定変更後のAT間",
+    "cz:漢磨きチャレンジ",
+    "cz:漢磨きバトル",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-06",
+   "input_digest": "sha256:886387887f7a198015fdc6f9763da2239b315a09d40fe4c02f8670fe5f3bb329"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "daitogiken",
+   "official_product_url": "https://p-town.dmm.com/machines/5127",
+   "announced_name": "L押忍！番長番付",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5127 型式=未掲載 メーカー=パオン・ディーピー 導入=2026-12 確認日=2026-10-30",
+   "market_release_date": "2026-12-07",
+   "observed_model_code": "L/押忍番長番付/PA7",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 999
+   }
+  },
+  "series": "番長"
+ },
+ {
+  "slug": "dmm_5079",
+  "name": "スマスロ ラグナドール",
+  "seo": {
+   "title": "スマスロ ラグナドール 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ラグナドール",
+   "らぐなどーる",
+   "ラグナ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at:UPPER_AT",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:CZ間",
+    "cz:ラグナドールバトル",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-18",
+   "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "universal",
+   "official_product_url": "https://p-town.dmm.com/machines/5079",
+   "announced_name": "スマスロ ラグナドール",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5079 型式=未掲載 メーカー=ミズホ 導入=2026-11 確認日=2026-09-03",
+   "market_release_date": "2026-11-02",
+   "observed_model_code": "LラグナドールZI",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 31.0,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "AT間"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "caution": 720,
+    "good": 720,
+    "excellent": 720,
+    "target": 720
+   },
+   "cz": {
+    "caution": 390,
+    "good": 390,
+    "excellent": 390,
+    "ceiling": 500,
+    "target": 390
+   },
+   "reset": {
+    "caution": 120,
+    "good": 120,
+    "excellent": 120,
+    "ceiling": 500,
+    "target": 120
+   }
+  },
+  "series": "",
+  "targetProjection": "b49a6d3a08dc2560"
+ },
+ {
+  "slug": "shinuchi_yoshimune",
+  "name": "真打 吉宗",
+  "seo": {
+   "title": "真打 吉宗 狙い目・天井・期待値まとめ"
+  },
+  "info": "スマスロAT",
+  "strategy": "5.6枚 CZ間410G〜 / AT間470G〜",
+  "aliases": [
+   "真打吉宗",
+   "しんうちよしむね",
+   "吉宗真打",
+   "しんうち"
+  ],
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "CZ間"
+    },
+    {
+     "key": "at",
+     "label": "AT間"
+    }
+   ],
+   "normal": {
+    "excellent": 700,
+    "good": 410,
+    "caution": 290,
+    "note": "CZ間天井1000G+αでCZ当選（周期天井は別で最大6周期）。液晶のゲーム数カウンターで確認。",
+    "byRate": {
+     "eq56": {
+      "caution": 290,
+      "good": 410,
+      "target": 410,
+      "excellent": 700,
+      "note": "5.6枚ならCZ間410G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
+     },
+     "rate55": {
+      "caution": 310,
+      "good": 430,
+      "target": 430,
+      "excellent": 730,
+      "note": "6.0枚では430G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
+     },
+     "rate50": {
+      "caution": 360,
+      "good": 480,
+      "target": 480,
+      "excellent": 780,
+      "note": "6.5枚では480G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
+     },
+     "rate45": {
+      "caution": 420,
+      "good": 540,
+      "target": 540,
+      "excellent": 830,
+      "note": "7.0枚では540G〜が狙い目ラインです（AT後にCZをスルーしていない台の目安です）。"
+     }
+    },
+    "target": 410,
+    "ceiling": 1000
+   },
+   "at": {
+    "excellent": 900,
+    "good": 470,
+    "caution": 360,
+    "note": "AT間天井1500G+αでAT当選。CZ間とAT間、どちらの前提で見るかを明確にしてから狙い目を判断してください。",
+    "byRate": {
+     "eq56": {
+      "caution": 360,
+      "good": 470,
+      "target": 470,
+      "excellent": 900,
+      "note": "5.6枚ならAT間470G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
+     },
+     "rate55": {
+      "caution": 390,
+      "good": 490,
+      "target": 490,
+      "excellent": 930,
+      "note": "6.0枚ではAT間490G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
+     },
+     "rate50": {
+      "caution": 440,
+      "good": 550,
+      "target": 550,
+      "excellent": 980,
+      "note": "6.5枚ではAT間550G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
+     },
+     "rate45": {
+      "caution": 510,
+      "good": 620,
+      "target": 620,
+      "excellent": 1050,
+      "note": "7.0枚ではAT間620G〜が狙い目ラインです（AT後にCZをスルーしていない台の目安です）。"
+     }
+    },
+    "target": 470,
+    "ceiling": 1500
+   },
+   "defaultRate": "eq56",
+   "exchangeRates": [
+    {
+     "key": "eq56",
+     "label": "5.6枚"
+    },
+    {
+     "key": "rate55",
+     "label": "6.0枚"
+    },
+    {
+     "key": "rate50",
+     "label": "6.5枚"
+    },
+    {
+     "key": "rate45",
+     "label": "7.0枚"
+    }
+   ],
+   "coinRate": 31
+  },
+  "limit": 1500,
+  "tenjo_display": "CZ間1000G+α／AT間1500G+α",
+  "tenjo_games": 1000,
+  "strategyByRate": {
+   "eq56": "CZ間410G〜 / AT間470G〜",
+   "rate55": "CZ間430G〜 / AT間490G〜",
+   "rate50": "CZ間480G〜 / AT間550G〜",
+   "rate45": "CZ間540G〜 / AT間620G〜"
+  },
+  "release_date": "2026-04-06",
+  "series": "吉宗"
  },
  {
   "slug": "monkeyv",
@@ -2457,139 +2665,444 @@
   "release_date": "2025-11-04"
  },
  {
-  "slug": "shinuchi_yoshimune",
-  "name": "真打 吉宗",
+  "slug": "pw_10543",
+  "name": "Lパチスロ 彼女、お借りします",
   "seo": {
-   "title": "真打 吉宗 狙い目・天井・期待値まとめ"
+   "title": "Lパチスロ 彼女、お借りします 天井・狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 CZ間410G〜 / AT間470G〜",
+  "strategy": "",
   "aliases": [
-   "真打吉宗",
-   "しんうちよしむね",
-   "吉宗真打",
-   "しんうち"
+   "かのかり",
+   "カノカリ",
+   "彼女お借りします",
+   "レンタル彼女",
+   "かのじょおかりします"
   ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:BIG後",
+    "ceiling:GAME:REG後",
+    "ceiling:THROUGH:レンチャンス",
+    "cz:レンカノチャレンジ",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-11",
+   "input_digest": "sha256:14f29339a0d8bf76fb56f1aa608481937cb09e924f1795232593b6ebc4de6a4a"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-09-07",
+  "identity": {
+   "manufacturer_id": "sankyo",
+   "official_product_url": "https://p-town.dmm.com/machines/5065",
+   "announced_name": "Lパチスロ 彼女、お借りします",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5065 型式=Lレンタル彼女bK メーカー=SANKYO 導入=2026-09-07 確認日=2026-08-16",
+   "market_release_date": "2026-09-07",
+   "_model_code_sources": [
+    "chonborista.com",
+    "p-town.dmm.com",
+    "p-world.co.jp"
+   ],
+   "_legacy_evidence_ref": "pworld:10543 型式=Lレンタル彼女bK 検定=630270 確認日=2026-08-13",
+   "_legacy_official_product_url": "https://www.p-world.co.jp/machine/database/10543",
+   "regulatory_model_code": "Lレンタル彼女bK"
+  },
+  "checker": {
+   "coinRate": 31.0,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "BIG後"
+    },
+    {
+     "key": "reg",
+     "label": "REG後"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
+    }
+   ],
+   "normal": {
+    "caution": 600,
+    "good": 700,
+    "excellent": 770,
+    "target": 700,
+    "ceiling": 1000
+   },
+   "reg": {
+    "caution": 400,
+    "good": 500,
+    "excellent": 500,
+    "ceiling": 800,
+    "target": 500
+   },
+   "reset": {
+    "caution": 250,
+    "good": 350,
+    "excellent": 350,
+    "ceiling": 600,
+    "target": 350
+   }
+  },
+  "series": ""
+ },
+ {
+  "slug": "dmm_5101",
+  "name": "スマスロ 快盗天使ツインエンジェル2",
+  "seo": {
+   "title": "スマスロ 快盗天使ツインエンジェル2 スペック・基本情報"
+  },
+  "info": "スマスロA+ART",
+  "strategy": "",
+  "aliases": [
+   "ツイン2",
+   "スマスロツイン2",
+   "ツインエンジェル2"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "NONE",
+   "confirmed_topics": [
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "ceiling",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "cz:エンジェルチャレンジ",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-05",
+   "input_digest": "sha256:cfc8489d52408d8d277abbfda340b06b27d3fe053c64863cbbfbf33588dfdbda"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "sammy",
+   "official_product_url": "https://p-town.dmm.com/machines/5101",
+   "announced_name": "スマスロ 快盗天使ツインエンジェル2",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5101 型式=未掲載 メーカー=サミー 導入=2026-12-07 確認日=2026-09-24",
+   "market_release_date": "2026-12-07"
+  },
+  "series": ""
+ },
+ {
+  "slug": "dmm_5109",
+  "name": "スマスロゼーガペインETR",
+  "seo": {
+   "title": "スマスロゼーガペインETR 天井・スペック"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ゼーガペイン",
+   "ゼーガ",
+   "ゼーガETR",
+   "ゼーガペインETR",
+   "スマスロゼーガ",
+   "ぜーがぺいん"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:CZ間",
+    "ceiling:GAME:ボーナス・AT間",
+    "cz:シズノ覚醒ゾーン",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-03",
+   "input_digest": "sha256:3465f8032fa7fa1312e3fe2cea5130303d69dcf89d51ff9cb92b83550bb3106e"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "yamasa_next",
+   "official_product_url": "https://p-town.dmm.com/machines/5109",
+   "announced_name": "スマスロゼーガペインETR",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5109 型式=未掲載 メーカー=山佐ネクスト 導入=2026-12 確認日=2026-09-10",
+   "market_release_date": "2026-12-07",
+   "observed_model_code": "LパチスロゼーガペインETRND06G",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
   "checker": {
    "unit": "G",
    "modes": [
     {
      "key": "normal",
-     "label": "CZ間"
-    },
-    {
-     "key": "at",
-     "label": "AT間"
+     "label": "通常"
     }
    ],
    "normal": {
-    "excellent": 700,
-    "good": 410,
-    "caution": 290,
-    "note": "CZ間天井1000G+αでCZ当選（周期天井は別で最大6周期）。液晶のゲーム数カウンターで確認。",
-    "byRate": {
-     "eq56": {
-      "caution": 290,
-      "good": 410,
-      "target": 410,
-      "excellent": 700,
-      "note": "5.6枚ならCZ間410G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
-     },
-     "rate55": {
-      "caution": 310,
-      "good": 430,
-      "target": 430,
-      "excellent": 730,
-      "note": "6.0枚では430G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
-     },
-     "rate50": {
-      "caution": 360,
-      "good": 480,
-      "target": 480,
-      "excellent": 780,
-      "note": "6.5枚では480G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
-     },
-     "rate45": {
-      "caution": 420,
-      "good": 540,
-      "target": 540,
-      "excellent": 830,
-      "note": "7.0枚では540G〜が狙い目ラインです（AT後にCZをスルーしていない台の目安です）。"
-     }
-    },
-    "target": 410,
-    "ceiling": 1000
-   },
-   "at": {
-    "excellent": 900,
-    "good": 470,
-    "caution": 360,
-    "note": "AT間天井1500G+αでAT当選。CZ間とAT間、どちらの前提で見るかを明確にしてから狙い目を判断してください。",
-    "byRate": {
-     "eq56": {
-      "caution": 360,
-      "good": 470,
-      "target": 470,
-      "excellent": 900,
-      "note": "5.6枚ならAT間470G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
-     },
-     "rate55": {
-      "caution": 390,
-      "good": 490,
-      "target": 490,
-      "excellent": 930,
-      "note": "6.0枚ではAT間490G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
-     },
-     "rate50": {
-      "caution": 440,
-      "good": 550,
-      "target": 550,
-      "excellent": 980,
-      "note": "6.5枚ではAT間550G〜が目安です（AT後にCZをスルーしていない台の目安です）。"
-     },
-     "rate45": {
-      "caution": 510,
-      "good": 620,
-      "target": 620,
-      "excellent": 1050,
-      "note": "7.0枚ではAT間620G〜が狙い目ラインです（AT後にCZをスルーしていない台の目安です）。"
-     }
-    },
-    "target": 470,
-    "ceiling": 1500
-   },
-   "defaultRate": "eq56",
-   "exchangeRates": [
+    "ceiling": 831
+   }
+  },
+  "series": ""
+ },
+ {
+  "slug": "dmm_5096",
+  "name": "Lアカマター",
+  "seo": {
+   "title": "Lアカマター 天井・スペック"
+  },
+  "info": "スマスロ疑似ボーナス",
+  "strategy": "",
+  "aliases": [
+   "アカマター",
+   "あかまたー",
+   "スマスロ アカマター"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "gameplay",
+    "spec"
+   ],
+   "pending_topics": [
+    "cz",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:通常時",
+    "payout_range"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-21",
+   "input_digest": "sha256:c48362c25ff74c0a1eb5b0843497d59db8d0b97117dffc1534073e239236e93f"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "oizumi",
+   "official_product_url": "https://p-town.dmm.com/machines/5096",
+   "announced_name": "Lアカマター",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5096 型式=LアカマターL1 メーカー=オーイズミ 導入=2026-12-07 確認日=2026-10-12",
+   "market_release_date": "2026-12-07",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ],
+   "observed_model_code": "LアカマターL1"
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
     {
-     "key": "eq56",
-     "label": "5.6枚"
-    },
-    {
-     "key": "rate55",
-     "label": "6.0枚"
-    },
-    {
-     "key": "rate50",
-     "label": "6.5枚"
-    },
-    {
-     "key": "rate45",
-     "label": "7.0枚"
+     "key": "normal",
+     "label": "通常"
     }
    ],
-   "coinRate": 31
+   "normal": {
+    "ceiling": 999
+   }
   },
-  "limit": 1500,
-  "tenjo_display": "CZ間1000G+α／AT間1500G+α",
-  "tenjo_games": 1000,
-  "strategyByRate": {
-   "eq56": "CZ間410G〜 / AT間470G〜",
-   "rate55": "CZ間430G〜 / AT間490G〜",
-   "rate50": "CZ間480G〜 / AT間550G〜",
-   "rate45": "CZ間540G〜 / AT間620G〜"
+  "series": ""
+ },
+ {
+  "slug": "dmm_5147",
+  "name": "Lアサルトリリィ",
+  "seo": {
+   "title": "Lアサルトリリィ スペック・基本情報"
   },
-  "release_date": "2026-04-06",
-  "series": "吉宗"
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "アサルトリリィ",
+   "アサリリ",
+   "スマスロアサルトリリィ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "cz",
+    "ceiling",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at_prob",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-30",
+   "input_digest": "sha256:e0c1fff63b52a1ab297fe170826872d861d8f0537a3ca3acd6d4912af347d5d1"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "dmm:スパイキー",
+   "official_product_url": "https://p-town.dmm.com/machines/5147",
+   "announced_name": "Lアサルトリリィ",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5147 型式=LアサルトリリィNA メーカー=スパイキー 導入=2026-12-07 確認日=2026-11-29",
+   "market_release_date": "2026-12-07",
+   "_model_code_sources": [
+    "p-town.dmm.com",
+    "pachiseven.jp"
+   ],
+   "regulatory_model_code": "LアサルトリリィNA"
+  },
+  "series": ""
+ },
+ {
+  "slug": "dmm_5090",
+  "name": "スマート沖スロ ハイハイシオサイRe",
+  "seo": {
+   "title": "スマート沖スロ ハイハイシオサイRe 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ハイシオ",
+   "ハイシオRe",
+   "スマスロハイハイシオサイRe"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "cz",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "bonus_prob",
+    "ceiling:GAME:通常時",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-20",
+   "input_digest": "sha256:b846b5df3eec4a57afe2110940227c1df18879b923f7fccacb52dd36fc1d795b"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-16",
+  "identity": {
+   "manufacturer_id": "pioneer",
+   "official_product_url": "https://p-town.dmm.com/machines/5090",
+   "announced_name": "スマート沖スロ ハイハイシオサイRe",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5090 型式=未掲載 メーカー=パイオニア 導入=2026-11 確認日=2026-08-28",
+   "market_release_date": "2026-11-16",
+   "observed_model_code": "LハイハイシオサイReTC",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "caution": 450,
+    "good": 600,
+    "excellent": 650,
+    "target": 600
+   }
+  },
+  "targetProjection": "8274ea204095e581",
+  "series": ""
  },
  {
   "slug": "dmm_5121",
@@ -2760,82 +3273,6 @@
   },
   "series": "",
   "targetProjection": "32d5628c83968aa8"
- },
- {
-  "slug": "dmm_5090",
-  "name": "スマート沖スロ ハイハイシオサイRe",
-  "seo": {
-   "title": "スマート沖スロ ハイハイシオサイRe 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ハイシオ",
-   "ハイシオRe",
-   "スマスロハイハイシオサイRe"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "cz",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "bonus_prob",
-    "ceiling:GAME:通常時",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-20",
-   "input_digest": "sha256:b846b5df3eec4a57afe2110940227c1df18879b923f7fccacb52dd36fc1d795b"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-16",
-  "identity": {
-   "manufacturer_id": "pioneer",
-   "official_product_url": "https://p-town.dmm.com/machines/5090",
-   "announced_name": "スマート沖スロ ハイハイシオサイRe",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5090 型式=未掲載 メーカー=パイオニア 導入=2026-11 確認日=2026-08-28",
-   "market_release_date": "2026-11-16",
-   "observed_model_code": "LハイハイシオサイReTC",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 999,
-    "caution": 450,
-    "good": 600,
-    "excellent": 650,
-    "target": 600
-   }
-  },
-  "targetProjection": "8274ea204095e581",
-  "series": ""
  },
  {
   "slug": "dmm_5111",
@@ -3144,113 +3581,6 @@
    ]
   },
   "series": "ジャグラー"
- },
- {
-  "slug": "pw_10543",
-  "name": "Lパチスロ 彼女、お借りします",
-  "seo": {
-   "title": "Lパチスロ 彼女、お借りします 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "かのかり",
-   "カノカリ",
-   "彼女お借りします",
-   "レンタル彼女",
-   "かのじょおかりします"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "ceiling:GAME:BIG後",
-    "ceiling:GAME:REG後",
-    "ceiling:THROUGH:レンチャンス",
-    "cz:レンカノチャレンジ",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-11",
-   "input_digest": "sha256:14f29339a0d8bf76fb56f1aa608481937cb09e924f1795232593b6ebc4de6a4a"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-09-07",
-  "identity": {
-   "manufacturer_id": "sankyo",
-   "official_product_url": "https://p-town.dmm.com/machines/5065",
-   "announced_name": "Lパチスロ 彼女、お借りします",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5065 型式=Lレンタル彼女bK メーカー=SANKYO 導入=2026-09-07 確認日=2026-08-16",
-   "market_release_date": "2026-09-07",
-   "_model_code_sources": [
-    "chonborista.com",
-    "p-town.dmm.com",
-    "p-world.co.jp"
-   ],
-   "_legacy_evidence_ref": "pworld:10543 型式=Lレンタル彼女bK 検定=630270 確認日=2026-08-13",
-   "_legacy_official_product_url": "https://www.p-world.co.jp/machine/database/10543",
-   "regulatory_model_code": "Lレンタル彼女bK"
-  },
-  "checker": {
-   "coinRate": 31.0,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "BIG後"
-    },
-    {
-     "key": "reg",
-     "label": "REG後"
-    },
-    {
-     "key": "reset",
-     "label": "設定変更後"
-    }
-   ],
-   "normal": {
-    "caution": 600,
-    "good": 700,
-    "excellent": 770,
-    "target": 700,
-    "ceiling": 1000
-   },
-   "reg": {
-    "caution": 400,
-    "good": 500,
-    "excellent": 500,
-    "ceiling": 800,
-    "target": 500
-   },
-   "reset": {
-    "caution": 250,
-    "good": 350,
-    "excellent": 350,
-    "ceiling": 600,
-    "target": 350
-   }
-  },
-  "series": ""
  },
  {
   "slug": "pw_10510",
@@ -13744,336 +14074,6 @@
   },
   "limit": null,
   "series": "ジャグラー"
- },
- {
-  "slug": "dmm_5101",
-  "name": "スマスロ 快盗天使ツインエンジェル2",
-  "seo": {
-   "title": "スマスロ 快盗天使ツインエンジェル2 スペック・基本情報"
-  },
-  "info": "スマスロA+ART",
-  "strategy": "",
-  "aliases": [
-   "ツイン2",
-   "スマスロツイン2",
-   "ツインエンジェル2"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "NONE",
-   "confirmed_topics": [
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "ceiling",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "cz:エンジェルチャレンジ",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-05",
-   "input_digest": "sha256:cfc8489d52408d8d277abbfda340b06b27d3fe053c64863cbbfbf33588dfdbda"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "sammy",
-   "official_product_url": "https://p-town.dmm.com/machines/5101",
-   "announced_name": "スマスロ 快盗天使ツインエンジェル2",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5101 型式=未掲載 メーカー=サミー 導入=2026-12-07 確認日=2026-09-24",
-   "market_release_date": "2026-12-07"
-  },
-  "series": ""
- },
- {
-  "slug": "dmm_5109",
-  "name": "スマスロゼーガペインETR",
-  "seo": {
-   "title": "スマスロゼーガペインETR 天井・スペック"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ゼーガペイン",
-   "ゼーガ",
-   "ゼーガETR",
-   "ゼーガペインETR",
-   "スマスロゼーガ",
-   "ぜーがぺいん"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "ceiling:GAME:CZ間",
-    "ceiling:GAME:ボーナス・AT間",
-    "cz:シズノ覚醒ゾーン",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-03",
-   "input_digest": "sha256:3465f8032fa7fa1312e3fe2cea5130303d69dcf89d51ff9cb92b83550bb3106e"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "yamasa_next",
-   "official_product_url": "https://p-town.dmm.com/machines/5109",
-   "announced_name": "スマスロゼーガペインETR",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5109 型式=未掲載 メーカー=山佐ネクスト 導入=2026-12 確認日=2026-09-10",
-   "market_release_date": "2026-12-07",
-   "observed_model_code": "LパチスロゼーガペインETRND06G",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 831
-   }
-  },
-  "series": ""
- },
- {
-  "slug": "dmm_5096",
-  "name": "Lアカマター",
-  "seo": {
-   "title": "Lアカマター 天井・スペック"
-  },
-  "info": "スマスロ疑似ボーナス",
-  "strategy": "",
-  "aliases": [
-   "アカマター",
-   "あかまたー",
-   "スマスロ アカマター"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "gameplay",
-    "spec"
-   ],
-   "pending_topics": [
-    "cz",
-    "setting",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "ceiling:GAME:通常時",
-    "payout_range"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-21",
-   "input_digest": "sha256:c48362c25ff74c0a1eb5b0843497d59db8d0b97117dffc1534073e239236e93f"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "oizumi",
-   "official_product_url": "https://p-town.dmm.com/machines/5096",
-   "announced_name": "Lアカマター",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5096 型式=LアカマターL1 メーカー=オーイズミ 導入=2026-12-07 確認日=2026-10-12",
-   "market_release_date": "2026-12-07",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ],
-   "observed_model_code": "LアカマターL1"
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 999
-   }
-  },
-  "series": ""
- },
- {
-  "slug": "dmm_5127",
-  "name": "L押忍！番長番付",
-  "seo": {
-   "title": "L押忍！番長番付 天井・スペック"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "番長番付",
-   "おすばんちょうばんづけ",
-   "ばんちょうばんづけ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at_prob",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:設定変更後のAT間",
-    "cz:漢磨きチャレンジ",
-    "cz:漢磨きバトル",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-06",
-   "input_digest": "sha256:886387887f7a198015fdc6f9763da2239b315a09d40fe4c02f8670fe5f3bb329"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "daitogiken",
-   "official_product_url": "https://p-town.dmm.com/machines/5127",
-   "announced_name": "L押忍！番長番付",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5127 型式=未掲載 メーカー=パオン・ディーピー 導入=2026-12 確認日=2026-10-30",
-   "market_release_date": "2026-12-07",
-   "observed_model_code": "L/押忍番長番付/PA7",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 999
-   }
-  },
-  "series": "番長"
- },
- {
-  "slug": "dmm_5147",
-  "name": "Lアサルトリリィ",
-  "seo": {
-   "title": "Lアサルトリリィ スペック・基本情報"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "アサルトリリィ",
-   "アサリリ",
-   "スマスロアサルトリリィ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
-   "confirmed_topics": [
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "cz",
-    "ceiling",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at_prob",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-30",
-   "input_digest": "sha256:e0c1fff63b52a1ab297fe170826872d861d8f0537a3ca3acd6d4912af347d5d1"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "dmm:スパイキー",
-   "official_product_url": "https://p-town.dmm.com/machines/5147",
-   "announced_name": "Lアサルトリリィ",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5147 型式=LアサルトリリィNA メーカー=スパイキー 導入=2026-12-07 確認日=2026-11-29",
-   "market_release_date": "2026-12-07",
-   "_model_code_sources": [
-    "p-town.dmm.com",
-    "pachiseven.jp"
-   ],
-   "regulatory_model_code": "LアサルトリリィNA"
-  },
-  "series": ""
  },
  {
   "slug": "dmm_5100",
