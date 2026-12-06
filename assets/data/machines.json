@@ -1470,7 +1470,7 @@
   "slug": "dmm_5127",
   "name": "L押忍！番長番付",
   "seo": {
-   "title": "L押忍！番長番付 天井・スペック"
+   "title": "L押忍！番長番付 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -1507,7 +1507,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-06",
+   "decided_at": "2026-12-07",
    "input_digest": "sha256:886387887f7a198015fdc6f9763da2239b315a09d40fe4c02f8670fe5f3bb329"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -1531,13 +1531,29 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "天井短縮時"
     }
    ],
    "normal": {
-    "ceiling": 999
+    "ceiling": 999,
+    "caution": 550,
+    "good": 650,
+    "excellent": 700,
+    "target": 650
+   },
+   "reset": {
+    "caution": 250,
+    "good": 350,
+    "excellent": 400,
+    "ceiling": 599,
+    "target": 350
    }
   },
-  "series": "番長"
+  "series": "番長",
+  "targetProjection": "2d810ba6eeb9d8c6"
  },
  {
   "slug": "dmm_5079",
