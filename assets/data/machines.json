@@ -6990,13 +6990,13 @@
   "aliases": [
    "ネオプラネット",
    "ねおぷらねっと",
-   "neoplanet",
-   "スマスロネオプラネット"
+   "neoplanet"
   ],
   "limit": 777,
   "release_date": "2025-11-17",
   "tenjo_games": 777,
-  "tenjo_display": "ボーナス間777G+α"
+  "tenjo_display": "ボーナス間777G+α",
+  "series": ""
  },
  {
   "slug": "railgun2",
