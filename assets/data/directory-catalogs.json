@@ -728,8 +728,12 @@
         "drop": [
           {
             "id": "kuchikomi"
+          },
+          {
+            "class": "articleListBar"
           }
         ],
+        "_drop_articlelistbar_why": "★新着記事の欄（div.articleListBar）も落とす★（2026-12-07・新台タスク）。取るたびに並ぶ記事が入れ替わり、読む文字の指紋が毎回変わって2AIの「材料に使う」の控えがすぐ失効していた（魔女と野獣 7500で同じ晩に2回）。中身はほかの記事の題だけで材料ではない。必ずある箱にはしない（require_before に入れない）。",
         "require_before": [
           {
             "id": "kuchikomi"

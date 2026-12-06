@@ -13507,6 +13507,16 @@ MUTATIONS = [
         "after": "                if isinstance(_sr.get(k), str) and before in _sr[k]]\n",
         "run": ["scripts/decide_now.py"],
     },
+    # ─── 2026-12-07・パチ7の新着記事の欄（新台タスクの自己修正） ─────────
+    {
+        "why": "★パチ7の新着記事の欄を落とさない"
+               "（★取るたびに読む文字の指紋が変わり、2AIの「材料に使う」の控えが"
+               "次に取った瞬間に失効する★）★",
+        "file": "assets/data/directory-catalogs.json",
+        "before": '"class": "articleListBar"',
+        "after": '"class": "notArticleListBar"',
+        "run": ["scripts/user_area.py"],
+    },
 ]
 
 

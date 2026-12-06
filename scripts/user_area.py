@@ -1120,6 +1120,33 @@ def selftest() -> int:
       {"class": "commentlist"} in (_chon.get("drop") or [])
       and {"id": "hyouka"} in (_chon.get("drop") or [])
       and _chon.get("require_after") == [{"id": "entry"}])
+    # ★★パチ7の「新着記事」の欄は、取るたびに中身が入れ替わる★★（2026-12-07・新台タスク）
+    #   読む文字に入ると本文の指紋が毎回変わり、2AIがその名鑑ページを
+    #   「材料に使う」と決めた控えが次に取った瞬間に効かなくなっていた
+    #   （魔女と野獣 7500＝同じ晩に2回決めても2回とも失効）。
+    #   ★見るのは「並びが違っても読む文字の指紋が同じ」こと★（形ではなく効き目）。
+    def _p7(items):
+        return ('<html><body><article id="contents"><h1>試験機</h1>'
+                '<p>導入日 2026年12月21日</p>'
+                '<div id="kuchikomi">口コミ(評価・感想)をする</div></article>'
+                '<div><div class="articleListBar inline"><h3>新着記事</h3><ol>'
+                + "".join(f'<li class="card inline"><a href="/x">{x}</a></li>'
+                          for x in items)
+                + '</ol></div></div></body></html>')
+    _p7u = "https://pachiseven.jp/machines/7500"
+    _p7a = clean_html(_p7(["記事あ", "記事い"]), url=_p7u)
+    _p7b = clean_html(_p7(["記事う", "記事え"]), url=_p7u)
+    t("★★パチ7の新着記事の欄が入れ替わっても、読む文字の指紋は変わらない★★",
+      readable_sha256(_p7a) == readable_sha256(_p7b)
+      and "導入日 2026年12月21日" in readable_text(_p7a)
+      and "記事あ" not in readable_text(_p7a))
+    t("　（対照）新着記事の欄が無いページも止めず、欄を落とした姿と同じ指紋になる",
+      readable_sha256(clean_html(_p7([]).replace(
+          '<div class="articleListBar inline"><h3>新着記事</h3><ol></ol></div>', ""),
+          url=_p7u)) == readable_sha256(_p7a))
+    t("　（対照）本文が変われば指紋は変わる",
+      readable_sha256(_p7a) != readable_sha256(clean_html(
+          _p7(["記事あ", "記事い"]).replace("12月21日", "12月22日"), url=_p7u)))
     t("　（対照）投稿フォームは必須に入れない"
       "＝コメントを閉じたページには無いため",
       {"id": "commentform"} in (_chon.get("drop") or [])

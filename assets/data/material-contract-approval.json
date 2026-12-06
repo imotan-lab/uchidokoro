@@ -3,7 +3,7 @@
  "_why": "★どの出典を材料に採るかを決める側の指紋★（台帳#389）。ここと実ファイルが一致する時だけ公開物を作れる。中身を直したらこのファイルも更新すること（python scripts/material_contract.py --approve）＝レビューに載せるための仕組み。",
  "files": {
   "assets/data/automation-policy.json": "e36b9083ace0ad3da1ba57099f8773cd24250b8fe85cb1bfb8a8ea49de425fe6",
-  "assets/data/directory-catalogs.json": "71ca214aa172045200b80c05b650052b3d1349aabc1259d008ff74a5492d7f7b",
+  "assets/data/directory-catalogs.json": "3089a7af548cb28baed8afa14e6f07fa8c15674f0e115943e4762c7f039720a6",
   "assets/data/maker-catalogs.json": "c1bfaa9377e999f95bcefc5d1958a88e07356d2dbb40f2e1f6ef2a68e2952308",
   "assets/data/source-registry.json": "04a755e507c115889e5b35a3c0206be3612f9dd3130113ae2c3f694b662a2341",
   "scripts/add_machine_run.py": "e334723cf79e507003bdb4abdca2ea581279893ad3af565fe653546ef5834645",
@@ -42,7 +42,7 @@
   "scripts/slug_binding.py": "17c235c10cd7fed94d4c774bbe7b88c87349eff214bedaa22182d3fe79f26af6",
   "scripts/source_lineage.py": "930ab5ec437d47a0bebfdfc915de65adc5c617e5fa6aa6db2d9a002eb40442ea",
   "scripts/spec_lookup.py": "8c165305e7fb540dc7c517b5d40101b0b2cf8a216255ca3099b607c3b9d58bfe",
-  "scripts/user_area.py": "4544a004a05de65ea56fefe952eb11b9d82d7aa77e25562c884d3ccb7ae265a1"
+  "scripts/user_area.py": "ac41f9ebf196dfa8303d711484c65175fd17e4d191fe4bf0c27b296b34a1dc52"
  },
  "imports": {
   "scripts/add_machine_run.py": [
@@ -301,6 +301,5 @@
    "page_reading",
    "read_failure"
   ]
- },
- "_deps_changed_why": "add_machine_run が新しく model_code_same を取り込む。名鑑ごとに型式名の書き方が違う（後ろを省いた形など）とき、2AIが同じ機種と控えた食い違いだけを止めないため（2026-12-03・スマスロゼーガペインETRで育成が止まっていた）。model_code_same は材料の契約（CONTRACT_INPUTS）に足した。"
+ }
 }
