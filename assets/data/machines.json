@@ -2989,7 +2989,7 @@
   "slug": "dmm_5147",
   "name": "Lアサルトリリィ",
   "seo": {
-   "title": "Lアサルトリリィ スペック・基本情報"
+   "title": "Lアサルトリリィ 天井・スペック"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -3003,15 +3003,15 @@
    "schema_version": "page-decision/v2",
    "indexable": true,
    "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
+   "ceiling_state": "PRESENT",
    "confirmed_topics": [
+    "ceiling",
     "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
     "cz",
-    "ceiling",
     "strategy",
     "reset"
    ],
@@ -3019,12 +3019,15 @@
    "claims": [
     "at:MAIN_AT",
     "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:ボーナス間",
+    "ceiling:THROUGH:ボーナス",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-30",
-   "input_digest": "sha256:e0c1fff63b52a1ab297fe170826872d861d8f0537a3ca3acd6d4912af347d5d1"
+   "decided_at": "2026-12-07",
+   "input_digest": "sha256:698f40caf979bc93aa40a0842980ba5dcb2db41dfbacc99cb52c4bbe039e2bb3"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -3041,6 +3044,18 @@
     "pachiseven.jp"
    ],
    "regulatory_model_code": "LアサルトリリィNA"
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 800
+   }
   },
   "series": ""
  },
