@@ -114,8 +114,8 @@
    "url": "https://p-town.dmm.com/machines/5090"
   },
   "dmm_5095": {
-   "stores": 4228,
-   "checked": "2026-12-04",
+   "stores": 4240,
+   "checked": "2026-12-08",
    "url": "https://p-town.dmm.com/machines/5095"
   },
   "dmm_5113": {
@@ -154,8 +154,8 @@
    "url": "https://p-town.dmm.com/machines/4555"
   },
   "enen2": {
-   "stores": 4308,
-   "checked": "2026-12-04",
+   "stores": 4324,
+   "checked": "2026-12-08",
    "url": "https://p-town.dmm.com/machines/4926"
   },
   "garei_zero_re": {
@@ -404,8 +404,8 @@
    "url": "https://p-town.dmm.com/machines/4719"
   },
   "ssb1": {
-   "stores": 3329,
-   "checked": "2026-12-05",
+   "stores": 3339,
+   "checked": "2026-12-08",
    "url": "https://p-town.dmm.com/machines/5064"
   },
   "super_blackjack": {
@@ -532,7 +532,7 @@
   "dmm_5079": "2026-12-05",
   "dmm_5086": "2026-12-07",
   "dmm_5090": "2026-12-06",
-  "dmm_5095": "2026-12-04",
+  "dmm_5095": "2026-12-08",
   "dmm_5113": "2026-12-05",
   "dmm_5119": "2026-12-07",
   "dmm_5120": "2026-12-04",
@@ -540,7 +540,7 @@
   "dmm_5127": "2026-12-07",
   "dumbbell": "2026-12-04",
   "enen": "2026-12-05",
-  "enen2": "2026-12-04",
+  "enen2": "2026-12-08",
   "garei_zero_re": "2026-12-05",
   "gineiden_dnt": "2026-12-03",
   "goblin": "2026-12-06",
@@ -590,7 +590,7 @@
   "sengoku_otome4": "2026-12-07",
   "sengoku_otome5": "2026-12-08",
   "shaman_king": "2026-12-04",
-  "ssb1": "2026-12-05",
+  "ssb1": "2026-12-08",
   "super_blackjack": "2026-12-05",
   "super_rio_ace2": "2026-12-07",
   "takt_opus": "2026-12-06",
