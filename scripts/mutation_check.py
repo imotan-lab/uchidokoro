@@ -8803,6 +8803,30 @@ MUTATIONS = [
         "run": ["scripts/dmm_machine.py"],
     },
     {
+        "why": "★DMMの見出しの「新台」の無い通称つきの括弧（（モンハンパチスロ））を括弧と読まない"
+               "（★モンハン サンブレイクの育成が毎朝『続編・派生の語』で止まる★）★",
+        "file": "scripts/dmm_machine.py",
+        "before": "        kinds = [k for k in _DMM_KIND_SUFFIX_NICK.finditer(head) if _nick_is_own(head, k)]\n",
+        "after": "        kinds = []\n",
+        "run": ["scripts/dmm_machine.py"],
+    },
+    {
+        "why": "★「新台」の無い通称つきの括弧を、通称がその機種名の略称でなくても切る"
+               "（★「獣王（王者の帰還パチスロ）」を獣王のページとして通す★）★",
+        "file": "scripts/dmm_machine.py",
+        "before": "    return all(ch in rest for ch in nick)\n",
+        "after": "    return True\n",
+        "run": ["scripts/dmm_machine.py"],
+    },
+    {
+        "why": "★「新台」の無い通称つきの括弧を、後ろに続編名があっても切る"
+               "（★「獣王（獣王パチスロ）王者の帰還」を獣王のページとして通す★）★",
+        "file": "scripts/dmm_machine.py",
+        "before": '    r"\\s*[（(][^（）()\\s]{1,20}?(?:スマスロ|パチスロ|パチンコ|スマパチ)[）)](?=\\s*(?:設定判別|$))")\n',
+        "after": '    r"\\s*[（(][^（）()\\s]{1,20}?(?:スマスロ|パチスロ|パチンコ|スマパチ)[）)]")\n',
+        "run": ["scripts/dmm_machine.py"],
+    },
+    {
         "why": "★DMMの見出しの種別がパチンコでも、名前が同じなら同定する"
                "（★同名のパチンコ版のページを本機として扱う★）★",
         "file": "scripts/dmm_machine.py",
