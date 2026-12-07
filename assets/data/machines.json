@@ -2938,11 +2938,11 @@
    "confirmed_topics": [
     "ceiling",
     "gameplay",
+    "setting",
     "spec"
    ],
    "pending_topics": [
     "cz",
-    "setting",
     "strategy",
     "reset"
    ],
@@ -2950,11 +2950,12 @@
    "claims": [
     "at:MAIN_AT",
     "ceiling:GAME:通常時",
-    "payout_range"
+    "payout_range",
+    "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-21",
-   "input_digest": "sha256:c48362c25ff74c0a1eb5b0843497d59db8d0b97117dffc1534073e239236e93f"
+   "decided_at": "2026-12-08",
+   "input_digest": "sha256:985373e6cf68c5edda5a5f6b7b9eb4c0e2f7a88ddc40c7380971b0b48a229b39"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -2966,10 +2967,10 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5096 型式=LアカマターL1 メーカー=オーイズミ 導入=2026-12-07 確認日=2026-10-12",
    "market_release_date": "2026-12-07",
+   "observed_model_code": "LアカマターL1",
    "_observed_model_code_sources": [
     "p-town.dmm.com"
-   ],
-   "observed_model_code": "LアカマターL1"
+   ]
   },
   "checker": {
    "unit": "G",
