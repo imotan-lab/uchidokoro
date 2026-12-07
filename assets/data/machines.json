@@ -3002,7 +3002,7 @@
   "slug": "dmm_5147",
   "name": "Lアサルトリリィ",
   "seo": {
-   "title": "Lアサルトリリィ 天井・スペック"
+   "title": "Lアサルトリリィ 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -3039,7 +3039,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-07",
+   "decided_at": "2026-12-08",
    "input_digest": "sha256:698f40caf979bc93aa40a0842980ba5dcb2db41dfbacc99cb52c4bbe039e2bb3"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -3063,14 +3063,17 @@
    "modes": [
     {
      "key": "normal",
-     "label": "通常"
+     "label": "ボーナス間"
     }
    ],
    "normal": {
-    "ceiling": 800
+    "ceiling": 800,
+    "good": 550,
+    "target": 550
    }
   },
-  "series": ""
+  "series": "",
+  "targetProjection": "39d1a03571710a8d"
  },
  {
   "slug": "dmm_5090",
