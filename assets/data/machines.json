@@ -2845,7 +2845,7 @@
   "slug": "dmm_5109",
   "name": "スマスロゼーガペインETR",
   "seo": {
-   "title": "スマスロゼーガペインETR 天井・スペック"
+   "title": "スマスロゼーガペインETR 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -2884,7 +2884,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-03",
+   "decided_at": "2026-12-08",
    "input_digest": "sha256:3465f8032fa7fa1312e3fe2cea5130303d69dcf89d51ff9cb92b83550bb3106e"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -2907,14 +2907,18 @@
    "modes": [
     {
      "key": "normal",
-     "label": "通常"
+     "label": "ボーナス・AT間"
     }
    ],
    "normal": {
-    "ceiling": 831
+    "ceiling": 831,
+    "caution": 450,
+    "good": 550,
+    "target": 550
    }
   },
-  "series": ""
+  "series": "",
+  "targetProjection": "32cf3045da5f0dfb"
  },
  {
   "slug": "dmm_5096",
