@@ -2920,7 +2920,7 @@
   "slug": "dmm_5096",
   "name": "Lアカマター",
   "seo": {
-   "title": "Lアカマター 天井・スペック"
+   "title": "Lアカマター 天井・狙い目"
   },
   "info": "スマスロ疑似ボーナス",
   "strategy": "",
@@ -2978,13 +2978,25 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後"
     }
    ],
    "normal": {
-    "ceiling": 999
+    "ceiling": 999,
+    "caution": 550,
+    "good": 650,
+    "target": 650
+   },
+   "reset": {
+    "good": 350,
+    "target": 350
    }
   },
-  "series": ""
+  "series": "",
+  "targetProjection": "52848da12dcde782"
  },
  {
   "slug": "dmm_5147",
