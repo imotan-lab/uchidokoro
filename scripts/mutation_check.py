@@ -13633,6 +13633,22 @@ MUTATIONS = [
         "run": ['scripts/mode_grid.py'],
     },
     {
+        "why": "★grid：ボーナスの無いAT機の起点（CZ・AT終了後）を選べない"
+               "（★ボーナスを含む起点しか無く、通常モードの表を作れない・作ると読み違える★）★",
+        "file": 'scripts/mode_grid.py',
+        "before": '         "AT終了後", "CZ・AT終了後")\n',
+        "after": '         )\n',
+        "run": ['scripts/mode_grid.py'],
+    },
+    {
+        "why": "★grid：見出しの起点をボーナス付きに書き換える"
+               "（★ボーナスの無い機種の表に「CZ・AT・ボーナス終了後」と出て読み違える・許可リストも同じ関数なので検査を素通り★）★",
+        "file": 'scripts/mode_grid.py',
+        "before": '    return f"{LABEL}（{scope[\'from\']}からのゲーム数・{scope[\'hit\']}の当選）"\n',
+        "after": '    return f"{LABEL}（{scope[\'from\'].replace(\'CZ・AT終了後\', \'CZ・AT・ボーナス終了後\')}からのゲーム数・{scope[\'hit\']}の当選）"\n',
+        "run": ['scripts/mode_grid.py'],
+    },
+    {
         "why": "★grid：何から数えた何の当選かを見ない（★リセット後のCZとAT後のATの「100G ◎」が同じ見出しで出る★）★",
         "file": 'scripts/mode_grid.py',
         "before": '    sp = scope_problem(core.get("scope"))\n',

@@ -34,7 +34,10 @@ _RANGE = re.compile(r"^([1-9][0-9]{0,4})〜([1-9][0-9]{0,4})G$")
 #   AT後のATかで意味が変わるのに、見出しが同じだった）。★選ぶのは2AI・書き方は決まった形★（作文させない）。
 #   選択肢に合うものが無い機種は表にしない（grid_queue --tried … NOT_APPLICABLE）。
 HITS = ("CZ", "AT", "ボーナス", "CZ・AT", "CZ・ボーナス", "AT・ボーナス", "CZ・AT・ボーナス")
-FROMS = ("AT・ボーナス終了後", "CZ・AT・ボーナス終了後", "設定変更後")
+FROMS = ("AT・ボーナス終了後", "CZ・AT・ボーナス終了後", "設定変更後",
+         # ★ボーナスの無いAT機の起点★（2026-12-09）＝「ボーナス」を含む文しか無く、ボーナスの無い機種の
+         #   通常モードの表を作れなかった（2AIが「起点が合わない」で表にしなかった＝とある2・東京喰種）
+         "AT終了後", "CZ・AT終了後")
 _SCOPE_KEYS = {"from", "hit"}
 # ★控え（と各AIの下書き）の表の形★＝見出し・行・数え方だけ（小見出しと凡例は機械が付ける＝Codex review360 の1）
 _CORE_KEYS = {"headers", "rows", "scope"}
@@ -255,6 +258,19 @@ def selftest() -> int:
     t("★控えの形から記事の形を作ると、記事の検査も通る★", problems(to_article(core), ["通常A", "天国"]) == [])
     t("★scope の無い控えは止める★", core_problems({k: v for k, v in core.items() if k != "scope"}) != [])
     t("★scope の選択肢の外は止める★", core_problems({**core, "scope": {"from": "朝一", "hit": "CZ"}}) != [])
+    # ★ボーナスの無いAT機の起点を選べる★（2026-12-09・朝の更新タスク＝とある2・東京喰種の通常モードの表が
+    #   「CZ・AT・ボーナス終了後」しか選べず、ボーナスの無い機種で読み違えるので表にできなかった）
+    t("★起点「CZ・AT終了後」を選べる★", core_problems({**core, "scope": {"from": "CZ・AT終了後", "hit": "CZ"}}) == [])
+    t("★起点「AT終了後」を選べる★", core_problems({**core, "scope": {"from": "AT終了後", "hit": "AT"}}) == [])
+    t("★起点の小見出しは決まった形に入る★",
+      problems({**good, "label": label_for({"from": "CZ・AT終了後", "hit": "CZ"})}) == [])
+    # ★見出しの文字そのものを確かめる★（Codex の指摘＝生成と許可リストが同じ label_for なので、
+    #   label_for が起点をボーナス付きに書き換えても上の試験は緑のまま）
+    for _fr in ("CZ・AT終了後", "AT終了後"):
+        _art = to_article({**core, "scope": {"from": _fr, "hit": "CZ"}})
+        t(f"★記事の小見出しが「{_fr}からのゲーム数」の全文になる★",
+          _art["label"] == f"モードごとの当たりやすいゲーム数（{_fr}からのゲーム数・CZの当選）"
+          and problems(_art, ["通常A", "天国"]) == [])
     t("★記事の小見出しが決まった形の外なら止める★", problems({**good, "label": LABEL}) != [])
     t("★小見出しが文字でなくても例外にせず止める★（Codex review361）", problems({**good, "label": []}) != [])
     mt = {"headers": ["モード", "天井"], "rows": [["通常A", "600G"], ["天国", "100G"]]}
