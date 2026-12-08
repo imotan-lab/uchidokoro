@@ -98,9 +98,14 @@ def pair_problem(day: str, text: str, next_text) -> str:
         ＝**効いていない条件**だった。残すと守っていると読み違える）。
     """
     starts = str(text or "").count(START_MARK)
-    ends = str(text or "").count(END_MARK)
     if starts == 0:
         return f"{day}: 開始の記録がありません"
+    # ★★最初の開始より前にある終了は、前の晩の回のもの★★（2026-12-08）
+    #   ＝前の晩に 23:55 ごろ始まった回の終了が、この日のログの頭に入る。
+    #   数えると「開始3回・終了4回（途中で止まっています）」になっていた
+    #   （12/07。番兵が毎回「日付またぎの数え違い」と書き添えていた）。
+    #   その終了は前の日の点検が `spillover_ends` で数えている。
+    ends = str(text).split(START_MARK, 1)[1].count(END_MARK)
     if starts == ends:
         return ""
     if starts > ends:
@@ -446,6 +451,14 @@ def selftest() -> int:
           pair_problem("d", _S + nl + _E + nl + _S + nl + _E, "") == "")
         t("　開始が無ければ、今までどおり言う",
           pair_problem("d", "なにもなし", "") == "d: 開始の記録がありません")
+        # ── ★前の晩の終了がこの日のログの頭に入る形★（2026-12-08・12/07の実例）
+        t("★★頭にある前の晩の終了は数えない★★（開始3・終了4と言わない）",
+          pair_problem("d", _E + nl + _S + nl + _E + nl + _S + nl + _E
+                       + nl + _S + nl + _E, "") == "")
+        t("★★頭の終了で、この日の途中死を打ち消さない★★"
+          "（数えると開始2・終了2で黙る）",
+          "途中で止まっています" in pair_problem(
+              "d", _E + nl + _S + nl + _E + nl + _S, ""))
         t("★★開始だけで終了が無ければ気づく★★（いちばん見つけにくい壊れ方）",
           any("途中で止まって" in x for x in check_log("2026-08-02")))
 

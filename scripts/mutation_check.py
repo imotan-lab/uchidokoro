@@ -13541,6 +13541,16 @@ MUTATIONS = [
         "after": '"class": "notArticleListBar"',
         "run": ["scripts/user_area.py"],
     },
+    # ─── 2026-12-08・新台の見張りが日付をまたいだ回を数え違えていた ─────────
+    {
+        "why": "★この日のログの頭にある前の晩の終了まで数える"
+               "（★開始3・終了4を「途中で止まった」と誤報し、"
+               "逆にこの日の途中死を頭の終了で打ち消して黙る★）★",
+        "file": "scripts/add_machine_health.py",
+        "before": "    ends = str(text).split(START_MARK, 1)[1].count(END_MARK)\n",
+        "after": "    ends = str(text).count(END_MARK)\n",
+        "run": ["scripts/add_machine_health.py"],
+    },
 ]
 
 
