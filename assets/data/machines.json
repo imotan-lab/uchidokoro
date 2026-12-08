@@ -1500,6 +1500,7 @@
    "claims": [
     "at_prob",
     "ceiling:GAME:AT間",
+    "ceiling:GAME:上位AT後のAT間",
     "ceiling:GAME:設定変更後のAT間",
     "cz:漢磨きチャレンジ",
     "cz:漢磨きバトル",
@@ -1507,8 +1508,8 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-08",
-   "input_digest": "sha256:886387887f7a198015fdc6f9763da2239b315a09d40fe4c02f8670fe5f3bb329"
+   "decided_at": "2026-12-09",
+   "input_digest": "sha256:6c6311062a466b3a5172d24bc46b8c2e448f44f8f5ad59d868edfa24b4187d36"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
