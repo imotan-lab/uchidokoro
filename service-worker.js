@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uchidokoro-v1240';
+const CACHE_NAME = 'uchidokoro-v1241';
 
 // ★先読みするのは「中身が機種に依存しない」ファイルだけ★
 //   （2026-07-28・Codex 11巡目 手順7）
@@ -20,7 +20,9 @@ const STATIC_CACHE = [
 // インストール時：静的ファイルをキャッシュ
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_CACHE))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(
+      // ★HTTPキャッシュを通さず取り直す★（Codex review356 の4＝古いCSSが新しい版のキャッシュに入り、cache-first で残り続ける）
+      STATIC_CACHE.map(u => new Request(u, { cache: 'reload' }))))
   );
   self.skipWaiting();
 });

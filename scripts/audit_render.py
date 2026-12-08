@@ -1058,37 +1058,52 @@ def selftest_dom() -> int:
             t("★★ふつうの表の形が、人が書いた基準と一致する★★"
               "（実ページと描き直しが同じ誤りを持っても、これは気づく）",
               _why == [])
-            # ★★モード・ゾーンは表にせず並べる★★（2026-11-17・運営者）＝人が書いた基準を1件。
-            #   空のセルは行ごと出さない／同じ断り書きが続けば最後の1回だけ
+            # ★★モード・ゾーンは「天井などの表」＋「見分け方の表」★★（2026-12-08・運営者が案Cを選択）
+            #   ＝人が書いた基準を1件。①表ごとに「1列目＋最後の列」を先に全部
+            #   ②真ん中の列がある表ごとに「1列目＋真ん中の列」（札＝真ん中の見出し）
+            #   空のセルしか無い行はその表に出さない／同じ断り書きは1回だけ最後に
             _mz_sec = {"title": "モード・ゾーン", "type": "table",
                        "tables": [{"headers": ["モード", "見分け方", "期待"],
-                                   "rows": [["通常A", "ロゴなし", ""]],
+                                   "rows": [["通常A", "ロゴなし", ""],
+                                            ["天国", "紫枠", "100G"]],
                                    "note": "確認できたものだけ"},
                                   {"headers": ["ゾーン", "見分け方"],
                                    "rows": [["1周期目", "AT後"]],
-                                   "note": "確認できたものだけ"}]}
+                                   "note": "確認できたものだけ"},
+                                  # ★条件つきの表★（Codex review356 の2）＝最後の列が空の行は見分け方の表へ、
+                                  #   説明が全部空の行は名前だけ天井などの表に残す／条件は見分け方の札にも付く
+                                  {"label": "設定変更時",
+                                   "headers": ["モード", "見分け方", "期待"],
+                                   "rows": [["朝一A", "青", ""], ["朝一B", "", ""]]}]}
 
             def _p(cls, kids):
                 return {"tag": "p", "cls": cls, "at": {}, "kids": kids}
 
-            def _mz(cap, name, lines):
-                return {"tag": "div", "cls": "mz-list", "at": {}, "kids": [
-                    _p("mz-cap", [cap]),
-                    {"tag": "div", "cls": "mz-item", "at": {}, "kids": [
-                        _p("mz-name", [name])] + [
-                        _p("mz-line", [{"tag": "span", "cls": "mz-key", "at": {},
-                                        "kids": [k]}, v]) for k, v in lines]}]}
+            def _cells(tag, xs):
+                return {"tag": "tr", "cls": None, "at": {}, "kids": [
+                    {"tag": tag, "cls": None, "at": {}, "kids": [x] if x else []} for x in xs]}
+
+            def _mzt(heads, rows):
+                return {"tag": "table", "cls": "data-table mz-table", "at": {}, "kids": [
+                    {"tag": "tbody", "cls": None, "at": {}, "kids": [
+                        _cells("th", heads)] + [_cells("td", r) for r in rows]}]}
             _want_mz = {
                 "tag": "div", "cls": "article-item", "at": {}, "kids": [
                     {"tag": "h3", "cls": "article-title", "at": {},
                      "kids": ["モード・ゾーン"]},
-                    _mz("モード", "通常A", [("見分け方", "ロゴなし")]),
-                    _mz("ゾーン", "1周期目", [("見分け方", "AT後")]),
+                    _mzt(["モード", "期待"], [["天国", "100G"]]),
+                    _mzt(["ゾーン", "見分け方"], [["1周期目", "AT後"]]),
+                    _p("settei-sub-label", ["設定変更時"]),
+                    _mzt(["モード", "期待"], [["朝一B", ""]]),
+                    _p("settei-sub-label", ["見分け方"]),
+                    _mzt(["モード", "見分け方"], [["通常A", "ロゴなし"], ["天国", "紫枠"]]),
+                    _p("settei-sub-label", ["設定変更時の見分け方"]),
+                    _mzt(["モード", "見分け方"], [["朝一A", "青"]]),
                     _p("settei-note", ["確認できたものだけ"])]}
             _got_mz = pg.evaluate(
                 EXPECT_JS, [_bmp.render_section(_mz_sec)])[0]
-            t("★★モード・ゾーンの並べ方が、人が書いた基準と一致する★★"
-              "（空のセルは出さない・同じ断り書きは最後の1回だけ）",
+            t("★★モード・ゾーンの表の分け方が、人が書いた基準と一致する★★"
+              "（空のセルしか無い行は出さない・同じ断り書きは1回だけ）",
               tree_problems("モード", _got_mz, _want_mz) == [])
             for _x in _why[:3]:
                 print("    " + _x)

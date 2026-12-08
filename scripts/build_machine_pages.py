@@ -260,37 +260,73 @@ def _mode_title() -> str:
 
 
 def render_mode_list(section: dict, body: list) -> str:
-    """★★モード・ゾーンは表にせず「名前の下に説明が並ぶ形」で出す★★（2026-11-17・運営者
-    「見た目おかしくない？」「無理に表にする必要ないと思う」）＝3列の表はスマホで1セルが
-    4〜5文字ごとに折り返していた。★データ（headers / rows / note）は表のまま★で、描き方だけ変える。
-    1列目＝名前、2列目以降＝見出しを札にして1行ずつ。同じ断り書きが続くときは最後の1回だけ出す。
-    ★machine.html の JS（renderModeList）と同じ作り★（食い違うと R15 が落ちる）。"""
+    """★★モード・ゾーンは「天井などの表」＋「見分け方の表」の2種類の表で出す★★（2026-12-08・運営者
+    「Cが見慣れてるかなぁ」＝大手サイトに多い形。東京喰種で4通りを画像で見比べて選んだ）。
+    ★データ（headers / rows / note）は今までどおり★で、描き方だけ変える。
+    ①表ごとに「1列目＋最後の列」の表（モードと次に期待できるところ）を先に全部出す
+    ②そのあと、真ん中の列（見分け方など）がある表ごとに「1列目＋真ん中の列」の表を出す
+    　（見出しの札＝真ん中の列の見出し）
+    空のセルしか無い行は、その表には出さない。断り書きは同じものを1回だけ、最後に出す。
+    ★列の選び方は位置だけで決める★（どの列が何の話かを機械に判断させない）。
+    ★前の形（2026-11-17〜・名前の下に説明を1行ずつ）は3列の表が4〜5文字で折り返すのでやめていた★＝
+    この形は2列の表なので、その折り返しは起きない。
+    ★machine.html の JS（モード・ゾーンの分岐）と同じ作り★（食い違うと R15 が落ちる）。"""
     tables = section.get("tables") or []
     h = f'<h3 class="article-title">{esc(section.get("title", ""))}</h3>'
-    for i, tbl in enumerate(tables):
+
+    def _table(heads, cols, rows):
+        out = ('<table class="data-table mz-table"><tr>'
+               + "".join(f"<th>{esc(heads[j]) if j < len(heads) else ''}</th>" for j in cols)
+               + "</tr>")
+        for cells in rows:
+            out += "<tr>" + "".join(
+                f"<td>{md(cells[j]) if j < len(cells) else ''}</td>" for j in cols) + "</tr>"
+        return out + "</table>"
+
+    def _filled(r, js):
+        return any(j < len(r) and str(r[j]).strip() for j in js)
+
+    def _rows(tbl):
+        return [r if isinstance(r, list) else [r] for r in tbl.get("rows", [])
+                if (r if isinstance(r, list) else [r])]
+
+    for tbl in tables:
+        heads = tbl.get("headers", []) or []
+        rows = _rows(tbl)
+        last = max(len(heads), max((len(r) for r in rows), default=0)) - 1
+        cols = [0] if last <= 0 else [0, last]
+        mid = list(range(1, last))
+        # ★説明の列が全部空の行も名前だけは残す★（Codex review356 の2＝名前ごと消えていた）
+        keep = [r for r in rows if _filled(r, cols[1:]) or not _filled(r, mid)] \
+            if len(cols) > 1 else rows
+        if not keep:
+            continue
         if tbl.get("label"):
             h += f'<p class="settei-sub-label">{esc(tbl["label"])}</p>'
+        h += _table(heads, cols, keep)
+    for tbl in tables:
         heads = tbl.get("headers", []) or []
-        h += '<div class="mz-list">'
-        if heads and str(heads[0]).strip():
-            h += f'<p class="mz-cap">{esc(heads[0])}</p>'
-        for row in tbl.get("rows", []):
-            cells = row if isinstance(row, list) else [row]
-            if not cells:
-                continue
-            h += f'<div class="mz-item"><p class="mz-name">{md(cells[0])}</p>'
-            for j, c in enumerate(cells[1:], 1):
-                if not str(c).strip():
-                    continue
-                key = heads[j] if j < len(heads) else ""
-                k = f'<span class="mz-key">{esc(key)}</span>' if str(key).strip() else ""
-                h += f'<p class="mz-line">{k}{md(c)}</p>'
-            h += "</div>"
-        h += "</div>"
-        note = tbl.get("note")
-        nxt = tables[i + 1].get("note") if i + 1 < len(tables) else None
-        if note and note != nxt:
-            h += f'<p class="settei-note">{esc(note)}</p>'
+        rows = _rows(tbl)
+        last = max(len(heads), max((len(r) for r in rows), default=0)) - 1
+        mid = list(range(1, last))
+        if not mid:
+            continue
+        keep = [r for r in rows if _filled(r, mid)]
+        if not keep:
+            continue
+        cap = "・".join(str(heads[j]) for j in mid if j < len(heads) and str(heads[j]).strip())
+        # ★表の条件（label）を見分け方の札にも付ける★（Codex review356 の2＝天井などの表が出ないと条件が消えていた）
+        if tbl.get("label"):
+            cap = f'{tbl["label"]}の{cap}' if cap else str(tbl["label"])
+        if cap:
+            h += f'<p class="settei-sub-label">{esc(cap)}</p>'
+        h += _table(heads, [0] + mid, keep)
+    seen = []
+    for tbl in tables:
+        n = tbl.get("note")
+        if n and n not in seen:
+            seen.append(n)
+    h += "".join(f'<p class="settei-note">{esc(n)}</p>' for n in seen)
     h += "".join(f'<p class="article-body">{md(t)}</p>' for t in body)
     return h
 
