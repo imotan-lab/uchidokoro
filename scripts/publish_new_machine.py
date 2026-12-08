@@ -1030,13 +1030,23 @@ def check_detail(slug: str, detail: dict) -> list:
             #   既に断っている。2か所で見ると、片方を壊しても気づけない
         if "tables" in sec and not isinstance(sec["tables"], list):
             ng.append(f"節『{sec.get('title')}』の tables が配列ではありません")
+        # ★当たりやすいゲーム数の表は節の中でも見る★（Codex review360＝2枚載せ・モードの表に無い列）
+        import mode_grid as _mg
+        ng.extend(_mg.section_problems(sec.get("tables")))
         for tb in (sec.get("tables") or []):
             if not isinstance(tb, dict):
                 ng.append("表が辞書ではありません")
                 continue
-            tbad = sorted(set(tb) - _TABLE_KEYS)
+            # ★role はモード・ゾーンの当たりやすいゲーム数の表（grid）だけ★（2026-12-08・形は mode_grid の1か所）
+            tbad = sorted(set(tb) - _TABLE_KEYS - ({"role"} if "role" in tb else set()))
             if tbad:
                 ng.append(f"表に知らない項目があります: {tbad}")
+            if "role" in tb:
+                import mode_grid as _mg
+                if sec.get("type") != "table" or sec.get("title") != _mg.SECTION_TITLE:
+                    ng.append("role はモード・ゾーンの当たりやすいゲーム数の表だけで使えます")
+                else:
+                    ng.extend("当たりやすいゲーム数の表: " + x for x in _mg.problems(tb))
             for k in ("label", "note"):
                 if k in tb and not _is_text(tb[k]):
                     ng.append(f"表の {k} が文字ではありません")

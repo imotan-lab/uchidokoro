@@ -271,7 +271,11 @@ def render_mode_list(section: dict, body: list) -> str:
     ★前の形（2026-11-17〜・名前の下に説明を1行ずつ）は3列の表が4〜5文字で折り返すのでやめていた★＝
     この形は2列の表なので、その折り返しは起きない。
     ★machine.html の JS（モード・ゾーンの分岐）と同じ作り★（食い違うと R15 が落ちる）。"""
-    tables = section.get("tables") or []
+    import mode_grid as _mg
+    alltables = section.get("tables") or []
+    # ★当たりやすいゲーム数の表（role=grid）は分けて、天井などの表のすぐ後に1つの表のまま出す★（2026-12-08）
+    grids = [t for t in alltables if _mg.is_grid(t)]
+    tables = [t for t in alltables if not _mg.is_grid(t)]
     h = f'<h3 class="article-title">{esc(section.get("title", ""))}</h3>'
 
     def _table(heads, cols, rows):
@@ -285,6 +289,22 @@ def render_mode_list(section: dict, body: list) -> str:
 
     def _filled(r, js):
         return any(j < len(r) and str(r[j]).strip() for j in js)
+
+    def _grid(g):
+        """★◎○△の表★＝1列目（G数）＋モードの列をそのまま。記号ごとに class（色は CSS）"""
+        heads = g.get("headers") or []
+        out = (f'<p class="settei-sub-label">{esc(g.get("label", ""))}</p>'
+               '<table class="data-table mx-table"><tr>'
+               + "".join(f"<th>{esc(x)}</th>" for x in heads) + "</tr>")
+        for r in g.get("rows") or []:
+            out += "<tr>" + "".join(
+                (f"<td>{esc(c)}</td>" if j == 0
+                 else f'<td class="{_mg.CELL_CLASS.get(c, "mx-none")}">{esc(c)}</td>')
+                for j, c in enumerate(r)) + "</tr>"
+        out += "</table>"
+        if g.get("note"):
+            out += f'<p class="settei-note">{esc(g["note"])}</p>'
+        return out
 
     def _rows(tbl):
         return [r if isinstance(r, list) else [r] for r in tbl.get("rows", [])
@@ -304,6 +324,8 @@ def render_mode_list(section: dict, body: list) -> str:
         if tbl.get("label"):
             h += f'<p class="settei-sub-label">{esc(tbl["label"])}</p>'
         h += _table(heads, cols, keep)
+    for g in grids:
+        h += _grid(g)
     for tbl in tables:
         heads = tbl.get("headers", []) or []
         rows = _rows(tbl)
@@ -1276,7 +1298,7 @@ def main(preview: bool = False, legacy: bool = False,
 
     return 0
 
-def stale_pages(base=None) -> tuple:
+def stale_pages(base=None, only=None) -> tuple:
     """★全機種のページを、いまのデータとコードから作り直した姿と比べる★（2026-11-10・洗い出し4回目）
 
     なぜ＝ページを作るコード（説明文など）を直しても、データが変わらない機種のページは作り直されず、
@@ -1293,6 +1315,8 @@ def stale_pages(base=None) -> tuple:
     stale, broken = [], []
     for m in rows:
         s9 = m.get("slug")
+        if only is not None and s9 not in only:
+            continue                     # ★only＝その機種だけ比べる（grid_queue --done が1機種の照合に使う）★
         dp = base / "assets" / "data" / "machine-details" / f"{s9}.json"
         out = base / "machines" / str(s9) / "index.html"
         try:

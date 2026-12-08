@@ -37,9 +37,12 @@ except Exception:                                            # noqa: BLE001
 
 import build_new_article as _ba                              # noqa: E402
 import mode_verdict as _mv                                   # noqa: E402
+import local_paths as _lp                                    # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DETAILS = os.path.join(BASE, "assets", "data", "machine-details")
+# ★grid の使ったページを取り直した結果の控え★（grid_queue がこのファイルを読む＝互いを取り込まない）
+GRID_CHECKS = _lp.doc("grid_checks.json")
 
 
 def plan(detail: dict, box) -> dict:
@@ -152,6 +155,73 @@ def corpus_now(slug: str, quick=None, fetch=None, text_of=None):
     return "VALID", saved, ""
 
 
+def grid_pages_now(slug: str, corpus, fetch=None, text_of=None):
+    """★grid の控えが、いま使ったページに照らして使えるか★（Codex review358 の3・review360 の3と4）
+
+    返り: (答え, 理由, 控えの指紋)
+      "VALID"      … 控えは「ある」で、使ったページが全部同じ＝表を入れてよい
+      "VALID_NONE" … 控えは「無い」で、使ったページが全部同じ＝表を入れない（「無い」も確かめ直す）
+      "NONE"       … 控えが無い・使えない（表は入れない）
+      "STALE"      … 使ったページの中身が変わった（表は入れない＝割り当てで決め直す）
+      "UNREADABLE" … ★いま確かめられないだけ★＝何も書かない（mode_apply 全体を止める）
+    ★全部のページを先に取ってから比べる★（取る順番で答えが変わらないように＝1枚目が変わっていて
+      2枚目が読めないとき、順番しだいで古い表を消していた）。
+    ★quick_check は下位ページの中身の書き換えを見ない★ので、grid は使ったページそのものの指紋で見る。
+    """
+    import mode_verdict as _mv
+    import page_corpus as _pc
+    st, gv = _mv.grid_verdict(slug, corpus)
+    if st not in ("HAS", "NONE_CONFIRMED"):
+        # ★使えない控えの指紋も返す★（呼んだ側が「変わった」と控える＝あとで読み直すと、間に保存された新しい控えに付けてしまう・review363 の2）
+        _raw = _mv._read().get(_mv._key(slug, "grid"))
+        return "NONE", (gv if isinstance(gv, str) else st), \
+            (str(_raw.get("fp") or "") if isinstance(_raw, dict) else "")
+    fp = str(gv.get("fp") or "")
+    if fetch is None:
+        import fetched_page as _fp
+        import html_check as _hc
+        import new_machine_watch as _nmw
+        fetch = lambda u: _fp.fetch(u, "claim_material")            # noqa: E731
+        text_of = text_of or (lambda pg: _hc.visible_text(pg.cleaned_html))
+        ctx = _nmw.fetching("claim_material")
+    else:
+        import contextlib as _cl
+        ctx = _cl.nullcontext()
+    got = {}
+    with ctx:
+        for u in sorted((gv.get("pages_fp") or {})):
+            try:
+                got[u] = _pc._fp(text_of(fetch(u)))
+            except Exception as e:                           # noqa: BLE001
+                return "UNREADABLE", f"使ったページを取れません（{u} … {str(e)[:60]}）", fp
+    for u, want in sorted((gv.get("pages_fp") or {}).items()):
+        if got.get(u) != want:
+            return "STALE", f"使ったページの中身が変わりました（{u}）", fp
+    return ("VALID" if st == "HAS" else "VALID_NONE"), "", fp
+
+
+def note_grid_check(slug: str, answer: str, fp: str) -> None:
+    """★確かめた結果を控える★（grid_queue が読む＝--done は「今日、この控えで確かめた」ことを見る／
+    STALE なら済みと数えない＝また選ばれる）。{slug: {fp, answer, at}}・壊れていたら例外（黙って上書きしない）"""
+    if not fp or answer not in ("VALID", "VALID_NONE", "STALE"):
+        return
+    import datetime as _dt
+    got = {}
+    if os.path.isfile(GRID_CHECKS):
+        with open(GRID_CHECKS, encoding="utf-8") as f:
+            got = json.load(f)
+        if not isinstance(got, dict):
+            raise ValueError("grid_checks.json の形が違います")
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date().isoformat()
+    got[slug] = {"fp": fp, "answer": answer, "at": today}
+    os.makedirs(os.path.dirname(GRID_CHECKS), exist_ok=True)
+    tmp = GRID_CHECKS + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(got, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, GRID_CHECKS)
+
+
 def run(slug: str, apply: bool) -> int:
     p = os.path.join(DETAILS, f"{slug}.json")
     if not os.path.isfile(p):
@@ -164,7 +234,30 @@ def run(slug: str, apply: bool) -> int:
         print(f"★いま確認できません★ {why}")
         print("★記事は触っていません★")
         return 1
-    box = None if state == "STALE" else _ba.mode_box_for(slug, corpus)
+    grid_fp = None
+    gst, gfp = "NONE", ""
+    if state != "STALE":
+        # ★★grid（当たりやすいゲーム数の表）も同じ書き手が作る★★（Codex review359 の2＝書き手を2つにしない）
+        gst, gwhy, gfp = grid_pages_now(slug, corpus)
+        if gst == "UNREADABLE":
+            print(f"★いま確認できません（当たりやすいゲーム数の表）★ {gwhy}")
+            print("★記事は触っていません★")
+            return 1
+        note_grid_check(slug, gst, gfp)
+        if gst == "STALE":
+            print(f"★当たりやすいゲーム数の表は載せません★ {gwhy}（割り当てで決め直します）")
+        # ★確かめた控えの指紋を渡す★＝その間に控えが差し替わっていたら表を足さない（Codex review360 の3）
+        grid_fp = gfp if gst == "VALID" else None
+    if state == "STALE" or gst == "NONE":
+        # ★★使えない grid の控えは、どの道でも「変わった」と控える★★（Codex review361 の1・362 の1）＝
+        #   証拠の集合が変わった（節ごと消す）日も、モードの控えだけ決め直して古い grid が使えなくなった日も、
+        #   控えの指紋が同じままだと「済み」と数え、同じ日の古い確認で --done も通っていた
+        if state == "STALE":
+            _g = _mv._read().get(_mv._key(slug, "grid"))
+            gfp = str(_g.get("fp") or "") if isinstance(_g, dict) else ""
+        if gfp:
+            note_grid_check(slug, "STALE", gfp)
+    box = None if state == "STALE" else _ba.mode_box_for(slug, corpus, grid_fp=grid_fp)
     if state == "STALE":
         print(f"★証拠が変わりました★ {why}")
     with open(p, encoding="utf-8") as f:
@@ -371,9 +464,11 @@ def selftest() -> int:
                                        {"title": "当サイトの狙い目"},
                                        {"title": "立ち回りのコツ", "body": ["古い表を前提に書いた文です。"]}]},
                          _f, ensure_ascii=False)
-            _ba.mode_box_for = lambda s2, c2: BOX
+            _ba.mode_box_for = lambda s2, c2, grid_fp=None: BOX
             _keep_now = globals()["corpus_now"]
             globals()["corpus_now"] = lambda s2, **k: ("VALID", {"fp": "x"}, "")
+            _keep_gpn = globals()["grid_pages_now"]
+            globals()["grid_pages_now"] = lambda s2, c2: ("NONE", "", "")
             import derived_sections as _dsx
             _keep_row = _dsx._row
             _dsx._row = lambda s2: {"slug": s2, "publication_policy": "page-decision/v2"}
@@ -381,6 +476,7 @@ def selftest() -> int:
                 code = run("zzz", True)
             finally:
                 globals()["corpus_now"] = _keep_now
+                globals()["grid_pages_now"] = _keep_gpn
                 _dsx._row = _keep_row
             with open(os.path.join(_dtmp, "zzz.json"), encoding="utf-8") as _f:
                 _after = _js.load(_f)
@@ -396,6 +492,130 @@ def selftest() -> int:
             globals()["DETAILS"] = _keep_details
             _sh0 = __import__("shutil")
             _sh0.rmtree(_dtmp, ignore_errors=True)
+
+        # ★★当たりやすいゲーム数の表（grid）★★（2026-12-08・Codex review358 の3・359 の2）
+        import mode_verdict as _mvg
+        import page_corpus as _pcx
+        _keep_gv = _mvg.grid_verdict
+        try:
+            _mvg.grid_verdict = lambda s2, c2: ("HAS", {"fp": "F1", "pages_fp": {"https://a.example/1": _pcx._fp("本文A")}})
+            t("★使ったページが同じなら表を入れてよい★",
+              grid_pages_now("zzz", {}, fetch=lambda u: "本文A", text_of=lambda pg: pg)[0] == "VALID")
+            t("★★使ったページの中身が変わったら表は入れない★★（quick_check は下位ページの書き換えを見ない）",
+              grid_pages_now("zzz", {}, fetch=lambda u: "本文B", text_of=lambda pg: pg)[0] == "STALE")
+
+            def _boom(u):
+                raise OSError("503")
+            t("★取れなければ「いま確かめられない」＝何も書かない★",
+              grid_pages_now("zzz", {}, fetch=_boom, text_of=lambda pg: pg)[0] == "UNREADABLE")
+            _mvg.grid_verdict = lambda s2, c2: ("UNKNOWN", "控えがありません")
+            t("　控えが無ければ表は入れない",
+              grid_pages_now("zzz", {}, fetch=_boom, text_of=lambda pg: pg)[0] == "NONE")
+            _two = {"https://a.example/1": _pcx._fp("本文A"), "https://a.example/2": _pcx._fp("本文C")}
+            _mvg.grid_verdict = lambda s2, c2: ("HAS", {"fp": "F1", "pages_fp": _two})
+
+            def _mixed(u):
+                if u.endswith("/2"):
+                    raise OSError("503")
+                return "変わった本文"
+            t("★★1枚目が変わっていて2枚目が読めなければ「いま確かめられない」★★（Codex review360 の3＝取る順番で答えを変えない）",
+              grid_pages_now("zzz", {}, fetch=_mixed, text_of=lambda pg: pg)[0] == "UNREADABLE")
+            _mvg.grid_verdict = lambda s2, c2: ("NONE_CONFIRMED", {"fp": "F9", "pages_fp": {"https://a.example/1": _pcx._fp("本文A")}})
+            t("★★「無い」の控えも使ったページを取り直す★★（Codex review360 の4）",
+              grid_pages_now("zzz", {}, fetch=lambda u: "本文B", text_of=lambda pg: pg)[0] == "STALE"
+              and grid_pages_now("zzz", {}, fetch=lambda u: "本文A", text_of=lambda pg: pg)[:3:2] == ("VALID_NONE", "F9"))
+            # ★確かめた控えの指紋と違う控えなら、表を足さない★（Codex review360 の3）
+            _keep_v = _mvg.verdict
+            _mvg.verdict = lambda s2, kind, c2: (("HAS", {"table": {"headers": ["モード", "天井"], "rows": [["通常A", "600G"], ["天国", "100G"]]}})
+                                                 if kind == "mode" else ("NONE_CONFIRMED", {}))
+            _core = {"headers": ["G数", "通常A", "天国"], "rows": [["100G", "－", "天井"], ["200G", "◎", "－"]],
+                     "scope": {"from": "AT・ボーナス終了後", "hit": "AT"}}
+            _mvg.grid_verdict = lambda s2, c2: ("HAS", {"fp": "F2", "table": _core})
+            try:
+                def _n_grids(box):
+                    return sum(1 for tb in (box or {}).get("tables") or [] if tb.get("role") == "grid")
+                t("★★確かめた控えの指紋と、いまの控えが違えば表を足さない★★",
+                  _n_grids(_ba.mode_box_for("zzz", {"fp": "x"}, grid_fp="F1")) == 0
+                  and _n_grids(_ba.mode_box_for("zzz", {"fp": "x"}, grid_fp="F2")) == 1)
+            finally:
+                _mvg.verdict = _keep_v
+        finally:
+            _mvg.grid_verdict = _keep_gv
+
+        # ★★確かめた結果を控える★★（写しの置き場で本物の関数を通す）
+        _keep_ck = globals()["GRID_CHECKS"]
+        _ckdir = _tf.mkdtemp(prefix="gck_")
+        globals()["GRID_CHECKS"] = os.path.join(_ckdir, "grid_checks.json")
+        try:
+            note_grid_check("zzz", "VALID", "F1")
+            note_grid_check("zzz", "UNREADABLE", "F1")
+            with open(globals()["GRID_CHECKS"], encoding="utf-8") as _f:
+                _ck = _js.load(_f)
+            t("★★確かめた結果を控える（読めなかった回は控えない）★★",
+              _ck["zzz"]["fp"] == "F1" and _ck["zzz"]["answer"] == "VALID")
+            # ★証拠の集合が変わった日（節ごと消す）も、grid の控えを「変わった」と控える★（Codex review361 の1）
+            _keep_read = _mv._read
+            _keep_now3 = globals()["corpus_now"]
+            _dtmp3 = _tf.mkdtemp(prefix="mdet3_")
+            _keep_details3 = globals()["DETAILS"]
+            try:
+                globals()["DETAILS"] = _dtmp3
+                with open(os.path.join(_dtmp3, "zzz.json"), "w", encoding="utf-8", newline="\n") as _f:
+                    _js.dump({"sections": [{"title": "基本スペック"}]}, _f, ensure_ascii=False)
+                _mv._read = lambda: {_mv._key("zzz", "grid"): {"fp": "F1", "state": "HAS"}}
+                globals()["corpus_now"] = lambda s2, **k: ("STALE", None, "本体が変わった")
+                run("zzz", False)
+                with open(globals()["GRID_CHECKS"], encoding="utf-8") as _f:
+                    _ck2 = _js.load(_f)
+                t("★★証拠の集合が変わった日も、grid の控えを「変わった」と控える★★（表を消したのに済みと数えない）",
+                  _ck2["zzz"]["answer"] == "STALE" and _ck2["zzz"]["fp"] == "F1")
+                note_grid_check("zzz", "VALID", "F1")
+                _keep_gpn3 = globals()["grid_pages_now"]
+                globals()["corpus_now"] = lambda s2, **k: ("VALID", {"fp": "新しい証拠"}, "")
+                globals()["grid_pages_now"] = lambda s2, c2: ("NONE", "親が決め直された", "F1")
+                try:
+                    run("zzz", False)
+                finally:
+                    globals()["grid_pages_now"] = _keep_gpn3
+                with open(globals()["GRID_CHECKS"], encoding="utf-8") as _f:
+                    _ck3 = _js.load(_f)
+                t("★★証拠は同じでも古い grid が使えなくなった日も「変わった」と控える★★（Codex review362 の1）",
+                  _ck3["zzz"]["answer"] == "STALE")
+            finally:
+                _mv._read = _keep_read
+                globals()["corpus_now"] = _keep_now3
+                globals()["DETAILS"] = _keep_details3
+                os.remove(os.path.join(_dtmp3, "zzz.json"))
+                os.rmdir(_dtmp3)
+        finally:
+            os.remove(globals()["GRID_CHECKS"])
+            os.rmdir(_ckdir)
+            globals()["GRID_CHECKS"] = _keep_ck
+
+        # ★★grid が確かめられない日は、記事を1文字も触らない★★
+        _dtmp2 = _tf.mkdtemp(prefix="mdet2_")
+        _keep_details2 = globals()["DETAILS"]
+        globals()["DETAILS"] = _dtmp2
+        _keep_now2 = globals()["corpus_now"]
+        _keep_gpn2 = globals()["grid_pages_now"]
+        try:
+            _p2 = os.path.join(_dtmp2, "zzz.json")
+            with open(_p2, "w", encoding="utf-8", newline="\n") as _f:
+                _js.dump({"sections": [{"title": "基本スペック"}]}, _f, ensure_ascii=False)
+            with open(_p2, encoding="utf-8") as _f:
+                _before = _f.read()
+            globals()["corpus_now"] = lambda s2, **k: ("VALID", {"fp": "x"}, "")
+            globals()["grid_pages_now"] = lambda s2, c2: ("UNREADABLE", "503", "sha256:x")
+            _code2 = run("zzz", True)
+            with open(_p2, encoding="utf-8") as _f:
+                _after2 = _f.read()
+            t("★★grid の使ったページが読めない日は、記事を1文字も触らない★★（古い表を消さない・新しい表も入れない）",
+              _code2 == 1 and _after2 == _before)
+        finally:
+            globals()["corpus_now"] = _keep_now2
+            globals()["grid_pages_now"] = _keep_gpn2
+            globals()["DETAILS"] = _keep_details2
+            _sh0.rmtree(_dtmp2, ignore_errors=True)
 
         _ma.purge("zzz")
         t("　記録ごと消す操作は別にある（普段は使わない）",

@@ -1119,7 +1119,10 @@ function resolveMachineSlug() {
       //   ①表ごとに「1列目＋最後の列」の表を先に全部 ②真ん中の列がある表ごとに「1列目＋真ん中の列」の表
       //   空のセルしか無い行はその表に出さない／断り書きは同じものを1回だけ最後に
       //   ★Python側（build_machine_pages.render_mode_list）と同じ作り★（食い違うと R15 が落ちる）
-      const tables = section.tables || [];
+      // ★当たりやすいゲーム数の表（role=grid）は分けて、天井などの表のすぐ後に1つの表のまま出す★（2026-12-08）
+      const grids = (section.tables || []).filter(t => t && t.role === "grid");
+      const tables = (section.tables || []).filter(t => !(t && t.role === "grid"));
+      const MX = {"◎": "mx-hi", "○": "mx-mid", "△": "mx-lo", "天井": "mx-ceil", "－": "mx-none"};
       let html = `<h3 class="article-title">${section.title}</h3>`;
       const rowsOf = tbl => (tbl.rows || []).map(r => Array.isArray(r) ? r : [r]).filter(r => r.length);
       const lastOf = (heads, rows) => Math.max(heads.length, ...rows.map(r => r.length), 0) - 1;
@@ -1140,6 +1143,13 @@ function resolveMachineSlug() {
         if (!keep.length) return;
         if (tbl.label) html += `<p class="settei-sub-label">${tbl.label}</p>`;
         html += mzTable(heads, cols, keep);
+      });
+      grids.forEach(g => {
+        html += `<p class="settei-sub-label">${g.label || ""}</p><table class="data-table mx-table"><tr>`
+          + (g.headers || []).map(x => `<th>${x}</th>`).join("") + `</tr>`
+          + (g.rows || []).map(r => `<tr>` + r.map((c, j) => j === 0 ? `<td>${c}</td>` : `<td class="${MX[c] || "mx-none"}">${c}</td>`).join("") + `</tr>`).join("")
+          + `</table>`;
+        if (g.note) html += `<p class="settei-note">${g.note}</p>`;
       });
       tables.forEach(tbl => {
         const heads = tbl.headers || [];

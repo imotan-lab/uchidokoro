@@ -1570,6 +1570,9 @@ def _project_checker(checker, allowed_modes: list[str], ctx: _Ctx,
 # --- 記事本文（段落＝原子。見出しと結合して判定する）
 _SECTION_ALLOWED = {"title", "type", "body", "tables", "rows"}
 _TABLE_ALLOWED = {"label", "headers", "rows", "note", "wide"}
+# ★ふつうの表だけ role を許す★（2026-12-08）＝値は "grid"（モード・ゾーンの節の「当たりやすいゲーム数」の表）だけ。
+#   設定示唆の表（settei）は今までどおり role を持てない
+_PLAIN_TABLE_ALLOWED = _TABLE_ALLOWED | {"role"}
 _CELL_ALLOWED = {"text", "badge"}
 
 
@@ -1670,6 +1673,12 @@ def _project_sections(sections, ctx: _Ctx) -> list | None:
                 # ★1つでも落ちたら節ごと落とす★（表が虫食いで出ない）
                 ctx.content_drop(p, "公開できない表があるため節ごと除去")
                 continue
+            # ★★当たりやすいゲーム数の表は節の中でも見る★★（Codex review360＝2枚載せ・モードの表に無い列）
+            import mode_grid as _mg
+            _sp = _mg.section_problems(kt)
+            if _sp:
+                ctx.reject(p, "当たりやすいゲーム数の表: " + " ／ ".join(_sp[:3]))
+                continue
             new["tables"] = kt
 
         if new.get("type") == "settei":
@@ -1739,13 +1748,23 @@ def _project_plain_table(tbl, ctx: _Ctx, path: str,
     if not isinstance(tbl, dict):
         ctx.reject(path, "表が辞書でない")
         return None
-    if not _only_keys(tbl, _TABLE_ALLOWED):
+    if not _only_keys(tbl, _PLAIN_TABLE_ALLOWED):
         ctx.reject(path, "未知フィールドを含むため表ごと拒否")
         return None
     if not _types_ok(ctx, tbl, path, {"label": str, "headers": list,
                                       "rows": list, "note": str,
                                       "wide": bool}):
         return None
+    # ★★当たりやすいゲーム数の表（role=grid）★★（2026-12-08）＝モード・ゾーンの節の中だけ・形は mode_grid の1か所で見る
+    if "role" in tbl:
+        import mode_grid as _mg
+        if tbl.get("role") != _mg.ROLE or section_title != _mg.SECTION_TITLE:
+            ctx.reject(f"{path}.role", "role は「モード・ゾーン」の当たりやすいゲーム数の表（grid）だけで使えます")
+            return None
+        _gp = _mg.problems(tbl)
+        if _gp:
+            ctx.reject(path, "当たりやすいゲーム数の表の形が違う: " + " ／ ".join(_gp[:3]))
+            return None
     # ★★wide は settei 専用★★（2026-08-31・Codexの10回目）
     #   ふつうの表では Python も JS も見ていないので、書いても黙って落ちる。
     if "wide" in tbl:
@@ -1770,6 +1789,8 @@ def _project_plain_table(tbl, ctx: _Ctx, path: str,
     out: dict = {"headers": list(headers)}
     if has_label:
         out["label"] = label
+    if "role" in tbl:
+        out["role"] = tbl["role"]          # ★描き方が role で表を分けるので射影にも残す★（Codex review358 の9）
     kept = []
     for ri, row in enumerate(tbl.get("rows") or []):
         cells = row if isinstance(row, list) else [row]

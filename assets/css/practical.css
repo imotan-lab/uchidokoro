@@ -437,6 +437,16 @@ button, input, select { font: inherit; }
 .data-table.mz-table td:first-child, .data-table.mz-table th { word-break: keep-all; overflow-wrap: anywhere; font-feature-settings: "halt"; }
 /* 説明の列は、対応するブラウザ（Chrome・Android）では文節の切れ目で折る。対応しないブラウザ（iPhoneのSafari）は今までどおり */
 .data-table.mz-table td + td { word-break: auto-phrase; }
+/* ★モードごとの当たりやすいゲーム数の表（◎○△）★（2026-12-08・運営者「他サイトみたいに」）＝中央寄せ・◎だけ朱で目立たせる。
+   ★列が多い機種でもはみ出さないよう、文字と余白を詰める★（入りきらなければ .article-item の中で横に送る） */
+.data-table.mx-table th, .data-table.mx-table td { text-align: center; padding: 6px 2px; font-size: var(--fs-sub); }
+.data-table.mx-table th { font-size: var(--fs-min); word-break: keep-all; font-feature-settings: "halt"; }
+.data-table.mx-table td:first-child { width: auto; white-space: nowrap; color: var(--text); font-weight: 800; }
+.data-table.mx-table td.mx-hi { color: var(--accent); background: var(--accent-bg); font-weight: 900; }
+.data-table.mx-table td.mx-mid { color: var(--text); font-weight: 800; }
+.data-table.mx-table td.mx-lo { color: var(--soft); font-weight: 700; }
+.data-table.mx-table td.mx-ceil { color: var(--text); font-weight: 800; font-size: var(--fs-min); }
+.data-table.mx-table td.mx-none { color: var(--muted2); font-weight: 400; }
 
 /* SETTEI TABLE */
 .settei-sub-label { color: var(--muted); font-size: var(--fs-min); letter-spacing: .1em; font-weight: 700; margin: 16px 0 8px; }

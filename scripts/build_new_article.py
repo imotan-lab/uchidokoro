@@ -401,7 +401,7 @@ MODE_NOTE = "確認できたモード・ゾーンのみ掲載しています。"
 OPTIONAL_SECTIONS = ((MODE_TITLE, 2),)
 
 
-def mode_box_for(slug: str, corpus=None):
+def mode_box_for(slug: str, corpus=None, grid_fp=None):
     """★控えがあれば、その機種のモード・ゾーンの節を作る★（2026-09-02）
 
     ★控えが無ければ None★＝欄ごと出さない（運営者の判断）。
@@ -409,7 +409,9 @@ def mode_box_for(slug: str, corpus=None):
       （下位ページが1本増えただけで「無い」は覆るため）。
 
     corpus … いまの証拠の集合。★渡されなければ控えを使わない★
-      （fail-closed＝古い判断で書かない）。
+    grid_fp … ★呼んだ側が使ったページを取り直して確かめた grid の控えの指紋★（mode_apply.grid_pages_now）。
+      ★いまの控えがこの指紋と同じときだけ表を足す★（Codex review360 の3＝確かめたあとに控えが差し替わっても
+      確かめていない表を載せない）。無ければ足さない（fail-closed＝古い判断で書かない）。
     """
     if not slug or not isinstance(corpus, dict):
         return None
@@ -426,7 +428,19 @@ def mode_box_for(slug: str, corpus=None):
     for v in (mv, zv):
         if isinstance(v, dict) and isinstance(v.get("table"), dict):
             tbls.append(v["table"])
+    # ★★当たりやすいゲーム数の表（grid）★★（2026-12-08）＝控えが使えて、呼んだ側が使ったページを
+    #   取り直して同じだと確かめた控え（grid_fp）のときだけ足す。★確かめていなければ足さない★（fail-closed）
+    if grid_fp:
+        g, gv = _mv.grid_verdict(slug, corpus)
+        if g == "HAS" and isinstance(gv, dict) and gv.get("fp") == grid_fp:
+            tbls.append(grid_table(gv["table"]))
     return mode_section("HAS", tbls)
+
+
+def grid_table(table: dict) -> dict:
+    """★控えた grid の表（headers・rows・scope）を、記事の表の形にする★（小見出しと凡例は決まった形＝mode_grid）"""
+    import mode_grid as _mg
+    return _mg.to_article(table)
 
 
 def mode_section(box_state: str, tables=None):
@@ -453,7 +467,18 @@ def mode_section(box_state: str, tables=None):
         # ★「ある」のに中身が無いなら出さない★（空の表を出さない）
         return None
     out = []
+    import mode_grid as _mg
+    sp = _mg.section_problems(rows)
+    if sp:
+        raise ValueError("当たりやすいゲーム数の表: " + " ／ ".join(sp[:3]))
     for tb in rows:
+        if _mg.is_grid(tb):
+            # ★grid は形を確かめてそのまま★（凡例は grid の決まった文・MODE_NOTE は付けない）
+            gp = _mg.problems(tb)
+            if gp:
+                raise ValueError("当たりやすいゲーム数の表の形が違います: " + " ／ ".join(gp[:3]))
+            out.append(dict(tb))
+            continue
         one = {"headers": [str(x) for x in (tb.get("headers") or [])],
                "rows": [[str(c) for c in r] for r in (tb.get("rows") or [])]}
         if not one["headers"] or not one["rows"]:

@@ -1062,6 +1062,7 @@ def selftest_dom() -> int:
             #   ＝人が書いた基準を1件。①表ごとに「1列目＋最後の列」を先に全部
             #   ②真ん中の列がある表ごとに「1列目＋真ん中の列」（札＝真ん中の見出し）
             #   空のセルしか無い行はその表に出さない／同じ断り書きは1回だけ最後に
+            import mode_grid as _mg_t
             _mz_sec = {"title": "モード・ゾーン", "type": "table",
                        "tables": [{"headers": ["モード", "見分け方", "期待"],
                                    "rows": [["通常A", "ロゴなし", ""],
@@ -1074,7 +1075,13 @@ def selftest_dom() -> int:
                                   #   説明が全部空の行は名前だけ天井などの表に残す／条件は見分け方の札にも付く
                                   {"label": "設定変更時",
                                    "headers": ["モード", "見分け方", "期待"],
-                                   "rows": [["朝一A", "青", ""], ["朝一B", "", ""]]}]}
+                                   "rows": [["朝一A", "青", ""], ["朝一B", "", ""]]},
+                                  # ★当たりやすいゲーム数の表（role=grid）★（2026-12-08）＝表の並びの最後に置いても、
+                                  #   天井などの表のすぐ後に1つの表のまま出る／記号ごとの class／凡例は表の下（最後の断り書きには混ぜない）
+                                  {"role": "grid", "label": "モードごとの当たりやすいゲーム数（AT・ボーナス終了後からのゲーム数・CZの当選）",
+                                   "note": _mg_t.NOTE,
+                                   "headers": ["G数", "通常A", "天国"],
+                                   "rows": [["100G", "－", "天井"], ["101〜200G", "◎", "△"]]}]}
 
             def _p(cls, kids):
                 return {"tag": "p", "cls": cls, "at": {}, "kids": kids}
@@ -1095,6 +1102,19 @@ def selftest_dom() -> int:
                     _mzt(["ゾーン", "見分け方"], [["1周期目", "AT後"]]),
                     _p("settei-sub-label", ["設定変更時"]),
                     _mzt(["モード", "期待"], [["朝一B", ""]]),
+                    _p("settei-sub-label", ["モードごとの当たりやすいゲーム数（AT・ボーナス終了後からのゲーム数・CZの当選）"]),
+                    {"tag": "table", "cls": "data-table mx-table", "at": {}, "kids": [
+                        {"tag": "tbody", "cls": None, "at": {}, "kids": [
+                            _cells("th", ["G数", "通常A", "天国"]),
+                            {"tag": "tr", "cls": None, "at": {}, "kids": [
+                                {"tag": "td", "cls": None, "at": {}, "kids": ["100G"]},
+                                {"tag": "td", "cls": "mx-none", "at": {}, "kids": ["－"]},
+                                {"tag": "td", "cls": "mx-ceil", "at": {}, "kids": ["天井"]}]},
+                            {"tag": "tr", "cls": None, "at": {}, "kids": [
+                                {"tag": "td", "cls": None, "at": {}, "kids": ["101〜200G"]},
+                                {"tag": "td", "cls": "mx-hi", "at": {}, "kids": ["◎"]},
+                                {"tag": "td", "cls": "mx-lo", "at": {}, "kids": ["△"]}]}]}]},
+                    _p("settei-note", [_mg_t.NOTE]),
                     _p("settei-sub-label", ["見分け方"]),
                     _mzt(["モード", "見分け方"], [["通常A", "ロゴなし"], ["天国", "紫枠"]]),
                     _p("settei-sub-label", ["設定変更時の見分け方"]),

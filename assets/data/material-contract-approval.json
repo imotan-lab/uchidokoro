@@ -27,9 +27,10 @@
   "scripts/lineage_check.py": "2bbb9cfdad4cdf6edc22f1a3f4cec20f804ccceb66453a88d83d8572d86d6e98",
   "scripts/machine_sources.py": "e45402fcd5b8074020351a158017e21f0ee9087a4343bc5ea20875adb780abdb",
   "scripts/maker_identity_cache.py": "d83fe41062a795090aac85d104e1b529278f70e7957194c65a19ab3177bdb77b",
-  "scripts/mode_apply.py": "863b49b831162feb8656d7b3cbe3938f7c7317db6b30eab9b8ba10b802e12dcb",
+  "scripts/mode_apply.py": "64836ba2960f2f5eea241eea7367c02bdd6d88747388b83757c642713452b37b",
   "scripts/mode_ask.py": "aa38d97b3a27d48c8903c98ae693ac9cff30d06cfef91b75eb0a0a29f180f513",
-  "scripts/mode_verdict.py": "7f313105487573ebdd4287276337805aa567d12f5730197d23a3305cbed2390a",
+  "scripts/mode_grid.py": "8aaa8702bb751e5f7a7aa86f6064b8109d46438603746f99630caa63eb7c5bcd",
+  "scripts/mode_verdict.py": "de8be4b040ebb4c28488a1c30cb394ec78758fbf5a7c93a397c85fd61684f641",
   "scripts/model_code_lookup.py": "b21a1a43658617cfbc536fd25e6d1526233d1bcafe56acaba1e673e8a26de9b4",
   "scripts/model_code_same.py": "ad9b704e35387efcb9c4238978ece0918cd608e18ff5298ac7869b1ecebdb454",
   "scripts/new_machine_watch.py": "12e8f8e3efecd61c9f8426bf4663b86a6ca874de80d18edfd90403ac6f73a3ec",
@@ -234,9 +235,11 @@
    "page_corpus",
    "source_lineage"
   ],
+  "scripts/mode_grid.py": [],
   "scripts/mode_verdict.py": [
    "confirmed_values",
    "mode_ask",
+   "mode_grid",
    "page_corpus",
    "source_lineage"
   ],

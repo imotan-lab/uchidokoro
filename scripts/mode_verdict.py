@@ -49,7 +49,16 @@ import page_corpus as _pc                                     # noqa: E402
 import source_lineage as _sl                                  # noqa: E402
 
 STORE = _lp.doc("mode_verdicts.json")
-KINDS = ("mode", "zone")
+KINDS = ("mode", "zone", "grid")
+# ★★grid ＝モードごとの「当たりやすいゲーム数」の表（◎○△）★★（2026-12-08・運営者の要望・Codex review358/359）
+#   ★mode・zone とは別の控え★（box_state は mode と zone だけで決める＝grid は表を1つ足すだけ）。
+#   親＝同じ機種の mode の控え（HAS）。親の指紋（mode_fp）を控えに残し、親が変われば使わない。
+#   ★2AIの一致は「状態」と「表」の両方★＝各AIが先に書いた下書き（draft）から機械が指紋を計算し、全部同じであること。
+#   ★行ごとに引用★（その行のゲーム数が引用の中に数として在る＝mode_grid.numbers_in_quote）。
+#   ★使ったページの指紋（pages_fp）★を残し、反映の前に取り直して比べる（mode_apply.grid_pages_now）。
+#   ★「無い」（NONE_CONFIRMED）は読者に何も出さないので独立2出典を求めない★（使ったページ1件以上と理由は要る）。
+GRID_BASIS_KEYS = ("what", "from", "compare")
+MIN_BASIS = 6
 STATES = ("HAS", "NONE_CONFIRMED")
 # ★★判断者の組は confirmed_values.JUDGE_PAIRS★★（2026-09-02・Codexのレビュー35／2026-09-30に1か所へ）
 #   ★直す前は「違う文字列が2つ」だけ★だったので、
@@ -71,12 +80,17 @@ def record_fp(v: dict) -> str:
     素通りし、★正しい形の誤った表★が公開候補になった。
     """
     import hashlib as _h
-    body = json.dumps({
+    core = {
         "slug": v.get("slug"), "kind": v.get("kind"), "state": v.get("state"),
         "machine_url": v.get("machine_url"), "corpus_fp": v.get("corpus_fp"),
         "decisions": v.get("decisions"), "quotes": v.get("quotes"),
         "table": v.get("table"),
-    }, ensure_ascii=False, sort_keys=True)
+    }
+    # ★grid だけ足す★（mode・zone の指紋は前と同じ計算のまま＝控え済みの122機種を無効にしない）
+    if v.get("kind") == "grid":
+        for k in ("basis", "row_quotes", "pages_fp", "mode_fp"):
+            core[k] = v.get(k)
+    body = json.dumps(core, ensure_ascii=False, sort_keys=True)
     return "sha256:" + _h.sha256(body.encode("utf-8")).hexdigest()
 
 
@@ -147,6 +161,8 @@ def check(kind: str, machine_url: str, decisions, corpus: dict, pages: dict,
     """
     if kind not in KINDS:
         return "", f"種類が違います（{kind}）＝mode か zone"
+    if kind == "grid":
+        return "", "grid は check_grid で確かめます（表と行ごとの引用が要るため）"
     state, bad = agreed_state(decisions)
     if bad:
         return "", bad
@@ -234,6 +250,202 @@ def record(slug: str, kind: str, machine_url: str, decisions,
     return got[_key(slug, kind)]
 
 
+def grid_table_fp(state: str, table) -> str:
+    """★2AIが合意した中身の指紋★＝状態と表（HAS のときだけ）。下書きからも最終の控えからも同じ計算で作る。"""
+    import hashlib as _h
+    body = json.dumps({"state": str(state or ""),
+                       "table": table if str(state) == "HAS" else None},
+                      ensure_ascii=False, sort_keys=True)
+    return "sha256:" + _h.sha256(body.encode("utf-8")).hexdigest()
+
+
+def grid_agreed(decisions, state: str, table) -> str:
+    """★grid の2AIの一致★＝状態だけでなく、表の指紋まで全員が同じであること（Codex review358 の1）。
+
+    decisions … [{"judge","state","why","table_fp"}, …]（table_fp は各AIの下書きから機械が計算したもの）
+    返り: 問題（空なら一致）
+    """
+    st, bad = agreed_state(decisions)
+    if bad:
+        return bad
+    if st != state:
+        return "判断から導いた状態と、控える状態が違います"
+    want = grid_table_fp(state, table)
+    for d in decisions:
+        if str(d.get("table_fp") or "") != want:
+            return (f"{str(d.get('judge') or '?')} の下書きの表が、控える表と違います"
+                    "（★2AIは同じ表に合意していません★）")
+    return ""
+
+
+def _parent(got: dict, slug: str):
+    """★親＝同じ機種の mode の控え★（中身が書き換えられていない HAS だけ）。返り: (控え, 問題)"""
+    p = got.get(_key(slug, "mode"))
+    if not isinstance(p, dict):
+        return None, "親（モードの控え）がありません＝先にモードを決めます"
+    if p.get("schema") != SCHEMA or p.get("fp") != record_fp(p):
+        return None, "親（モードの控え）の中身が確かめられません"
+    if p.get("state") != "HAS":
+        return None, "親（モードの控え）が「ある」ではありません＝表を作る列がありません"
+    tb = p.get("table")
+    rows = tb.get("rows") if isinstance(tb, dict) else None
+    if not isinstance(rows, list) or not rows:
+        return None, "親（モードの控え）に表がありません"
+    return p, ""
+
+
+def parent_names(parent: dict) -> list:
+    """親の表の1列目＝モードの名前"""
+    tb = parent.get("table") or {}
+    return [str(r[0]) for r in (tb.get("rows") or []) if isinstance(r, list) and r]
+
+
+def check_grid(slug: str, machine_url: str, decisions, corpus: dict, pages: dict,
+               state: str, table=None, basis=None, row_quotes=None, used_pages=None,
+               store=None) -> tuple:
+    """★grid を控えてよいか★（書き込まない）。返り: (問題, 足す項目)
+
+    ★機械が見るのは形と「言うだけでは通らないこと」だけ★＝記号の当否は2AI。
+    """
+    import mode_grid as _mg
+    if state not in STATES:
+        return f"状態が違います（{state}）", {}
+    bad = grid_agreed(decisions, state, table)
+    if bad:
+        return bad, {}
+    if not isinstance(corpus, dict) or not corpus.get("complete"):
+        return "★証拠の集合が「全部読めた」状態ではありません★", {}
+    if not isinstance(pages, dict) or not pages:
+        return "本文が渡されていません（指紋を確かめられません）", {}
+    want = _pc.manifest(pages, True, corpus.get("gone"))
+    if want["fp"] != corpus.get("fp"):
+        return "証拠の集合の指紋が、渡された本文と合いません", {}
+    root = _pc._norm(str(machine_url or ""))
+    if not root or root not in set(want["urls"]):
+        return "本体URLが証拠の集合にありません", {}
+    got = store if store is not None else _read()
+    parent, bad = _parent(got, slug)
+    if bad:
+        return bad, {}
+    if parent.get("corpus_fp") != corpus.get("fp"):
+        return "親（モードの控え）を決めたときと証拠の集合が違います＝先にモードを決め直します", {}
+    # ★使ったページ★＝記号を決めるのに読んだページ全部（Codex review359 の4＝行の数を確かめたページだけでは足りない）
+    byurl = {_pc._norm(k): k for k in pages}
+    used = [_pc._norm(str(u)) for u in (used_pages or [])]
+    if not used:
+        return "使ったページ（pages）が1件もありません", {}
+    if len(set(used)) != len(used):
+        return "使ったページが重複しています", {}
+    miss = [u for u in used if u not in byurl]
+    if miss:
+        return f"使ったページが証拠の集合にありません（{miss[0][:80]}）", {}
+    # ★鍵は本文の写しのURLのまま★（取り直すときにそのまま使う＝正規化で末尾の / を落とした形では取れないことがある）
+    pages_fp = {byurl[u]: _pc._fp(pages[byurl[u]]) for u in used}
+    extra = {"pages_fp": pages_fp, "mode_fp": parent.get("fp"),
+             "basis": None, "row_quotes": []}
+    if state == "NONE_CONFIRMED":
+        if table:
+            return "「無い」なのに表があります", {}
+        return "", extra
+    # ★控えの表は {headers, rows, scope}★（小見出しと凡例は記事にするとき機械が付ける＝Codex review360 の1：
+    #   下書きに書かせた表をそのまま控えられるように）
+    probs = _mg.core_problems(table, parent_names(parent))
+    if probs:
+        return "表の形: " + " ／ ".join(probs[:3]), {}
+    if not isinstance(basis, dict) or set(basis) != set(GRID_BASIS_KEYS) \
+            or any(len(str(basis.get(k) or "").strip()) < MIN_BASIS for k in GRID_BASIS_KEYS):
+        return (f"basis（何の当選か what／何を起点に数えるか from／何を比べたか compare）を"
+                f"それぞれ{MIN_BASIS}字以上で書いてください"), {}
+    rq = row_quotes if isinstance(row_quotes, list) else []
+    have = {}
+    for q in rq:
+        if not isinstance(q, dict) or set(q) != {"row", "url", "quote"}:
+            return "行の引用は {row, url, quote} の形です", {}
+        u, text, row = _pc._norm(str(q["url"])), str(q["quote"]), str(q["row"])
+        if u not in used:
+            return f"引用元が使ったページにありません（{u[:80]}）", {}
+        if len(text.strip()) < MIN_QUOTE or text not in str(pages.get(byurl[u]) or ""):
+            return f"引用がそのページに在りません（{text[:40]}）", {}
+        if not _mg.numbers_in_quote(row, text):
+            return f"引用の中に、その行のゲーム数がありません（{row}）", {}
+        have.setdefault(row, 0)
+        have[row] += 1
+    rows = [r[0] for r in table["rows"]]
+    lack = [r for r in rows if r not in have]
+    if lack:
+        return f"引用の無い行があります（{lack[:3]}）＝行ごとに1件以上", {}
+    extra_rows = [r for r in have if r not in rows]
+    if extra_rows:
+        return f"表に無い行の引用があります（{extra_rows[:3]}）", {}
+    extra["basis"] = {k: str(basis[k]).strip() for k in GRID_BASIS_KEYS}
+    extra["row_quotes"] = [{"row": str(q["row"]), "url": _pc._norm(str(q["url"])),
+                            "quote": str(q["quote"])} for q in rq]
+    return "", extra
+
+
+def record_grid(slug: str, machine_url: str, decisions, corpus: dict, pages: dict,
+                state: str, table=None, basis=None, row_quotes=None, used_pages=None) -> dict:
+    """★grid を機械が確かめてから控える★（1つでも通らなければ書かない）。"""
+    if not str(slug or "").strip():
+        raise ValueError("機種が空です")
+    got = _read()
+    bad, extra = check_grid(slug, machine_url, decisions, corpus, pages, state, table,
+                            basis, row_quotes, used_pages, store=got)
+    if bad:
+        raise ValueError(bad)
+    v = {
+        "schema": SCHEMA, "slug": slug, "kind": "grid", "state": state,
+        "machine_url": _pc._norm(str(machine_url)),
+        "corpus_fp": corpus.get("fp"),
+        "corpus_urls": list(corpus.get("urls") or []),
+        "corpus_gone": list(corpus.get("gone") or []),
+        "decisions": [{"judge": str(d.get("judge")).strip().lower(),
+                       "state": str(d.get("state")).strip(),
+                       "why": str(d.get("why")).strip(),
+                       "table_fp": str(d.get("table_fp"))} for d in decisions],
+        "quotes": [],
+        "table": table if state == "HAS" else None,
+        **extra,
+    }
+    v["fp"] = record_fp(v)
+    got[_key(slug, "grid")] = v
+    os.makedirs(os.path.dirname(STORE), exist_ok=True)
+    tmp = STORE + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(got, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, STORE)
+    return v
+
+
+def grid_verdict(slug: str, corpus: dict):
+    """★いまの証拠に対して grid の控えを使ってよいか★（ページの取り直しはしない＝mode_apply.grid_pages_now）
+
+    返り: (状態, 控え または 理由)  … 使えなければ ("UNKNOWN", 理由)
+    ★親（mode）が変わった・使えない → 使わない★（Codex review358 の8）
+    """
+    import mode_grid as _mg
+    st, v = verdict(slug, "grid", corpus)
+    if st == "UNKNOWN":
+        return st, v
+    bad = grid_agreed(v.get("decisions") or [], st, v.get("table"))
+    if bad:
+        return "UNKNOWN", f"控えの判断が通りません（{bad}）"
+    pst, pv = verdict(slug, "mode", corpus)
+    if pst != "HAS":
+        return "UNKNOWN", f"親（モードの控え）が使えません（{pv if isinstance(pv, str) else pst}）"
+    if pv.get("fp") != v.get("mode_fp"):
+        return "UNKNOWN", "親（モードの控え）が決め直されました＝表を決め直します"
+    if not isinstance(v.get("pages_fp"), dict) or not v["pages_fp"]:
+        return "UNKNOWN", "使ったページの記録がありません"
+    if st == "HAS":
+        probs = _mg.core_problems(v.get("table"), parent_names(pv))
+        if probs:
+            return "UNKNOWN", "表の形: " + " ／ ".join(probs[:3])
+        if not v.get("row_quotes"):
+            return "UNKNOWN", "行の引用がありません"
+    return st, v
+
+
 def verdict(slug: str, kind: str, corpus: dict):
     """★いまの証拠に対して、控えを使ってよいか★
 
@@ -266,8 +478,8 @@ def verdict(slug: str, kind: str, corpus: dict):
         return "UNKNOWN", f"控えの判断が通りません（{bad}）"
     if state != v.get("state"):
         return "UNKNOWN", "控えの状態と、判断から導いた答えが違います"
-    if state == "HAS" and not (v.get("quotes") or []):
-        return "UNKNOWN", "「ある」なのに引用がありません"
+    if state == "HAS" and kind != "grid" and not (v.get("quotes") or []):
+        return "UNKNOWN", "「ある」なのに引用がありません"      # ★grid は行ごとの引用（row_quotes）を grid_verdict が見る★
     saved = {"complete": True, "fp": v.get("corpus_fp"),
              "urls": v.get("corpus_urls"), "gone": v.get("corpus_gone")}
     if not _pc.same_corpus(saved, corpus or {}):
@@ -483,6 +695,76 @@ def selftest() -> int:
           not _why and _back == _cr
           and _pc.manifest(_back, True)["fp"] == _pc.manifest(_cr, True)["fp"])
 
+        # ── ★grid（当たりやすいゲーム数の表）★（2026-12-08） ──
+        import mode_grid as _mg
+        GP = {U: "天国モードは次回天井が短縮されます。天国は100Gまでに当選。通常Aは200Gが本命です。",
+              S: "ゾーンの話です。"}
+        GC = _pc.manifest(GP, True)
+        GQ = [{"url": U, "quote": "天国モードは次回天井が短縮されます。"}]
+        record("gt", "mode", U, dec("HAS"), GC, GP, GQ,
+               table={"headers": ["モード", "見分け方", "期待"],
+                      "rows": [["通常A", "なし", "200G"], ["天国", "紫", "100G"]]})
+        GT = {"scope": {"from": "AT・ボーナス終了後", "hit": "AT"},
+              "headers": ["G数", "通常A", "天国"],
+              "rows": [["100G", "－", "天井"], ["200G", "◎", "－"]]}
+        GB = {"what": "AT当選の当たりやすさ", "from": "AT終了後から数えたゲーム数", "compare": "モードごとの当選の振り分け"}
+        GR = [{"row": "100G", "url": U, "quote": "天国は100Gまでに当選。"},
+              {"row": "200G", "url": U, "quote": "通常Aは200Gが本命です。"}]
+
+        def gdec(state="HAS", table=GT, other=None):
+            return [{"judge": "claude", "state": state, "why": "全ページを読んだうえで判断しました",
+                     "table_fp": grid_table_fp(state, table)},
+                    {"judge": "codex", "state": state, "why": "全ページを読んだうえで判断しました",
+                     "table_fp": grid_table_fp(state, other if other is not None else table)}]
+
+        def gchk(**kw):
+            a = dict(slug="gt", machine_url=U, decisions=gdec(), corpus=GC, pages=GP, state="HAS",
+                     table=GT, basis=GB, row_quotes=GR, used_pages=[U])
+            a.update(kw)
+            return check_grid(**a)[0]
+
+        t("　grid はそろっていれば通る", gchk() == "")
+        _ART = _mg.to_article(GT)
+        t("★控えに記事の形（role・label・note つき）を渡しても通さない★（控えは headers・rows・scope の3つ）",
+          gchk(table=_ART, decisions=gdec(table=_ART)) != "")
+        t("★★2AIの表が1セルでも違えば通さない★★（状態が同じでも）",
+          refused(gchk(decisions=gdec(other={**GT, "rows": [["100G", "－", "天井"], ["200G", "○", "－"]]})),
+                  "合意していません"))
+        t("★親（モードの控え）が無ければ通さない★", refused(gchk(slug="nothing"), "親"))
+        t("★親の表に無いモードの列は通さない★",
+          gchk(table={**GT, "headers": ["G数", "通常A", "天国X"]},
+               decisions=gdec(table={**GT, "headers": ["G数", "通常A", "天国X"]})) != "")
+        t("★引用にその行のゲーム数が無ければ通さない★",
+          refused(gchk(row_quotes=[GR[0], {"row": "200G", "url": U, "quote": "天国モードは次回天井"}]),
+                  "ゲーム数"))
+        t("★引用の無い行があれば通さない★", refused(gchk(row_quotes=GR[:1]), "引用の無い行"))
+        t("★使ったページの外の引用は通さない★", refused(gchk(used_pages=[S]), "使ったページ"))
+        t("★basis が無ければ通さない★", refused(gchk(basis=None), "basis"))
+        t("★記号の外は通さない★",
+          gchk(table={**GT, "rows": [["100G", "◯", "天井"], ["200G", "◎", "－"]]},
+               decisions=gdec(table={**GT, "rows": [["100G", "◯", "天井"], ["200G", "◎", "－"]]})) != "")
+        t("　「無い」は表なし・ページ1件で通る（独立2出典は求めない）",
+          gchk(state="NONE_CONFIRMED", table=None, decisions=gdec("NONE_CONFIRMED", None),
+               basis=None, row_quotes=None) == "")
+        t("★mode・zone の check に grid を渡しても通さない★",
+          refused(check("grid", U, dec("HAS"), GC, GP, GQ)[1], "check_grid"))
+        record_grid("gt", U, gdec(), GC, GP, "HAS", GT, GB, GR, [U])
+        t("　控えた grid を読み直せる", grid_verdict("gt", GC)[0] == "HAS")
+        record("gt", "mode", U, dec("HAS"), GC, GP, GQ,
+               table={"headers": ["モード", "見分け方", "期待"],
+                      "rows": [["通常A", "なし", "250G"], ["天国", "紫", "100G"]]})
+        t("★★親（モード）を決め直したら、古い grid は使わない★★", grid_verdict("gt", GC)[0] == "UNKNOWN")
+        record_grid("gt", U, gdec(), GC, GP, "HAS", GT, GB, GR, [U])
+        raw = json.load(open(STORE, encoding="utf-8"))
+        raw["gt::grid"]["table"]["rows"][1][1] = "○"
+        json.dump(raw, open(STORE, "w", encoding="utf-8"), ensure_ascii=False)
+        t("★grid の表をすり替えたら使わない★", grid_verdict("gt", GC)[0] == "UNKNOWN")
+        record_grid("gt", U, gdec(), GC, GP, "HAS", GT, GB, GR, [U])
+        raw = json.load(open(STORE, encoding="utf-8"))
+        raw["gt::grid"]["pages_fp"] = {}
+        json.dump(raw, open(STORE, "w", encoding="utf-8"), ensure_ascii=False)
+        t("★使ったページの記録を消したら使わない★", grid_verdict("gt", GC)[0] == "UNKNOWN")
+
         # ── 箱の状態 ──
         t("★どちらかが「ある」なら表を出す★",
           box_state("HAS", "UNKNOWN") == "HAS"
@@ -557,13 +839,48 @@ def apply_file(path: str, read_pages=None) -> int:
         return 1
 
     try:
-        got = record(d["slug"], d["kind"], d["machine_url"], d["decisions"],
-                     corpus, pages, d.get("quotes"), d.get("table"))
+        if d["kind"] == "grid":
+            got = record_grid(d["slug"], d["machine_url"], _grid_decisions(d["decisions"]),
+                              corpus, pages, str(d.get("state") or ""), d.get("table"),
+                              d.get("basis"), d.get("row_quotes"), d.get("pages"))
+        else:
+            got = record(d["slug"], d["kind"], d["machine_url"], d["decisions"],
+                         corpus, pages, d.get("quotes"), d.get("table"))
     except ValueError as e:                                  # noqa: BLE001
         print(f"★控えませんでした★ {e}")
         return 1
     print(f"控えました: {d['slug']} / {d['kind']} → {got['state']}")
     return 0
+
+
+def _grid_decisions(decisions) -> list:
+    """★各AIの下書き（draft）から、表の指紋を機械が計算する★（Codex review359＝合成した決定に同じ指紋を2つ書かせない）
+
+    decisions … [{"judge","state","why","draft": 下書きのパス}]
+    下書き   … {"judge","state","table"}（各AIが、相手の答えを見る前に Write で書いたもの）
+    """
+    if not isinstance(decisions, list):
+        raise ValueError("判断は並びで渡してください")
+    out = []
+    for dd in decisions:
+        if not isinstance(dd, dict) or not str(dd.get("draft") or "").strip():
+            raise ValueError("判断ごとに下書き（draft）のパスが要ります")
+        p = str(dd["draft"])
+        if not os.path.isfile(p):
+            raise ValueError(f"下書きが見つかりません（{p}）")
+        with open(p, encoding="utf-8") as f:
+            dr = json.load(f)
+        if not isinstance(dr, dict):
+            raise ValueError(f"下書きの形が違います（{p}）")
+        j = str(dd.get("judge") or "").strip().lower()
+        if str(dr.get("judge") or "").strip().lower() != j:
+            raise ValueError(f"下書きの判断者が違います（{p}）")
+        if str(dr.get("state") or "") != str(dd.get("state") or ""):
+            raise ValueError(f"下書きの状態と判断の状態が違います（{j}）")
+        out.append({"judge": j, "state": str(dd.get("state") or ""),
+                    "why": str(dd.get("why") or ""),
+                    "table_fp": grid_table_fp(dr.get("state"), dr.get("table"))})
+    return out
 
 
 def _read_corpus_file(manifest_path: str):

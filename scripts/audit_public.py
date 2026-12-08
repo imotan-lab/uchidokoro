@@ -1114,12 +1114,24 @@ def audit_detail(slug: str, detail: dict, has_disclaimer: bool,
         #   （描く側は md(c) をかけるので、辞書だと中身がそのまま出る）。
         if s.get("type") == "table":
             problems += _table_body_problems(slug, i, s)
+            # ★当たりやすいゲーム数の表は節の中でも見る★（Codex review360＝2枚載せ・モードの表に無い列）
+            import mode_grid as _mg
+            for _sp in _mg.section_problems(s.get("tables")):
+                problems.append(f"{slug}: sections[{i}] {_sp}")
         for ti, tb in enumerate(s.get("tables") or []):
             if not isinstance(tb, dict):
                 problems.append(f"{slug}: sections[{i}].tables[{ti}] が辞書でない")
                 continue
-            if set(tb.keys()) - {"label", "headers", "rows", "note", "wide"}:
+            if set(tb.keys()) - {"label", "headers", "rows", "note", "wide", "role"}:
                 problems.append(f"{slug}: sections[{i}].tables[{ti}] に未知フィールド")
+            # ★★role は「モード・ゾーン」のふつうの表の当たりやすいゲーム数の表（grid）だけ★★（2026-12-08）
+            if "role" in tb:
+                import mode_grid as _mg
+                if s.get("type") != "table" or s.get("title") != _mg.SECTION_TITLE:
+                    problems.append(f"{slug}: sections[{i}].tables[{ti}] の role はモード・ゾーンの表だけで使えます")
+                else:
+                    for _gp in _mg.problems(tb):
+                        problems.append(f"{slug}: sections[{i}].tables[{ti}] 当たりやすいゲーム数の表: {_gp}")
             for f3, t3 in (("label", str), ("headers", list), ("rows", list),
                            ("note", str), ("wide", bool)):
                 if f3 in tb and not isinstance(tb[f3], t3):
