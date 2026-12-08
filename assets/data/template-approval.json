@@ -41,7 +41,7 @@
   "scripts/build_new_article.py": "12365a1d9514fb993c1cd42b236214c3a53e4e2d571b5d29f241af7b45c3e573",
   "scripts/build_pages_artifact.py": "69afae44dee29a657dd228b05da11d2d06817611ddf2761bbc39e56e46c9d74b",
   "scripts/check_duplicate.py": "d5c8221444105553cca1894ff8d44eb255ad6534cafcd0e0af8a5a8e23c16c36",
-  "scripts/checker_verdict.py": "4766a278abcf276894f9102dfb75bb8ba802492f59cad7b3b5671c608181b7cb",
+  "scripts/checker_verdict.py": "a03528d176d33826c754b6f5d07328346f9acdca86651b74e4ebb0c6401c6a5a",
   "scripts/ci_safe.py": "7868c74045a90bfacaeba9321c1a732c3318ee3b6a49009296d6af1a026f2c10",
   "scripts/claim_c5.py": "d5054a7e376fa39e012d0defec19fda0cf3251a8cedbf4c07dcc80aceb7867ba",
   "scripts/claim_evidence.py": "e2d8ab58b5c0170fd396f3d972bb792cfc775b65d965bfd3d2573e9830c4a800",

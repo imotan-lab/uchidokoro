@@ -2996,11 +2996,12 @@
    },
    "reset": {
     "good": 350,
-    "target": 350
+    "target": 350,
+    "ceiling": 649
    }
   },
   "series": "",
-  "targetProjection": "52848da12dcde782"
+  "targetProjection": "bb44a610619619f6"
  },
  {
   "slug": "dmm_5147",

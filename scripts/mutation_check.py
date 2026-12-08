@@ -3443,6 +3443,16 @@ MUTATIONS = [
         "after": '        if _cv is None or _key != "ceiling":',
         "run": ["scripts/checker_verdict.py"],
     },
+    # ─── 2026-12-08・設定変更後の天井をチェッカーの天井として読む（dmm_5096） ──
+    {
+        "why": "★設定変更後の天井（reset# の CEILING_SHORTENED）を読まない"
+               "（★2AIが確定してもリセット後の欄へ天井を書けず、"
+               "リセット後を選ぶとゲーム数別の早見表が消える★＝dmm_5096 ほか新台4機種）★",
+        "file": "scripts/checker_verdict.py",
+        "before": '            if _cv is None or _cv.base_field(_key) != "reset":',
+        "after": '            if True:',
+        "run": ["scripts/checker_verdict.py"],
+    },
     {
         "why": "★G数でない天井（pt・周期）も混ぜる"
                "（★1000pt が「1000G の天井」として通り、"

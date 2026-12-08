@@ -297,6 +297,21 @@ def known_ceilings(slug: str, m: dict | None = None, unit: str | None = None) ->
             continue
         if (n := _lead_int(c.get("amount"))) is not None:
             out.add(n)
+    # ★★設定変更後の天井（reset#… の CEILING_SHORTENED）もG数の天井として読む★★（2026-12-08）
+    #   直す前は読まなかったので、2AIが設定変更後の天井を確定しても、チェッカーの
+    #   「リセット後」の欄へ天井を書く道が無かった（新台4機種で欄の天井が空のまま＝
+    #   リセット後を選ぶとゲーム数別の早見表が消えた・dmm_5096 ほか）。
+    #   ★G数のチェッカーだけ★（記録の games はG数）。種類の確かめは念のため
+    #   （受け口が CEILING_SHORTENED 以外の games を断るので、いまは通らない道）。
+    if unit == "G":
+        for _key in sorted(got):
+            if _cv is None or _cv.base_field(_key) != "reset":
+                continue
+            c = (got.get(_key) or {}).get("value") or {}
+            if str(c.get("kind") or "") != "CEILING_SHORTENED":
+                continue
+            if (n := _lead_int(c.get("games"))) is not None:
+                out.add(n)
     ck = (m or {}).get("checker") or {}
     if isinstance(ck, dict):
         for md in (ck.get("modes") or []):
@@ -3681,11 +3696,13 @@ def selftest() -> int:
     import tempfile as _tf
     _NAME = "L試験機ゼット"
     _Q = {"bonus": "ボーナス間の天井は899G", "cz": "CZ間の天井は560G",
-          "point": "思春期ポイントの天井は1000pt", "mairu": "通常時の天井は999まいる"}
+          "point": "思春期ポイントの天井は1000pt", "mairu": "通常時の天井は999まいる",
+          "reset": "設定変更後は通常時の天井が649Gに短縮"}
 
     def _ff(url):
         q = _Q["bonus"] if "zzbonus" in url else (
-            _Q["cz"] if "zzcz" in url else (_Q["mairu"] if "zzmairu" in url else _Q["point"]))
+            _Q["cz"] if "zzcz" in url else (_Q["mairu"] if "zzmairu" in url else (
+                _Q["reset"] if "zzreset" in url else _Q["point"])))
         return ("<title>" + _NAME + " スロット 新台 天井 | 解析</title>"
                 "<body><h1>" + _NAME + "</h1><p>" + q + "。"
                 + ("説明。" * 30) + "</p></body>")
@@ -3721,6 +3738,21 @@ def selftest() -> int:
                      _cvT.parse_source("https://nana-press.com/zzbonus2|" + _Q["bonus"])],
             by=["claude", "codex"], name=_NAME, fetch=_ff,
             why="同じ原文を読んで一致しました")
+        _rec_before_reset = known_ceilings("zz_ceil")
+        # ★設定変更後の天井（reset#…）も記録する★（2026-12-08・dmm_5096）
+        _cvT.record(
+            slug="zz_ceil", field="reset#game",
+            official_url="https://m.example/products/slot/z/",
+            value={"kind": "CEILING_SHORTENED", "games": "649", "counted": "通常時"},
+            sources=[_cvT.parse_source("https://chonborista.com/zzreset|" + _Q["reset"]),
+                     _cvT.parse_source("https://nana-press.com/zzreset|" + _Q["reset"])],
+            by=["claude", "codex"], name=_NAME, fetch=_ff,
+            why="同じ原文を読んで一致しました")
+        t("★★設定変更後の天井（reset# の CEILING_SHORTENED）もG数の天井として読む★★"
+          "（★直す前は読まず、リセット後の欄へ天井を書けなかった★）",
+          649 not in _rec_before_reset and 649 in known_ceilings("zz_ceil"))
+        t("　設定変更後の天井は、まいるの機種には混ぜない",
+          649 not in known_ceilings("zz_ceil", unit="まいる"))
         _rec = known_ceilings("zz_ceil")
         t("★★見出し付きの天井（ceiling#bonus / #cz）も読む★★"
           "（★直す前は0件で、その機種は永久に線を決められなかった★）",
