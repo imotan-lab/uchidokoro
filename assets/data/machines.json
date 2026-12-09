@@ -14263,6 +14263,64 @@
   "series": ""
  },
  {
+  "slug": "dmm_5129",
+  "name": "スマスロ 魔女と野獣",
+  "seo": {
+   "title": "スマスロ 魔女と野獣 スペック・基本情報"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "まじょとやじゅう"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "cz",
+    "ceiling",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "CLAIMS_LT_3",
+    "CATEGORIES_LT_2",
+    "NO_UNIQUE_GAMEPLAY"
+   ],
+   "claims": [
+    "payout_range"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-10",
+   "input_digest": "sha256:b57c69a79a963e0d796881fe7f4f06f23049ac94aeb77e09defbad93dcd76930"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-21",
+  "identity": {
+   "manufacturer_id": "dmm:オレンジ",
+   "official_product_url": "https://p-town.dmm.com/machines/5129",
+   "announced_name": "スマスロ 魔女と野獣",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5129 型式=L魔女と野獣RV メーカー=オレンジ 導入=2026-12-21 確認日=2026-12-10",
+   "market_release_date": "2026-12-21",
+   "regulatory_model_code": "L魔女と野獣RV",
+   "_model_code_sources": [
+    "vote:dmm-ptown",
+    "vote:pachiseven"
+   ]
+  },
+  "series": ""
+ },
+ {
   "slug": "dmm_5136",
   "name": "スマスロモンキーターンRED",
   "seo": {
@@ -14480,64 +14538,6 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5146 型式=未掲載 メーカー=SANKYO 導入=2027-01-25 確認日=2026-12-06",
    "market_release_date": "2027-01-25"
-  },
-  "series": ""
- },
- {
-  "slug": "dmm_5129",
-  "name": "スマスロ 魔女と野獣",
-  "seo": {
-   "title": "スマスロ 魔女と野獣 スペック・基本情報"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "まじょとやじゅう"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": false,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
-   "confirmed_topics": [
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "cz",
-    "ceiling",
-    "setting",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
-   ],
-   "claims": [
-    "payout_range"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-10",
-   "input_digest": "sha256:b57c69a79a963e0d796881fe7f4f06f23049ac94aeb77e09defbad93dcd76930"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-21",
-  "identity": {
-   "manufacturer_id": "dmm:オレンジ",
-   "official_product_url": "https://p-town.dmm.com/machines/5129",
-   "announced_name": "スマスロ 魔女と野獣",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5129 型式=L魔女と野獣RV メーカー=オレンジ 導入=2026-12-21 確認日=2026-12-10",
-   "market_release_date": "2026-12-21",
-   "regulatory_model_code": "L魔女と野獣RV",
-   "_model_code_sources": [
-    "vote:dmm-ptown",
-    "vote:pachiseven"
-   ]
   },
   "series": ""
  }
