@@ -25,7 +25,7 @@
   "guide-rate.html": "bf13eb712bfc4ef53729d34a6e80121b35b19bf2be53897dfd62227d701ade48",
   "guide-reset.html": "e637b1ccae98fa3f3b995e7558941bd7add1e015cb62cf3c212aee7e7247d3cd",
   "guide-site.html": "52f7a3e22b802c5461254f269b3e2f362f01a50ee845e00cb89bd843b96a082b",
-  "guide-yamedoki.html": "53aad611649fc93be976086c7dacde6bf41a622787f51833ec6f6c86896543c7",
+  "guide-yamedoki.html": "7479c603fdc52afd34c0af6c9240be0d61e5bd934edc676899c8e96986575780",
   "index.html": "2582ccfa0d7215cd53018f1472efb7ce023a707fb65054b615af0f342a8d973e",
   "machine.html": "84a39b1df6e8c634b771eed4f3262fad5e2ca916b06c65bfcb77cdb77e042d7b",
   "manifest.json": "961d5a311e8a018e39bb33f88785df9856e8a6a228e631e325ec3624a22413a3",
@@ -70,7 +70,7 @@
   "scripts/strip_model_code.py": "d33516022a49198a846df628298328a326b5c04a8f20d4ccc6e416daf6340c68",
   "scripts/tableize_spec.py": "199138ea598a073dc7b8b00da1615d3fd0c4a51b0e8f5d32b5725c66156c36d0",
   "scripts/target_display.py": "4a40e30d6fc0093895ff9c36d8bc8c1069b7b9b3f8ef96c36c318c3e4bfaff79",
-  "service-worker.js": "0e1f81caa1e09c133143de1435d3e6185d32c0aab1321cf6eb46c09bc84ca011",
+  "service-worker.js": "817ab5169e9458faf6c1568d2bc78c0d520102486ef1163f98ca1b1ca5331226",
   "setting.html": "8ac96a88f161e29c8c2cdbc417861089ff6605ee82e34ae8592fe929b0799721",
   "terms.html": "c40acf3ac184319ca7931c407201391954880005d99cd9e67a3b585abff585a0"
  }
