@@ -868,18 +868,21 @@
     "dmm_5101": {
       "fields": [
         {
-          "id": "big",
-          "label": "BIG",
-          "rateKey": "big"
+          "id": "bb",
+          "label": "BB",
+          "rateKey": "bb",
+          "sub": "スペシャルビッグ込み"
         },
         {
           "id": "mb",
           "label": "MB",
-          "rateKey": "mb"
+          "rateKey": "mb",
+          "sub": ""
         }
       ],
+      "note": "BBはスペシャルビッグボーナスを含めて数えます。MBは設定3以下と設定4以上で確率が大きく違います。",
       "rates": {
-        "big": {
+        "bb": {
           "1": "1/273.1",
           "2": "1/267.5",
           "3": "1/262.1",
