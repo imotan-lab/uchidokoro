@@ -464,12 +464,58 @@ def auto_rank(m: dict, detail) -> dict:
     n = conf.get("ceiling") if isinstance(conf, dict) else None
     if type(n) is not int or n <= 0 or str(c.get("unit") or "G") != "G":
         return out
-    hits = re.findall(r"[：:]\s*%d(\+α)?G(\+α)?(?![0-9])" % n, _ceiling_text(detail))
-    plus = {bool(a or b) for a, b in hits}
-    if len(plus) != 1:
-        return out                      # ★記事に無い・+α の有無が決まらない＝天井では並べない★
+    import mode_grid as _mg
+    _pat = re.compile(r"[：:]\s*%d(\+α)?G(\+α)?(?![0-9])" % n)
+    _rows9 = []                          # （+α, 語, 区間の集合）を行ごとに
+    for line in _ceiling_text(detail).splitlines():
+        # ★見出しと値の部分だけを読む★（Codex review374 の1＝恩恵欄の「AT（液晶ゲーム数）」まで拾った）
+        line = line.split(" ／ 恩恵：", 1)[0]
+        for a, b in _pat.findall(line):
+            _segs9 = set()
+            # ★★液晶ゲーム数／実ゲーム数★★（2026-12-09・Codex review371）＝その行が書く語を表にも出す
+            #   ★1行に両方の語があれば決めない★（Codex review372 の5＝先頭の語を選んでいた）
+            # ★生成器が書く形だけを読む★（Codex review373 の4＝「液晶ゲーム数ではない」まで液晶と読んだ）
+            _ws = [w for w in _mg.COUNTERS
+                   if any(f in line for f in (f"の{w}を数えます）", f"（{w}を数えます）", f"・{w}）", f"（{w}）"))]
+            _cw9 = _ws[0] if len(_ws) == 1 else ("?" if _ws else "")
+            # ★その行が書く区間（「AT間・液晶ゲーム数」「AT間の液晶ゲーム数を数えます」の AT間）★（review375 の5）
+            for w in _ws:
+                _found = False
+                for _m in re.finditer(r"（([^（）]+)・%s）|（([^（）]+?)の%sを数えます）" % (w, w), line):
+                    _segs9.add(_m.group(1) or _m.group(2))
+                    _found = True
+                if not _found:
+                    _segs9.add("")              # ★区間を書いていない行＝「区間なし」として照合する★（review377 の1）
+            _rows9.append((bool(a or b), _cw9, _segs9))
+    lab = mode_label(c, key, "")
+    _lab_ws = _mg.counters_in(lab)       # ★古い書き方（実G数）も数える★（review374 の1）
+    # ★呼び名から液晶／実の括弧を外した区間★（「AT間（実Ｇ数）」→「AT間」）
+    # ★外すのは中身が2語の別名に完全一致する括弧だけ★（review377 の1＝「有利区間の実ゲーム数」「実ゲーム数ではない」まで外した）
+    _lab_base = re.sub(r"[（(]([^（）()]*)[）)]",
+                       lambda mm: "" if _mg.counter_alias(mm.group(1)) else mm.group(0), lab).strip()
+    if _mg.counter_alias(_lab_base):
+        _lab_base = ""                  # ★呼び名全体が数え方だけ（「液晶ゲーム数」）＝区間なし★（review379 の3）
+    # ★呼び名に液晶／実の語が1つあれば、その語で区間も合う行だけに絞ってから決める★
+    #   （review382 の2＝同じG数の液晶と実の行で決まらなかった／review383 の3＝別区間の同じG数の行で決まらなかった）
+    _hit9 = [r9 for r9 in _rows9 if r9[1] in _lab_ws and r9[2] <= {_lab_base}]
+    if len(_lab_ws) == 1 and _hit9:
+        # ★同じ区間で液晶／実が決まらない行（?）は残して矛盾として見る★（review384 の4）
+        _rows9 = _hit9 + [r9 for r9 in _rows9 if r9[1] == "?" and r9[2] & {_lab_base}]
+    plus = {r9[0] for r9 in _rows9}
+    counters = {r9[1] for r9 in _rows9}
+    segs = set().union(*[r9[2] for r9 in _rows9]) if _rows9 else set()
+    if len(plus) != 1 or len(counters) != 1 or "?" in counters:
+        return out                      # ★記事に無い・+α の有無や液晶／実が決まらない＝天井では並べない★
+    cn = next(iter(counters), "")
+    if _lab_ws and _lab_ws != {cn}:
+        # ★チェッカーの呼び名と記事の行の語が食い違う・記事の行に語が無い＝天井では並べない★（review372 の5・373 の4）
+        return out                      # ★チェッカーの呼び名と記事の行の語が食い違う＝天井では並べない★（review372 の5）
+    if cn and any(sg != _lab_base for sg in segs):
+        return out                      # ★記事の行の区間がチェッカーの欄と完全には合わない＝並べない★（review375 の5・376 の2）
+    if cn:
+        lab = f"{_lab_base}（{cn}）" if _lab_base else f"{cn}"   # ★表示は2語にそろえる★（review376 の4）
     out["ceiling"] = n
-    out["display"] = "%s%dG%s" % (mode_label(c, key, ""), n, "+α" if True in plus else "")
+    out["display"] = "%s%dG%s" % (lab, n, "+α" if True in plus else "")
     return out
 
 
@@ -1735,9 +1781,9 @@ def selftest() -> int:
     # ★★新台をランキングに入れる（2026-11-09・auto_rank）★★
     import target_projection as _tpt
 
-    def _auto(body_lines, ceiling=699, good=400, synced=True):
+    def _auto(body_lines, ceiling=699, good=400, synced=True, label="AT間"):
         m = {"slug": "zz_auto", "publication_policy": "page-decision/v1",
-             "checker": {"unit": "G", "modes": [{"key": "normal", "label": "AT間"}],
+             "checker": {"unit": "G", "modes": [{"key": "normal", "label": label}],
                          "normal": {"good": good, "ceiling": ceiling}}}
         pid = _tpt.projection_id(m)
         m[_tpt.KEY] = pid
@@ -1761,6 +1807,75 @@ def selftest() -> int:
       and auto_rank(*_auto(["**ゲーム数天井**：699G+α ／ 恩恵：AT"]))["display"] == "AT間699G+α")
     t("★同じ数で +α 付きと無しが両方あれば、天井では並べない★",
       auto_rank(*_auto(["**A**：699G ／ 恩恵：x", "**B**：699+αG ／ 恩恵：y"]))["ceiling"] is None)
+    # ★★液晶ゲーム数／実ゲーム数★★（2026-12-09・運営者の指示）
+    t("★記事の天井の行が液晶ゲーム数と書いていれば、表にも付ける★",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（AT間の液晶ゲーム数を数えます） ／ 恩恵：AT"]))["display"]
+      == "AT間（液晶ゲーム数）699G")
+    _ar = auto_rank(*_auto(["**ゲーム数天井**：699G（AT間の液晶ゲーム数を数えます） ／ 恩恵：AT"],
+                           label="AT間（実ゲーム数）"))
+    t("★★チェッカーの呼び名（実）と記事の行（液晶）が食い違えば、天井では並べない★★（Codex review372 の5・狙い目は出す）",
+      _ar["ok"] is True and _ar["ceiling"] is None)
+    _ar2 = auto_rank(*_auto(["**ゲーム数天井**：699G（AT間の液晶ゲーム数を数えます） ／ 恩恵：AT"],
+                            label="AT間（液晶ゲーム数）"))
+    t("　（対照）呼び名と記事の行が同じ語なら並べ、語を重ねない",
+      _ar2["ceiling"] == 699 and _ar2["display"] == "AT間（液晶ゲーム数）699G")
+    t("★★記事の行の否定（「液晶ゲーム数ではない」）を液晶と読まない★★（Codex review373 の4）",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（液晶ゲーム数ではない） ／ 恩恵：AT"]))["display"] == "AT間699G")
+    t("★★記事の行に語が無いのにチェッカーの呼び名だけが実なら、天井では並べない★★",
+      auto_rank(*_auto(["**ゲーム数天井**：699G ／ 恩恵：AT"], label="AT間（実ゲーム数）"))["ceiling"] is None)
+    t("★★恩恵の欄の「（液晶ゲーム数）」は拾わない★★（Codex review374 の1）",
+      auto_rank(*_auto(["**ゲーム数天井**：699G ／ 恩恵：AT（液晶ゲーム数）"]))["display"] == "AT間699G")
+    t("★★チェッカーの呼び名が古い書き方（実G数）で記事の行が液晶なら、天井では並べない★★",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（AT間の液晶ゲーム数を数えます） ／ 恩恵：AT"],
+                       label="AT間（実G数）"))["ceiling"] is None)
+    t("★★記事の行の区間（通常時）がチェッカーの欄（AT間）と合わなければ、液晶を付けて並べない★★（review375 の5）",
+      auto_rank(*_auto(["**ゲーム数天井（通常時・液晶ゲーム数）**：699G ／ 恩恵：AT",
+                        "**ゲーム数天井（AT間・実ゲーム数）**：899G ／ 恩恵：AT"]))["ceiling"] is None)
+    t("★★記事の区間（AT間）とチェッカーの欄（上位AT間）が部分一致でも並べない★★（review376 の2）",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（AT間の液晶ゲーム数を数えます） ／ 恩恵：AT"], label="上位AT間"))["ceiling"] is None)
+    t("★★見出しの区間が2つ（AT間・有利区間）でも取り出して照合する★★",
+      auto_rank(*_auto(["**ゲーム数天井（AT間・有利区間・液晶ゲーム数）**：699G ／ 恩恵：AT",
+                        "**ゲーム数天井（CZ間・実ゲーム数）**：899G ／ 恩恵：AT"], label="CZ間"))["ceiling"] is None)
+    t("★★チェッカーの呼び名の古い書き方（実Ｇ数）は、表では2語（実ゲーム数）にそろえる★★（review376 の4）",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（AT間の実ゲーム数を数えます） ／ 恩恵：AT"],
+                       label="AT間（実Ｇ数）"))["display"] == "AT間（実ゲーム数）699G")
+    t("★★チェッカーの呼び名の括弧に区間の条件がある（有利区間の実ゲーム数）なら並べない★★（review377 の1）",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（AT間の実ゲーム数を数えます） ／ 恩恵：AT"],
+                       label="AT間（有利区間の実ゲーム数）"))["ceiling"] is None)
+    t("★★記事の行に区間が無いのにチェッカーの欄に区間があれば、液晶／実を付けて並べない★★",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（実ゲーム数） ／ 恩恵：AT"], label="AT間"))["ceiling"] is None)
+    t("★★呼び名が数え方だけ（液晶ゲーム数）で記事の行に区間が無ければ並べる★★（review379 の3）",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（液晶ゲーム数を数えます） ／ 恩恵：AT"],
+                       label="液晶ゲーム数"))["display"] == "液晶ゲーム数699G")
+    t("★★液晶600Gと実600Gが同じ区間にあっても、呼び名の語の行に絞って並べる★★（review382 の2）",
+      auto_rank(*_auto(["**ゲーム数天井（AT間・液晶ゲーム数）**：600G ／ 恩恵：AT",
+                        "**ゲーム数天井（AT間・実ゲーム数）**：600G ／ 恩恵：AT"],
+                       label="AT間（液晶ゲーム数）", ceiling=600))["display"] == "AT間（液晶ゲーム数）600G")
+    t("★★別区間の同じG数の行（CZ間・液晶）があっても、区間と語が合う行に絞って並べる★★（review383 の3）",
+      auto_rank(*_auto(["**ゲーム数天井（AT間・液晶ゲーム数）**：600G ／ 恩恵：AT",
+                        "**ゲーム数天井（AT間・実ゲーム数）**：600G ／ 恩恵：AT",
+                        "**ゲーム数天井（CZ間・液晶ゲーム数）**：600G ／ 恩恵：CZ"],
+                       label="AT間（液晶ゲーム数）", ceiling=600))["display"] == "AT間（液晶ゲーム数）600G")
+    t("★★絞り込んでも、同じ区間で液晶／実が決まらない行があれば並べない★★（review384 の4）",
+      auto_rank(*_auto(["**ゲーム数天井（AT間・液晶ゲーム数）**：600G（AT間の実ゲーム数を数えます） ／ 恩恵：AT",
+                        "**ゲーム数天井（AT間・液晶ゲーム数）**：600G+α ／ 恩恵：AT"],
+                       label="AT間（液晶ゲーム数）", ceiling=600))["ceiling"] is None)
+    t("　（対照）呼び名に語が無ければ、同じG数の液晶と実の行では並べない",
+      auto_rank(*_auto(["**ゲーム数天井（AT間・液晶ゲーム数）**：600G ／ 恩恵：AT",
+                        "**ゲーム数天井（AT間・実ゲーム数）**：600G ／ 恩恵：AT"], label="AT間", ceiling=600))["ceiling"] is None)
+    t("　（対照）区間が合えば液晶を付けて並べる",
+      auto_rank(*_auto(["**ゲーム数天井（AT間・液晶ゲーム数）**：699G ／ 恩恵：AT",
+                        "**ゲーム数天井（通常時・実ゲーム数）**：899G ／ 恩恵：AT"]))["display"] == "AT間（液晶ゲーム数）699G")
+    t("★★チェッカーの呼び名が全角の実Ｇ数でも、液晶と食い違えば並べない★★",
+      auto_rank(*_auto(["**ゲーム数天井**：699G（AT間の液晶ゲーム数を数えます） ／ 恩恵：AT"],
+                       label="AT間（実Ｇ数）"))["ceiling"] is None)
+    t("★★1行に液晶と実の両方の語があり区間がそろっていても、天井では並べない★★",
+      auto_rank(*_auto(["**ゲーム数天井（AT間・液晶ゲーム数）**：699G（AT間の実ゲーム数を数えます） ／ 恩恵：AT"]))["ceiling"] is None)
+    t("★1行に液晶と実の両方の語があれば、天井では並べない★",
+      auto_rank(*_auto(["**ゲーム数天井（AT間・液晶ゲーム数）**：699G（実ゲーム数） ／ 恩恵：AT"]))["ceiling"] is None)
+    t("★同じ数で液晶と実の両方があれば、天井では並べない★（どちらか決まらない）",
+      auto_rank(*_auto(["**A**：699G（液晶ゲーム数を数えます） ／ 恩恵：x",
+                        "**B**：699G（実ゲーム数を数えます） ／ 恩恵：y"]))["ceiling"] is None)
     _arow = dict(slug="zz_auto", unit="G", status="complete", mclass="AUTO_INDEXABLE",
                  nline=400, rline=None, rank_limit=699, has_cycle=False, games_set=True,
                  tenjo_display="AT間699G", auto_ok=True, auto_target="AT間400G〜")

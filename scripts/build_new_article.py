@@ -1278,7 +1278,46 @@ def counted_phrase(c) -> str:
     全角の値だと見出し（整えた形）と食い違う。
     """
     n = _counted_norm(c)
+    k = _counter(c)
+    if n and k:
+        return f"（{n}の{k}を数えます）"
+    if k:
+        return f"（{k}を数えます）"
     return f"（{n}を数えます）" if n else ""
+
+
+def _counter(c) -> str:
+    """★液晶ゲーム数／実ゲーム数★（2026-12-09・運営者「はっきり分けるようにしてね」）
+
+    ★2AIが決まった2語で記録した但し書き（count_note）だけ★を返す（mode_grid.counter_of の1か所）。
+    機械の読み取りの書き方（「液晶G数」など）は描かない＝いまある記事の行は変わらない。
+    """
+    import mode_grid as _mg
+    # ★2AIの控えから来た行だけ★（Codex review372 の3＝原文の括弧がたまたま「（液晶ゲーム数）」だと、機械の行でも出ていた）
+    if (c or {}).get("_from") != "confirmed_values":
+        return ""
+    return _mg.counter_of((c or {}).get("count_note"))
+
+
+def _ceiling_dist(c) -> str:
+    """見出しを区別する語＝「AT間」「AT間・液晶ゲーム数」「液晶ゲーム数」（区間と但し書き）"""
+    return "・".join(x for x in (_counted_norm(c), _counter(c)) if x)
+
+
+def _dists(group) -> list:
+    """★見出しを分ける語の並び★（分けられなければ区間だけ＝今までどおり）
+
+    ★液晶／実で分けるのは、同じ区間の行が全部どちらかを確かめているときだけ★（Codex review374 の2＝
+      機械の「AT間600G」と控えの「AT間・実ゲーム数800G」を別の見出しにすると、600Gが液晶か実か分からないまま
+      重複の検査を通った）。
+    """
+    cs = [_counted_norm(x) for x in group]
+    if any(cs) and not all(cs):
+        return cs                       # ★区間のある行と無い行が混ざる＝液晶／実を見出しの区別に使わない★（review375 の4）
+    if all(cs.count(c) == 1 or all(_counter(x) for x, c2 in zip(group, cs) if c2 == c)
+           for c in cs):
+        return [_ceiling_dist(x) for x in group]
+    return cs
 
 
 def ceiling_labels(ceil) -> list:
@@ -1303,10 +1342,11 @@ def ceiling_labels(ceil) -> list:
         group = [x for x, y in zip(ceil, base) if y == b]
         if len(group) > 1:
             # ★判定も出力も同じ正規化を通す★（片方だけだと抜ける）
-            counts = [_counted_norm(x) for x in group]
+            # ★液晶ゲーム数／実ゲーム数も区別に入れる★（2026-12-09＝液晶999Gと実850Gを見分ける）
+            counts = _dists(group)
             # ★全員が数え方を持ち、しかも互いに違うときだけ区別する★
             if all(counts) and len(set(counts)) == len(counts):
-                out.append(f"{b}（{_counted_norm(c)}）")
+                out.append(f"{b}（{counts[[id(x) for x in group].index(id(c))]}）")
                 continue
         out.append(b)
     return out
@@ -1415,7 +1455,11 @@ def build_detail(slug, name, release, material, machine_row=None) -> dict:
         boxes["天井・恩恵"] = {"title": "天井・恩恵", "body": body}
         # ★本文と同じ見出しを使う★（2026-09-08・Codexの指摘1）
         for c, jp in zip(ceil, _labels):
-            facts.append([jp, f"{c['amount']}{c['unit']}"
+            # ★液晶ゲーム数／実ゲーム数は基本情報表にも出す★（2026-12-09・Codex review371＝天井が1つだと
+            #   見出しに区別が入らず、表には数値だけが出ていた）。見出しに入っていれば重ねない
+            _k = _counter(c)
+            _ks = f"（{_k}）" if _k and _k not in jp else ""
+            facts.append([jp, f"{c['amount']}{c['unit']}{_ks}"
                               f"{_t(c)}"])
 
     # ★ATの仕様★（モードごとに分けて書く。混ぜたら誤情報）
@@ -1499,15 +1543,24 @@ def build_detail(slug, name, release, material, machine_row=None) -> dict:
         #   （**設定変更後の天井**：250G ／ **設定変更後の天井**：600G）。
         #   ★守りは弱めない★＝区別が書かれていない同名の行は今までどおり重なる。
         _rs_same = [str(x.get("kind") or "") for x in resets]
+        _rs_sh = [x for x in resets if x.get("kind") == "CEILING_SHORTENED"]
+        _rs_d = dict(zip(map(id, _rs_sh), _dists(_rs_sh)))      # ★区間・液晶／実の分け方は天井の欄と同じ決まり★
+        _rs_v = list(_rs_d.values())
+        if not (all(_rs_v) and len(set(_rs_v)) == len(_rs_v)):
+            _rs_d = {}                  # ★全部の行を見分けられないときは区別を入れない＝監査36に止めさせる★（review376 の3）
         for c in resets:
             kind = c.get("kind")
             # ★根拠の名乗り★（2026-08-24・Codexの5回目＝ここも抜けていた）
             _m = _t(c)
             if kind == "CEILING_SHORTENED":
                 _lab = "設定変更後の天井"
-                if _rs_same.count(kind) > 1 and _counted_norm(c):
-                    _lab = f"{_lab}（{_counted_norm(c)}）"
-                body.append(f"**{_lab}**：{c['games']}G{_m}")
+                # ★区間と液晶／実の組で見分ける★（Codex review372 の4＝同じ区間の液晶300Gと実500Gが同じ見出しになり監査36で止まった）
+                if _rs_same.count(kind) > 1 and _rs_d.get(id(c)):
+                    _lab = f"{_lab}（{_rs_d[id(c)]}）"
+                # ★液晶ゲーム数／実ゲーム数（2AIが2語で記録したときだけ・見出しに入っていれば重ねない）★（2026-12-09）
+                _k = _counter(c)
+                _ks = f"（{_k}）" if _k and _k not in _lab else ""
+                body.append(f"**{_lab}**：{c['games']}G{_ks}{_m}")
             elif kind == "MORNING_STATE":
                 body.append(f"**朝一の状態**：{c['state']}{_m}")
             elif kind == "ADVANTAGE_RESET":
@@ -1792,6 +1845,37 @@ def selftest() -> int:
       counted_phrase({"counted": " ＣＺ間 "}) == "（CZ間を数えます）"
       and counted_phrase({"counted": "   "}) == ""
       and counted_phrase({}) == "")
+    # ★★液晶ゲーム数／実ゲーム数★★（2026-12-09・運営者「はっきり分けるようにしてね」）
+    t("★★2AIが2語で記録した但し書きは「（AT間の液晶ゲーム数を数えます）」と出す★★",
+      counted_phrase({"_from": "confirmed_values", "counted": "AT間", "count_note": "液晶ゲーム数"}) == "（AT間の液晶ゲーム数を数えます）"
+      and counted_phrase({"_from": "confirmed_values", "count_note": "実ゲーム数"}) == "（実ゲーム数を数えます）")
+    t("★★機械の行（2AIの控えでない）は、括弧がたまたま2語でも描かない★★（Codex review372 の3）",
+      counted_phrase({"counted": "AT間", "count_note": "液晶ゲーム数"}) == "（AT間を数えます）")
+    t("★機械の読み取りの書き方（「液晶G数」）は出さない★（いまある記事の行は変わらない）",
+      counted_phrase({"counted": "通常時", "count_note": "液晶G数"}) == "（通常時を数えます）")
+    _cl2 = [{"_from": "confirmed_values", "kind": "GAME", "counted": "通常時", "count_note": "液晶ゲーム数"},
+            {"_from": "confirmed_values", "kind": "GAME", "counted": "通常時", "count_note": "実ゲーム数"}]
+    t("★★区間が同じでも、液晶と実の2つの天井は見出しで見分ける★★",
+      ceiling_labels(_cl2) == ["ゲーム数天井（通常時・液晶ゲーム数）", "ゲーム数天井（通常時・実ゲーム数）"])
+    _cl4 = [{"kind": "GAME", "counted": "AT間"},
+            {"_from": "confirmed_values", "kind": "GAME", "counted": "AT間", "count_note": "実ゲーム数"}]
+    t("★★同じ区間で片方の液晶／実が分からないときは見出しを分けない★★（Codex review374 の2＝重複の検査に止めさせる）",
+      len(set(ceiling_labels(_cl4))) == 1)
+    _cl5 = [{"kind": "GAME", "counted": "CZ間"},
+            {"_from": "confirmed_values", "kind": "GAME", "counted": "AT間", "count_note": "実ゲーム数"}]
+    t("　（対照）区間が違えば、片方だけ語があっても今までどおり区間で分ける",
+      ceiling_labels(_cl5) == ["ゲーム数天井（CZ間）", "ゲーム数天井（AT間・実ゲーム数）"])
+    _cl6 = [{"_from": "confirmed_values", "kind": "GAME", "counted": "AT間", "count_note": "液晶ゲーム数"},
+            {"_from": "confirmed_values", "kind": "GAME", "count_note": "液晶ゲーム数"}]
+    t("★★区間のある行と無い行が混ざるときは、液晶／実で見出しを分けない★★（review375 の4＝監査36に止めさせる）",
+      len(set(ceiling_labels(_cl6))) == 1)
+    _cl7 = [{"_from": "confirmed_values", "kind": "GAME", "count_note": "液晶ゲーム数"},
+            {"_from": "confirmed_values", "kind": "GAME", "count_note": "実ゲーム数"}]
+    t("　（対照）どちらも区間なしで液晶と実なら見出しで分ける",
+      ceiling_labels(_cl7) == ["ゲーム数天井（液晶ゲーム数）", "ゲーム数天井（実ゲーム数）"])
+    _cl3 = [{"kind": "GAME", "counted": "AT間"}, {"kind": "GAME", "counted": "CZ間"}]
+    t("　（対照）但し書きが無い機種の見出しは今までのまま",
+      ceiling_labels(_cl3) == ["ゲーム数天井（AT間）", "ゲーム数天井（CZ間）"])
 
     def _old_wording_article():
         """表の箱に古い文言だけが入っている記事（ssb1・prskkm と同じ形）。"""
@@ -2747,6 +2831,45 @@ def selftest() -> int:
     t("　★本文と基本情報表がまったく同じ見出しを使う★"
       "（別々に作ると、片方だけ直した状態に戻る）",
       [r[0] for r in _f2] == _two)
+    # ★描き方の試験★＝2AIの控えの行（_from）を本物の控え無しで描くので、根拠の検査だけその間外す
+    #   （控えの実在は require_basis の試験が別に見る）。★必ず戻す★
+    _rb_keep = globals()["require_basis"]
+    globals()["require_basis"] = lambda *_a, **_k: None
+    try:
+        # ★★液晶ゲーム数／実ゲーム数は、天井が1つでも基本情報表に出す★★（2026-12-09・Codex review371）
+        _fk = _ceil_facts([{"kind": "GAME", "amount": "999", "unit": "G", "counted": "通常時",
+                            "count_note": "液晶ゲーム数", "benefit": "AT突入", "basis": _bs, "_from": "confirmed_values"}])
+        t("★★天井が1つでも、基本情報表の値に「（液晶ゲーム数）」が付く★★",
+          len(_fk) == 1 and str(_fk[0][1]).startswith("999G（液晶ゲーム数）"))
+        _fk2 = _ceil_facts([{"kind": "GAME", "amount": "999", "unit": "G", "counted": "通常時",
+                             "count_note": "液晶ゲーム数", "benefit": "AT突入", "basis": _bs, "_from": "confirmed_values"},
+                            {"kind": "GAME", "amount": "1200", "unit": "G", "counted": "通常時",
+                             "count_note": "実ゲーム数", "benefit": "AT突入", "basis": _bs, "_from": "confirmed_values"}])
+        t("　★見出しに入っていれば値には重ねない★",
+          sorted(r[0] for r in _fk2) == ["ゲーム数天井（通常時・実ゲーム数）", "ゲーム数天井（通常時・液晶ゲーム数）"]
+          and all("（液晶ゲーム数）" not in str(r[1]) and "（実ゲーム数）" not in str(r[1]) for r in _fk2))
+        _rk = {"resets": {"adopted": [{"kind": "CEILING_SHORTENED", "games": "300", "count_note": "実ゲーム数",
+                                       "basis": _bs, "_from": "confirmed_values"}]}, "adopted": {}}
+        _rkb = next((x.get("body") or [] for x in build_detail("zzz_r", "テスト機", "2026-09-08", _rk)["sections"]
+                     if x.get("title") == "朝一・リセット情報"), [])
+        t("★★設定変更後の天井の行にも「（実ゲーム数）」が付く★★",
+          any(str(x).startswith("**設定変更後の天井**：300G（実ゲーム数）") for x in _rkb))
+        _rk2 = _reset_labels([
+            {"kind": "CEILING_SHORTENED", "games": "300", "counted": "AT間", "count_note": "液晶ゲーム数",
+             "basis": _bs, "_from": "confirmed_values"},
+            {"kind": "CEILING_SHORTENED", "games": "500", "counted": "AT間", "count_note": "実ゲーム数",
+             "basis": _bs, "_from": "confirmed_values"}])
+        t("★★同じ区間の液晶と実の設定変更後の天井は、見出しで見分ける★★（Codex review372 の4＝監査36で止まった）",
+          len(_rk2) == 2 and len(set(_rk2)) == 2)
+        _rk3 = _reset_labels([
+            {"kind": "CEILING_SHORTENED", "games": "300", "counted": "AT間", "count_note": "液晶ゲーム数",
+             "basis": _bs, "_from": "confirmed_values"},
+            {"kind": "CEILING_SHORTENED", "games": "500", "count_note": "液晶ゲーム数",
+             "basis": _bs, "_from": "confirmed_values"}])
+        t("★★設定変更後の天井で区間のある行と無い行が混ざるときは見出しで分けない★★（review376 の3＝監査36に止めさせる）",
+          len(_rk3) == 2 and len(set(_rk3)) == 1)
+    finally:
+        globals()["require_basis"] = _rb_keep
     # ★★片方だけ数え方があるときは区別しない★★（2026-09-08・Codexの「防御の厚み」）
     #   区別すると「ゲーム数天井（AT間）」と「ゲーム数天井」に分かれ、
     #   ★監査36を通ってしまう★のに読者にはどちらか分からない。

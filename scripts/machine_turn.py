@@ -72,6 +72,8 @@ COMMON_ITEMS = (
     ("mode", "モード・ゾーンの欄（間隔に関係なく今回確かめる）", "STEP 1-M の流れ"),
     ("grid", "★モードごとの当たりやすいゲーム数の表（◎○△）★（控えと記事が同じか・出典が変わっていないか。モードが無い機種は NA）",
      "STEP 1-MG の流れ（grid_queue --done まで）"),
+    ("counter", "★液晶ゲーム数と実ゲーム数★（違う機種では、天井・チェッカー・モードの表・当たりやすい表・ランキング・本文の"
+     "G数がどちらかを書き分ける。同じ機種・まだ出ていない機種は NA）", "STEP 1-K"),
     ("pochipochi", "ポチポチくん（対応・小役の差・手書きの表・設定差なし）", "STEP 1-P（--status --turn）"),
     ("sources", "出典の控え（同じページのままか・隔離・題の変化）", "machine_sources --recheck --slug"),
     ("gap", "★大手サイトにあって、この記事に無い項目を足す★（数値は独立2出典で確かめたものだけ）", "STEP 1-G（add_items）"),
@@ -80,8 +82,11 @@ COMMON_ITEMS = (
      "audit_render --slug（R18）＋ phone_shot --slug の画面写しを見る"),
 )
 # ★あとから足した項目は、足した日以降に始めた担当にだけ求める★（前に済ませた担当を「そろっていない」に戻さない）
-ITEM_SINCE = {"display": "2026-11-26", "grid": "2026-12-09"}   # 運営者「こういう表示のおかしいものとかも更新のタイミングで見てね」（2026-11-25）
+ITEM_SINCE = {"display": "2026-11-26", "grid": "2026-12-09", "counter": "2026-12-09 20:00"}   # 運営者「こういう表示のおかしいものとかも更新のタイミングで見てね」（2026-11-25）
 #   grid＝運営者「更新タスクもちゃんとこの表も確認するように」（2026-12-08）
+#   counter＝運営者「実ゲーム数なのか液晶ゲーム数なのかはっきり分けるようにしてね 更新タスクに入れてね」（2026-12-09）
+#   ★時刻まで書いた日は、始めた時刻（started_at）で比べる★（Codex review372 の7＝今夜23:30の新台の点検表にも求めるため。
+#   started_at の無い古い担当は日付だけなので、その日の担当は対象外のまま）
 # ★噂は昔の機種だけ★＝運営者「新台は噂はそもそもない」（STEP 1-R の決まり）
 LEGACY_ITEMS = (
     ("rumor", "噂・未確定情報の欄（新しい噂・公式の否定）", "STEP 1-R"),
@@ -158,7 +163,8 @@ def items_for(row: dict) -> list:
 def start(slug: str, today: str = None, path: str = None) -> dict:
     today = today or _dt.date.today().isoformat()
     d = read(path)
-    d["turns"][slug] = {"started": today, "items": {}}
+    d["turns"][slug] = {"started": today, "items": {},
+                        "started_at": f"{today} {_dt.datetime.now().strftime('%H:%M')}"}
     _save(d, path)
     _log(f"{slug}: 担当を始めました")
     return d["turns"][slug]
@@ -217,7 +223,8 @@ def done(slug: str, item: str, result: str, note: str = "", rows=None, today: st
     if str(tr.get("started") or "") < _lo and not missing(slug, tr, rows):
         raise TurnError(f"{slug} の担当は {tr.get('started')} に始めてそろい済みです。今日の担当なら先に --start {slug}"
                         "（古い点検表へ書き足すと、見張り番が「点検表を始めていない」と読みます）")
-    tr["items"][item] = {"at": today, "result": result, "note": str(note or "").strip()[:300]}
+    # ★先頭の BOM と空白を外して残す★（エージェントの指摘＝PowerShell で作った理由ファイルの BOM で「未公表」と読めず、確かめ直しが来なかった）
+    tr["items"][item] = {"at": today, "result": result, "note": str(note or "").lstrip("\ufeff").strip()[:300]}
     if codex_limited:
         tr["items"][item]["codex_limited"] = True
     _save(d, path)
@@ -225,12 +232,17 @@ def done(slug: str, item: str, result: str, note: str = "", rows=None, today: st
     return tr
 
 
+def _started_key(tr: dict) -> str:
+    """ITEM_SINCE と比べる始めた日（時刻があれば「日 時:分」）"""
+    return str(tr.get("started_at") or tr.get("started") or "")
+
+
 def missing(slug: str, tr: dict, rows) -> list:
     """★まだ記録が無いか LATER の項目★"""
     row = next((m for m in rows if isinstance(m, dict) and m.get("slug") == slug), None)
     if row is None:
         return []
-    started = str(tr.get("started") or "")
+    started = _started_key(tr)
     return [k for k, _w, _s in items_for(row)
             if (tr.get("items") or {}).get(k, {}).get("result") in (None, "LATER")
             and not (k in ITEM_SINCE and started < ITEM_SINCE[k])]
@@ -379,6 +391,15 @@ def check_problem(today: str = None, rows=None, path: str = None):
     msgs = []
     if bad:
         msgs.append(f"担当したのに全項目そろっていない機種が{len(bad)}件あります: " + " ／ ".join(bad[:8]))
+    if today >= NEW_TURN_CHECK_FROM:
+        try:
+            nu = new_unstarted(rows, today, path)
+        except Exception as e:                               # noqa: BLE001
+            nu = []
+            msgs.append(f"新台の点検表の有無を数えられません（{type(e).__name__}）")
+        if nu:
+            msgs.append(f"新台期間なのに点検表（夜の新台タスク）が無い・導入前のままの新台が{len(nu)}件: "
+                        + "・".join(nu[:8]))
     # ★★本番の控え（人気機種の今週の記録・点検済みの記録）を読むのは、本番の点検表を見るときだけ★★（2026-11-12）
     #   なぜ＝試験の点検表に本番の点検済みの記録を突き合わせ、11/11以降の本物の記録のせいで手元の自己試験が赤になっていた
     #   （CIには控えが無いので緑＝手元でだけ落ちる）。stale_reviews と同じ決まりにそろえる。
@@ -425,6 +446,125 @@ def check_problem(today: str = None, rows=None, path: str = None):
     return " ／ ".join(msgs) if msgs else None
 
 
+# ★★新台の点検表は、夜の新台タスクが全項目やる★★（2026-12-09・運営者「新台タスクは全てほしいからね」）
+#   夜は公開した新台と、下の一覧に出る新台（新台期間で点検表が無い・導入前に始めた点検表しか無いまま導入された）を
+#   締切まで1機種ずつ仕上げる。★公開した直後に夜が止まっても、翌晩この一覧が拾う★（Codex review371 の7＝
+#   公開と点検表の開始の間で止まると、朝の --pending にも出なかった）。
+#   ★導入前の点検表で「まだ出ていない」と記録した項目は、導入後にもう一度この一覧で拾う★（同じく7の未公表の扱い）。
+NEW_TURN_CHECK_FROM = "2026-12-14"
+UNPUBLISHED = "未公表"               # ★NA の理由がこれで始まれば「まだ出ていない」＝新台期間のうちは確かめ直す★
+UNPUBLISHED_RECHECK_DAYS = 7
+UNPUBLISHED_TAIL_DAYS = 60            # 導入からこの日数までは、新台期間を過ぎても「未公表」を確かめ直す
+
+
+def _has_unpublished(tr: dict) -> bool:
+    """★「未公表」と記録した項目があるか★（日数は問わない）"""
+    return any(v.get("result") == "NA" and str(v.get("note") or "").startswith(UNPUBLISHED)
+               for v in (tr.get("items") or {}).values())
+
+
+def _unpublished_due(tr: dict, td) -> bool:
+    """★「未公表」と記録した項目のうち、記録した日（at）から7日たったものがあるか★（review374 の5＝開始日で数えると早すぎた）"""
+    for v in (tr.get("items") or {}).values():
+        if v.get("result") == "NA" and str(v.get("note") or "").startswith(UNPUBLISHED):
+            try:
+                at = _dt.date.fromisoformat(str(v.get("at") or "")[:10])
+            except ValueError:
+                return True                 # ★日付が読めなければ確かめ直す側へ★
+            if (td - at).days >= UNPUBLISHED_RECHECK_DAYS:
+                return True
+    return False   # 見張り番がこの一覧で知らせ始める日（いまある11機種を夜が片づけるまでの猶予）
+
+
+def new_unstarted(rows=None, today: str = None, path: str = None) -> list:
+    """★新台期間（導入前を含む）の新台で、点検表がまだ無い・導入前に始めた点検表しか無い機種★（導入日の古い順）"""
+    return [s for s, _a in new_unstarted_actions(rows, today, path)]
+
+
+def new_unstarted_actions(rows=None, today: str = None, path: str = None) -> list:
+    """★[(slug, "start"|"reopen")]★＝一覧と CLI が同じ状態から次の操作を決める（Codex review376 の1）
+
+    ★導入前に始めた点検表は、未公表の項目があっても "start"（導入後に全項目をやり直す）★＝
+    reopen を先にすると、翌晩また「導入前に始めた」で start が出て、済ませた記録まで消えた。
+    """
+    import page_decision as _pd
+    import grow_machine as _gm
+    rows = _rows() if rows is None else rows
+    today = today or _dt.date.today().isoformat()
+    td = _dt.date.fromisoformat(today)
+    d = read(path)
+    out = []
+    for m in rows:
+        if not isinstance(m, dict) or not _pd.is_auto(m):
+            continue
+        rel = str(m.get("release_date") or "")
+        in_win = _gm.in_new_window(rel, td)
+        start_d, _prec = _gm.parse_release(rel)
+        if _prec != "day":
+            start_d = None                  # ★月までの導入日は「導入済み」と決めない★（Codex review378 の3）
+        tr = d["turns"].get(m.get("slug"))
+        # ★★まず点検表と導入日の関係を決める★★（Codex review377 の2）
+        if tr is None:
+            if in_win:
+                out.append((rel, m["slug"], "start"))
+            continue
+        if start_d is None or str(tr["started"]) < start_d.isoformat():
+            # ★導入前に始めた点検表（導入日が分からないものも）＝導入後に、新台期間のうちに全項目をやり直す★
+            #   ★未公表の確かめ直し（reopen）は出さない★（導入前の reopen は早すぎ・期間後は start も reopen もしない）
+            if (start_d is not None and start_d.isoformat() <= today
+                    and (in_win or ((td - start_d).days <= UNPUBLISHED_TAIL_DAYS and _has_unpublished(tr)))):
+                # ★導入日が遅れて確定し新台期間を過ぎても、未公表の項目があれば導入60日まで拾う★（review382 の4）
+                out.append((rel, m["slug"], "start"))
+            continue
+        # ★★導入後に始めた点検表の「未公表」は、記録から7日で確かめ直す（導入から60日まで）★★（review372 の7・374 の5）
+        if (in_win or (td - start_d).days <= UNPUBLISHED_TAIL_DAYS) and _unpublished_due(tr, td):
+            out.append((rel, m["slug"], "reopen"))
+    return [(s, a) for _r, s, a in sorted(out)]
+
+
+# ★根拠3欄（狙い目の根拠・ヤメ時の判断・立ち回りのコツ）の土台になる項目★（derived_sections.written_basis と同じ欄を受け持つ項目）
+DERIVED_BASIS_ITEMS = frozenset({"ceiling", "values", "checker", "mode", "grid", "counter"})   # ★counter も天井・表を直す★（review384 の2）
+
+
+def reopen_unpublished(slug: str, today: str = None, path: str = None, rows=None) -> list:
+    """★★「未公表」と記録して7日たった項目だけを、記録の無い状態へ戻す★★（2026-12-09・Codex review375 の1）
+
+    なぜ＝確かめ直しの一覧に出ても、NA は完了扱いなので --done が古い点検表として断り、--start は済んだ項目まで消した。
+    ★ほかの項目には触らない★。前の記録は点検表の reopened に残す。戻した項目の名前を返す（0件なら何もしない）。
+    """
+    today = today or _dt.date.today().isoformat()
+    td = _dt.date.fromisoformat(today)
+    # ★一覧と同じ判定を通す★（Codex review378 の5＝一覧が外した点検表〈導入前・期間後〉も戻せた）
+    if (slug, "reopen") not in new_unstarted_actions(rows, today, path):
+        raise TurnError(f"{slug} はいま未公表の確かめ直しの対象ではありません（--new-unstarted が出すものだけ）")
+    d = read(path)
+    tr = d["turns"].get(slug)
+    if tr is None:
+        raise TurnError(f"{slug} の点検表がありません（先に --start）")
+    out = []
+    for k, v in list((tr.get("items") or {}).items()):
+        if v.get("result") == "NA" and str(v.get("note") or "").startswith(UNPUBLISHED):
+            try:
+                at = _dt.date.fromisoformat(str(v.get("at") or "")[:10])   # 記録した日
+            except ValueError:
+                at = None
+            if at is None or (td - at).days >= UNPUBLISHED_RECHECK_DAYS:
+                tr.setdefault("reopened", {})[k] = {"at": today, "was": {kk: v.get(kk) for kk in ("at", "result", "note")}}
+                del tr["items"][k]
+                out.append(k)
+    # ★土台の項目（天井・チェッカー・モード・表）を戻したら、根拠3欄（derived）も戻す★（review383 の2＝
+    #   表を直して根拠3欄が未確認に戻っても derived=OK のまま点検表がそろった）。記録が無ければ何もしない
+    if set(out) & DERIVED_BASIS_ITEMS and "derived" in (tr.get("items") or {}):
+        v = tr["items"]["derived"]
+        tr.setdefault("reopened", {})["derived"] = {"at": today, "was": {kk: v.get(kk) for kk in ("at", "result", "note")}}
+        del tr["items"]["derived"]
+        out.append("derived")
+    if out:
+        _save(d, path)
+        _log(f"{slug}: 未公表の確かめ直しで記録の無い状態へ戻した項目＝{'・'.join(out)}")
+    return out
+
+
 def plan_text(slug: str, rows=None, path: str = None) -> str:
     rows = _rows() if rows is None else rows
     row = next((m for m in rows if isinstance(m, dict) and m.get("slug") == slug), None)
@@ -435,7 +575,7 @@ def plan_text(slug: str, rows=None, path: str = None) -> str:
     for k, what, step in items_for(row):
         got = tr["items"].get(k)
         mark = f"{got['result']}（{got['at']}）" if got else "未"
-        if not got and tr["started"] and k in ITEM_SINCE and str(tr["started"]) < ITEM_SINCE[k]:
+        if not got and tr["started"] and k in ITEM_SINCE and _started_key(tr) < ITEM_SINCE[k]:
             mark = f"対象外（{ITEM_SINCE[k]}より前に始めた担当）"   # ★missing() と同じ決まり★（2026-11-26・Codexの指摘）
         lines.append(f"  [{mark}] {k}: {what} ／ {step}")
     return "\n".join(lines)
@@ -504,6 +644,9 @@ def selftest() -> int:
     except TurnError:
         _early_later = True
     t("★★締切の45分前（10:15）までは LATER にできない（見込みで翌日へ回さない）★★（11/11に9:36で終えた）", _early_later)
+    done("zzz_l", "pochipochi", "NA", note="\ufeff未公表（導入前で解析が無い）", rows=rows, today="2026-11-10", path=p)
+    t("★★理由の先頭の BOM を外して残す（「未公表」と読めるように）★★（エージェントの指摘）",
+      read(p)["turns"]["zzz_l"]["items"]["pochipochi"]["note"].startswith(UNPUBLISHED))
     t("★★そろっていない担当があれば、10:15前は「まだ終われない」★★",
       finish_problem("2026-11-10", "09:30", rows, p, _B) is not None
       and finish_problem("2026-11-10", "10:20", rows, p, _B) is None)
@@ -595,6 +738,112 @@ def selftest() -> int:
     t("★★ずっと前の点検表では、その後の点検済みの印を覆わない（3日前まで）★★（代役の指摘）",
       reviewed_without_turn({"zzz_o": "2026-11-20"}, _p3) == ["zzz_o"]
       and reviewed_without_turn({"zzz_o": "2026-11-13"}, _p3) == [])
+    _pn = os.path.join(tempfile.mkdtemp(prefix="mturn_"), "n.json")
+    _rn = [{"slug": "zzz_n1", "name": "新台1", "publication_policy": "page-decision/v2", "release_date": "2026-12-07"},
+           {"slug": "zzz_n2", "name": "新台2", "publication_policy": "page-decision/v2", "release_date": "2026-12-21"},
+           {"slug": "zzz_n3", "name": "古い新台", "publication_policy": "page-decision/v2", "release_date": "2026-08-03"},
+           {"slug": "zzz_l9", "name": "昔の機種", "release_date": "2026-12-07"}]
+    t("★★新台期間の新台で点検表が無いものを出す（古い新台・昔の機種は出さない）★★",
+      new_unstarted(_rn, "2026-12-10", _pn) == ["zzz_n1", "zzz_n2"])
+    start("zzz_n1", "2026-12-08", _pn)
+    start("zzz_n2", "2026-12-10", _pn)
+    t("★点検表を始めた新台は出さない★", new_unstarted(_rn, "2026-12-10", _pn) == [])
+    start("zzz_n1", "2026-12-01", _pn)
+    t("★★導入前に始めた点検表しか無い新台は、導入日を過ぎたらもう一度出す★★（「まだ出ていない」の確かめ直し）",
+      new_unstarted(_rn, "2026-12-10", _pn) == ["zzz_n1"]
+      and new_unstarted(_rn, "2026-12-05", _pn) == [])
+    _pu = os.path.join(tempfile.mkdtemp(prefix="mturn_"), "u.json")
+    start("zzz_n1", "2026-12-08", _pu)
+    _du = read(_pu)
+    _du["turns"]["zzz_n1"]["items"]["mode"] = {"at": "2026-12-08", "result": "NA", "note": "未公表（解析待ち）"}
+    _save(_du, _pu)
+    _du["turns"]["zzz_n1"]["started"] = "2026-12-08"   # 導入（12/7）のあとに始め、12/10 に未公表と記録
+    _du["turns"]["zzz_n1"]["items"]["mode"]["at"] = "2026-12-10"
+    _save(_du, _pu)
+    t("★★7日は項目を記録した日から数える★★（始めた日からではない）",
+      "zzz_n1" not in new_unstarted(_rn, "2026-12-16", _pu) and "zzz_n1" in new_unstarted(_rn, "2026-12-17", _pu))
+    _rt = _rn + [{"slug": "zzz_n4", "name": "末尾", "publication_policy": "page-decision/v2", "release_date": "2026-12-01"}]
+    start("zzz_n4", "2026-12-26", _pu)
+    _du = read(_pu)
+    _du["turns"]["zzz_n4"]["items"]["mode"] = {"at": "2026-12-26", "result": "NA", "note": "未公表（解析待ち）"}
+    _save(_du, _pu)
+    t("★★新台期間の末尾で「未公表」とした項目も、期間を過ぎてから（導入60日まで）確かめ直す★★",
+      "zzz_n4" in new_unstarted(_rt, "2027-01-02", _pu) and "zzz_n4" not in new_unstarted(_rt, "2027-02-05", _pu))
+    _du["turns"]["zzz_n1"]["started"] = "2026-12-08"
+    _du["turns"]["zzz_n1"]["items"]["mode"]["at"] = "2026-12-08"
+    _save(_du, _pu)
+    t("★★導入後に「未公表」とした項目は、7日たったら新台の一覧にもう一度出す★★",
+      "zzz_n1" not in new_unstarted(_rn, "2026-12-14", _pu) and "zzz_n1" in new_unstarted(_rn, "2026-12-15", _pu))
+    _du["turns"]["zzz_n1"]["items"]["mode"]["note"] = "モードの区別なし（2AI）"
+    _save(_du, _pu)
+    t("　（対照）ほかの理由の NA は出さない", "zzz_n1" not in new_unstarted(_rn, "2026-12-15", _pu))
+    # ★★確かめ直しは「未公表」の項目だけを戻し、ほかの記録は残す★★（Codex review375 の1）
+    _du = read(_pu)
+    _du["turns"]["zzz_n4"]["items"]["article"] = {"at": "2026-12-26", "result": "OK", "note": ""}
+    _du["turns"]["zzz_n4"]["items"]["derived"] = {"at": "2026-12-26", "result": "OK", "note": ""}
+    _save(_du, _pu)
+    try:
+        reopen_unpublished("zzz_n4", "2027-01-01", _pu, rows=_rt)
+        _ro_early = False
+    except TurnError:
+        _ro_early = True
+    t("★戻すのは一覧に出たときだけ（まだ7日たっていなければ断る）★（review378 の5）", _ro_early)
+    t("★★液晶／実の項目（counter）と朝一・リセットを見る項目（values）も根拠3欄の土台に数える★★（review384 の2・エージェントの指摘）",
+      {"counter", "values"} <= DERIVED_BASIS_ITEMS)
+    t("★★7日たった「未公表」の項目を戻し、ほかの項目の記録は残す★★",
+      reopen_unpublished("zzz_n4", "2027-01-02", _pu, rows=_rt) == ["mode", "derived"]
+      and read(_pu)["turns"]["zzz_n4"]["items"]["article"]["result"] == "OK"
+      and "derived" in missing("zzz_n4", read(_pu)["turns"]["zzz_n4"], _rt)
+      and "mode" in missing("zzz_n4", read(_pu)["turns"]["zzz_n4"], _rt)
+      and "zzz_n4" not in new_unstarted(_rt, "2027-01-02", _pu))
+    _du = read(_pu)
+    _du["turns"]["zzz_n5"] = {"started": "2026-12-10", "items": {
+        "mode": {"at": "2026-12-12", "result": "NA", "note": "未公表（導入前で解析が無い）"}}}
+    _save(_du, _pu)
+    _r5 = _rt + [{"slug": "zzz_n5", "name": "前", "publication_policy": "page-decision/v2", "release_date": "2026-12-20"}]
+    t("★★導入前に始めた点検表は、未公表の項目があっても start（reopen を先にしない）★★（review376 の1）",
+      ("zzz_n5", "start") in new_unstarted_actions(_r5, "2026-12-27", _pu))
+    _du = read(_pu)
+    _du["turns"]["zzz_n6"] = {"started": "2026-12-01", "items": {
+        "mode": {"at": "2026-12-01", "result": "NA", "note": "未公表（導入前で解析が無い）"}}}
+    _save(_du, _pu)
+    _r6 = _rt + [{"slug": "zzz_n6", "name": "前6", "publication_policy": "page-decision/v2", "release_date": "2026-12-20"}]
+    t("★★導入前に始めた点検表には、導入前に reopen を出さない★★（review377 の2）",
+      not any(s9 == "zzz_n6" for s9, _a in new_unstarted_actions(_r6, "2026-12-08", _pu)))
+    t("★★導入前に始めた点検表が導入60日を過ぎても残っていれば、reopen も start も出さない★★",
+      not any(s9 == "zzz_n6" for s9, _a in new_unstarted_actions(_r6, "2027-02-20", _pu)))
+    _du = read(_pu)
+    _du["turns"]["zzz_n8"] = {"started": "2026-12-01", "items": {
+        "mode": {"at": "2026-12-02", "result": "NA", "note": "未公表（導入前で解析が無い）"}}}
+    _save(_du, _pu)
+    _r8 = _rt + [{"slug": "zzz_n8", "name": "遅", "publication_policy": "page-decision/v2", "release_date": "2026-12-05"}]
+    t("★★導入日が遅れて確定し新台期間を過ぎても、未公表の項目があれば導入60日まで start★★（review382 の4）",
+      ("zzz_n8", "start") in new_unstarted_actions(_r8, "2027-01-12", _pu)
+      and not any(s9 == "zzz_n8" for s9, _a in new_unstarted_actions(_r8, "2027-02-05", _pu)))
+    t("　（対照）導入後の新台期間なら start",
+      ("zzz_n6", "start") in new_unstarted_actions(_r6, "2026-12-21", _pu))
+    _du = read(_pu)
+    _du["turns"]["zzz_n7"] = {"started": "2026-12-01", "items": {
+        "mode": {"at": "2026-12-01", "result": "NA", "note": "未公表（導入前で解析が無い）"}}}
+    _save(_du, _pu)
+    _r7 = _rt + [{"slug": "zzz_n7", "name": "月", "publication_policy": "page-decision/v2", "release_date": "2026-12"}]
+    t("★★導入日が月までの新台は、導入済みと決めて reopen を出さない★★（review378 の3）",
+      not any(s9 == "zzz_n7" and a9 == "reopen" for s9, a9 in new_unstarted_actions(_r7, "2026-12-08", _pu)))
+    try:
+        reopen_unpublished("zzz_n6", "2026-12-08", _pu, rows=_r6)
+        _ro6 = False
+    except TurnError:
+        _ro6 = True
+    t("★★一覧が外した点検表（導入前）は --reopen-unpublished でも戻せない★★（review378 の5）", _ro6)
+    t("★★戻した項目は、古い点検表でも --done で書ける★★",
+      done("zzz_n4", "mode", "OK", rows=_rt, today="2027-01-02", path=_pu, now_hhmm="23:50")["items"]["mode"]["result"] == "OK")
+    _tr_old = {"started": "2026-12-09", "items": {}}
+    _tr_new = {"started": "2026-12-09", "started_at": "2026-12-09 23:31", "items": {}}
+    t("★★時刻つきの足した日：同じ日でも夜に始めた担当には counter を求め、時刻の無い朝の担当には求めない★★",
+      "counter" in missing("zzz_a", _tr_new, rows) and "counter" not in missing("zzz_a", _tr_old, rows))
+    t("★★見張り番は猶予の日から新台の点検表の抜けを知らせる★★",
+      "点検表（夜の新台タスク）が無い" in (check_problem(NEW_TURN_CHECK_FROM, _rn, _pn) or "")
+      and "点検表（夜の新台タスク）が無い" not in (check_problem("2026-12-10", _rn, _pn) or ""))
     with io.open(p, "w", encoding="utf-8") as f:
         f.write('{"turns": {"zzz_l": {"started": "", "items": {}}}}')
     try:
@@ -620,6 +869,10 @@ def main() -> int:
     ap.add_argument("--result", choices=RESULTS)
     ap.add_argument("--note-file")
     ap.add_argument("--pending", action="store_true")
+    ap.add_argument("--reopen-unpublished", metavar="SLUG",
+                    help="「未公表」と記録して7日たった項目だけを記録の無い状態へ戻す（ほかの項目はそのまま）")
+    ap.add_argument("--new-unstarted", action="store_true",
+                    help="新台期間で点検表が無い・導入前の点検表しか無い新台（夜の新台タスクが仕上げる）")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--can-finish", action="store_true",
                     help="朝のタスクが終わってよいか（そろっていない担当が残り、締切の45分前より前なら1）")
@@ -640,10 +893,25 @@ def main() -> int:
         if a.done:
             note = ""
             if a.note_file:
-                with io.open(a.note_file, encoding="utf-8") as f:
+                with io.open(a.note_file, encoding="utf-8-sig") as f:
                     note = f.read().strip()
             done(a.done, a.item, a.result, note, codex_limited=a.codex_limited)
             print(plan_text(a.done))
+            return 0
+        if a.reopen_unpublished:
+            got = reopen_unpublished(a.reopen_unpublished)
+            print(f"戻した項目: {'・'.join(got) if got else '（なし）'}")
+            print(plan_text(a.reopen_unpublished))
+            return 0
+        if a.new_unstarted:
+            got = new_unstarted_actions()
+            for s9, a9 in got:
+                if a9 == "reopen":
+                    print(f"{s9}\t未公表の確かめ直し（--reopen-unpublished {s9}）")
+                else:
+                    print(f"{s9}\t点検表を始める（--start {s9}）")
+            if not got:
+                print("点検表の無い新台はありません")
             return 0
         if a.pending:
             got = pending()

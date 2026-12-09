@@ -6,15 +6,15 @@
   "assets/data/directory-catalogs.json": "3089a7af548cb28baed8afa14e6f07fa8c15674f0e115943e4762c7f039720a6",
   "assets/data/maker-catalogs.json": "c1bfaa9377e999f95bcefc5d1958a88e07356d2dbb40f2e1f6ef2a68e2952308",
   "assets/data/source-registry.json": "04a755e507c115889e5b35a3c0206be3612f9dd3130113ae2c3f694b662a2341",
-  "scripts/add_machine_run.py": "e334723cf79e507003bdb4abdca2ea581279893ad3af565fe653546ef5834645",
+  "scripts/add_machine_run.py": "d0fe39f3193061d071b3251707141e1c9ba1ff7d4f7ee32aecf381d1559bbf3e",
   "scripts/adoption_basis.py": "b816e9cabae59738572420fbf6d77b888ad70fc5d6585aacf6e783ac9188c2d0",
   "scripts/at_spec_lookup.py": "74f11d27f804891ec42eba1568d500405469457ed95502396fff9f3627e084f2",
   "scripts/automation_policy.py": "241d46b1c2e2415534547c129fcae88c16456e0890df8d4129bee74fbdab9f59",
   "scripts/blocked_hosts.py": "4ceaea818d61bff2571542622b695fb67295d523ba015667ba89d9829425c2d9",
   "scripts/ceiling_dismiss.py": "a0e9bee6afbea29cbc97e3be9ea58239fc3bf47036d001206aa90f999605e9d8",
-  "scripts/ceiling_lookup.py": "17cd802e6d8e5eb90bcc13354cef0d602f7c3693ab5419434643c4b1edac0118",
+  "scripts/ceiling_lookup.py": "133bf49a63f316650672633fb92e233bae580098d4964b9cdd9d1bb231ccf097",
   "scripts/collect_evidence.py": "a3ca8a9f76f057886ad5ad6134b9841fb53eb6ed72b56aa23173f70434d4dbab",
-  "scripts/confirmed_values.py": "4634c14d672fc2139db0221a73f9b9cf90c2d9f7e7ceff4cc7da00ff56f80d50",
+  "scripts/confirmed_values.py": "6df5728289dcba73402a24ec477ada12fa75de900bad8ca2c387e9298059eab3",
   "scripts/cz_lookup.py": "93282730edbe8af2ed7b5af0ef7acc3d3ce3f7ee8268922ae82642ccc9b49acf",
   "scripts/directory_index.py": "5f8d9ae8689a3b57f6300607b8b5e35a4bf4a1f8f5436414171f71ecf73aa4b9",
   "scripts/dmm_calendar.py": "ad0ae2ffb3977307cf361e4a137288e9bccdd1f15fb43e560aa629c5942a6930",
@@ -29,7 +29,7 @@
   "scripts/maker_identity_cache.py": "d83fe41062a795090aac85d104e1b529278f70e7957194c65a19ab3177bdb77b",
   "scripts/mode_apply.py": "64836ba2960f2f5eea241eea7367c02bdd6d88747388b83757c642713452b37b",
   "scripts/mode_ask.py": "aa38d97b3a27d48c8903c98ae693ac9cff30d06cfef91b75eb0a0a29f180f513",
-  "scripts/mode_grid.py": "fb89cac9c4ad1b6074a39e83fdbd39f18eb797c0f7ca0dc380fbfb9cc5c4f5a3",
+  "scripts/mode_grid.py": "fc4f1befa4e31a59b6baf9dd5409dff16cb95f65b0aa95998488d998c9bb0a76",
   "scripts/mode_verdict.py": "de8be4b040ebb4c28488a1c30cb394ec78758fbf5a7c93a397c85fd61684f641",
   "scripts/model_code_lookup.py": "b21a1a43658617cfbc536fd25e6d1526233d1bcafe56acaba1e673e8a26de9b4",
   "scripts/model_code_same.py": "ad9b704e35387efcb9c4238978ece0918cd608e18ff5298ac7869b1ecebdb454",
@@ -108,6 +108,7 @@
    "confirmed_values",
    "fetched_page",
    "html_tables",
+   "mode_grid",
    "model_code_lookup",
    "new_machine_watch",
    "spec_lookup",
@@ -131,6 +132,7 @@
    "claim_inventory",
    "fetched_page",
    "legacy_binding",
+   "mode_grid",
    "model_code_lookup",
    "new_machine_watch",
    "page_decision",
@@ -304,5 +306,6 @@
    "page_reading",
    "read_failure"
   ]
- }
+ },
+ "_deps_changed_why": "confirmed_values と ceiling_lookup が mode_grid を取り込むようにした（2026-12-09・運営者「実ゲーム数なのか液晶ゲーム数なのかはっきり分けるようにしてね」）。天井の但し書き count_note を「液晶ゲーム数」「実ゲーム数」の2語にそろえる決まり（2語と別名の名簿 LCD_SAME・REAL_SAME）の正本が mode_grid で、確定値の記録・天井の読み取りと突き合わせ・記事の天井の行・当たりやすい表の見出しが同じ名簿を読むため。mode_grid は既に材料の契約の集合に入っているので、集合は変えない。"
 }

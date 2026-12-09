@@ -85,6 +85,8 @@ _SENT_EXPLICIT_C = re.compile(
 _SENT_AFTER = re.compile(
     r"(?P<events>(?:設定変更|上位ST|上位AT|有利区間リセット)[^。]{0,12}?)"
     r"は[^。]{0,16}?(?P<amount>\d{2,5})\s*G(?P<plus>\s*\+\s*α)?"
+    # ★数のすぐ後ろの括弧の但し書き（液晶G数・実G数）も残す★（2026-12-09・Codex review375 の2）
+    r"(?:\s*\((?P<note>[^()]{1,12})\))?"
     r"[^。]{0,8}?に短縮")
 _AFTER_EVENTS = ("設定変更", "上位ST", "上位AT", "有利区間リセット")
 
@@ -154,7 +156,7 @@ _COND_NOTE = re.compile(r"[※*]\s*[^※*]{0,60}?短縮[^※*]{0,20}$")
 _COND_VALUE = re.compile(
     r"^(?:最大)?\s*(?P<phase>通常時|AT間|ボーナス間|CZ間|有利区間)?を?\s*"
     r"(?:最大)?\s*(?P<amount>\d{2,5})\s*G(?P<plus>\s*\+\s*α)?"
-    r"(?:\s*[(（][^)）]{1,14}[)）])?\s*(?:消化)?$")
+    r"(?:\s*[(（](?P<note>[^)）]{1,14})[)）])?\s*(?:消化)?$")
 _BENEFIT_LABELS = ("恩恵", "天井恩恵")
 
 # 恩恵として認める形（★文にせず短い語だけ★）
@@ -365,6 +367,7 @@ def conditional_ceilings(text: str) -> list:
             out.append(_atom("GAME", int(m.group("amount")), "G",
                              role="CONDITIONAL", phase="通常時",
                              after_event=ev, counted="通常時",
+                             count_note=_count_note_of(m.group("note")),   # ★2語の別名だけ残す★（エージェントの指摘＝「(目安)」で票が割れた）
                              plus_alpha=bool(m.group("plus")),
                              raw=m.group(0)[:120]))
     return out
@@ -470,6 +473,20 @@ def from_table(html: str) -> list:
     return out
 
 
+def _count_note_of(note) -> str:
+    """★値の後ろの括弧が数え方の但し書き（液晶G数・実ゲーム数・内部G数…）なら残す★（review383 の1）
+
+    直す前は括弧ごと捨てていたので、表の「600G（液晶G数）」と別の出典の「600G（実G数）」が同じ天井の2票になった。
+    数え方でない括弧（目安など）は今までどおり捨てる。
+    """
+    import mode_grid as _mg
+    s = "".join(unicodedata.normalize("NFKC", str(note or "")).split())
+    # ★残すのは2語の既知の別名（液晶G数・液晶表示・実G数など）だけ★（review384 の1＝「液晶表示」を捨てて実G数と2出典の一致にした／
+    #   エージェントの指摘＝「液晶上のゲーム数」まで残すと、2出典で採れていた液晶の天井が割れて保留に落ちた）。
+    #   名簿に無い書き方は今までどおり捨てる（片方だけ但し書きのある票として寄せる）
+    return s if _mg.counter_alias(s) else ""
+
+
 def from_condition_table(html: str) -> list:
     """「天井条件／天井恩恵」の表から採る（★DMMぱちタウンの形★）。
 
@@ -495,6 +512,7 @@ def from_condition_table(html: str) -> list:
         out.append(_atom("GAME", int(m.group("amount")), "G",
                          role="EXPLICIT_CEILING", phase=m.group("phase"),
                          counted=m.group("phase"),
+                         count_note=_count_note_of(m.group("note")),
                          plus_alpha=bool(m.group("plus")),
                          benefit=split_benefit(benefit)[0],
                          certainty=split_benefit(benefit)[1],
@@ -537,6 +555,7 @@ def from_text_pairs(text: str) -> list:
         out.append(_atom("GAME", int(mm.group("amount")), "G",
                          role="EXPLICIT_CEILING", phase=mm.group("phase"),
                          counted=mm.group("phase"),
+                         count_note=_count_note_of(mm.group("note")),
                          plus_alpha=bool(mm.group("plus")),
                          benefit=split_benefit(ben)[0],
                          certainty=split_benefit(ben)[1],
@@ -592,7 +611,9 @@ def read_page(url: str, official_name: str, *,
         #   恩恵・確度を外すと、同じページ内の「1200G/AT」と「1200G/CZ」の
         #   後者＝反対情報が先着順で消え、比較の反対票規則が働かなかった）
         key = (c["kind"], c["amount"], c.get("counted"),
-               c.get("benefit"), c.get("certainty"))
+               c.get("benefit"), c.get("certainty"),
+               # ★液晶／実の但し書きも事実の一部★（Codex review381 の1＝同じページの液晶600Gと実600Gの片方が消えた）
+               _counter_word(c.get("count_note")))
         if key in seen:
             continue
         seen.add(key)
@@ -718,7 +739,52 @@ def _atom(kind, amount, unit, **kw) -> dict:
     return got
 
 
+def _key_raw(c: dict) -> str:
+    """★項目名の指紋に使う鍵★＝但し書きを2語にそろえる前の形（前に案内した項目名を変えないため）
+
+    ★但し書きの空白と全角・半角だけはそろえる★（review383 の4＝「液晶 G数」で作った名前を、書き方が直ったあと照合できなかった）。
+    控えに但し書きつきの天井の記録はまだ無い（2026-12-09に数えた）ので、前の名前は変わらない。
+    """
+    if c.get("count_note"):
+        c = {**c, "count_note": "".join(unicodedata.normalize("NFKC", str(c.get("count_note"))).split())}
+    return _key_of(c)
+
+
+def ceiling_field_aliases(sample: dict) -> list:
+    """★同じ数え方の別の書き方（液晶G数・液晶ゲーム数…）で作った項目名★（先頭は今の名前）
+
+    ★なぜ★（Codex review382 の3）＝出典が「液晶G数」を「液晶ゲーム数」に直すだけで項目名が変わり、記録済みを聞き直した。
+    ★別の数え方（実）の名前は入れない★（液晶と実を取り違えない）。
+    """
+    import mode_grid as _mg
+    out = [ceiling_field(sample)]
+    cw = _counter_word(sample.get("count_note"))
+    same = _mg.LCD_SAME if cw == "液晶ゲーム数" else _mg.REAL_SAME if cw == "実ゲーム数" else ()
+    for al in sorted(same):
+        v = ceiling_field({**sample, "count_note": al})
+        if v not in out:
+            out.append(v)
+    return out
+
+
+def ceiling_field_variants(sample: dict) -> list:
+    """★前の版が案内した項目名も含めた候補★（Codex review378 の1）＝
+    設定変更後の天井の但し書きを読むようになる前は、但し書きなしの指紋で案内していた。
+    ★同じ数え方の別名の名前（ceiling_field_aliases）も含む★。"""
+    out = ceiling_field_aliases(sample)
+    if sample.get("count_note"):
+        v = ceiling_field({k: x for k, x in sample.items() if k != "count_note"})
+        if v not in out:
+            out.append(v)
+    return out
+
+
 def _key(c: dict) -> str:
+    #   ★液晶／実の但し書きは別名を2語にそろえて比べる★（2026-12-09・Codex review377 の3）
+    return _key_of({**c, "count_note": _counter_word(c.get("count_note")) or c.get("count_note")})
+
+
+def _key_of(c: dict) -> str:
     """一致を見るための鍵。★恩恵と「何を数えるか」まで含める★
 
     ★2026-07-31・実際に再現した値漏れ★
@@ -782,6 +848,7 @@ def _merge_unqualified(votes: dict) -> dict:
             k, v = qualified[0]
             for _, pv in plain:
                 v["sources"] |= pv["sources"]
+                v["urls"] = set(v.get("urls") or ()) | set(pv.get("urls") or ())   # ★読んだ先も寄せる★（review375 の6）
                 # ★寄せる時も+αを落とさない★（台帳#248）
                 v["plus_alpha"] = v.get("plus_alpha") or pv.get("plus_alpha")
             out[k] = v
@@ -797,6 +864,8 @@ def _merge_unqualified(votes: dict) -> dict:
                 k, v = (qualified[0] if na else qualified[1])   # 詳しい方に寄せる
                 other = (qualified[1] if na else qualified[0])[1]
                 v["sources"] |= other["sources"]
+                v["urls"] = set(v.get("urls") or ()) | set(other.get("urls") or ())   # ★読んだ先も寄せる★（review375 の6）
+                v["plus_alpha"] = v.get("plus_alpha") or other.get("plus_alpha")    # ★寄せる時も+αを落とさない★（review384 の3）
                 out[k] = v
             else:
                 for k, v in items:
@@ -913,7 +982,7 @@ def ceiling_field(sample: dict) -> str:
     counted = re.sub(r"[^0-9a-z]+", "-", raw.lower()).strip("-")
     amount = re.sub(r"[^0-9]", "", str(sample.get("amount") or "")) or "x"
     head = "-".join(x for x in (kind, counted, amount) if x)
-    sig = hashlib.sha1(_key(sample).encode("utf-8")).hexdigest()[:6]
+    sig = hashlib.sha1(_key_raw(sample).encode("utf-8")).hexdigest()[:6]
     return "ceiling#" + head + "-" + sig
 
 
@@ -923,6 +992,17 @@ def ceiling_field(sample: dict) -> str:
 IDENT_LABELS = (("mode", "モード"), ("phase", "場面"),
                 ("after_event", "何のあと"), ("count_note", "数え方の但し書き"),
                 ("role", "出どころの役割"), ("certainty", "確からしさ"))
+
+
+def _counter_word(note) -> str:
+    """但し書きを液晶ゲーム数／実ゲーム数にそろえる（どちらでもなければ原文・無ければ空）"""
+    import mode_grid as _mg
+    s = "".join(unicodedata.normalize("NFKC", str(note or "")).split())
+    if s in _mg.LCD_SAME:
+        return "液晶ゲーム数"
+    if s in _mg.REAL_SAME:
+        return "実ゲーム数"
+    return s
 
 
 def ceiling_ident(sample: dict) -> dict:
@@ -951,6 +1031,14 @@ def ceiling_record_fields(sample: dict) -> dict:
     for k in _cv.ceiling_box_fields():
         v = sample.get(k)
         if v not in (None, "", False):
+            if k == "count_note":
+                # ★★但し書きは記録できる2語（液晶ゲーム数／実ゲーム数）に直して案内する★★（2026-12-09・Codex review373 の6）＝
+                #   原文の「液晶G数」をそのまま案内すると、記録の口（check_shape）が断る。
+                #   2語に寄せられない書き方（内部G数など）は案内しない（原文の書き方は ident に残る＝2AIが決める）
+                v = _cv._detail_norm("count_note", v)
+                import mode_grid as _mg
+                if v not in _mg.COUNTERS:
+                    continue
             out[k] = str(v)
     return out
 
@@ -973,7 +1061,7 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
         for c in apply_cz_aliases(p["ceilings"], cz_names,
                                   page_names=p.get("cz_names")):
             k = _key(c)
-            votes.setdefault(k, {"sample": c, "sources": set(),
+            votes.setdefault(k, {"sample": c, "sources": set(), "fields": set(),
                                  # ★票の系列IDと、読んだページのURLは別に持つ★
                                  #   （2026-09-27・Codexの指摘）＝`sources` は
                                  #   `lin-chonborista` のような**系列ID**なので、
@@ -981,6 +1069,8 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
                                  "urls": set(),
                                  "plus_alpha": False})
             votes[k]["sources"].add(lin)
+            # ★出典ごとの原文の但し書きから作った項目名も覚える★（review379 の2＝出典の順番で名前が変わった）
+            votes[k]["fields"].update(ceiling_field_aliases(c))   # ★但し書きなしの前の名前は入れない★（review382 の1）
             if p.get("url"):
                 votes[k]["urls"].add(str(p["url"]))
             # ★+αは票を作る段でまとめる★（2026-08-07・台帳#248）
@@ -1002,6 +1092,11 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
     #   どれも `benefit=""` で作る）ので、消すだけだと
     #   ★回数は読めているのに、その天井が永久に欠落する★。
     missing_benefit = []
+    # ★恩恵の無い票も、片方だけ但し書きのある票どうしを先に寄せる★（エージェントの指摘＝「428G(液晶G数)」と「428G」が
+    #   1出典ずつの問い2件に割れ、前に記録した名前でも片方が答え済みにならなかった）
+    _nob = {k: v for k, v in votes.items() if not v["sample"].get("benefit")}
+    if _nob:
+        votes = {**{k: v for k, v in votes.items() if k not in _nob}, **_merge_unqualified(_nob)}
     for k, v in list(votes.items()):
         if v["sample"].get("benefit"):
             continue
@@ -1016,6 +1111,8 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
             #   案内が `--field ceiling` 固定だと、2つ目の答えが1つ目を上書きし、
             #   既にある `ceiling` の記録まで消える（記録は項目名で入れ替わる）。
             "field": ceiling_field(s),
+            # ★前の版が案内した項目名★（答え済みの記録を見落として同じ天井を2本記録させない・review378 の1）
+            "old_fields": sorted((set(v.get("fields") or ()) | set(ceiling_field_variants(s))) - {ceiling_field(s)}),
             # ★どの天井の話かを問いでも見分けられるように★（同じ指摘）
             "ident": ceiling_ident(s),
             # ★記録する値に必ず入れる項目★＝これを落とすと、項目名が別でも
@@ -1066,12 +1163,34 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
             # ★表示は深い側（+α付き）にそろえる★（早く打ち始める事故を防ぐ）
             #   ★票そのものが持つ集約値を使う★（並び順に左右されない）
             c["plus_alpha"] = bool(agreed[0][1].get("plus_alpha"))
+            # ★読んだ先と項目名の候補も残す★（読み違いと控えた天井を材料から外すため・review381 の4）
+            c["_urls"] = sorted(agreed[0][1].get("urls") or ())
+            c["_fields"] = sorted(set(agreed[0][1].get("fields") or ()) | set(ceiling_field_aliases(agreed[0][1]["sample"])))
             c["others"] = [{"amount": v["sample"]["amount"],
                             "benefit": v["sample"].get("benefit"),
                             "counted": v["sample"].get("counted"),
                             "sources": sorted(v["sources"])}
                            for k2, v in items if k2 != agreed[0][0]]
             adopted.append(c)
+            # ★★採った天井と液晶／実の違う候補は、票の数によらず2AIへ聞く★★（2026-12-09・Codex review375 の3）＝
+            #   液晶600G が2出典・実800G が1出典だと実800G が others に残るだけで問いに出なかった
+            _cn_a = _counter_word(agreed[0][1]["sample"].get("count_note"))
+            _diff = [(k2, v) for k2, v in items if k2 != agreed[0][0]
+                     and _counter_word(v["sample"].get("count_note")) in ("液晶ゲーム数", "実ゲーム数")
+                     and _counter_word(v["sample"].get("count_note")) != _cn_a]   # ★判別できる2語だけ★（review376 の5）
+            if _diff:
+                need_third.append({
+                    "kind": kind, "jp": KINDS[kind]["jp"],
+                    "why": "液晶ゲーム数／実ゲーム数の但し書きつきの別の天井があります（原文の但し書きを見て決めてください）",
+                    "candidates": [{"amount": v["sample"]["amount"],
+                                    "counted": v["sample"].get("counted"),
+                                    "count_note": v["sample"].get("count_note"),
+                                    "urls": sorted(v.get("urls") or ()),
+                                    "field": ceiling_field(v["sample"]),
+                                    "old_fields": sorted(set(v.get("fields") or ()) - {ceiling_field(v["sample"])}),
+                                    "benefit": v["sample"]["benefit"],
+                                    "sources": sorted(v["sources"])}
+                                   for _, v in [agreed[0][:2]] + _diff]})
         else:
             need_third.append({
                 "kind": kind, "jp": KINDS[kind]["jp"],
@@ -1079,6 +1198,11 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
                         else "1つの出典にしかありません"),
                 "candidates": [{"amount": v["sample"]["amount"],
                                 "counted": v["sample"].get("counted"),
+                                # ★原文の但し書きと読んだURLも渡す★（2026-12-09・Codex review373 の3＝液晶と実の2つの天井を見分けて答えられるように）
+                                "count_note": v["sample"].get("count_note"),
+                                "urls": sorted(v.get("urls") or ()),
+                                "field": ceiling_field(v["sample"]),     # ★候補ごとの項目名★（review378 の2）
+                                "old_fields": sorted(set(v.get("fields") or ()) - {ceiling_field(v["sample"])}),
                                 "benefit": v["sample"]["benefit"],
                                 "sources": sorted(v["sources"])} for _, v in items]})
     return {"adopted": adopted, "need_third": need_third,
@@ -1096,6 +1220,19 @@ def selftest() -> int:
     def t(name, cond):
         results.append((name, bool(cond)))
         print(("✅" if cond else "❌") + " " + name)
+
+    _cd = conditional_ceilings("設定変更後は600G(液晶G数)に短縮。設定変更後は600G(実G数)に短縮。")
+    t("★★設定変更後の天井も、数の後ろの括弧の但し書きを残す★★（Codex review375 の2）",
+      sorted(c.get("count_note") for c in _cd) == ["実G数", "液晶G数"])
+    t("★液晶／実の但し書きをそろえる★",
+      _counter_word("液晶Ｇ数") == "液晶ゲーム数" and _counter_word("実G数") == "実ゲーム数"
+      and _counter_word("") == "" and _counter_word("内部G数") == "内部G数")
+    # ★★記録の案内の但し書きは2語に直す・寄せられない書き方は案内しない★★（2026-12-09・Codex review373 の6）
+    t("★恩恵の問いの記録の案内：「液晶G数」は「液晶ゲーム数」で案内する★",
+      ceiling_record_fields({"kind": "GAME", "amount": 600, "unit": "G", "count_note": "液晶G数"}).get("count_note")
+      == "液晶ゲーム数")
+    t("★恩恵の問いの記録の案内：「内部G数」は案内しない（2AIが決める）★",
+      "count_note" not in ceiling_record_fields({"kind": "GAME", "amount": 600, "unit": "G", "count_note": "内部G数"}))
 
     S = ("天井は周期天井とゲーム数天井の2種類が存在する。"
          "各キャラの娘ポイントが最大10周期に到達すると周期天井となり、CZに当選する。"
@@ -1170,6 +1307,113 @@ def selftest() -> int:
     r3 = compare([A, D])
     t("　値が違えば採らない", not r3["adopted"])
     t("　1出典だけなら採らない", not compare([A])["adopted"])
+    # ★★液晶2出典・実1出典でも、実の天井を2AIへ聞く★★（Codex review375 の3）
+    _L = {"kind": "GAME", "amount": 600, "unit": "G", "counted": "AT間", "count_note": "液晶G数", "benefit": "AT", "raw": ""}
+    _R = {**_L, "amount": 800, "count_note": "実G数"}
+    _pa = {"url": "https://nana-press.com/c", "host": "nana-press.com", "ok": True, "ceilings": [_L, _R]}
+    _pb = {"url": "https://slopachi-quest.com/c", "host": "slopachi-quest.com", "ok": True, "ceilings": [_L]}
+    _rc = compare([_pa, _pb])
+    t("★★液晶600G（2出典）を採っても、実800G（1出典）を液晶／実の問いに残す★★",
+      any(x.get("amount") == 600 for x in _rc["adopted"])
+      and any(any(c.get("amount") == 800 and c.get("count_note") == "実G数" for c in nt.get("candidates") or [])
+              for nt in _rc["need_third"]))
+    _rn = compare([{"url": "https://nana-press.com/n", "host": "nana-press.com", "ok": True, "ceilings": [_L]},
+                   {"url": "https://slopachi-quest.com/n", "host": "slopachi-quest.com", "ok": True,
+                    "ceilings": [{**_L, "count_note": "液晶ゲーム数"}]}])
+    _nt8 = [c9 for nt in _rc["need_third"] for c9 in nt.get("candidates") or [] if c9.get("amount") == 800]
+    t("★★割れた天井の候補に、同じ数え方の別名（実ゲーム数）で作った前の名前も渡す★★（review380 の3）",
+      len(_nt8) == 1 and ceiling_field({**_R, "count_note": "実ゲーム数"}) in (_nt8[0].get("old_fields") or []))
+    t("★★「液晶G数」と「液晶ゲーム数」は同じ天井の2票に数える★★（review377 の3）",
+      len(_rn["adopted"]) == 1 and _rn["adopted"][0]["amount"] == 600 and not _rn["need_third"])
+    t("★★割れた天井の候補ごとに別の項目名を付ける（区間が違えば違う名前）★★（review378 の2）",
+      len({ceiling_field({**_L, "counted": c9, "count_note": n9})
+           for c9 in ("通常時", "AT間") for n9 in ("液晶G数", "実G数")}) == 4)
+    t("★★前の版の項目名（但し書きなしの指紋）も候補に入る★★（review378 の1）",
+      ceiling_field_variants({**_L, "count_note": "液晶G数"})[-1]
+      == ceiling_field({k9: x9 for k9, x9 in _L.items() if k9 != "count_note"}))
+    t("★★同じ数え方の別名で作った名前を候補に入れ、別の数え方（実）の名前は入れない★★（review382 の3）",
+      ceiling_field({**_L, "count_note": "液晶ゲーム数"}) in ceiling_field_aliases({**_L, "count_note": "液晶G数"})
+      and ceiling_field({**_L, "count_note": "実G数"}) not in ceiling_field_aliases({**_L, "count_note": "液晶G数"})
+      and ceiling_field({k9: x9 for k9, x9 in _L.items() if k9 != "count_note"})
+      not in ceiling_field_aliases({**_L, "count_note": "液晶G数"}))
+    t("★項目名の指紋は但し書きの原文で作る（液晶G数と液晶ゲーム数で前の名前を変えない）★",
+      ceiling_field({**_L, "count_note": "液晶G数"}) != ceiling_field({**_L, "count_note": "液晶ゲーム数"}))
+    _tb9 = ('<table><tr><th>天井条件</th><td>通常時600G（%s）</td></tr><tr><th>天井恩恵</th><td>ボーナス</td></tr></table>')
+    _ca9 = from_condition_table(_tb9 % "液晶G数")
+    _cb9 = from_condition_table(_tb9 % "実G数")
+    t("★★「天井条件」の表の値の括弧（液晶G数・実G数）を但し書きとして残し、別の天井と数える★★（review383 の1）",
+      len(_ca9) == 1 and len(_cb9) == 1 and _ca9[0]["count_note"] == "液晶G数" and _key(_ca9[0]) != _key(_cb9[0])
+      and from_condition_table(_tb9 % "目安")[0]["count_note"] == ""
+      and from_condition_table(_tb9 % "液晶表示")[0]["count_note"] == "液晶表示")
+    _pg9 = lambda u9, n9, pa9=False: {"url": u9, "host": u9.split("/")[2], "ok": True, "ceilings": [
+        {**from_condition_table(_tb9 % n9)[0], "plus_alpha": pa9}]}
+    _r9 = compare([_pg9("https://nana-press.com/q", "液晶表示"), _pg9("https://slopachi-quest.com/q", "実G数")])
+    t("★★「液晶表示」と「実G数」の600Gを2出典の一致にしない★★（review384 の1）", not _r9["adopted"])
+    _r10 = compare([{"url": "https://nana-press.com/p", "host": "nana-press.com", "ok": True,
+                     "ceilings": [{**from_condition_table(_tb9 % "目安")[0], "plus_alpha": True}]},
+                    _pg9("https://slopachi-quest.com/p", "液晶G数")])
+    t("★★片方だけ但し書きのある票へ寄せても+αを落とさない★★（review384 の3）",
+      len(_r10["adopted"]) == 1 and _r10["adopted"][0]["plus_alpha"] is True)
+    _cA = conditional_ceilings("設定変更後は428G(液晶G数)に短縮される。")
+    _cB = conditional_ceilings("設定変更後は428Gに短縮される。")
+    _mb9 = compare([{"url": "https://nana-press.com/x", "host": "nana-press.com", "ok": True, "ceilings": _cA},
+                    {"url": "https://slopachi-quest.com/x", "host": "slopachi-quest.com", "ok": True, "ceilings": _cB}])["missing_benefit"]
+    t("★★恩恵の無い天井も、片方だけ但し書きのある票は1つの問いに寄せる（2出典）★★（エージェントの指摘）",
+      len(_mb9) == 1 and len(_mb9[0]["urls"]) == 2
+      and ceiling_field({k9: x9 for k9, x9 in _cA[0].items() if k9 != "count_note"}) in _mb9[0]["old_fields"])
+    t("★★設定変更後の天井の括弧は2語の別名だけ残す（目安は捨てる）★★",
+      conditional_ceilings("設定変更後は428G(目安)に短縮される。")[0]["count_note"] == "" and _cA[0]["count_note"] == "液晶G数")
+    _r11 = compare([{"url": "https://nana-press.com/y", "host": "nana-press.com", "ok": True,
+                     "ceilings": from_condition_table(_tb9 % "液晶G数")},
+                    {"url": "https://slopachi-quest.com/y", "host": "slopachi-quest.com", "ok": True,
+                     "ceilings": from_condition_table(_tb9 % "液晶上のゲーム数")}])
+    t("★★名簿に無い書き方（液晶上のゲーム数）は捨て、2出典の液晶の天井を採る★★（エージェントの指摘）",
+      len(_r11["adopted"]) == 1 and _r11["adopted"][0]["count_note"] == "液晶G数")
+    _tp9 = from_text_pairs("天井突入条件 通常時600G（実G数）消化 天井恩恵 ボーナスに当選。")
+    t("★★表になっていない並びの値の括弧も但し書きとして残す★★（review383 の1）",
+      len(_tp9) == 1 and _tp9[0]["count_note"] == "実G数")
+    t("★★項目名の指紋は但し書きの空白と全角・半角をそろえる（「液晶 G数」と「液晶G数」は同じ名前）★★（review383 の4）",
+      ceiling_field({"kind": "GAME", "amount": 600, "counted": "通常時", "count_note": "液晶 G数"})
+      == ceiling_field({"kind": "GAME", "amount": 600, "counted": "通常時", "count_note": "液晶G数"}))
+    _ce2 = [{"kind": "GAME", "amount": 600, "counted": "AT間", "benefit": "AT", "certainty": "", "count_note": n9}
+            for n9 in ("液晶G数", "実G数")]
+    _seen2 = {(c9["kind"], c9["amount"], c9.get("counted"), c9.get("benefit"), c9.get("certainty"),
+               _counter_word(c9.get("count_note"))) for c9 in _ce2}
+    t("★★ページ内の重複判定で、液晶600Gと実600Gを別の天井として残す★★（review381 の1）", len(_seen2) == 2)
+    import inspect as _insp_rp
+    t("　（配線）read_page の重複判定の鍵に但し書きが入っている",
+      "_counter_word(c.get(\"count_note\")))" in _insp_rp.getsource(read_page))
+    _M1 = {"kind": "GAME", "amount": 600, "unit": "G", "counted": "通常時", "after_event": "設定変更",
+           "role": "CONDITIONAL", "phase": "通常時", "count_note": "液晶 G数", "raw": ""}
+    _M2 = {**_M1, "count_note": "液晶ゲーム数"}
+    _mbs = compare([{"url": "https://nana-press.com/m", "host": "nana-press.com", "ok": True, "ceilings": [_M2]},
+                    {"url": "https://slopachi-quest.com/m", "host": "slopachi-quest.com", "ok": True, "ceilings": [_M1]}]
+                   )["missing_benefit"]
+    t("★★出典の順番によらず、どちらの原文の但し書きから作った項目名も問いに残す★★（review379 の2）",
+      len(_mbs) == 1 and {ceiling_field(_M1), ceiling_field(_M2)} <= ({_mbs[0]["field"]} | set(_mbs[0].get("old_fields") or [])))
+    _pz = {"url": "https://nana-press.com/z", "host": "nana-press.com", "ok": True,
+           "ceilings": [_L, {**_L, "amount": 800, "count_note": "前兆込み"}]}
+    _rz = compare([_pz, _pb])
+    t("★★2語でない但し書き（前兆込み）は、液晶／実の問いにしない★★（review376 の5）",
+      not any("液晶ゲーム数／実ゲーム数" in str(nt.get("why")) for nt in _rz["need_third"]))
+    _ad6 = next(x for x in _rc["adopted"] if x.get("amount") == 600)
+    t("★★採った天井に読んだ先と項目名の候補を残す（読み違いの控えで材料から外すため）★★（review381 の4）",
+      set(_ad6.get("_urls") or []) == {"https://nana-press.com/c", "https://slopachi-quest.com/c"}
+      and ceiling_field(_L) in (_ad6.get("_fields") or []))
+    t("★★採った天井の項目名の候補に、但し書きなしの前の名前を入れない★★（review382 の1＝その控えで液晶600Gまで材料から消えた）",
+      ceiling_field({k9: x9 for k9, x9 in _L.items() if k9 != "count_note"}) not in (_ad6.get("_fields") or []))
+    # ★★候補を寄せても、寄せた側の読んだ先（URL）を残す★★（Codex review375 の6）
+    _U1 = {**_L, "count_note": "液晶G数"}
+    _U2 = {**_L, "count_note": ""}
+    _rd = compare([{"url": "https://nana-press.com/d", "host": "nana-press.com", "ok": True, "ceilings": [_U1]},
+                   {"url": "https://pachiseven.jp/d", "host": "pachiseven.jp", "ok": True, "ceilings": [_U2]},
+                   {"url": "https://slopachi-quest.com/d", "host": "slopachi-quest.com", "ok": True,
+                    "ceilings": [{**_L, "amount": 900, "count_note": ""}]},
+                   {"url": "https://chonborista.com/d", "host": "chonborista.com", "ok": True,
+                    "ceilings": [{**_L, "amount": 900, "count_note": ""}]}])
+    t("★★但し書きの無い票を但し書きつきへ寄せても、その票の読んだ先を問いの候補に残す★★",
+      any("https://pachiseven.jp/d" in (c.get("urls") or [])
+          for nt in _rd["need_third"] for c in (nt.get("candidates") or [])))
     E = {**B, "host": "nana-press.com"}
     t("★同じ運営元の2ページを2票と数えない★", not compare([A, E])["adopted"])
     t("　機種が違うページの内容は混ぜない",

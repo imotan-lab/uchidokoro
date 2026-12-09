@@ -545,6 +545,21 @@ def check_shape(field: str, value) -> list:
         if value.get(k) not in ok:
             raise ConfirmedError(
                 f"{field}: 「{k}」は {'/'.join(ok)} のどれかです（いま {value.get(k)!r}）")
+    # ★★液晶ゲーム数／実ゲーム数の但し書き（count_note）は2語のどちらかだけ★★（2026-12-09・運営者の指示）＝
+    #   天井（ceiling）と設定変更後の天井（reset）の記録に書ける。書き方を2語に決めておくと、記事の天井の行・
+    #   表の見出しが同じ言い方になる（自由文だと「液晶表示」「液晶上の」などばらける＝いまの7件）。
+    #   ★引用とは照合しない★（counted と同じ＝どちらかは2AIの判断）。★書かないなら鍵ごと省く★。
+    if base_field(field) in ("ceiling", "reset") and "count_note" in value:
+        import mode_grid as _mg_cn            # noqa: E402（軽い・ここでだけ使う）
+        if value.get("count_note") not in _mg_cn.COUNTERS:
+            raise ConfirmedError(
+                f"{field}: 「count_note」は {'/'.join(_mg_cn.COUNTERS)} のどちらかで書きます"
+                f"（いま {value.get('count_note')!r}・液晶と実が同じ機種では鍵ごと書きません）")
+        # ★ゲーム数の天井だけ★（Codex review372 の防御＝スルー回数の天井に付けても「液晶ゲーム数を数えます」と出た）
+        _kind_ok = value.get("kind") == ("GAME" if base_field(field) == "ceiling" else "CEILING_SHORTENED")
+        if not _kind_ok:
+            raise ConfirmedError(
+                f"{field}: 「count_note」はゲーム数の天井（ceiling の kind GAME・reset の kind CEILING_SHORTENED）にだけ書けます")
     any_of = shape.get("any_of") or ()
     if any_of and not any(str(value.get(k) or "").strip() for k in any_of):
         raise ConfirmedError(
@@ -2107,6 +2122,32 @@ def _box_norm(x) -> str:
     return " ".join(s.split())
 
 
+def _detail_norm(k: str, x) -> str:
+    """★箱の条件（counted・count_note）を比べるときの形★
+
+    ★count_note だけ、液晶の書き方を1つにそろえる★（2026-12-09・Codex review371 の2）＝
+      機械の読み取りは出典の括弧のまま「液晶G数」「液晶表示」を持ち、2AIは決まった2語「液晶ゲーム数」で記録する。
+      そろえないと同じ天井が別の行として2つ並ぶ。★そろえるのは比べるときだけ★（描くのは2語で記録したものだけ）。
+      ★「内部G数」は「実ゲーム数」へ寄せない★（同じものと言える根拠が無い＝別の天井のまま残し、2AIが決める）。
+    """
+    s = _box_norm(x)
+    if k != "count_note" or not s:
+        return s
+    t = "".join(s.split())
+    # ★★同じ意味の書き方は完全一致の名簿だけ★★（Codex review372 の3＝「液晶」を含むだけで寄せると
+    #   「液晶非連動の実G数」まで液晶へ寄った）
+    if t in _LCD_SAME:
+        return "液晶ゲーム数"
+    if t in _REAL_SAME:
+        return "実ゲーム数"
+    return s
+
+
+import mode_grid as _mg_same          # noqa: E402（同じ意味の書き方の名簿は mode_grid の1か所）
+_LCD_SAME = _mg_same.LCD_SAME
+_REAL_SAME = _mg_same.REAL_SAME
+
+
 # ★同じ天井かを決める鍵★（2026-09-25）＝`ceiling_lookup` の一致鍵のうち、
 #   控えの行も持ちうる項目。role / phase は機械の行だけが持つ
 #   （phase は counted と同じこと）。
@@ -2158,7 +2199,7 @@ def _same_ceiling_box(a: dict, b: dict) -> bool:
     if _ceiling_benefit(a) != _ceiling_benefit(b):
         return False
     for k in _CEILING_BOX_DETAIL:
-        na, nb = _box_norm(a.get(k)), _box_norm(b.get(k))
+        na, nb = _detail_norm(k, a.get(k)), _detail_norm(k, b.get(k))
         if na and nb and na != nb:
             return False
     return True
@@ -2309,7 +2350,7 @@ def merge_into(material: dict, slug: str, skip=(), rows=None) -> list:
                 _cover = None
                 if where == "ceilings" and _hits:
                     def _det(r):
-                        return {k: _box_norm(r.get(k)) for k in _CEILING_BOX_DETAIL}
+                        return {k: _detail_norm(k, r.get(k)) for k in _CEILING_BOX_DETAIL}
                     for _c in _hits:
                         _dc = _det(_c)
                         if all(all(not x or _dc[k] == x for k, x in _det(h).items())
@@ -2324,6 +2365,26 @@ def merge_into(material: dict, slug: str, skip=(), rows=None) -> list:
                 #   控えは足さない★（★材料は毎回取り直して作り、merge_into は
                 #   1回しか呼ばれないので、過去の実行の重複が持ち越されることは無い★。
                 #   同じ控えが既に入っている場合は上の分岐で足さずに終わる）。
+                # ★★2AIが「液晶ゲーム数／実ゲーム数」まで確かめた天井は、それを書いていない行に道を譲らせる★★
+                #   （2026-12-09・Codex review371 の2＝機械が2社で読めた行があると控えは足されず、
+                #    確かめた但し書きが公開の行に残らなかった）。
+                #   ★条件★＝控えが独立2出典・但し書きが決まった2語・寄せ先の行がどれもその語を持たない・
+                #   控えがほかの全部の行の条件（区間・但し書き）を含む（★条件を落として置き換えない★）。
+                #   ★控えの行に書き足さず、行ごと置き換える★（require_basis は控えとの完全一致を求める）。
+                #   ★2AIが2語で記録したときだけ動く★＝いまある機種の行は変わらない。
+                if where == "ceilings" and _hits and _cover is not None:
+                    import mode_grid as _mg_cn        # noqa: E402
+                    _ck = _mg_cn.counter_of(_v.get("count_note"))
+                    # ★「同じ語を持つ行」は控えの行だけ数える★（Codex review373 の2＝機械の行がたまたま「液晶ゲーム数」と
+                    #   読めていると置き換えを見送り、機械の行の但し書きは描かないので記事から落ちた）
+                    if (_ck and stamped.get("basis") == "INDEPENDENT_MULTI"
+                            and not any(_mg_cn.counter_of(h.get("count_note")) == _ck
+                                        and h.get("_from") == "confirmed_values"
+                                        for h in _hits)
+                            and all(all(not x or _detail_norm(k, _v.get(k)) == x
+                                        for k, x in _det(h).items()) for h in _hits)):
+                        rows[:] = [r for r in rows if not any(r is h for h in _hits)]
+                        _hits = []                    # ★下の「足さない」分岐へ入れず、控えの行を足す★
                 if _hits:
                     _weak = [r for r in _hits
                              if r.get("_from") != "confirmed_values"
@@ -5066,6 +5127,70 @@ def selftest() -> int:
         t("　（対照）機械が2社で採った天井は消さず、同じ天井の控えも足さない（1行だけ）",
           len(_mat_c3["ceilings"]["adopted"]) == 1
           and _mat_c3["ceilings"]["adopted"][0].get("benefit") == "CZ")
+        # ★★液晶ゲーム数／実ゲーム数まで確かめた控えは、それを書いていない機械の行に道を譲らせる★★（2026-12-09）
+        def _m2(**kw):
+            return {"ceilings": {"adopted": [{
+                "kind": "GAME", "amount": 600, "unit": "G", "counted": "CZ間", "benefit": "CZ",
+                "sources": ["vote:chonborista", "vote:nana-press"], "basis": "INDEPENDENT_MULTI", **kw}]}}
+
+        def _cv_cn(note):
+            globals()["for_slug"] = lambda s: {"ceiling#cz": {
+                "value": dict(_c_cz, count_note=note), "sources": _rec2["sources"],
+                "agreed_by": ["claude", "codex"]}}
+        _cv_cn("液晶ゲーム数")
+        _mat_k1 = _m2()
+        merge_into(_mat_k1, "zzz_cv")
+        _r_k1 = _mat_k1["ceilings"]["adopted"]
+        t("★★但し書きの無い機械の2社の行は、液晶ゲーム数まで確かめた控えに置き換わる★★（但し書きが公開の行に残る）",
+          len(_r_k1) == 1 and _r_k1[0].get("_from") == "confirmed_values"
+          and _r_k1[0].get("count_note") == "液晶ゲーム数")
+        _mat_k2 = _m2(count_note="液晶G数")
+        merge_into(_mat_k2, "zzz_cv")
+        _r_k2 = _mat_k2["ceilings"]["adopted"]
+        t("★「液晶G数」と書いた機械の行も同じ天井として、2語の控えに置き換わる★（2行並ばない）",
+          len(_r_k2) == 1 and _r_k2[0].get("count_note") == "液晶ゲーム数")
+        _cv_cn("実ゲーム数")
+        _mat_k3 = _m2(count_note="内部G数")
+        merge_into(_mat_k3, "zzz_cv")
+        t("★「内部G数」は実ゲーム数とみなさない★（別の天井として2行のまま＝2AIが決める）",
+          len(_mat_k3["ceilings"]["adopted"]) == 2)
+        _mat_k4 = _m2(count_note="実ゲーム数")
+        merge_into(_mat_k4, "zzz_cv")
+        t("★★機械の行が同じ語を持っていても、2AIの控えに置き換える★★（機械の行の但し書きは描かないので・review373 の2）",
+          len(_mat_k4["ceilings"]["adopted"]) == 1
+          and _mat_k4["ceilings"]["adopted"][0].get("_from") == "confirmed_values")
+        _cv_cn("液晶ゲーム数")
+        _mat_k5 = _m2(counted="AT間")
+        merge_into(_mat_k5, "zzz_cv")
+        t("　（対照）区間が違う機械の行は置き換えない（別の天井として2行）",
+          len(_mat_k5["ceilings"]["adopted"]) == 2)
+        globals()["for_slug"] = lambda s: {"ceiling#cz": {
+            "value": _c_cz, "sources": _rec2["sources"],
+            "agreed_by": ["claude", "codex"]}}
+        _cn_bad = True
+        try:
+            check_shape("ceiling#cz", dict(_c_cz, count_note="液晶G数"))
+        except ConfirmedError:
+            _cn_bad = False
+        _cn_ok = True
+        try:
+            check_shape("ceiling#cz", dict(_c_cz, count_note="液晶ゲーム数"))
+            check_shape("reset#g", {"kind": "CEILING_SHORTENED", "games": "300", "count_note": "実ゲーム数"})
+        except ConfirmedError:
+            _cn_ok = False
+        t("★★記録の但し書き（count_note）は「液晶ゲーム数」「実ゲーム数」の2語だけ★★（「液晶G数」は断る）",
+          not _cn_bad and _cn_ok)
+        t("★比べるときのそろえ方は完全一致の名簿だけ★（「液晶非連動の実G数」は液晶へ寄せない）",
+          _detail_norm("count_note", "液晶非連動の実G数") == "液晶非連動の実G数"
+          and _detail_norm("count_note", "液晶G数") == "液晶ゲーム数"
+          and _detail_norm("count_note", "内部G数") == "内部G数")
+        _cn_thr = True
+        try:
+            check_shape("ceiling#thr", {"kind": "THROUGH", "amount": "5", "unit": "スルー", "benefit": "AT",
+                                        "counted": "AT間", "count_note": "液晶ゲーム数"})
+        except ConfirmedError:
+            _cn_thr = False
+        t("★但し書きはゲーム数の天井にだけ書ける★（スルー回数の天井は断る）", not _cn_thr)
         # ★全角・空白・型の違いは、画面では同じ行＝同じ天井として扱う★
         globals()["for_slug"] = lambda s: {"ceiling#cz": {
             "value": dict(_c_cz, counted=" ＣＺ間 ", unit="Ｇ"),

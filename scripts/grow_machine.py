@@ -1799,6 +1799,33 @@ def _upgrade_gameplay(detail: dict) -> dict:
     return d
 
 
+def _strip_counter(u):
+    """★天井の行に機械が足す「液晶ゲーム数／実ゲーム数」の書き方だけを外した単位★（build_new_article の書く形と同じ）"""
+    import mode_grid as _mg
+    # ★天井の行（見出し・表の項目名に「天井」）だけ★（Codex review378 の6＝CZの「100G（実ゲーム数）で抽選」まで許した）
+    #   ★文中に「天井」があるだけでは外さない★（review379 の5）＝本文は太字の見出しに「天井」・表は項目名に「天井」
+    _kind = u[0] if isinstance(u, (tuple, list)) and u else ""
+    if _kind == "body":
+        _ok = len(u) > 2 and isinstance(u[2], str) and bool(re.match(r"^\*\*[^*]*天井[^*]*\*\*[：:]", u[2]))
+    elif _kind in ("fact", "spec-row"):
+        _ok = len(u) > 1 and isinstance(u[1], str) and "天井" in u[1]
+    else:
+        _ok = False
+    if not _ok:
+        return u
+    out = []
+    for x in u:
+        if not isinstance(x, str):
+            out.append(x)
+            continue
+        x, _sep, _tail = x.partition(" ／ 恩恵：")     # ★恩恵の欄は外さない★（review380 の4）
+        for w in _mg.COUNTERS:
+            x = (x.replace(f"の{w}を数えます）", "を数えます）").replace(f"（{w}を数えます）", "")
+                  .replace(f"・{w}）", "）").replace(f"（{w}）", ""))
+        out.append(x + _sep + _tail)
+    return type(u)(out) if isinstance(u, tuple) else out
+
+
 def text_kept(old_detail: dict, new_detail: dict, accepted=frozenset()) -> list:
     """★前に載っていた文が、そのまま残っているか★（値の書き換えを止める）
 
@@ -1826,6 +1853,11 @@ def text_kept(old_detail: dict, new_detail: dict, accepted=frozenset()) -> list:
         _ok[_x] = _ok.get(_x, 0) + 1
     for u in old:
         hit = next((n for n in rest if _match(u, [n])), None)
+        if hit is None:
+            # ★★液晶ゲーム数／実ゲーム数を書き足しただけの行は、同じ行として扱う★★（2026-12-09・Codex review372 の1）
+            #   ＝確定値に但し書きを足すと天井の行・基本情報表・設定変更後の天井の行が変わり、育成が止まっていた。
+            #   ★外すのは新しい行の側だけ★＝前の行に2語があれば照合は合わず、液晶→実の書き換えは今までどおり止まる
+            hit = next((n for n in rest if _match(u, [_strip_counter(n)])), None)
         if hit is None:
             if _ok.get(_unit_label(u), 0) > 0:
                 _ok[_unit_label(u)] -= 1   # ★2AIが落としてよいと決めた内容★
@@ -2516,6 +2548,32 @@ def _carry_written_tests(t) -> None:
       and not any("600Gからを目安" in x for x in text_kept(o3, n_moved)))
     t("　（対照）ほかの欄の消失は今までどおり止める",
       bool(text_kept(o3, n_ceil)))
+
+
+def _counter_kept_tests(t) -> None:
+    """★液晶ゲーム数／実ゲーム数を書き足しただけの作り直しは止めない★（2026-12-09・Codex review372 の1）"""
+    def _d(body, facts):
+        return {"sections": [{"title": "天井・恩恵", "body": body}], "factTable": facts}
+    old = _d(["**ゲーム数天井**：600G（AT間を数えます） ／ 恩恵：AT"], [["ゲーム数天井", "600G"]])
+    new = _d(["**ゲーム数天井**：600G（AT間の液晶ゲーム数を数えます） ／ 恩恵：AT"],
+             [["ゲーム数天井", "600G（液晶ゲーム数）"]])
+    t("★★天井の行と基本情報表に液晶ゲーム数を書き足すだけなら止めない★★", text_kept(old, new) == [])
+    r_old = {"sections": [{"title": "朝一・リセット情報", "body": ["**設定変更後の天井**：300G"]}]}
+    r_new = {"sections": [{"title": "朝一・リセット情報", "body": ["**設定変更後の天井**：300G（実ゲーム数）"]}]}
+    t("★設定変更後の天井に実ゲーム数を書き足すだけなら止めない★", text_kept(r_old, r_new) == [])
+    swap = _d(["**ゲーム数天井**：600G（AT間の実ゲーム数を数えます） ／ 恩恵：AT"], [["ゲーム数天井", "600G（実ゲーム数）"]])
+    t("★★液晶→実の書き換えは今までどおり止める★★", text_kept(new, swap) != [])
+    num = _d(["**ゲーム数天井**：700G（AT間の液晶ゲーム数を数えます） ／ 恩恵：AT"], [["ゲーム数天井", "700G（液晶ゲーム数）"]])
+    t("　（対照）書き足しと一緒に数が変われば止める", text_kept(old, num) != [])
+    cz_old = {"sections": [{"title": "確認できたCZ", "body": ["CZは100Gで抽選します。"]}]}
+    cz_new = {"sections": [{"title": "確認できたCZ", "body": ["CZは100G（実ゲーム数）で抽選します。"]}]}
+    t("★★天井の行でない文（CZ）に液晶／実を足す書き換えは止める★★（Codex review378 の6）", text_kept(cz_old, cz_new) != [])
+    cz2_old = {"sections": [{"title": "確認できたCZ", "body": ["天井とは別に、CZは100Gで抽選します。"]}]}
+    cz2_new = {"sections": [{"title": "確認できたCZ", "body": ["天井とは別に、CZは100G（実ゲーム数）で抽選します。"]}]}
+    t("★★文中に「天井」があっても、天井の見出しの行でなければ止める★★（review379 の5）", text_kept(cz2_old, cz2_new) != [])
+    bf_old = _d(["**ゲーム数天井**：600G ／ 恩恵：AT"], [])
+    bf_new = _d(["**ゲーム数天井**：600G ／ 恩恵：AT（実ゲーム数）"], [])
+    t("★★天井の行でも、恩恵の欄への液晶／実の書き足しは止める★★（review380 の4）", text_kept(bf_old, bf_new) != [])
 
 
 def _carry_mode_tests(t) -> None:
@@ -7183,6 +7241,7 @@ def selftest() -> int:
     _generated_target_tests(t)
     _carry_full_tests(t)
     _carry_mode_tests(t)
+    _counter_kept_tests(t)
     _carry_written_tests(t)
     _carry_meta_tests(t)
 

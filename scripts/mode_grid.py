@@ -39,6 +39,49 @@ FROMS = ("AT・ボーナス終了後", "CZ・AT・ボーナス終了後", "設�
          #   通常モードの表を作れなかった（2AIが「起点が合わない」で表にしなかった＝とある2・東京喰種）
          "AT終了後", "CZ・AT終了後")
 _SCOPE_KEYS = {"from", "hit"}
+# ★★液晶のゲーム数と実ゲーム数★★（2026-12-09・運営者「実ゲーム数なのか液晶ゲーム数なのかはっきり分けるようにしてね」）＝
+#   ★書き方は2語だけ★（ここが唯一の場所＝天井の記録 confirmed_values・記事の天井の行 build_new_article・この表の見出しが読む）。
+#   液晶と実が同じ機種では書かない（書くのは2AIが出典で「違う」と確かめた機種だけ）。
+#   表の scope には任意の鍵 counter として入る（書かなければ今までの見出しのまま＝前の控えの指紋は変わらない）。
+COUNTERS = ("液晶ゲーム数", "実ゲーム数")
+_SCOPE_OPT = {"counter"}
+# ★同じ意味の書き方（完全一致の名簿・比べるときだけ使う）★＝「液晶を含む」で寄せない（「液晶非連動の実G数」が液晶になる）
+LCD_SAME = frozenset({"液晶ゲーム数", "液晶G数", "液晶ゲーム", "液晶G", "液晶表示", "液晶表示G数", "液晶表示ゲーム数"})
+REAL_SAME = frozenset({"実ゲーム数", "実G数", "実ゲーム", "実G"})
+
+
+def counter_alias(text) -> str:
+    """★中身全体が液晶／実の別名なら2語のどちらか・違えば空★（完全一致だけ・NFKC と空白は詰める）"""
+    import unicodedata as _ud
+    s = "".join(_ud.normalize("NFKC", str(text or "")).split())
+    if s in LCD_SAME:
+        return "液晶ゲーム数"
+    if s in REAL_SAME:
+        return "実ゲーム数"
+    return ""
+
+
+def counters_in(text) -> set:
+    """★文の中にある液晶／実の書き方（名簿の言い方も）を2語にそろえて返す★（チェッカーの呼び名の照合用）"""
+    import unicodedata as _ud
+    s = "".join(_ud.normalize("NFKC", str(text or "")).split())    # ★全角のＧもそろえる★（review375 の5）
+    out = set()
+    if any(w in s for w in LCD_SAME):
+        out.add("液晶ゲーム数")
+    if any(w in s for w in REAL_SAME):
+        out.add("実ゲーム数")
+    return out
+
+
+def counter_of(note) -> str:
+    """★決まった2語のどちらかなら、その語を返す★（それ以外は空＝描かない）。
+
+    ★機械の読み取りの但し書き（「液晶G数」など）を2語へ寄せない★＝読み替えは2AIの判断（Codex review371：
+      「内部G数＝実ゲーム数」と一律に扱える根拠が無い）。2AIが2語で記録したものだけが記事に出る。
+    """
+    import unicodedata as _ud
+    s = "".join(_ud.normalize("NFKC", str(note if note is not None else "")).split())
+    return s if s in COUNTERS else ""
 # ★控え（と各AIの下書き）の表の形★＝見出し・行・数え方だけ（小見出しと凡例は機械が付ける＝Codex review360 の1）
 _CORE_KEYS = {"headers", "rows", "scope"}
 # ★記事の中の表の形★
@@ -46,21 +89,29 @@ _KEYS = {"role", "label", "headers", "rows", "note"}
 
 
 def scope_problem(scope) -> str:
-    if not isinstance(scope, dict) or set(scope) != _SCOPE_KEYS:
-        return "scope は {from, hit} の形です"
+    if not isinstance(scope, dict) or not (_SCOPE_KEYS <= set(scope) <= _SCOPE_KEYS | _SCOPE_OPT):
+        return "scope は {from, hit} か {from, hit, counter} の形です"
     if scope.get("from") not in FROMS:
         return f"scope.from は {list(FROMS)} のどれかです"
     if scope.get("hit") not in HITS:
         return f"scope.hit は {list(HITS)} のどれかです"
+    # ★counter は書くなら2語のどちらか★（空文字・null で「書いた」ことにしない＝書かないなら鍵ごと省く）
+    if "counter" in scope and scope.get("counter") not in COUNTERS:
+        return f"scope.counter は {list(COUNTERS)} のどちらかです（液晶と実が同じ機種では鍵ごと書きません）"
     return ""
 
 
 def label_for(scope: dict) -> str:
-    """読者に出す小見出し＝「モードごとの当たりやすいゲーム数（AT・ボーナス終了後からのゲーム数・CZの当選）」"""
-    return f"{LABEL}（{scope['from']}からのゲーム数・{scope['hit']}の当選）"
+    """読者に出す小見出し＝「モードごとの当たりやすいゲーム数（AT・ボーナス終了後からのゲーム数・CZの当選）」
+
+    counter があれば「（AT終了後からの液晶ゲーム数・CZの当選）」。
+    """
+    unit = scope.get("counter") if scope.get("counter") in COUNTERS else "ゲーム数"
+    return f"{LABEL}（{scope['from']}からの{unit}・{scope['hit']}の当選）"
 
 
-LABELS = frozenset(label_for({"from": f, "hit": h}) for f in FROMS for h in HITS)
+LABELS = frozenset(label_for({"from": f, "hit": h, **({"counter": c} if c else {})})
+                   for f in FROMS for h in HITS for c in ("",) + COUNTERS)
 
 
 def span(label) -> tuple | None:
@@ -271,6 +322,30 @@ def selftest() -> int:
         t(f"★記事の小見出しが「{_fr}からのゲーム数」の全文になる★",
           _art["label"] == f"モードごとの当たりやすいゲーム数（{_fr}からのゲーム数・CZの当選）"
           and problems(_art, ["通常A", "天国"]) == [])
+    # ★★液晶ゲーム数と実ゲーム数★★（2026-12-09・運営者の指示）
+    for _cn in COUNTERS:
+        _art = to_article({**core, "scope": {"from": "AT終了後", "hit": "CZ", "counter": _cn}})
+        t(f"★counter「{_cn}」の小見出しは「AT終了後からの{_cn}」の全文になる★",
+          _art["label"] == f"モードごとの当たりやすいゲーム数（AT終了後からの{_cn}・CZの当選）"
+          and problems(_art, ["通常A", "天国"]) == [])
+    t("★counter の無い控えの小見出しは今までのまま★（前の控えの指紋・記事が変わらない）",
+      to_article(core)["label"] == label_for(SC) and "ゲーム数・" in label_for(SC)
+      and not any(c in label_for(SC) for c in COUNTERS))
+    t("★counter が2語の外なら止める★",
+      core_problems({**core, "scope": {**SC, "counter": "液晶G数"}}) != [])
+    t("★counter が空文字なら止める★（書かないなら鍵ごと省く）",
+      core_problems({**core, "scope": {**SC, "counter": ""}}) != [])
+    t("★scope に知らない鍵があれば止める★", core_problems({**core, "scope": {**SC, "x": "液晶ゲーム数"}}) != [])
+    t("counter_of：2語はそのまま（全角・空白はそろえる）",
+      counter_of(" 液晶ゲーム数 ") == "液晶ゲーム数" and counter_of("実ゲーム数") == "実ゲーム数")
+    t("★counter_of：機械の読み取りの書き方は寄せない★（「液晶G数」「内部G数」は空）",
+      counter_of("液晶G数") == "" and counter_of("内部G数") == "" and counter_of(None) == "")
+    t("★counters_in：呼び名の古い書き方（実G数）も実ゲーム数として見つける★",
+      counters_in("AT間（実G数）") == {"実ゲーム数"} and counters_in("通常（液晶G数）") == {"液晶ゲーム数"}
+      and counters_in("AT間") == set() and counters_in("AT間（実Ｇ数）") == {"実ゲーム数"})
+    t("★counter_alias：中身全体が別名のときだけ★",
+      counter_alias("実Ｇ数") == "実ゲーム数" and counter_alias("液晶G数") == "液晶ゲーム数"
+      and counter_alias("有利区間の実ゲーム数") == "" and counter_alias("実ゲーム数ではない") == "")
     t("★記事の小見出しが決まった形の外なら止める★", problems({**good, "label": LABEL}) != [])
     t("★小見出しが文字でなくても例外にせず止める★（Codex review361）", problems({**good, "label": []}) != [])
     mt = {"headers": ["モード", "天井"], "rows": [["通常A", "600G"], ["天国", "100G"]]}
