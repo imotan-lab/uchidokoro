@@ -781,6 +781,8 @@ def selftest() -> int:
     _du = read(_pu)
     _du["turns"]["zzz_n4"]["items"]["article"] = {"at": "2026-12-26", "result": "OK", "note": ""}
     _du["turns"]["zzz_n4"]["items"]["derived"] = {"at": "2026-12-26", "result": "OK", "note": ""}
+    # ★7日たっていない「未公表」の項目（grid・前日に記録）は戻さない★（関所の壊し方1742が生き残った）
+    _du["turns"]["zzz_n4"]["items"]["grid"] = {"at": "2027-01-01", "result": "NA", "note": "未公表（解析待ち）"}
     _save(_du, _pu)
     try:
         reopen_unpublished("zzz_n4", "2027-01-01", _pu, rows=_rt)
@@ -793,6 +795,7 @@ def selftest() -> int:
     t("★★7日たった「未公表」の項目を戻し、ほかの項目の記録は残す★★",
       reopen_unpublished("zzz_n4", "2027-01-02", _pu, rows=_rt) == ["mode", "derived"]
       and read(_pu)["turns"]["zzz_n4"]["items"]["article"]["result"] == "OK"
+      and read(_pu)["turns"]["zzz_n4"]["items"].get("grid", {}).get("result") == "NA"
       and "derived" in missing("zzz_n4", read(_pu)["turns"]["zzz_n4"], _rt)
       and "mode" in missing("zzz_n4", read(_pu)["turns"]["zzz_n4"], _rt)
       and "zzz_n4" not in new_unstarted(_rt, "2027-01-02", _pu))
