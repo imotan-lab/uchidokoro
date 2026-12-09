@@ -580,7 +580,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-23",
+   "decided_at": "2026-12-09",
    "input_digest": "sha256:4bf3f470689215d5a05c28be561c27f2a5e2bfdd4f87c7ee04022139466cff6d"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -622,11 +622,12 @@
     "caution": 150,
     "good": 200,
     "excellent": 250,
-    "target": 200
+    "target": 200,
+    "ceiling": 300
    }
   },
   "series": "ソードアート・オンライン",
-  "targetProjection": "6a7d10edf22193c9"
+  "targetProjection": "262a30cec9f5b8f6"
  },
  {
   "slug": "pw_10521",
@@ -669,7 +670,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-11",
+   "decided_at": "2026-12-09",
    "input_digest": "sha256:86b831056449691b89bf9ceaa38e34428616bfa19a8232ee0fd69dca9c5d4546"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -724,11 +725,12 @@
     "caution": 250,
     "good": 250,
     "excellent": 320,
-    "target": 250
+    "target": 250,
+    "ceiling": 599
    }
   },
-  "targetProjection": "abeb0676d126baa8",
-  "series": ""
+  "series": "",
+  "targetProjection": "91582bf9ac70e6ea"
  },
  {
   "slug": "sengoku_otome5",
@@ -3445,7 +3447,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-11",
+   "decided_at": "2026-12-09",
    "input_digest": "sha256:4f39c8038dfbe837e7262b763fb5d7a640ba3032004f2cdc059b6575d3c7aa34"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -3488,11 +3490,12 @@
     "caution": 200,
     "good": 250,
     "excellent": 250,
-    "target": 250
+    "target": 250,
+    "ceiling": 428
    }
   },
-  "targetProjection": "0d04331576a212d4",
-  "series": ""
+  "series": "",
+  "targetProjection": "66ff7636e080c632"
  },
  {
   "slug": "dmm_5086",
