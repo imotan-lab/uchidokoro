@@ -1147,6 +1147,33 @@ def selftest() -> int:
     t("　（対照）本文が変われば指紋は変わる",
       readable_sha256(_p7a) != readable_sha256(clean_html(
           _p7(["記事あ", "記事い"]).replace("12月21日", "12月22日"), url=_p7u)))
+    # ★★パチ7の「人気記事／この機種の記事」のおすすめ欄（div.recBox）も入れ替わる★★（2026-12-10・新台タスク）
+    #   本文（article#contents）の中に2か所（目次の下・本文の終わり）あり、取るたびに
+    #   「人気記事」と「この機種の記事」が入れ替わる＝新着記事の欄を落としたあとも
+    #   読む文字の指紋が毎回変わり、2AIの「材料に使う」の控えが失効していた（魔女と野獣 7500・2026-12-10）。
+    #   ★上の広告の枠（ul.primaryTopBanner）も、取る回によって出たり出なかったりする★（同じ夜に確かめた）。
+    def _p7r(head, title):
+        box = ('<div class="recBox recBox--toc recBox--n1"><div class="recBox__head">%s</div>'
+               '<div class="recBox__list"><div class="recCard recCard--article">'
+               '<a class="recCard__link" href="/x"><div class="recCard__name">%s</div></a>'
+               '</div></div></div>' % (head, title))
+        ad = ('<ul class="primaryTopBanner"><li><span class="adLabel">広告</span>'
+              '<p><a href="/b"><img src="/a.png" alt=""/></a></p></li></ul>'
+              if head == "人気記事" else "")
+        return ('<html><body>' + ad + '<article id="contents"><h1>試験機</h1>' + box
+                + '<p>導入日 2026年12月21日</p>' + box.replace("recBox--toc", "recBox--end")
+                + '<div id="kuchikomi">口コミ(評価・感想)をする</div></article></body></html>')
+    _p7ra = clean_html(_p7r("人気記事", "演出信頼度まとめ"), url=_p7u)
+    _p7rb = clean_html(_p7r("この機種の記事", "新台導入日スケジュール"), url=_p7u)
+    t("★★パチ7のおすすめ欄（recBox）が入れ替わっても、読む文字の指紋は変わらない★★",
+      readable_sha256(_p7ra) == readable_sha256(_p7rb)
+      and "導入日 2026年12月21日" in readable_text(_p7ra)
+      and "人気記事" not in readable_text(_p7ra))
+    t("　（対照）おすすめ欄が無いページも止めず、欄を落とした姿と同じ指紋になる",
+      readable_sha256(clean_html(
+          '<html><body><article id="contents"><h1>試験機</h1><p>導入日 2026年12月21日</p>'
+          '<div id="kuchikomi">口コミ(評価・感想)をする</div></article></body></html>',
+          url=_p7u)) == readable_sha256(_p7ra))
     t("　（対照）投稿フォームは必須に入れない"
       "＝コメントを閉じたページには無いため",
       {"id": "commentform"} in (_chon.get("drop") or [])

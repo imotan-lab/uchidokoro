@@ -14384,6 +14384,23 @@ MUTATIONS = [
         "after": "frozenset({\"ceiling\", \"checker\"",
         "run": ["scripts/machine_turn.py"],
     },
+    # ─── 2026-12-10・パチ7のおすすめ欄と広告の枠（新台タスクの自己修正） ─────────
+    {
+        "why": "★パチ7のおすすめ記事の欄（recBox）を落とさない"
+               "（★取るたびに読む文字の指紋が変わり、2AIの「材料に使う」の控えが失効する★）★",
+        "file": "assets/data/directory-catalogs.json",
+        "before": '"class": "recBox"',
+        "after": '"class": "notRecBox"',
+        "run": ["scripts/user_area.py"],
+    },
+    {
+        "why": "★パチ7の上の広告の枠（primaryTopBanner）を落とさない"
+               "（★出たり出なかったりして読む文字の指紋が変わる★）★",
+        "file": "assets/data/directory-catalogs.json",
+        "before": '"class": "primaryTopBanner"',
+        "after": '"class": "notPrimaryTopBanner"',
+        "run": ["scripts/user_area.py"],
+    },
 ]
 
 

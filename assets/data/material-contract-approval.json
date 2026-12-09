@@ -3,7 +3,7 @@
  "_why": "★どの出典を材料に採るかを決める側の指紋★（台帳#389）。ここと実ファイルが一致する時だけ公開物を作れる。中身を直したらこのファイルも更新すること（python scripts/material_contract.py --approve）＝レビューに載せるための仕組み。",
  "files": {
   "assets/data/automation-policy.json": "e36b9083ace0ad3da1ba57099f8773cd24250b8fe85cb1bfb8a8ea49de425fe6",
-  "assets/data/directory-catalogs.json": "3089a7af548cb28baed8afa14e6f07fa8c15674f0e115943e4762c7f039720a6",
+  "assets/data/directory-catalogs.json": "51313eecf3522da4625efc85fae564f4ac67fc380bed7e16cbb43960a7521d83",
   "assets/data/maker-catalogs.json": "c1bfaa9377e999f95bcefc5d1958a88e07356d2dbb40f2e1f6ef2a68e2952308",
   "assets/data/source-registry.json": "04a755e507c115889e5b35a3c0206be3612f9dd3130113ae2c3f694b662a2341",
   "scripts/add_machine_run.py": "d0fe39f3193061d071b3251707141e1c9ba1ff7d4f7ee32aecf381d1559bbf3e",
@@ -43,7 +43,7 @@
   "scripts/slug_binding.py": "17c235c10cd7fed94d4c774bbe7b88c87349eff214bedaa22182d3fe79f26af6",
   "scripts/source_lineage.py": "930ab5ec437d47a0bebfdfc915de65adc5c617e5fa6aa6db2d9a002eb40442ea",
   "scripts/spec_lookup.py": "8c165305e7fb540dc7c517b5d40101b0b2cf8a216255ca3099b607c3b9d58bfe",
-  "scripts/user_area.py": "ac41f9ebf196dfa8303d711484c65175fd17e4d191fe4bf0c27b296b34a1dc52"
+  "scripts/user_area.py": "51cbacec30fefc34eb5302531483dfe6f0dad734333720daf69c185676414166"
  },
  "imports": {
   "scripts/add_machine_run.py": [
@@ -306,6 +306,5 @@
    "page_reading",
    "read_failure"
   ]
- },
- "_deps_changed_why": "confirmed_values と ceiling_lookup が mode_grid を取り込むようにした（2026-12-09・運営者「実ゲーム数なのか液晶ゲーム数なのかはっきり分けるようにしてね」）。天井の但し書き count_note を「液晶ゲーム数」「実ゲーム数」の2語にそろえる決まり（2語と別名の名簿 LCD_SAME・REAL_SAME）の正本が mode_grid で、確定値の記録・天井の読み取りと突き合わせ・記事の天井の行・当たりやすい表の見出しが同じ名簿を読むため。mode_grid は既に材料の契約の集合に入っているので、集合は変えない。"
+ }
 }
