@@ -14489,9 +14489,11 @@
   "seo": {
    "title": "スマスロ 魔女と野獣 スペック・基本情報"
   },
-  "info": "",
+  "info": "スマスロAT",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "まじょとやじゅう"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -14536,6 +14538,7 @@
     "vote:dmm-ptown",
     "vote:pachiseven"
    ]
-  }
+  },
+  "series": ""
  }
 ]
