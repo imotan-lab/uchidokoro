@@ -7426,7 +7426,9 @@
    "normal": {
     "excellent": 800,
     "good": 610,
-    "caution": 450
+    "caution": 450,
+    "ceiling": 999,
+    "target": 610
    },
    "reset": {
     "excellent": 550,
