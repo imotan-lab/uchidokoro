@@ -4121,7 +4121,7 @@
    "title": "スマスロ とんでもスキルで異世界放浪メシ 狙い目・天井・解析まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "算定中（天井は通常時1000G+α）",
+  "strategy": "通常650G〜 / 設定変更後350G〜（天井は通常時1000G+α）",
   "aliases": [
    "とんスキ",
    "とんでもスキル",
@@ -4144,6 +4144,33 @@
    "manufacturer_id": "kpe",
    "regulatory_model_code": "LとんでもスキルKM",
    "market_release_date": "2026-08-03"
+  },
+  "checker": {
+   "unit": "G",
+   "normal": {
+    "caution": 550,
+    "good": 650,
+    "excellent": 700,
+    "ceiling": 1000,
+    "target": 650
+   },
+   "reset": {
+    "caution": 300,
+    "good": 350,
+    "excellent": 450,
+    "ceiling": 650,
+    "target": 350
+   },
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
+    }
+   ]
   }
  },
  {
