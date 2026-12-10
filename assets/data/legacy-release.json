@@ -511,6 +511,11 @@
    "url": "https://p-town.dmm.com/machines/4571",
    "checked": "2026-12-01"
   },
+  "tonsuki": {
+   "release": "2026-08-03",
+   "url": "https://p-town.dmm.com/machines/5030",
+   "checked": "2026-12-11"
+  },
   "triple_crown_7": {
    "release": "2026-04-06",
    "url": "https://p-town.dmm.com/machines/4986",
@@ -685,6 +690,7 @@
   "toaru_index2": "2026-12-09",
   "tokyo_ghoul": "2026-12-07",
   "tolove_darkness": "2026-12-01",
+  "tonsuki": "2026-12-11",
   "triple_crown_7": "2026-11-13",
   "ultraman_final": "2026-11-21",
   "umineko2": "2026-11-26",
