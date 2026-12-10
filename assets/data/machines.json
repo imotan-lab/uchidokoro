@@ -2722,13 +2722,14 @@
     "ceiling:GAME:REG後",
     "ceiling:THROUGH:レンチャンス",
     "cz:レンカノチャレンジ",
+    "cz:妄想dt(デート)チャレンジ",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-10",
-   "input_digest": "sha256:14f29339a0d8bf76fb56f1aa608481937cb09e924f1795232593b6ebc4de6a4a"
+   "decided_at": "2026-12-11",
+   "input_digest": "sha256:59cac968887ae2878c03fdcfbc6cca8661b5d5bca6a7fb5ebc9420c7ddce4ef9"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-09-07",
