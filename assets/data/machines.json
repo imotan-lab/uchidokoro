@@ -4124,12 +4124,11 @@
   "strategy": "通常650G〜 / 設定変更後350G〜（天井は通常時1000G+α）",
   "aliases": [
    "とんスキ",
+   "とんすき",
    "とんでもスキル",
    "とんでもスキルで異世界放浪メシ",
    "異世界放浪メシ",
    "放浪メシ",
-   "とんすき",
-   "TonsukiAnime",
    "スマスロとんスキ"
   ],
   "limit": null,
@@ -4171,7 +4170,8 @@
      "label": "設定変更後"
     }
    ]
-  }
+  },
+  "series": ""
  },
  {
   "slug": "super_binmusume",
@@ -4219,7 +4219,8 @@
      "label": "設定変更後"
     }
    ]
-  }
+  },
+  "series": ""
  },
  {
   "slug": "dmm_5089",
@@ -5040,7 +5041,7 @@
    "タクトオーパス",
    "タクトオーパスデスティニー",
    "タクトデスティニー",
-   "takt",
+   "takt op.",
    "taktopus"
   ],
   "checker": {
@@ -5075,7 +5076,8 @@
    "title": "takt op.",
    "kind": "アニメ",
    "search": "takt op Blu-ray"
-  }
+  },
+  "series": ""
  },
  {
   "slug": "animal_dotch",
@@ -5342,7 +5344,8 @@
    },
    "limit": 999
   },
-  "limit": 999
+  "limit": 999,
+  "series": ""
  },
  {
   "slug": "akudama",
