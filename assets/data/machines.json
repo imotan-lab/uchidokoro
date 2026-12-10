@@ -4181,7 +4181,7 @@
    "title": "Lすーぱぁびん娘 狙い目・天井・解析まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "算定中（天井は通常時1200G／娘ポイント10周期）",
+  "strategy": "通常700G〜 / 設定変更後450G〜（天井は通常時1200G）",
   "aliases": [
    "すーぱぁびん娘",
    "びん娘",
@@ -4192,7 +4192,34 @@
   ],
   "limit": null,
   "tenjo_display": "通常時1200G",
-  "tenjo_games": 1200
+  "tenjo_games": 1200,
+  "checker": {
+   "unit": "G",
+   "normal": {
+    "caution": 600,
+    "good": 700,
+    "excellent": 800,
+    "ceiling": 1200,
+    "target": 700
+   },
+   "reset": {
+    "caution": 350,
+    "good": 450,
+    "excellent": 550,
+    "ceiling": 900,
+    "target": 450
+   },
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
+    }
+   ]
+  }
  },
  {
   "slug": "dmm_5089",

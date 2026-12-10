@@ -156,6 +156,30 @@
    "at": "2026-12-11",
    "seq": 15,
    "had_checker": false
+  },
+  {
+   "slug": "super_binmusume",
+   "mode": "normal",
+   "why": "なな徹の天井期待値（設定1・5.6枚交換）で1000円以上になる700G（設定変更後450G）を狙い目、プラスになる600G（350G）を様子見、3000円以上の800G（550G）を強めにした（Claude・Codexとも狙い目は同じ値）",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-11",
+   "seq": 16,
+   "had_checker": false
+  },
+  {
+   "slug": "super_binmusume",
+   "mode": "reset",
+   "why": "なな徹の天井期待値（設定1・5.6枚交換）で1000円以上になる700G（設定変更後450G）を狙い目、プラスになる600G（350G）を様子見、3000円以上の800G（550G）を強めにした（Claude・Codexとも狙い目は同じ値）",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-11",
+   "seq": 17,
+   "had_checker": false
   }
  ]
 }
