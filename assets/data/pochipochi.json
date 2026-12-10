@@ -5077,6 +5077,10 @@
       "checked": "2026-11-11",
       "result": "HAS"
     },
+    "rezero2": {
+      "checked": "2026-12-10",
+      "result": "NONE"
+    },
     "rotis": {
       "checked": "2026-11-25",
       "result": "HAS"
