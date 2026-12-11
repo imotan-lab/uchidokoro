@@ -5345,6 +5345,10 @@
       "checked": "2026-11-26",
       "result": "HAS"
     },
+    "valvrave": {
+      "checked": "2026-12-12",
+      "result": "NONE"
+    },
     "world_dai_star": {
       "checked": "2026-12-02",
       "result": "NONE"
