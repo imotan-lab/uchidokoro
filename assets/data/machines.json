@@ -12783,12 +12783,12 @@
    "title": "戦国乙女4 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常460G〜",
+  "strategy": "5.6枚 通常500G〜",
   "strategyByRate": {
-   "eq56": "通常460G〜",
-   "rate55": "通常470G〜",
-   "rate50": "通常500G〜",
-   "rate45": "通常530G〜"
+   "eq56": "通常500G〜",
+   "rate55": "通常510G〜",
+   "rate50": "通常540G〜",
+   "rate45": "通常570G〜"
   },
   "aliases": [
    "戦国乙女",
@@ -12825,35 +12825,37 @@
    ],
    "normal": {
     "excellent": 700,
-    "good": 450,
+    "good": 500,
     "caution": 300,
     "byRate": {
      "eq56": {
       "excellent": 700,
-      "good": 460,
+      "good": 500,
       "caution": 300,
-      "note": "5.6枚なら460G〜が狙い目。300Gゾーンが強い。天井799G+前兆。"
+      "note": "5.6枚なら500G〜が狙い目。300Gゾーンが強い。天井799G+前兆。"
      },
      "rate55": {
       "excellent": 700,
-      "good": 470,
+      "good": 510,
       "caution": 320,
-      "note": "6.0枚交換なら470Gから。"
+      "note": "6.0枚交換なら510Gから。"
      },
      "rate50": {
       "excellent": 720,
-      "good": 500,
+      "good": 540,
       "caution": 350,
-      "note": "6.5枚交換なら500Gから。"
+      "note": "6.5枚交換なら540Gから。"
      },
      "rate45": {
       "excellent": 750,
-      "good": 530,
+      "good": 570,
       "caution": 380,
-      "note": "7.0枚交換なら530Gから。"
+      "note": "7.0枚交換なら570Gから。"
      }
     },
-    "note": "天井799G+前兆。AT終了後30G引き戻し確認でヤメ。"
+    "note": "天井799G+前兆。AT終了後30G引き戻し確認でヤメ。",
+    "ceiling": 799,
+    "target": 500
    },
    "suru": {
     "excellent": 6,
@@ -12865,7 +12867,9 @@
    }
   },
   "limit": 799,
-  "series": "戦国乙女"
+  "series": "戦国乙女",
+  "tenjo_games": 799,
+  "tenjo_display": "799G+前兆"
  },
  {
   "slug": "kizumonogatari",
