@@ -1,6 +1,4 @@
 #!/bin/sh
 # コミット前フック: いまは何も止めない。
-# 以前は consensus_resolver.py を含むコミットに selftest を求めていたが、
-# その2AI自動検証（2026-07）は停止済みで、どのスクリプト・CI・自動タスクも呼んでいないため外した（2026-12-11）。
 # 止める検査は push 前の関所（pre-push → scripts/pre_push_check.py）にある。
 exit 0
