@@ -8473,7 +8473,8 @@
    "rate50": "AT間650G〜 / ボーナス間1050G〜 / リセット後240G〜",
    "rate45": "AT間700G〜 / ボーナス間1070G〜 / リセット後280G〜"
   },
-  "release_date": "2025-08-04"
+  "release_date": "2025-08-04",
+  "series": ""
  },
  {
   "slug": "eva_yakusoku",
