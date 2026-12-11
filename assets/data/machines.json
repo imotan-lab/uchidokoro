@@ -9819,7 +9819,8 @@
   "limit": 999,
   "tenjo_games": 999,
   "tenjo_display": "999G+α",
-  "release_date": "2025-02-03"
+  "release_date": "2025-02-03",
+  "series": ""
  },
  {
   "slug": "nanatsuma",
