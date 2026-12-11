@@ -12686,90 +12686,52 @@
    "title": "スマスロ転生したらスライムだった件 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常400G〜 / リセット0G〜",
+  "strategy": "5.6枚 通常550G〜",
   "checker": {
    "unit": "G",
    "modes": [
     {
      "key": "normal",
      "label": "通常"
-    },
-    {
-     "key": "reset",
-     "label": "リセット"
     }
    ],
    "normal": {
-    "excellent": 600,
-    "good": 450,
-    "caution": 300,
+    "excellent": 700,
+    "good": 550,
+    "caution": 450,
     "note": "天井はAT間で転スラポイント1200pt到達、または1000G消化のいずれか早い方です。転生モードの継続状況も確認項目です。",
     "byRate": {
      "eq56": {
-      "caution": 250,
-      "excellent": 550,
-      "target": 400,
-      "good": 400,
-      "note": "5.6枚交換の通常時の狙い目は400G〜です。リセット後とは基準が異なります。"
+      "caution": 450,
+      "excellent": 700,
+      "target": 550,
+      "good": 550,
+      "note": "5.6枚交換の通常時の狙い目は550G〜です。転スラポイントも確認してください。"
      },
      "rate55": {
-      "caution": 300,
-      "excellent": 600,
-      "target": 450,
-      "good": 450,
-      "note": "6.0枚交換の通常時の狙い目は450G〜です。リセット後とは基準が異なります。"
-     },
-     "rate50": {
-      "caution": 380,
-      "excellent": 680,
-      "target": 520,
-      "good": 520,
-      "note": "6.5枚交換の通常時の狙い目は520G〜です。リセット後とは基準が異なります。"
-     },
-     "rate45": {
-      "caution": 450,
-      "excellent": 760,
+      "caution": 500,
+      "excellent": 750,
       "target": 600,
       "good": 600,
-      "note": "7.0枚交換の通常時の狙い目は600G〜です。リセット後とは基準が異なります。"
-     }
-    }
-   },
-   "reset": {
-    "excellent": 200,
-    "good": 0,
-    "caution": 0,
-    "note": "朝一リセット時は、転生状態が引き継がれる可能性があります。",
-    "byRate": {
-     "eq56": {
-      "caution": 0,
-      "excellent": 120,
-      "target": 0,
-      "good": 0,
-      "note": "5.6枚交換のリセット後の狙い目は0G〜です。"
-     },
-     "rate55": {
-      "caution": 0,
-      "excellent": 200,
-      "target": 0,
-      "good": 0,
-      "note": "6.0枚交換のリセット後の狙い目は0G〜です。"
+      "note": "6.0枚交換の通常時の狙い目は600G〜です。"
      },
      "rate50": {
-      "caution": 0,
-      "excellent": 260,
-      "target": 50,
-      "good": 50,
-      "note": "6.5枚交換のリセット後の狙い目は50G〜です。"
+      "caution": 570,
+      "excellent": 820,
+      "target": 670,
+      "good": 670,
+      "note": "6.5枚交換の通常時の狙い目は670G〜です。"
      },
      "rate45": {
-      "caution": 30,
-      "excellent": 320,
-      "target": 100,
-      "good": 100,
-      "note": "7.0枚交換のリセット後の狙い目は100G〜です。"
+      "caution": 650,
+      "excellent": 900,
+      "target": 750,
+      "good": 750,
+      "note": "7.0枚交換の通常時の狙い目は750G〜です。"
      }
-    }
+    },
+    "ceiling": 1000,
+    "target": 550
    },
    "defaultRate": "eq56",
    "exchangeRates": [
@@ -12795,10 +12757,10 @@
   "tenjo_display": "1200pt到達または1000G消化の早い方",
   "tenjo_games": 1000,
   "strategyByRate": {
-   "eq56": "通常400G〜 / リセット0G〜",
-   "rate55": "通常450G〜 / リセット0G〜",
-   "rate50": "通常520G〜 / リセット50G〜",
-   "rate45": "通常600G〜 / リセット100G〜"
+   "eq56": "通常550G〜",
+   "rate55": "通常600G〜",
+   "rate50": "通常670G〜",
+   "rate45": "通常750G〜"
   },
   "aliases": [
    "転スラ",
