@@ -3455,14 +3455,16 @@
     "at:UPPER_AT",
     "ceiling:CYCLE:ステージチェンジ",
     "ceiling:GAME:ボーナス間",
+    "cz:三歌の礼",
     "cz:石兵八陣",
+    "cz:英子の試練",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
    "decided_at": "2026-12-12",
-   "input_digest": "sha256:4f39c8038dfbe837e7262b763fb5d7a640ba3032004f2cdc059b6575d3c7aa34"
+   "input_digest": "sha256:5879272327df8c7c016d7fa482d310fc2a00059e922cb5086a72fa67dd5a6a94"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-10-05",
