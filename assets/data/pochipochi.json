@@ -5290,6 +5290,10 @@
     "zenigata5": {
       "checked": "2026-11-13",
       "result": "HAS"
+    },
+    "zombieland_saga": {
+      "checked": "2026-12-12",
+      "result": "NONE"
     }
   },
   "no_diff": {},
