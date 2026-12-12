@@ -83,12 +83,70 @@ _SENT_EXPLICIT_C = re.compile(
 #   ★通常時の天井と混ぜない★＝別の主張として持つ。恩恵は書いていないことが
 #   多いので、そのままでは採用されない（＝勝手に「ボーナス」と決めない）。
 _SENT_AFTER = re.compile(
-    r"(?P<events>(?:設定変更|上位ST|上位AT|有利区間リセット)[^。]{0,12}?)"
-    r"は[^。]{0,16}?(?P<amount>\d{2,5})\s*G(?P<plus>\s*\+\s*α)?"
-    # ★数のすぐ後ろの括弧の但し書き（液晶G数・実G数）も残す★（2026-12-09・Codex review375 の2）
-    r"(?:\s*\((?P<note>[^()]{1,12})\))?"
-    r"[^。]{0,8}?に短縮")
+    # ★条件語の並び（「設定変更後や上位ST後」）は「は」をまたがない★（review389 の2＝2つ目の「は」まで条件に取り込み、
+    #   後ろの条件の値を前の条件にも付けた）
+    #   ★数字もまたがない★（review390 の2＝「設定変更後600G、上位ST後は」を丸ごと条件に取り込んだ）
+    #   ★★条件語どうしは「や・、と」などで明示的に並ぶ形だけ★★（2026-12-12・Codex review397 の1＝「設定変更後を除き、上位ST後は」を
+    #   2つの条件として取り込み、上位ST後の値を設定変更後にも付けた）＝間に挟んでよい字を1つずつ禁じるのをやめ、許す形を先に決めた
+    #   ★条件語のあとの「後・時」は必須★（review402 の3＝「上位STは40Gから20Gに短縮」の上位STそのものの長さを、上位ST後の天井にした）
+    #   ★「時」を認めるのは設定変更だけ★（review408 の2＝「上位ST時は40Gから20Gに短縮」は上位STの最中の話）
+    r"(?P<events>(?:設定変更(?:後|時)|(?:上位ST|上位AT|有利区間リセット)後)"
+    r"(?:\s*(?:や|・|、|,|と|及び|および|または|又は)\s*(?:設定変更(?:後|時)|(?:上位ST|上位AT|有利区間リセット)後))*)[\s、,]*"
+    # ★「は」から「に短縮」までを丸ごと取り、数の採り方は _after_amount が決める★（2026-12-12・Codex review386 の1・387 の1・388 の2）＝
+    #   正規表現で「どの数か」を決めると、直すたびに別の言い回しで短縮前の値や前兆のG数を拾った。
+    #   ★別の条件（上位STなど）の話をまたがない★（またぐと後ろの条件の天井を前の条件のものにする）
+    r"は(?P<body>(?:(?!設定変更|上位ST|上位AT|有利区間リセット)[^。]){0,40}?)に短縮")
+# 短縮の文の中の「数G（+α）（但し書き）」＝★数は桁区切りも1桁も含めて丸ごと数える★（review389 の3＝「前兆5G」を数え落とし、「1,500G」の500Gだけを拾った）
+_AFTER_AMOUNT = re.compile(r"(?<![\d,.])(?P<amount>\d{1,3}(?:,\d{3})+|\d+)\s*G(?P<plus>\s*\+\s*α)?"
+                           r"(?:\s*\((?P<note>[^()]{1,12})\))?")
+
+
+def _after_amount(body: str):
+    """★短縮後の値がはっきり1つに決まるときだけ、その「数G」を返す（決まらなければ None）★（2026-12-12・Codex review386〜389）
+
+    決まる形は2つだけ＝①数Gが1つで、そのすぐあとが「に短縮」（あいだに何も挟まない）
+    ②「◯G（但し書き）から（、）△G」に続けて「に短縮」（△を採る）。
+    ★それ以外（「500G＋前兆32G」「100G浅くなり、500G」「100G浅い値に短縮」「600Gから大幅に短縮」）は数を選ばない★
+    ＝機械が「どの数が天井か」を推し量らない。採れなかった天井は、朝の点検（STEP 1-T）で2AIが原文を読む。
+    """
+    ms = list(_AFTER_AMOUNT.finditer(body))
+    if len(ms) == 1:
+        m = ms[0]
+    elif len(ms) == 2 and re.fullmatch(r"\s*から[、,\s]*", body[ms[0].end():ms[1].start()]):
+        m = ms[1]
+        #   ★短縮前の数の但し書きが2語（液晶・実）でなければ数を選ばない★（review408 の1＝「1,500G（モードAの天井）から、1,000G」）
+        if ms[0].group("note") and _counter_word(_count_note_of(ms[0].group("note"))) not in ("液晶ゲーム数", "実ゲーム数"):
+            return None
+    else:
+        return None
+    # ★数の前に書いてよいのは「天井が」「通常時の天井が」の形だけ★（2026-12-12・Codex review395 の2＝
+    #   「前兆が32G」「待ち時間は32G」「待ち時間が32G」「500～600G」と、数の前の言葉を1つずつ見張るたびに別の言い回しで抜けた
+    #   ＝許す形を先に決める。数のすぐ後ろの括弧〈「500G（前兆は10～32G）」〉は但し書きなので見ない）
+    if not _AFTER_LEAD.fullmatch(body[:ms[0].start()]):
+        return None
+    if body[m.end():].strip():
+        return None                       # ★数と「に短縮」のあいだに何か挟まる＝短縮後の値と決められない★
+    if not 2 <= len(m.group("amount").replace(",", "")) <= 5:
+        return None
+    return m
+
+
 _AFTER_EVENTS = ("設定変更", "上位ST", "上位AT", "有利区間リセット")
+# ★但し書きが2語でない天井の問いに添える案内★（2026-12-12・Codex review401〜403）＝括弧が適用の条件（設定変更時のみ など）のとき、
+#   ceiling に条件を書き足しても記事には条件が出ない（review402 の1）。reset#… に記録したら、ceiling の候補は読み違いとして控えないと
+#   答え済みにならず翌晩また聞かれる（review403 の2）
+CONDITION_NOTE_HINT = ("（但し書きが数え方か・目安か・適用の条件かを、原文を読んで決めて記録してください。"
+                       "★設定変更時・上位ST後などの適用の条件なら、通常の天井（ceiling）としては記録しないでください★"
+                       "＝ceiling に条件を書き足しても記事には条件が出ません。"
+                       "★設定変更後だけが条件の天井は reset#… の項目（kind CEILING_SHORTENED）で記録してください★。"
+                       "★モード・上位STなど、設定変更後のほかにも条件が付く天井は、どの項目にも記録しないでください★"
+                       "（記事にその条件を出せる欄がありません）。"
+                       "どちらの場合も★条件つきの候補は ceiling_dismiss.py --apply で控えてください★（控えないと翌晩また聞かれます）。"
+                       "★通常の天井の候補（機械が採った天井を含む）は ceiling の項目名で記録してください★（記録しないと答え済みになりません）"
+                       "）")
+# 短縮の文で、数の前に書いてよい言葉（「天井が」「通常時の天井が」「天井ゲーム数が」・何も無い）
+#   ★読点は許す★（review396 の1＝「設定変更後は、天井が500Gに短縮」が落ちた）
+_AFTER_LEAD = re.compile(r"[\s、,]*(?:(?:通常時の?)?天井(?:ゲーム数|G数)?[\s、,]*(?:が|を)?)?[\s、,]*")
 
 # 文章から採る形（★許可した言い回しだけ★・禁止語を並べる方式は必ず抜ける）
 _SENT_GAME = re.compile(
@@ -362,14 +420,38 @@ def conditional_ceilings(text: str) -> list:
     for m in _SENT_AFTER.finditer(t):
         if _NEGATED.search(_sentence_at(t, m.start())):
             continue
+        # ★同じ区切り（。、）の中で、手前に別の条件語があれば数を選ばない★（2026-12-12・Codex review398 の1＝
+        #   「設定変更後かつ上位ST後は」を途中の「上位ST後は」から読み、設定変更後という条件を落とした）
+        _pre = re.split(r"[。、,]", t[:m.start()])[-1]
+        if any(e in _pre for e in _AFTER_EVENTS):
+            continue
+        #   ★手前の文が接続語（と読点・空白）で終わる＝前の何かとつながっている★（review399 の1・400 の1・401 の1＝
+        #   「設定変更後、かつ上位ST後は」「設定変更後、かつ、上位ST後は」「設定変更後で、かつ、上位ST後は」。
+        #   区切りを1つずつ見ると、読点の置き方を変えるたびに抜けた＝手前の文の終わりだけを見る）
+        if re.search(r"(?:かつ|且つ|および|及び|ならびに|並びに)[\s、,]*$", t[:m.start()].rsplit("。", 1)[-1]):
+            continue
+        # ★「に短縮」のあとは肯定の形だけ★（2026-12-12・Codex review405 の3・406 の2＝「短縮されることはありません」「短縮されない」
+        #   「短縮せず」と、打ち消しの語を1つずつ足すたびに別の言い方で抜けた＝許す形を先に決める）
+        #   ★文の終わり（。か本文の終わり）まで肯定の形だけ★（review407 の1・2＝「短縮<br>されない」「短縮、ただしモードAのみ」）
+        if not re.match(r"(?:されます|されました|される|された|します|しました|する|した)?[）)\s]*(?:。|$)", t[m.end():]):
+            continue
+        am = _after_amount(m.group("body"))
+        if am is None:
+            continue                      # ★短縮後の値が1つに決まらない＝数を選ばない★
         evs = [e for e in _AFTER_EVENTS if e in m.group("events")]
         for ev in evs:                    # ★条件ごとに別の1件にする★
-            out.append(_atom("GAME", int(m.group("amount")), "G",
+            out.append(_atom("GAME", int(am.group("amount").replace(",", "")), "G",
                              role="CONDITIONAL", phase="通常時",
                              after_event=ev, counted="通常時",
-                             count_note=_count_note_of(m.group("note")),   # ★2語の別名だけ残す★（エージェントの指摘＝「(目安)」で票が割れた）
-                             plus_alpha=bool(m.group("plus")),
-                             raw=m.group(0)[:120]))
+                             count_note=_count_note_of(am.group("note")),   # ★2語の別名だけ残す★（エージェントの指摘＝「(目安)」で票が割れた）
+                             plus_alpha=bool(am.group("plus")),
+                             raw=m.group(0)[:120],
+                             # ★原文の1文まるごと★（2026-12-12・Codex review408 の1＝「モードA限定で、設定変更後は…」の手前の限定は
+                             #   機械には読み分けられない〈改行が空白になり見出しとつながる〉ので、2AIへの問いに文を載せて2AIが読む）
+                             # ★1つ前の文も添える★（review411 の1＝「CZの継続ゲーム数について。設定変更後は…20Gに短縮。」の話題は前の文にある）
+                             sentence=(_sentence_at(t, max(0, t.rfind("。", 0, m.start())))
+                                       if t.rfind("。", 0, m.start()) > 0 else "")[-120:]
+                                      + _sentence_at(t, m.start())[:240]))
     return out
 
 
@@ -474,17 +556,21 @@ def from_table(html: str) -> list:
 
 
 def _count_note_of(note) -> str:
-    """★値の後ろの括弧が数え方の但し書き（液晶G数・実ゲーム数・内部G数…）なら残す★（review383 の1）
+    """★値の後ろの括弧の但し書きは、空白を詰めて原文のまま残す★（review383 の1・2026-12-12 review386〜391）
 
-    直す前は括弧ごと捨てていたので、表の「600G（液晶G数）」と別の出典の「600G（実G数）」が同じ天井の2票になった。
-    数え方でない括弧（目安など）は今までどおり捨てる。
+    直す前（review383 より前）は括弧ごと捨てていたので、「600G（液晶G数）」と「600G（実G数）」が同じ天井の2票になった。
+    ★機械は但し書きの意味（液晶か実か・数え方か目安か）を推し量らない★（2026-12-12）＝名簿の語で見分けたり、
+    名簿に無い書き方を空にしたりすると、そのたびに別の書き方で反対の数え方の票へ寄せられ、2出典の一致になった
+    （「実ゲーム数・前兆込み」「液晶上のゲーム数」「実回転数」「実消化ベース」…・Codex review386〜391 で6往復）。
+    いまは但し書きが食い違う票は寄せずに割れたまま2AIへの問いにする（「目安」と「液晶G数」も割れて2AIへ）。
+    2語の別名どうし（液晶G数と液晶ゲーム数）は票を比べる側（_counter_word）がそろえる。
     """
-    import mode_grid as _mg
-    s = "".join(unicodedata.normalize("NFKC", str(note or "")).split())
-    # ★残すのは2語の既知の別名（液晶G数・液晶表示・実G数など）だけ★（review384 の1＝「液晶表示」を捨てて実G数と2出典の一致にした／
-    #   エージェントの指摘＝「液晶上のゲーム数」まで残すと、2出典で採れていた液晶の天井が割れて保留に落ちた）。
-    #   名簿に無い書き方は今までどおり捨てる（片方だけ但し書きのある票として寄せる）
-    return s if _mg.counter_alias(s) else ""
+    return "".join(unicodedata.normalize("NFKC", str(note or "")).split())
+
+
+def counting_note(note) -> bool:
+    """★但し書きがあるか★（空白だけは無いのと同じ）＝割れた天井を2AIへ聞くかの目安（2026-12-12・review391）"""
+    return bool(_count_note_of(note))
 
 
 def from_condition_table(html: str) -> list:
@@ -736,6 +822,8 @@ def _atom(kind, amount, unit, **kw) -> dict:
            "count_note": kw.get("count_note") or "",
            "benefit": kw.get("benefit") or "",
            "certainty": kw.get("certainty") or "", "raw": kw.get("raw") or ""}
+    if kw.get("sentence"):
+        got["sentence"] = kw["sentence"]      # ★条件つきの天井の原文の1文★（review408 の1・票の鍵には入れない）
     return got
 
 
@@ -764,7 +852,26 @@ def ceiling_field_aliases(sample: dict) -> list:
         v = ceiling_field({**sample, "count_note": al})
         if v not in out:
             out.append(v)
+    # ★2語の別名でない但し書き（実消化ベースなど）は、前の版では空にしていた＝但し書きなしの名前も同じ候補の名前★
+    #   （2026-12-12・Codex review393 の1＝前の版で読み違いと控えた・記録した名前が効かず、外した天井が戻った）
+    if sample.get("count_note") and not cw in ("液晶ゲーム数", "実ゲーム数"):
+        v = ceiling_field({k: x for k, x in sample.items() if k != "count_note"})
+        if v not in out:
+            out.append(v)
     return out
+
+
+def noteless_alias(sample: dict) -> str:
+    """★2語でない但し書きの候補の「但し書きなしの前の名前」★（無ければ空）
+
+    ★控え（読み違い）の照合にだけ使い、記録（確定値）の照合には使わない★（2026-12-12・Codex review404 の2＝
+    但し書きを読む前の版の「但し書きなし」の記録だけで、但し書き〈設定変更時のみ など〉のある候補が答え済みになり、
+    条件の付いた天井を2AIが見直す機会が無かった）。問いの文が「前の記録に但し書きを足して記録し直すか外す」を案内する
+    """
+    cw = _counter_word(sample.get("count_note"))
+    if sample.get("count_note") and cw not in ("液晶ゲーム数", "実ゲーム数"):
+        return ceiling_field({k: x for k, x in sample.items() if k != "count_note"})
+    return ""
 
 
 def ceiling_field_variants(sample: dict) -> list:
@@ -1115,11 +1222,31 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
             "old_fields": sorted((set(v.get("fields") or ()) | set(ceiling_field_variants(s))) - {ceiling_field(s)}),
             # ★どの天井の話かを問いでも見分けられるように★（同じ指摘）
             "ident": ceiling_ident(s),
+            # ★条件つきの天井は原文の1文も渡す★（review408 の1＝手前の限定〈モードA限定で〉を2AIが読めるように）
+            "sentence": s.get("sentence") or "",
             # ★記録する値に必ず入れる項目★＝これを落とすと、項目名が別でも
             #   値が同じに見えて、2件目が材料へ取り込むときに捨てられる
             "record": ceiling_record_fields(s),
+            # ★原文の但し書きもそのまま渡す★（2026-12-12・Codex review406 の1＝record には2語の但し書きしか入らず、
+            #   「500G（モードAのみ）」にほかの条件の案内が出なかった）
+            "count_note": s.get("count_note") or "",
             "why": "回数（値）は読めましたが、恩恵が読み取れていません"})
         del votes[k]
+    # ★反対票を数えるための写し＝2語でない但し書きを外し、同じ _key と _merge_unqualified で束ね直す★（2026-12-12・Codex review409 の1・410 の1＝
+    #   書き方の違う「800G（前兆込み）」「800G+α（前兆を含む）」「800G（目安）」が1票ずつに割れ、2票の600Gが採られて記事に入った。
+    #   HEAD では但し書きを捨てていたので割れて保留になっていた＝HEAD と同じ数え方で反対票を数える）
+    _alt: dict = {}
+    for v in votes.values():
+        s2 = dict(v["sample"])
+        if counting_note(s2.get("count_note")) and _counter_word(s2.get("count_note")) not in ("液晶ゲーム数", "実ゲーム数"):
+            s2["count_note"] = ""
+        a2 = _alt.setdefault(_key(s2), {"sample": s2, "sources": set(), "fields": set(), "urls": set(), "plus_alpha": False})
+        a2["sources"] |= set(v["sources"])
+        a2["plus_alpha"] = a2["plus_alpha"] or bool(v.get("plus_alpha"))
+    _alt = _merge_unqualified(_alt)
+    _alt_by_kind: dict = {}
+    for v in _alt.values():
+        _alt_by_kind.setdefault((v["sample"]["kind"], v["sample"].get("counted")), []).append(v)
     votes = _merge_unqualified(votes)
     adopted, need_third = [], []
     # 同じ種類で値が割れていないかも見る（1200Gと1500Gが両方2票、はありえない）
@@ -1151,7 +1278,16 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
         #   実際には、同じ天井を別の言い方で書いているだけのことが多く、
         #   **載っているのに載せられない**状態が続いていた（鮮度が命なのに）。
         #   ★本物の食い違い（2つ以上の候補がそれぞれ2出典を取った）は保留★
-        if len(agreed) == 1 and kind not in _ambiguous:
+        # ★★但し書きが液晶・実の2語でない天井は機械が採らない★★（2026-12-12・Codex review401 の2＝「AT間600G（設定変更時のみ）」が
+        #   2出典で一致すると、条件を外した600Gとして記事に入った。HEAD でも但し書きを捨てて同じことが起きていた）＝
+        #   括弧が数え方か・目安か・適用の条件かは意味の判断なので、保留にして2AIが原文を読んで記録する（鉄則0z）
+        _held_note = bool(agreed) and counting_note(agreed[0][1]["sample"].get("count_note")) and \
+            _counter_word(agreed[0][1]["sample"].get("count_note")) not in ("液晶ゲーム数", "実ゲーム数")
+        # ★束ね直した写しで、同じ種類に採れる票数の値が2つ以上あれば保留★（HEAD と同じ判定・review410 の1）
+        _held_other = any(
+            sum(1 for v in grp if _ab.classify_support(sorted(v["sources"]), {**_ctx, "rival_values": len(grp) > 1})["accepted"]) > 1
+            for (k_a, _c_a), grp in _alt_by_kind.items() if k_a == kind)
+        if len(agreed) == 1 and kind not in _ambiguous and not _held_note and not _held_other:
             c = dict(agreed[0][1]["sample"])
             c["sources"] = sorted(agreed[0][1]["sources"])
             # ★どんな根拠で採ったかを必ず残す★（2026-08-23・Codexの指摘P0）
@@ -1165,6 +1301,10 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
             c["plus_alpha"] = bool(agreed[0][1].get("plus_alpha"))
             # ★読んだ先と項目名の候補も残す★（読み違いと控えた天井を材料から外すため・review381 の4）
             c["_urls"] = sorted(agreed[0][1].get("urls") or ())
+            # ★採った行の名前は、自分の今の名前・同じ数え方の別名・票の中の名前を全部持つ★（2026-12-12・Codex review394〜401 を整理）＝
+            #   但し書きが2語でない天井は採らない（保留）ので、ほかの候補と名前が重なるのは同じ天井の書き方違いだけ。
+            #   外しすぎても値が1つ記事から消えるだけ（安全側）、外さなすぎると2AIが読み違いとした値が載る（危ない側）ので、
+            #   名前は削らず、取り違えは「いまの読んだ先が控えの読んだ先に収まるとき」の照合（drop_dismissed_adopted）で防ぐ
             c["_fields"] = sorted(set(agreed[0][1].get("fields") or ()) | set(ceiling_field_aliases(agreed[0][1]["sample"])))
             c["others"] = [{"amount": v["sample"]["amount"],
                             "benefit": v["sample"].get("benefit"),
@@ -1172,37 +1312,55 @@ def compare(pages: list, cz_names=None, ctx: dict | None = None) -> dict:
                             "sources": sorted(v["sources"])}
                            for k2, v in items if k2 != agreed[0][0]]
             adopted.append(c)
-            # ★★採った天井と液晶／実の違う候補は、票の数によらず2AIへ聞く★★（2026-12-09・Codex review375 の3）＝
-            #   液晶600G が2出典・実800G が1出典だと実800G が others に残るだけで問いに出なかった
+            # ★★採った天井と但し書きの違う候補は、票の数によらず2AIへ聞く★★（2026-12-09・Codex review375 の3）＝
+            #   液晶600G が2出典・実800G が1出典だと実800G が others に残るだけで問いに出なかった。
+            #   ★但し書きのある候補は書き方を問わず聞く★（2026-12-12・review391 の3＝「実消化ベース」の800Gが others に残った）
+            #   ★採った側だけに但し書きがあるときも聞く★（review392 の4＝「600G（実消化ベース）」2出典と但し書きなしの800Gで問いが出なかった）
             _cn_a = _counter_word(agreed[0][1]["sample"].get("count_note"))
             _diff = [(k2, v) for k2, v in items if k2 != agreed[0][0]
-                     and _counter_word(v["sample"].get("count_note")) in ("液晶ゲーム数", "実ゲーム数")
-                     and _counter_word(v["sample"].get("count_note")) != _cn_a]   # ★判別できる2語だけ★（review376 の5）
+                     and (counting_note(v["sample"].get("count_note")) or bool(_cn_a))
+                     and _counter_word(v["sample"].get("count_note")) != _cn_a]
             if _diff:
                 need_third.append({
                     "kind": kind, "jp": KINDS[kind]["jp"],
-                    "why": "液晶ゲーム数／実ゲーム数の但し書きつきの別の天井があります（原文の但し書きを見て決めてください）",
+                    "why": "但し書き（液晶ゲーム数・実ゲーム数など）の違う別の天井があります（原文の但し書きを見て決めてください）",
                     "candidates": [{"amount": v["sample"]["amount"],
                                     "counted": v["sample"].get("counted"),
+                                    # ★確度・モード・条件も渡す★（review400 の2＝「AT濃厚」と「AT確定」の2候補が問いの文で見分けられなかった）
+                                    "certainty": v["sample"].get("certainty"),
+                                    "mode": v["sample"].get("mode"),
+                                    "after_event": v["sample"].get("after_event"),
                                     "count_note": v["sample"].get("count_note"),
                                     "urls": sorted(v.get("urls") or ()),
                                     "field": ceiling_field(v["sample"]),
                                     "old_fields": sorted(set(v.get("fields") or ()) - {ceiling_field(v["sample"])}),
+                                    "noteless_field": noteless_alias(v["sample"]),   # ★控えの照合だけに使う前の名前★（review404 の2）
                                     "benefit": v["sample"]["benefit"],
                                     "sources": sorted(v["sources"])}
                                    for _, v in [agreed[0][:2]] + _diff]})
         else:
             need_third.append({
                 "kind": kind, "jp": KINDS[kind]["jp"],
-                "why": ("出典が食い違っています" if len(agreed) != 1 and len(items) > 1
-                        else "1つの出典にしかありません"),
+                "why": ((f"原文に但し書き（{agreed[0][1]['sample'].get('count_note')}）があります"
+                         if _held_note and len(agreed) == 1 else
+                         "出典が食い違っています" if len(agreed) != 1 and len(items) > 1
+                         else "1つの出典にしかありません")
+                        # ★但し書きのある候補があれば、どの分かれ方でも同じ案内を添える★（review403 の1＝2出典どうしで割れると案内が出なかった）
+                        + (CONDITION_NOTE_HINT if any(counting_note(v["sample"].get("count_note"))
+                                                      and _counter_word(v["sample"].get("count_note"))
+                                                      not in ("液晶ゲーム数", "実ゲーム数") for _, v in items) else "")),
                 "candidates": [{"amount": v["sample"]["amount"],
                                 "counted": v["sample"].get("counted"),
+                                # ★確度・モード・条件も渡す★（review400 の2＝「AT濃厚」と「AT確定」の2候補が問いの文で見分けられなかった）
+                                "certainty": v["sample"].get("certainty"),
+                                "mode": v["sample"].get("mode"),
+                                "after_event": v["sample"].get("after_event"),
                                 # ★原文の但し書きと読んだURLも渡す★（2026-12-09・Codex review373 の3＝液晶と実の2つの天井を見分けて答えられるように）
                                 "count_note": v["sample"].get("count_note"),
                                 "urls": sorted(v.get("urls") or ()),
                                 "field": ceiling_field(v["sample"]),     # ★候補ごとの項目名★（review378 の2）
                                 "old_fields": sorted(set(v.get("fields") or ()) - {ceiling_field(v["sample"])}),
+                                "noteless_field": noteless_alias(v["sample"]),   # ★控えの照合だけに使う前の名前★（review404 の2）
                                 "benefit": v["sample"]["benefit"],
                                 "sources": sorted(v["sources"])} for _, v in items]})
     return {"adopted": adopted, "need_third": need_third,
@@ -1336,6 +1494,234 @@ def selftest() -> int:
       and ceiling_field({**_L, "count_note": "実G数"}) not in ceiling_field_aliases({**_L, "count_note": "液晶G数"})
       and ceiling_field({k9: x9 for k9, x9 in _L.items() if k9 != "count_note"})
       not in ceiling_field_aliases({**_L, "count_note": "液晶G数"}))
+    # ★★設定変更後の天井は「に短縮」に掛かる値を採る（「から」の前の短縮前の値を採らない）★★（2026-12-12・Codex review386 の1）
+    t("★★「600G（液晶G数）から500Gに短縮」は500Gを採る★★",
+      [c9.get("amount") for c9 in conditional_ceilings("設定変更後は600G（液晶G数）から500Gに短縮。")] == [500])
+    t("★★但し書きが無くても「600Gから500Gに短縮」は500Gを採る★★",
+      [c9.get("amount") for c9 in conditional_ceilings("設定変更後は天井が600Gから500Gに短縮。")] == [500])
+    t("　（対照）「500G（液晶G数）に短縮」は今までどおり500Gと但し書きを採る",
+      [(c9.get("amount"), c9.get("count_note")) for c9 in conditional_ceilings("設定変更後は500G(液晶G数)に短縮。")]
+      == [(500, "液晶G数")])
+    # ★★名簿の書き方を中に含む但し書きは、含む方の2語として読む（注記なしの票に寄せない）★★（2026-12-12・Codex review386 の2）
+    _tb_l = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（液晶G数）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _tb_r = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（実ゲーム数・前兆込み）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    t("★★「600G（実ゲーム数・前兆込み）」の但し書きは原文のまま残る（2語に推し量らない）★★（review388 の1）",
+      [c9.get("count_note") for c9 in _tb_r] == ["実ゲーム数・前兆込み"])
+    _rq = compare([{"url": "https://nana-press.com/q", "host": "nana-press.com", "ok": True, "ceilings": _tb_l},
+                   {"url": "https://slopachi-quest.com/q", "host": "slopachi-quest.com", "ok": True, "ceilings": _tb_r}])
+    t("★★液晶G数の1票と「実ゲーム数・前兆込み」の1票を、液晶の天井の2出典に数えない★★",
+      not _rq["adopted"] and bool(_rq["need_third"]))
+    t("　（対照）但し書きは書き方を問わず原文のまま残す（空白だけ詰める）",
+      _count_note_of("液晶G数・実G数") == "液晶G数・実G数" and _count_note_of("実G数換算で約450G") == "実G数換算で約450G"
+      and _count_note_of("目安") == "目安" and _count_note_of(" 液晶　上の ゲーム数") == "液晶上のゲーム数"
+      and _count_note_of("") == "")
+    _tb_u = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（液晶上のゲーム数）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _rq2 = compare([{"url": "https://nana-press.com/q2", "host": "nana-press.com", "ok": True, "ceilings": _tb_u},
+                    {"url": "https://slopachi-quest.com/q2", "host": "slopachi-quest.com", "ok": True, "ceilings": _tb_r}])
+    t("★★「液晶上のゲーム数」の1票を、実ゲーム数の天井の賛成票に数えない★★（review387 の2）",
+      [c9.get("count_note") for c9 in _tb_u] == ["液晶上のゲーム数"] and not _rq2["adopted"] and bool(_rq2["need_third"]))
+    _tb_i = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（液晶とは別の内部G数）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _rq4 = compare([{"url": "https://nana-press.com/q4", "host": "nana-press.com", "ok": True, "ceilings": _tb_l},
+                    {"url": "https://slopachi-quest.com/q4", "host": "slopachi-quest.com", "ok": True, "ceilings": _tb_i}])
+    t("★★「液晶とは別の内部G数」の1票を、液晶G数の天井の賛成票に数えない★★（review388 の1）",
+      not _rq4["adopted"] and bool(_rq4["need_third"]))
+    _tb_c = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（実G数換算で約450G）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _tb_x = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（実G数）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _rq3 = compare([{"url": "https://nana-press.com/q3", "host": "nana-press.com", "ok": True, "ceilings": _tb_c},
+                    {"url": "https://slopachi-quest.com/q3", "host": "slopachi-quest.com", "ok": True, "ceilings": _tb_x}])
+    t("★★「実G数換算で約450G」の票を、実ゲーム数600Gの賛成票に数えない★★（review387 の3）",
+      not any(c9.get("amount") == 600 for c9 in _rq3["adopted"]))
+    t("★★換算の但し書きの候補は、原文の但し書きとURLを持ったまま割れた天井に残る（2AIへ回る）★★（review388）",
+      any(c9.get("count_note") == "実G数換算で約450G" and "https://nana-press.com/q3" in (c9.get("urls") or [])
+          for nt9 in _rq3["need_third"] for c9 in (nt9.get("candidates") or [])))
+    t("★★「600Gから大幅に短縮」は短縮前の600Gを採らない（短縮後の数が無い）★★（review387 の1）",
+      conditional_ceilings("設定変更後は天井が600Gから大幅に短縮。") == [])
+    t("★★「設定変更後は600Gで、上位ST後は400Gに短縮」の400Gを設定変更後の天井にしない★★（review387 の1）",
+      [(c9.get("amount"), c9.get("after_event")) for c9 in conditional_ceilings("設定変更後は600Gで、上位ST後は400Gに短縮。")]
+      == [(400, "上位ST")])
+    t("★★「500G＋前兆32Gに短縮」は数を選ばない（前兆の32Gを天井にしない）★★（review387・388 の2）",
+      conditional_ceilings("設定変更後は500G＋前兆32Gに短縮。") == []
+      and conditional_ceilings("設定変更後は500G＋前兆（前兆は32G）に短縮。") == [])
+    t("★★「100G浅くなり、500Gに短縮」のように数が2つあれば数を選ばない（後ろの数を推し量らない）★★（review388 の2）",
+      conditional_ceilings("設定変更後は天井が100G浅くなり、500Gに短縮。") == [])
+    t("★★前兆の話・範囲・は抜きの条件の並びから数を選ばない★★（review390 の1・2・3）",
+      conditional_ceilings("設定変更後は天井ゲーム数は従来どおりで、ボーナス当選後の前兆は32Gに短縮。") == []
+      and conditional_ceilings("設定変更後は500～600Gに短縮。") == []
+      and [(c9.get("amount"), c9.get("after_event")) for c9 in conditional_ceilings("設定変更後600G、上位ST後は400Gに短縮。")]
+      == [(400, "上位ST")])
+    _nt_r = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（実消化ベース）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _nt_x = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（実際は前後します）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    t("★★「実消化ベース」「実際は前後します」も原文のまま残す★★（review390 の5・6・391）",
+      [c9.get("count_note") for c9 in _nt_r] == ["実消化ベース"] and [c9.get("count_note") for c9 in _nt_x] == ["実際は前後します"])
+    _nt_k = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（実回転数）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _rq5 = compare([{"url": "https://nana-press.com/q5", "host": "nana-press.com", "ok": True, "ceilings": _tb_l},
+                    {"url": "https://slopachi-quest.com/q5", "host": "slopachi-quest.com", "ok": True, "ceilings": _nt_k}])
+    t("★★「実回転数」の1票を、液晶G数の天井の賛成票に数えない（書き方を問わず但し書きが違えば割れる）★★（review391 の1）",
+      not _rq5["adopted"] and bool(_rq5["need_third"]))
+    _rq6 = compare([{"url": "https://nana-press.com/q6", "host": "nana-press.com", "ok": True, "ceilings": _tb_l},
+                    {"url": "https://slopachi-quest.com/q6", "host": "slopachi-quest.com", "ok": True, "ceilings": _tb_l},
+                    {"url": "https://chonborista.com/q6", "host": "chonborista.com", "ok": True,
+                     "ceilings": [{**_nt_r[0], "amount": 800}]}])
+    t("★★液晶600Gを2出典で採っても、「実消化ベース」の800Gを2AIへの問いに残す★★（review391 の3）",
+      any(c9.get("amount") == 600 for c9 in _rq6["adopted"])
+      and any(c9.get("amount") == 800 and c9.get("count_note") == "実消化ベース"
+              for nt9 in _rq6["need_third"] for c9 in (nt9.get("candidates") or [])))
+    t("★★「500G（前兆込み）に短縮」は500Gを採り、但し書きを残す★★（review392 の2）",
+      [(c9.get("amount"), c9.get("count_note")) for c9 in conditional_ceilings("設定変更後は500G（前兆込み）に短縮。")]
+      == [(500, "前兆込み")])
+    t("★★「待ち時間は32Gに短縮」のように別の主語の数を天井にしない★★（review392 の3）",
+      conditional_ceilings("設定変更後は天井ゲーム数は従来どおりで、ボーナス当選までの待ち時間は32Gに短縮。") == [])
+    _tb_up = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（液晶上のゲーム数）</td></tr>"
+                                  "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _ra7 = compare([{"url": "https://nana-press.com/a7", "host": "nana-press.com", "ok": True, "ceilings": _tb_up},
+                    {"url": "https://slopachi-quest.com/a7", "host": "slopachi-quest.com", "ok": True, "ceilings": _tb_up}])
+    t("★★但し書きが2語でない天井は、2出典が一致しても機械が採らず、保留にして2AIへ渡す（2語の但し書きは採る）★★（review401 の2）",
+      _ra7["adopted"] == []
+      and any("但し書き（液晶上のゲーム数）" in str(nt9.get("why")) for nt9 in _ra7["need_third"])
+      and len(compare([{"url": "https://nana-press.com/a8", "host": "nana-press.com", "ok": True, "ceilings": _tb_l},
+                       {"url": "https://slopachi-quest.com/a8", "host": "slopachi-quest.com", "ok": True,
+                        "ceilings": _tb_l}])["adopted"]) == 1)
+    _tb_8 = from_condition_table("<table><tr><th>天井条件</th><td>AT間800G</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _ra9 = compare([{"url": "https://nana-press.com/a9", "host": "nana-press.com", "ok": True, "ceilings": _tb_l},
+                    {"url": "https://slopachi-quest.com/a9", "host": "slopachi-quest.com", "ok": True, "ceilings": _tb_l},
+                    {"url": "https://chonborista.com/a9", "host": "chonborista.com", "ok": True, "ceilings": _tb_8}])
+    t("★★採った側だけに但し書き（液晶G数）があっても、但し書きなしの800Gを2AIへの問いに残す★★（review392 の4）",
+      any(c9.get("amount") == 600 for c9 in _ra9["adopted"])
+      and any(c9.get("amount") == 800 for nt9 in _ra9["need_third"] for c9 in (nt9.get("candidates") or [])))
+    t("★★「500G（前兆は10～32G）に短縮」は500Gを採る（括弧の中の範囲は見ない）・「前兆が32Gに短縮」は数を選ばない★★（review393 の2・3）",
+      [c9.get("amount") for c9 in conditional_ceilings("設定変更後は500G（前兆は10～32G）に短縮。")] == [500]
+      and conditional_ceilings("設定変更後は前兆が32Gに短縮。") == [])
+    _sm9 = {"kind": "GAME", "amount": 600, "unit": "G", "counted": "AT間", "benefit": "AT", "count_note": "実消化ベース"}
+    t("★★2語の別名でない但し書きの候補は、前の版の名前（但し書きなし）も同じ候補の名前に含める★★（review393 の1）",
+      ceiling_field({k9: x9 for k9, x9 in _sm9.items() if k9 != "count_note"}) in ceiling_field_aliases(_sm9)
+      and ceiling_field({k9: x9 for k9, x9 in _sm9.items() if k9 != "count_note"})
+      not in ceiling_field_aliases({**_sm9, "count_note": "実G数"}))
+    _nf7 = ceiling_field({k9: x9 for k9, x9 in _tb_up[0].items() if k9 != "count_note"})
+    t("★★保留にした天井の候補に、前の版の名前（但し書きなし）が入る（前の記録・控えで答え済みにできる）★★（review394 の3）",
+      any(_nf7 in (c9.get("old_fields") or []) for nt9 in _ra7["need_third"] for c9 in (nt9.get("candidates") or [])))
+    _cnd_tb = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（設定変更時のみ）</td></tr>"
+                                   "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _cnd = compare([{"url": "https://nana-press.com/cd", "host": "nana-press.com", "ok": True,
+                     "ceilings": from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（設定変更時のみ）</td></tr>"
+                                                      "<tr><th>天井恩恵</th><td>AT</td></tr></table>")},
+                    {"url": "https://slopachi-quest.com/cd", "host": "slopachi-quest.com", "ok": True,
+                     "ceilings": from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（設定変更時のみ）</td></tr>"
+                                                      "<tr><th>天井恩恵</th><td>AT</td></tr></table>")}])
+    t("★★「AT間600G（設定変更時のみ）」が2出典で一致しても、条件を外した600Gとして採らない★★（review401 の2）",
+      _cnd["adopted"] == [] and any("設定変更時のみ" in str(nt9.get("why")) and "reset#" in str(nt9.get("why"))
+                                    for nt9 in _cnd["need_third"]))
+    _cnd2 = compare([{"url": "https://nana-press.com/ce", "host": "nana-press.com", "ok": True,
+                      "ceilings": _cnd_tb + _tb_8},
+                     {"url": "https://slopachi-quest.com/ce", "host": "slopachi-quest.com", "ok": True,
+                      "ceilings": _cnd_tb + _tb_8}])
+    t("★★但し書きのある候補が2出典どうしで割れても、適用の条件なら reset#… で記録して ceiling の候補を控える案内が出る★★（review403 の1・2）",
+      any("reset#" in str(nt9.get("why")) and "ceiling_dismiss" in str(nt9.get("why")) for nt9 in _cnd2["need_third"]))
+    t("★★手前の同じ区切りに条件語があれば（「設定変更後を除く上位ST後は」）・読点のあとが「かつ」なら（「AT終了後、かつ上位ST後は」）数を選ばない★★（review398 の1・399 の1）",
+      conditional_ceilings("設定変更後を除く上位ST後は500Gに短縮。") == []
+      and conditional_ceilings("AT終了後、かつ上位ST後は500Gに短縮。") == []
+      and [c9.get("after_event") for c9 in conditional_ceilings("AT終了後、上位ST後は500Gに短縮。")] == ["上位ST"])
+    t("★★「上位STは40Gから20Gに短縮」の上位STそのものの長さを天井にしない（条件語のあとの「後・時」は必須）★★（review402 の3）",
+      conditional_ceilings("上位STの継続ゲーム数について。上位STは40Gから20Gに短縮。") == []
+      and [c9.get("after_event") for c9 in conditional_ceilings("設定変更時は500Gに短縮。")] == ["設定変更"])
+    t("★★「短縮されることはありません」「短縮されません」の数は選ばない★★（review405 の3）",
+      conditional_ceilings("設定変更後は通常時の天井ゲーム数が1,200Gから、1,000Gに短縮されることはありません。") == []
+      and conditional_ceilings("設定変更後は500Gに短縮されません。") == []
+      and [c9.get("amount") for c9 in conditional_ceilings("設定変更後は500Gに短縮されます。")] == [500])
+    t("★★「に短縮」のあとが肯定の形でなければ数を選ばない（「短縮されない」「短縮せず」）★★（review406 の2）",
+      conditional_ceilings("設定変更後は天井が600Gから、500Gに短縮されない。") == []
+      and conditional_ceilings("設定変更後は500Gに短縮せず、600Gのまま。") == []
+      and conditional_ceilings("設定変更後は500Gに短縮、恩恵はAT。") == []
+      and conditional_ceilings("設定変更後は500G（液晶G数）に短縮、ただしモードAのみ。") == []
+      and conditional_ceilings("設定変更後は天井が600Gから、500Gに短縮 されない。") == []
+      and [c9.get("amount") for c9 in conditional_ceilings("（設定変更後は500Gに短縮されます）。")] == [500]
+      and [c9.get("amount") for c9 in conditional_ceilings("設定変更後は500Gに短縮")] == [500])
+    t("★★「上位ST時は」は上位STの最中の話＝条件つきの天井にしない（「時」は設定変更だけ）★★（review408 の2）",
+      conditional_ceilings("上位STの継続ゲーム数について。上位ST時は40Gから、20Gに短縮。") == []
+      and [c9.get("amount") for c9 in conditional_ceilings("設定変更時は500Gに短縮。")] == [500])
+    t("★★短縮前の数の但し書きが2語でなければ数を選ばない・条件つきの天井には原文の1文を控える★★（review408 の1）",
+      conditional_ceilings("設定変更後は通常時の天井ゲーム数が1,500G（モードAの天井）から、1,000Gに短縮。") == []
+      and [c9.get("amount") for c9 in conditional_ceilings("設定変更後は1,500G（液晶G数）から、1,000Gに短縮。")] == [1000]
+      and "モードA限定で" in (conditional_ceilings("モードA限定で、設定変更後は1,000Gに短縮。")[0].get("sentence") or "")
+      and "モードA限定で" in ((compare([{"url": "https://nana-press.com/st", "host": "nana-press.com", "ok": True,
+                                         "ceilings": conditional_ceilings("モードA限定で、設定変更後は1,000Gに短縮。")}])
+                              ["missing_benefit"] or [{}])[0].get("sentence") or ""))
+    _t800a = from_condition_table("<table><tr><th>天井条件</th><td>AT間800G（前兆込み）</td></tr><tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _t800b = from_condition_table("<table><tr><th>天井条件</th><td>AT間800G（前兆を含む）</td></tr><tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _t600 = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G</td></tr><tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _r409 = compare([{"url": "https://nana-press.com/h1", "host": "nana-press.com", "ok": True, "ceilings": _t600},
+                     {"url": "https://slopachi-quest.com/h1", "host": "slopachi-quest.com", "ok": True, "ceilings": _t600},
+                     {"url": "https://chonborista.com/h1", "host": "chonborista.com", "ok": True, "ceilings": _t800a},
+                     {"url": "https://pachiseven.jp/h1", "host": "pachiseven.jp", "ok": True, "ceilings": _t800b}])
+    t("★★同じ区間のほかの候補に2語でない但し書きがあれば、2票の天井も機械は採らない（書き方の違いで反対票が割れても）★★（review409 の1）",
+      _r409["adopted"] == [] and any(c9.get("amount") == 600 for nt9 in _r409["need_third"] for c9 in (nt9.get("candidates") or [])))
+    _r409b = compare([{"url": "https://nana-press.com/h1", "host": "nana-press.com", "ok": True, "ceilings": _t600},
+                      {"url": "https://slopachi-quest.com/h1", "host": "slopachi-quest.com", "ok": True, "ceilings": _t600},
+                      {"url": "https://chonborista.com/h1", "host": "chonborista.com", "ok": True, "ceilings": _t800a}])
+    _t800p = from_condition_table("<table><tr><th>天井条件</th><td>AT間800G+α（前兆を含む）</td></tr><tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _t800m = from_condition_table("<table><tr><th>天井条件</th><td>AT間800G（目安）</td></tr><tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _t800l = from_condition_table("<table><tr><th>天井条件</th><td>AT間800G（液晶G数）</td></tr><tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    _ok410 = True
+    for _x9, _y9 in ((_t800a, _t800p), (_t800m, _t800l)):
+        _r9 = compare([{"url": "https://nana-press.com/h1", "host": "nana-press.com", "ok": True, "ceilings": _t600},
+                       {"url": "https://slopachi-quest.com/h1", "host": "slopachi-quest.com", "ok": True, "ceilings": _t600},
+                       {"url": "https://chonborista.com/h1", "host": "chonborista.com", "ok": True, "ceilings": _x9},
+                       {"url": "https://pachiseven.jp/h1", "host": "pachiseven.jp", "ok": True, "ceilings": _y9}])
+        _ok410 = _ok410 and _r9["adopted"] == []
+    t("★★反対票の束ね直しは +α の違い・但し書きなしの票の寄せ方も HEAD と同じに数える★★（review410 の1）", _ok410)
+    _cz411 = conditional_ceilings("CZの継続ゲーム数について。設定変更後は40G（液晶G数）から、20Gに短縮。")
+    t("★★条件つきの天井の原文には1つ前の文も添える（話題が前の文にあるとき2AIが読める）★★（review411 の1）",
+      bool(_cz411) and "CZの継続ゲーム数について。" in (_cz411[0].get("sentence") or "")
+      and "20Gに短縮" in (_cz411[0].get("sentence") or ""))
+    t("★★束ね直しても反対票が1出典だけなら、2票の天井は今までどおり採る★★（review409 の1）",
+      [c9.get("amount") for c9 in _r409b["adopted"]] == [600])
+    t("★★「設定変更後、かつ、上位ST後は」も数を選ばない★★（review400 の1）",
+      conditional_ceilings("設定変更後、かつ、上位ST後は、天井が500Gに短縮。") == []
+      and sorted(c9.get("after_event") for c9 in conditional_ceilings("設定変更後 および 上位ST後は500Gに短縮。")) == ["上位ST", "設定変更"]
+      and [c9.get("after_event") for c9 in conditional_ceilings("設定変更後は600Gで、上位ST後は400Gに短縮。")] == ["上位ST"])
+    t("★★「設定変更後、かつ上位ST後は」も数を選ばない★★（review399 の1）",
+      conditional_ceilings("設定変更後、かつ上位ST後は、天井が500Gに短縮。") == []
+      and conditional_ceilings("設定変更後、および上位ST後は500Gに短縮。") == [])
+    t("★★「設定変更後かつ上位ST後は」は途中の「上位ST後は」から読まない（数を選ばない）★★（review398 の1）",
+      conditional_ceilings("設定変更後かつ上位ST後は、天井が500Gに短縮。") == []
+      and [c9.get("after_event") for c9 in conditional_ceilings("設定変更後は600Gで、上位ST後は400Gに短縮。")] == ["上位ST"])
+    t("★★条件語は「や」などで並ぶ形だけを2つの条件にする（「設定変更後を除き、上位ST後は」は上位ST後だけ）★★（review397 の1）",
+      [(c9.get("amount"), c9.get("after_event")) for c9 in conditional_ceilings("設定変更後を除き、上位ST後は、天井が500Gに短縮。")]
+      == [(500, "上位ST")]
+      and sorted(c9.get("after_event") for c9 in conditional_ceilings("設定変更後や上位ST後は500Gに短縮。")) == ["上位ST", "設定変更"])
+    t("★★「設定変更後は、天井が、500Gに短縮」のように読点をはさんでも500Gを採る★★（review396 の1）",
+      [c9.get("amount") for c9 in conditional_ceilings("設定変更後は、天井が、500Gに短縮。")] == [500])
+    t("★★短縮の文で、数の前に「天井が」以外の言葉（待ち時間が）があれば数を選ばない★★（review395 の2）",
+      conditional_ceilings("設定変更後は天井を維持し、ボーナス当選までの待ち時間が32Gに短縮。") == []
+      and [c9.get("amount") for c9 in conditional_ceilings("設定変更後は天井ゲーム数が500Gに短縮。")] == [500])
+    t("★★「100G浅い値に短縮」の短縮幅を短縮後の天井にしない★★（review389 の1）",
+      conditional_ceilings("設定変更後は通常時の天井ゲーム数が据え置きの場合より100G浅い値に短縮。") == [])
+    t("★★「設定変更後は600G、上位ST後は400Gに短縮」の400Gを設定変更後に付けない★★（review389 の2）",
+      [(c9.get("amount"), c9.get("after_event")) for c9 in conditional_ceilings("設定変更後は600G、上位ST後は400Gに短縮。")]
+      == [(400, "上位ST")])
+    t("★★「500G＋前兆5Gに短縮」の1桁の数も数える（数を選ばない）・「1,500Gに短縮」は1500G★★（review389 の3）",
+      conditional_ceilings("設定変更後は500G＋前兆5Gに短縮。") == []
+      and [c9.get("amount") for c9 in conditional_ceilings("設定変更後は1,500Gに短縮。")] == [1500])
+    _tb_m = from_condition_table("<table><tr><th>天井条件</th><td>AT間600G（実戦上の目安）</td></tr>"
+                                 "<tr><th>天井恩恵</th><td>AT</td></tr></table>")
+    t("★★「実戦上の目安」と「液晶G数」は寄せずに割れたまま2AIへ（機械が目安か数え方かを推し量らない）★★（review389 の4・391 の2）",
+      [c9.get("count_note") for c9 in _tb_m] == ["実戦上の目安"]
+      and not compare([{"url": "https://nana-press.com/m", "host": "nana-press.com", "ok": True, "ceilings": _tb_m},
+                       {"url": "https://slopachi-quest.com/m", "host": "slopachi-quest.com", "ok": True,
+                        "ceilings": _tb_l}])["adopted"])
+    t("★★「600G（液晶G数）から、500Gに短縮」は500Gを採る（読点をはさんでも）★★（review388 の2）",
+      [c9.get("amount") for c9 in conditional_ceilings("設定変更後は600G（液晶G数）から、500Gに短縮。")] == [500])
+    t("★★「通常時の天井が600G（液晶G数）から500Gに短縮」も500Gを採る★★（review387 の1）",
+      [c9.get("amount") for c9 in conditional_ceilings("設定変更後は通常時の天井が600G（液晶G数）から500Gに短縮。")] == [500])
     t("★項目名の指紋は但し書きの原文で作る（液晶G数と液晶ゲーム数で前の名前を変えない）★",
       ceiling_field({**_L, "count_note": "液晶G数"}) != ceiling_field({**_L, "count_note": "液晶ゲーム数"}))
     _tb9 = ('<table><tr><th>天井条件</th><td>通常時600G（%s）</td></tr><tr><th>天井恩恵</th><td>ボーナス</td></tr></table>')
@@ -1343,14 +1729,14 @@ def selftest() -> int:
     _cb9 = from_condition_table(_tb9 % "実G数")
     t("★★「天井条件」の表の値の括弧（液晶G数・実G数）を但し書きとして残し、別の天井と数える★★（review383 の1）",
       len(_ca9) == 1 and len(_cb9) == 1 and _ca9[0]["count_note"] == "液晶G数" and _key(_ca9[0]) != _key(_cb9[0])
-      and from_condition_table(_tb9 % "目安")[0]["count_note"] == ""
+      and from_condition_table(_tb9 % "目安")[0]["count_note"] == "目安"
       and from_condition_table(_tb9 % "液晶表示")[0]["count_note"] == "液晶表示")
     _pg9 = lambda u9, n9, pa9=False: {"url": u9, "host": u9.split("/")[2], "ok": True, "ceilings": [
         {**from_condition_table(_tb9 % n9)[0], "plus_alpha": pa9}]}
     _r9 = compare([_pg9("https://nana-press.com/q", "液晶表示"), _pg9("https://slopachi-quest.com/q", "実G数")])
     t("★★「液晶表示」と「実G数」の600Gを2出典の一致にしない★★（review384 の1）", not _r9["adopted"])
     _r10 = compare([{"url": "https://nana-press.com/p", "host": "nana-press.com", "ok": True,
-                     "ceilings": [{**from_condition_table(_tb9 % "目安")[0], "plus_alpha": True}]},
+                     "ceilings": [{**from_condition_table(_tb9 % "目安")[0], "count_note": "", "plus_alpha": True}]},
                     _pg9("https://slopachi-quest.com/p", "液晶G数")])
     t("★★片方だけ但し書きのある票へ寄せても+αを落とさない★★（review384 の3）",
       len(_r10["adopted"]) == 1 and _r10["adopted"][0]["plus_alpha"] is True)
@@ -1361,14 +1747,14 @@ def selftest() -> int:
     t("★★恩恵の無い天井も、片方だけ但し書きのある票は1つの問いに寄せる（2出典）★★（エージェントの指摘）",
       len(_mb9) == 1 and len(_mb9[0]["urls"]) == 2
       and ceiling_field({k9: x9 for k9, x9 in _cA[0].items() if k9 != "count_note"}) in _mb9[0]["old_fields"])
-    t("★★設定変更後の天井の括弧は2語の別名だけ残す（目安は捨てる）★★",
-      conditional_ceilings("設定変更後は428G(目安)に短縮される。")[0]["count_note"] == "" and _cA[0]["count_note"] == "液晶G数")
+    t("★★設定変更後の天井の括弧も原文のまま残す★★（2026-12-12・review391）",
+      conditional_ceilings("設定変更後は428G(目安)に短縮される。")[0]["count_note"] == "目安" and _cA[0]["count_note"] == "液晶G数")
     _r11 = compare([{"url": "https://nana-press.com/y", "host": "nana-press.com", "ok": True,
                      "ceilings": from_condition_table(_tb9 % "液晶G数")},
                     {"url": "https://slopachi-quest.com/y", "host": "slopachi-quest.com", "ok": True,
                      "ceilings": from_condition_table(_tb9 % "液晶上のゲーム数")}])
-    t("★★名簿に無い書き方（液晶上のゲーム数）は捨て、2出典の液晶の天井を採る★★（エージェントの指摘）",
-      len(_r11["adopted"]) == 1 and _r11["adopted"][0]["count_note"] == "液晶G数")
+    t("★★名簿に無い書き方（液晶上のゲーム数）は液晶と推し量らず、割れたまま2AIへ回す★★（review388 の1）",
+      not _r11["adopted"] and bool(_r11["need_third"]))
     _tp9 = from_text_pairs("天井突入条件 通常時600G（実G数）消化 天井恩恵 ボーナスに当選。")
     t("★★表になっていない並びの値の括弧も但し書きとして残す★★（review383 の1）",
       len(_tp9) == 1 and _tp9[0]["count_note"] == "実G数")
@@ -1394,8 +1780,9 @@ def selftest() -> int:
     _pz = {"url": "https://nana-press.com/z", "host": "nana-press.com", "ok": True,
            "ceilings": [_L, {**_L, "amount": 800, "count_note": "前兆込み"}]}
     _rz = compare([_pz, _pb])
-    t("★★2語でない但し書き（前兆込み）は、液晶／実の問いにしない★★（review376 の5）",
-      not any("液晶ゲーム数／実ゲーム数" in str(nt.get("why")) for nt in _rz["need_third"]))
+    t("★★採った天井と但し書き（前兆込み）の違う別の天井も2AIへの問いにする★★（review376 の5 を 2026-12-12・review391 で改めた）",
+      any("但し書き" in str(nt.get("why")) and any(c9.get("amount") == 800 for c9 in (nt.get("candidates") or []))
+          for nt in _rz["need_third"]))
     _ad6 = next(x for x in _rc["adopted"] if x.get("amount") == 600)
     t("★★採った天井に読んだ先と項目名の候補を残す（読み違いの控えで材料から外すため）★★（review381 の4）",
       set(_ad6.get("_urls") or []) == {"https://nana-press.com/c", "https://slopachi-quest.com/c"}

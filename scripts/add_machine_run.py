@@ -840,7 +840,11 @@ def unanswered_benefit_rows(slug: str, rows) -> list:
         # ★読み違いの控えは、いま読んだ先が控えたときの読んだ先に収まるときだけ効く★
         #   （新しい出典に載ったら問いを戻す・Codex review efdd1f8f の1）
         urls = {u for u in (mb.get("urls") or []) if str(u).startswith("http")}
-        return any(f in dis and bool(urls) and urls <= dis[f] for f in fs)
+        # ★読み違いの控えは、ほかの問いと共有する前の名前でも照合する★（2026-12-12・Codex review411 の2＝
+        #   「500G（モードAのみ）」「500G（モードA限定）」が但し書きの書き方で2つに分かれ、両方を読んだ前の控えが効かなくなった）＝
+        #   控えは読んだ先が収まるときだけ効くので、読んでいない出典の問いは隠さない（記録の照合は今までどおり一意な名前だけ）
+        fs_all = fs + [benefit_target_field({**mb, "field": f9}) for f9 in (mb.get("old_fields") or [])]
+        return any(f in dis and bool(urls) and urls <= dis[f] for f in fs_all)
     return [mb for mb in rows if not _answered(mb)]
 
 
@@ -879,9 +883,13 @@ def counter_split_questions(need_third, done=frozenset(), dismissed=None) -> lis
     out = []
     for nt in (need_third or []):
         cands = [c for c in (nt.get("candidates") or []) if isinstance(c, dict)]
-        if not any(_cl._counter_word(c.get("count_note")) in ("液晶ゲーム数", "実ゲーム数") for c in cands):
-            continue                    # ★2語に判別できる但し書きが無い（前兆込みなど）＝液晶／実の問いにしない★（review377 の4）
-        if len(cands) < 2:
+        if not any(_cl._counter_word(c.get("count_note")) in ("液晶ゲーム数", "実ゲーム数")
+                   or _cl.counting_note(c.get("count_note")) for c in cands):
+            continue                    # ★但し書きの無い食い違いは今までどおり problems の1行★
+            #   ★但し書きは書き方を問わず問いにする★（2026-12-12・review388 の1・391＝原文のまま残して割れたもの。前兆込みも含む）
+        if len(cands) < 2 and not any(c.get("noteless_field") for c in cands):
+            #   ★ただし2語でない但し書き（設定変更時のみ など）の候補は1つでも聞く★（2026-12-12・Codex review405 の2＝
+            #   2出典とも「600G（設定変更時のみ）」で保留になると問いが出ず、但し書きなしの前の記録が記事に残った）
             continue                    # ★候補が1つ（1出典だけ）＝割れていない・記録もできない＝今までどおり problems の1行★（エージェントの指摘）
         # ★前の名前は、ほかの候補と共有していないときだけ使う★（review381 の2＝但し書きなしの前の記録1件で両候補が答え済みになった）
         from collections import Counter as _Cn
@@ -892,13 +900,31 @@ def counter_split_questions(need_third, done=frozenset(), dismissed=None) -> lis
             # ★今の名前か（一意な）原文の名前で記録済み、または読み違いと控え済み（読んだ先が収まるとき）★（review380 の3・381 の2・3）
             names = {c.get("field")} | {f9 for f9 in (c.get("old_fields") or [])
                                          if _old_n[f9] == 1 and f9 not in _cur_n}
-            return bool(names & set(done)) or _dismissed_ok(names, c.get("urls"), dismissed or {})
+            # ★但し書きなしの前の名前は、記録の照合には使わない（控えの照合だけ）★（2026-12-12・Codex review404 の2＝
+            #   但し書きを読む前の「但し書きなし」の記録だけで、条件〈設定変更時のみ など〉のある候補が答え済みになった）
+            if bool((names - {c.get("noteless_field")}) & set(done)) or _dismissed_ok(names, c.get("urls"), dismissed or {}):
+                return True
+            # ★ほかの候補と重なる前の名前の控えは、材料から外すときと同じ決まりで見る★（2026-12-12・Codex review398 の3＝
+            #   控えの読んだ先に収まるのがこの候補だけなら、材料からは外したのに、問いは答えていないとして出し直していた）
+            for f9 in sorted(set(c.get("old_fields") or ())):
+                if _old_n[f9] < 2 or f9 in _cur_n:
+                    continue
+                others = [c2.get("urls") for c2 in cands if c2 is not c and f9 in (c2.get("old_fields") or ())]
+                if (_dismissed_ok({f9}, c.get("urls"), dismissed or {})
+                        and not any(_dismissed_ok({f9}, o9, dismissed or {}) for o9 in others)):
+                    return True
+            return False
         if all(_settled(c) for c in cands):
             continue                    # ★候補が全部答え済み＝2AIはもう答えた★（review379 の4・380 の3）
         parts = []
         for c in cands:
             urls = [u for u in (c.get("urls") or []) if str(u).startswith("http")]
-            parts.append(f"{c.get('amount')}（区間＝{c.get('counted') or 'なし'}・原文の但し書き＝{c.get('count_note') or 'なし'}"
+            # ★恩恵も添える★（2026-12-12・Codex review386＝恩恵だけ違う2候補で、どちらの項目名がATか文面から分からなかった）
+            # ★確度・モード・条件も添える★（review400 の2＝「AT濃厚」と「AT確定」の2候補が同じ文面になり、どちらの項目名か選べなかった）
+            _ex = "".join(f"・{jp}＝{c.get(k)}" for k, jp in (("certainty", "確度"), ("mode", "モード"), ("after_event", "条件"))
+                          if c.get(k))
+            parts.append(f"{c.get('amount')}（区間＝{c.get('counted') or 'なし'}・恩恵＝{c.get('benefit') or 'なし'}{_ex}"
+                         f"・原文の但し書き＝{c.get('count_note') or 'なし'}"
                          f"・読んだ先＝{'・'.join(urls) if urls else '控えなし'}"
                          f"・記録するときの項目名＝{c.get('field') or '（無し＝この候補は記録しない）'}）")
         out.append(
@@ -907,7 +933,14 @@ def counter_split_questions(need_third, done=frozenset(), dismissed=None) -> lis
             "（区間・数え方ごとに違う名前＝ほかの区間の記録を上書きしない）に、値の count_note を「液晶ゲーム数」「実ゲーム数」のどちらかで書いて記録してください"
             "／同じ天井の食い違いなら、正しい方だけを記録し、誤りの方は ceiling_dismiss.py --apply で読み違いとして控えてください"
             "（★控えないと翌晩また聞かれます★）"
-            "／★同じ区間の但し書きなしの前の記録があれば★、液晶と実のどちらかを確かめて count_note を足して記録し直すか、"
+            # ★同じ天井の書き方違いの候補も片づけ方を言う★（2026-12-12・Codex review410 の2＝片方を記録しても、もう片方が毎晩聞き直された）
+            "／★値が同じで但し書きの書き方だけが違う候補（同じ天井）なら★、1つを記録し、残りの候補の項目名は ceiling_dismiss.py --apply で控えてください"
+            "（★記録した値は控えでは消えません★）"
+            # ★適用の条件の但し書きなら reset#… へ・ceiling の候補は控える★（2026-12-12・Codex review403 の1・2）
+            + ("／" + _cl.CONDITION_NOTE_HINT
+               if any(_cl.counting_note(c.get("count_note"))
+                      and _cl._counter_word(c.get("count_note")) not in ("液晶ゲーム数", "実ゲーム数") for c in cands) else "")
+            + "／★同じ区間の但し書きなしの前の記録があれば★、液晶と実のどちらかを確かめて count_note を足して記録し直すか、"
             "confirmed_values.py --forget で外してください（残すと同じ見出しが2行になり書き込みが止まります）")
     return out
 
@@ -949,6 +982,15 @@ def missing_benefit_questions(rows) -> list:
         rec = mb.get("record") if isinstance(mb.get("record"), dict) else {}
         rp = ("／".join(f"{k}={v}" for k, v in rec.items())
               or "kind・amount・unit・counted")
+        # ★2語でない但し書き（モードAのみ など）が付いていれば、ほかの条件の案内を添える★（2026-12-12・Codex review405 の1＝
+        #   設定変更後の短縮の文の「500G（モードAのみ）」を reset#… へ案内し、記事では設定変更後全般の天井に見えた）
+        _cn9 = str(rec.get("count_note") or mb.get("count_note") or "")
+        _nh = ("／★但し書き（" + _cn9 + "）がモード・上位STなどのほかの条件なら、どの項目にも記録しないでください★"
+               "（記事にその条件を出せる欄がありません・★この問いの項目名を ceiling_dismiss.py --apply で控えないと翌晩また聞かれます★）"
+               if _cl.counting_note(_cn9) and _cl._counter_word(_cn9) not in ("液晶ゲーム数", "実ゲーム数") else "")
+        # ★原文の1文があれば添える＝文の中の限定（モードA限定で など）を2AIが読む★（2026-12-12・Codex review408 の1）
+        if mb.get("sentence"):
+            _nh += ("／★原文の文＝「" + str(mb["sentence"]) + "」★（この文にモード・上位STなどの限定があれば、どの項目にも記録しないでください）")
         # ★★設定変更後に短くなるゲーム数天井は、朝一・リセットの記録へ案内する★★
         #   （2026-10-04・pw_10501 で実際に起きた）＝下の案内どおり天井の項目へ
         #   記録すると、天井・恩恵の欄に「設定変更後」と書かれない2本目の
@@ -980,7 +1022,7 @@ def missing_benefit_questions(rows) -> list:
                 "／★項目名はこの候補のためのものです★（ほかの reset# の記録を上書きしないため）"
                 "／★同じ事実を reset# の項目（reset#ceiling・reset#cz・reset#at など）で"
                 "既に記録してあれば、答えなくてかまいません★"
-                f"（読んだ先: {where}）")
+                f"（読んだ先: {where}）" + _nh)
             continue
         out.append(
             f"★{mb.get('jp') or '天井'}{c} は "
@@ -996,7 +1038,7 @@ def missing_benefit_questions(rows) -> list:
             "／★項目名はこの候補のためのものです★"
             "（`ceiling` のままにすると、ほかの天井の記録を上書きします）"
             "／★恩恵の分からない天井は記事に出しません★"
-            f"（読んだ先: {where}）")
+            f"（読んだ先: {where}）" + _nh)
     return out
 
 
@@ -4075,9 +4117,20 @@ def _counter_split_tests(t) -> None:
     t("★★但し書きつきで割れた天井は、候補ごと（数・但し書き・URL）の問いになる★★",
       len(q) == 1 and "600" in q[0] and "800" in q[0] and "液晶G数" in q[0] and "https://example.invalid/b" in q[0]
       and "ceiling#game-600-aaaaaa" in q[0] and "ceiling#game-800-bbbbbb" in q[0] and "ceiling#lcd" not in q[0])
-    t("★★但し書きが2語に判別できない（前兆込み）なら液晶／実の問いにしない★★（review377 の4）",
-      counter_split_questions([{"jp": "x", "candidates": [{"amount": 600, "count_note": "前兆込み"},
-                                                          {"amount": 800, "count_note": "前兆込み"}]}]) == [])
+    _qb = counter_split_questions([{**nt[0], "candidates": [{**nt[0]["candidates"][0], "amount": 600, "benefit": "AT"},
+                                                            {**nt[0]["candidates"][0], "amount": 600, "benefit": "ボーナス",
+                                                             "field": "ceiling#game-600-bonus1"}]}])
+    _qb_parts = _qb[0].split(" ／ ") if len(_qb) == 1 else []
+    t("★★候補ごとに恩恵と項目名の組を添える（恩恵だけ違う候補を見分けられる）★★（review386・387・388）",
+      any("恩恵＝AT" in x9 and "ceiling#game-600-aaaaaa" in x9 and "ボーナス" not in x9 for x9 in _qb_parts)
+      and any("恩恵＝ボーナス" in x9 and "ceiling#game-600-bonus1" in x9 and "aaaaaa" not in x9 for x9 in _qb_parts))
+    t("★★名簿に無い数え方の但し書き（液晶上のゲーム数／実ゲーム数・前兆込み）で割れた天井も問いにする★★（review388 の1）",
+      len(counter_split_questions([{"jp": "x", "candidates": [
+          {"amount": 600, "count_note": "液晶上のゲーム数", "field": "ceiling#a1"},
+          {"amount": 600, "count_note": "実ゲーム数・前兆込み", "field": "ceiling#a2"}]}])) == 1)
+    t("★★但し書き（前兆込み）つきで割れた天井も問いにする★★（review377 の4 を 2026-12-12・review391 で改めた）",
+      len(counter_split_questions([{"jp": "x", "candidates": [{"amount": 600, "count_note": "前兆込み"},
+                                                              {"amount": 800, "count_note": "前兆込み"}]}])) == 1)
     t("★★候補が全部その項目名で記録済みなら、割れた天井の問いを出さない★★（review379 の4）",
       counter_split_questions(nt, frozenset({"ceiling#game-600-aaaaaa", "ceiling#game-800-bbbbbb"})) == []
       and len(counter_split_questions(nt, frozenset({"ceiling#game-600-aaaaaa"}))) == 1)
@@ -4093,6 +4146,74 @@ def _counter_split_tests(t) -> None:
                                     {**nt[0]["candidates"][1], "old_fields": ["ceiling#game-600-plain"]}]}]
     t("★★前の名前を候補どうしが共有していれば、その記録1件で答え済みにしない★★（review381 の2）",
       len(counter_split_questions(nt3, frozenset({"ceiling#game-600-plain"}))) == 1)
+    _q_ce = counter_split_questions([{"candidates": [
+        {"amount": 600, "field": "ceiling#game-600-x", "count_note": "前兆込み", "benefit": "AT", "certainty": "濃厚",
+         "urls": ["https://example.invalid/a"]},
+        {"amount": 600, "field": "ceiling#game-600-y", "count_note": "前兆込み", "benefit": "AT", "certainty": "確定",
+         "urls": ["https://example.invalid/a"]}]}])
+    t("★★割れた天井の問いの候補に確度を添える（「AT濃厚」と「AT確定」を見分ける）★★（review400 の2）",
+      len(_q_ce) == 1 and "確度＝濃厚" in _q_ce[0] and "確度＝確定" in _q_ce[0])
+    _q_cn = counter_split_questions([{"candidates": [
+        {"amount": 600, "field": "ceiling#game-600-p", "count_note": "設定変更時のみ", "benefit": "AT", "urls": ["https://example.invalid/a"]},
+        {"amount": 800, "field": "ceiling#game-800-q", "count_note": "", "benefit": "AT", "urls": ["https://example.invalid/a"]}]}])
+    t("★★割れた天井の問いに、但し書きが適用の条件なら reset#… で記録して ceiling の候補を控える案内を添える★★（review403 の1・2・404 の4）",
+      len(_q_cn) == 1 and "reset#" in _q_cn[0] and "条件つきの候補は ceiling_dismiss.py --apply で控えてください" in _q_cn[0]
+      and "どの項目にも記録しないでください" in _q_cn[0] and "通常の天井の候補（機械が採った天井を含む）は ceiling の項目名で記録" in _q_cn[0])
+    _q_nl = [{"candidates": [
+        {"amount": 600, "field": "ceiling#game-600-p", "old_fields": ["ceiling#game-600-plain"], "noteless_field": "ceiling#game-600-plain",
+         "count_note": "設定変更時のみ", "benefit": "AT", "urls": ["https://example.invalid/a"]},
+        {"amount": 800, "field": "ceiling#game-800-q", "count_note": "", "benefit": "AT", "urls": ["https://example.invalid/b"]}]}]
+    t("★★但し書きを読む前の「但し書きなし」の記録だけでは、但し書きのある候補を答え済みにしない（控えなら答え済み）★★（review404 の2）",
+      len(counter_split_questions(_q_nl, done={"ceiling#game-600-plain", "ceiling#game-800-q"})) == 1
+      and counter_split_questions(_q_nl, done={"ceiling#game-800-q"},
+                                  dismissed={"ceiling#game-600-plain": ["https://example.invalid/a"]}) == [])
+    _q_one = [{"candidates": [
+        {"amount": 600, "field": "ceiling#game-600-p", "old_fields": ["ceiling#game-600-plain"], "noteless_field": "ceiling#game-600-plain",
+         "count_note": "設定変更時のみ", "benefit": "AT", "urls": ["https://example.invalid/a", "https://example.invalid/b"]}]}]
+    t("★★2語でない但し書きの候補は1つでも問いにする（但し書きなしの前の記録だけでは答え済みにしない）★★（review405 の2）",
+      len(counter_split_questions(_q_one, done={"ceiling#game-600-plain"})) == 1
+      and counter_split_questions(_q_one, done={"ceiling#game-600-p"}) == []
+      and counter_split_questions([{"candidates": [{"amount": 600, "field": "ceiling#game-600-z", "count_note": "液晶G数",
+                                                     "urls": ["https://example.invalid/a"]}]}]) == [])
+    _mbq = missing_benefit_questions([{"jp": "天井", "amount": 500, "unit": "G", "field": "ceiling#game-500-m",
+                                       "record": {"kind": "GAME", "amount": 500, "unit": "G", "after_event": "設定変更",
+                                                  "count_note": "モードAのみ"}, "urls": ["https://example.invalid/m"]}])
+    _mbr = _cl.compare([{"url": "https://nana-press.com/mq", "host": "nana-press.com", "ok": True,
+                         "ceilings": _cl.conditional_ceilings("設定変更後は500G（モードAのみ）に短縮。")}])["missing_benefit"]
+    _mbrq = missing_benefit_questions(_mbr)
+    t("★★本番の行（compare が作った恩恵の分からない天井）でも、2語でない但し書きならほかの条件の案内を添える★★（review406 の1）",
+      len(_mbrq) == 1 and "但し書き（モードAのみ）がモード・上位STなどのほかの条件なら" in _mbrq[0])
+    _mbs8 = missing_benefit_questions(_cl.compare([{"url": "https://nana-press.com/ms", "host": "nana-press.com", "ok": True,
+                                                    "ceilings": _cl.conditional_ceilings("モードA限定で、設定変更後は1,000Gに短縮。")}])
+                                      ["missing_benefit"])
+    _q410 = counter_split_questions([{"jp": "ゲーム数天井", "why": "w", "candidates": [
+        {"amount": 800, "counted": "AT間", "count_note": "前兆込み", "field": "ceiling#a", "urls": ["https://nana-press.com/a"]},
+        {"amount": 800, "counted": "AT間", "count_note": "前兆を含む", "field": "ceiling#b", "urls": ["https://pachiseven.jp/b"]}]}])
+    t("★★値が同じで但し書きの書き方だけが違う候補の片づけ方（1つを記録・残りは控える）を問いに書く★★（review410 の2）",
+      len(_q410) == 1 and "但し書きの書き方だけが違う候補" in _q410[0])
+    t("★★恩恵の問いで、条件の但し書きの候補は控える手順まで書く★★（review411 の2）",
+      len(_mbrq) == 1 and "ceiling_dismiss.py --apply で控えないと翌晩また聞かれます" in _mbrq[0])
+    t("★★恩恵の問いに原文の1文を添える（手前の限定を2AIが読める）★★（review408 の1）",
+      len(_mbs8) == 1 and "原文の文＝「" in _mbs8[0] and "モードA限定で" in _mbs8[0])
+    t("★★恩恵の問いでも、2語でない但し書きならほかの条件の案内を添える★★（review405 の1）",
+      len(_mbq) == 1 and "どの項目にも記録しないでください" in _mbq[0]
+      and "どの項目にも記録しないでください" not in missing_benefit_questions([
+          {"jp": "天井", "amount": 500, "unit": "G", "field": "ceiling#game-500-n",
+           "record": {"kind": "GAME", "amount": 500, "unit": "G", "after_event": "設定変更", "count_note": "液晶G数"},
+           "urls": ["https://example.invalid/m"]}])[0])
+    # ★重なった前の名前の控えで外した候補は、問いでも答え済み★（review398 の3）
+    _q_sh = [{"candidates": [
+        {"amount": 600, "field": "ceiling#game-600-a", "old_fields": ["ceiling#game-600-old"], "count_note": "実消化ベース",
+         "urls": ["https://example.invalid/a", "https://example.invalid/b"]},
+        {"amount": 600, "field": "ceiling#game-600-b", "old_fields": ["ceiling#game-600-old"], "count_note": "液晶上のゲーム数",
+         "urls": ["https://example.invalid/c"]}]}]
+    _q_d = {"ceiling#game-600-old": ["https://example.invalid/a", "https://example.invalid/b"]}
+    t("★★重なった前の名前の控えに収まるのが1つの候補だけなら、その候補は答え済み（ほかの候補を記録すれば問いは出ない）★★（review398 の3）",
+      counter_split_questions(_q_sh, done={"ceiling#game-600-b"}, dismissed=_q_d) == []
+      and len(counter_split_questions(_q_sh, done={"ceiling#game-600-b"}, dismissed={})) == 1
+      and len(counter_split_questions(_q_sh, done={"ceiling#game-600-b"},
+                                      dismissed={"ceiling#game-600-old": ["https://example.invalid/a", "https://example.invalid/b",
+                                                                          "https://example.invalid/c"]})) == 1)
     _adp = {"adopted": [{"amount": 600, "_fields": ["ceiling#game-600-aaaaaa"], "_urls": ["https://example.invalid/a"]},
                         {"amount": 900, "_fields": ["ceiling#game-900-dddddd"], "_urls": ["https://example.invalid/d"]}]}
     t("★★読み違いと控えた天井を材料から外す（読んだ先が収まるときだけ）★★（review381 の4）",
@@ -4660,6 +4781,12 @@ def _selftest_body() -> int:
             _plain9 = dict(_nine, field="ceiling#old-1")
             t("★★前の名前がほかの問いの今の名前なら、それで答え済みと見ない★★（review380 の1）",
               [x.get("field") for x in unanswered_benefit_rows("zzz_q", [_plain9, _old9])] == ["ceiling#new-1"])
+            _cv.for_slug_checked = lambda s: {}
+            _cd_t.dismissed = lambda s: {"ceiling#x": {"https://a.invalid/1"}, "ceiling#old-1": {"https://a.invalid/1"}}
+            t("★★共有する前の名前の読み違いの控えは、読んだ先が収まれば両方の問いに効く★★（review411 の2）",
+              unanswered_benefit_rows("zzz_q", [_old9, _old9b]) == []
+              and len(unanswered_benefit_rows("zzz_q", [dict(_old9b, urls=["https://b.invalid/2"])])) == 1)
+            _cd_t.dismissed = lambda s: {"ceiling#x": {"https://a.invalid/1"}}
             _cv.for_slug_checked = lambda s: {_f_rs[0]: {}}
             t("★★読んだ先が控えと違えば（新しい出典に載った）問いを戻す★★（Codex review efdd1f8f の1）",
               len(unanswered_benefit_rows("zzz_q", [dict(_nine, urls=["https://b.invalid/2"])])) == 1
