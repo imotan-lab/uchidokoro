@@ -14692,6 +14692,41 @@ MUTATIONS = [
         "after": '                   for c in cands):',
         "run": ["scripts/add_machine_run.py"],
     },
+    {
+        "why": "★確定値：item_values で、確率（1/976.4）の後ろに空白をはさんだ英字の語（CZ確率）を単位と読んで断る（★2AIが正しいと決めた表の最後の値を記録できない＝dmm_5095 のアイルー福引★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": "                if not _prob_then_word(f1, q[mo.end():], q[:mo.start()]):\n",
+        "after": "                if True:\n",
+        "run": ["scripts/confirmed_values.py"],
+    },
+    {
+        "why": "★確定値：item_values の確率の例外で、決めた見出しの形（CZ確率など）以外の英字（1/300 G〜1/600 G・1/300 pt/G・1/300 ptです）まで単位の見張りから外す（★範囲の片側・式の一部・単位を落とした値を受け取る★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": '        and bool(_re.match(r"\\s+(?:CZ|AT|ART|ST|BIG|REG|BB|RB)確率", rest)) \\\n',
+        "after": '        and bool(_re.match(r"\\s+[A-Za-z]", rest)) \\\n',
+        "run": ["scripts/confirmed_values.py"],
+    },
+    {
+        "why": "★確定値：item_values の確率の例外で、見出しの語のあとの「確率」を求めない（★1/300 AT中 の AT を単位と見ないまま受け取る★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": '        and bool(_re.match(r"\\s+(?:CZ|AT|ART|ST|BIG|REG|BB|RB)確率", rest)) \\\n',
+        "after": '        and bool(_re.match(r"\\s+(?:CZ|AT|ART|ST|BIG|REG|BB|RB)", rest)) \\\n',
+        "run": ["scripts/confirmed_values.py"],
+    },
+    {
+        "why": "★確定値：item_values の確率の例外で、値の前の「約」を見ない（★約1/300 の約を落とした 1/300 を受け取る★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": '        and not _re.search(r"約\\s*$", before)\n',
+        "after": '        and True\n',
+        "run": ["scripts/confirmed_values.py"],
+    },
+    {
+        "why": "★確定値：item_values の確率の例外で、分子が1でない値・形の崩れた分母（2/976.4・1/0）まで単位の見張りから外す★",
+        "file": "scripts/confirmed_values.py",
+        "before": '    return bool(_re.fullmatch(r"1/(?:[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]*)(?:\\.[0-9]+)?", f1)) \\\n',
+        "after": '    return bool(_re.fullmatch(r"[0-9]+/[0-9][0-9.,]*", f1)) \\\n',
+        "run": ["scripts/confirmed_values.py"],
+    },
 ]
 
 

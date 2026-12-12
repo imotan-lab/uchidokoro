@@ -1013,7 +1013,8 @@ def _inner_occurrence(token: str, q: str) -> bool:
                 continue
             # ★数で終わる値の後ろに単位・％が続くなら、単位を落とした値（42%→42）なので数えない★（Codex review315 の1）
             if f1[-1:].isdigit() and _re.match(_ITEM_UNIT_NEXT, q[mo.end():]):
-                continue
+                if not _prob_then_word(f1, q[mo.end():], q[:mo.start()]):
+                    continue
             # ★「/」の前後★＝分数（1/8192 の 8192）・単位の違う複合単位（2.5枚/G・2.5枚/1G）の片側は数えない
             #   （Codex review318 の3・review319 の1）。★同じ単位を「/」で並べた書き方（100G/200G/300G）は数える★（review320 の3）
             #   ★単位は1文字ではなく、つながった語ごと比べる★（「1回/500回転」の 回 と 回転 は別＝Codex review321 の2）
@@ -1047,6 +1048,22 @@ def _inner_occurrence(token: str, q: str) -> bool:
                     continue
             return True
     return False
+
+
+def _prob_then_word(f1: str, rest: str, before: str = "") -> bool:
+    """★確率（1/N）の表の直後に「CZ確率」のような次の見出しが続くだけか★（2026-12-13・dmm_5095 のアイルー福引）
+
+    確率には単位が無いので、「1/976.4 CZ確率は」の「CZ」は次の見出しの語であって単位ではない。
+    ★許す形を先に決める★（言い回しを1つずつ塞がない＝Codex review の1回目・2回目で「pt/G」「ptです」
+    「pt程度〜」「約1/300」が次々に抜けた）＝
+      値＝「1/数」（分母は0で始まらない数・けた区切りは3けたごと・小数点は1つ）
+      後ろ＝空白を1つ以上 →「CZ・AT・ART・ST・BIG・REG・BB・RB」のどれか →「確率」
+      前＝「約」が付いていない（約を落とした値を受け取らない）
+    それ以外（「1/976.4G」・空白のあとの「枚」「pt」など）は今までどおり単位として断る。
+    """
+    return bool(_re.fullmatch(r"1/(?:[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]*)(?:\.[0-9]+)?", f1)) \
+        and bool(_re.match(r"\s+(?:CZ|AT|ART|ST|BIG|REG|BB|RB)確率", rest)) \
+        and not _re.search(r"約\s*$", before)
 
 
 # ★単位の語をつくる字★＝英字・％・漢字・カタカナ（ひらがな・数字・空白・句読点・括弧は入らない）
@@ -4801,6 +4818,33 @@ def selftest() -> int:
           and not wording_problems("item_values#d", ["-500枚"], [{"quote": "設定6の差枚は-500枚です"}])
           and bool(wording_problems("item_values#d", ["-500枚"], [{"quote": "獲得枚数は100 枚-500枚です"}]))
           and not wording_problems("item_values#d", ["42"], [{"quote": "継続率は42の倍です"}]))
+        # ★★確率（1/N）の表の直後に空白をはさんで英字の語が続いても、単位と読まない★★（2026-12-13・dmm_5095 のアイルー福引＝
+        #   表の最後の「1/976.4」の後ろが「CZ確率は」で、2AIが正しいと決めた値を記録し直せなかった）
+        t("★★確率（1/N）の後ろに空白をはさんだ英字の語（1/976.4 CZ確率）は単位ではない★★",
+          not wording_problems("item_values#d", ["1/976.4"], [{"quote": "6 1/95.8 1/976.4 CZ確率は高設定ほど優遇"}])
+          and not wording_problems("item_values#d", ["1/976.4"], [{"quote": "6 1/95.8 1/976.4 ＣＺ確率は高設定ほど優遇"}]))
+        t("　ただし確率に直接付いた英字・空白をはさんだ漢字の単位・確率でない値は今までどおり断る",
+          bool(wording_problems("item_values#d", ["1/976.4"], [{"quote": "確率は1/976.4Gです"}]))
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "確率は1/300 枚です"}]))
+          and bool(wording_problems("item_values#d", ["500"], [{"quote": "天井は500 Gです"}]))
+          and bool(wording_problems("item_values#d", ["2/976.4"], [{"quote": "確率は2/976.4 CZ確率です"}]))
+          # ★範囲の片側・式の一部・英字1文字・形の崩れた分母は通さない★（Codex review の1・3・5）
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "確率は1/300 G〜1/600 Gです"}]))
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "確率は1/300 pt/Gです"}]))
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "確率は1/300 x 2です"}]))
+          and bool(wording_problems("item_values#d", ["1/0"], [{"quote": "確率は1/0 CZ確率です"}]))
+          and bool(wording_problems("item_values#d", ["1/976.4"], [{"quote": "確率は1/976.4CZ確率です"}]))
+          # ★許す形だけ通す★（Codex review の2回目＝単位「pt」・範囲・約を落とした値・分母の形）
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "加算値は1/300 ptです"}]))
+          and bool(wording_problems("item_values#d", ["1/600"], [{"quote": "変動幅は1/600 pt程度〜1/300 pt程度です"}]))
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "設定6 約1/300 CZ確率は高設定ほど優遇"}]))
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "確率は1/300 Gです"}]))
+          and bool(wording_problems("item_values#d", ["1/30,00"], [{"quote": "確率は1/30,00 CZ確率です"}]))
+          and bool(wording_problems("item_values#d", ["1/3.0.0"], [{"quote": "確率は1/3.0.0 CZ確率です"}]))
+          and not wording_problems("item_values#d", ["1/3,000.5"], [{"quote": "確率は1/3,000.5 CZ確率です"}])
+          # ★見出しの語のあとが「確率」でなければ例外にしない★（Codex review の3回目）
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "確率は1/300 CZです"}]))
+          and bool(wording_problems("item_values#d", ["1/300"], [{"quote": "確率は1/300 AT中です"}])))
         t("　ほかの項目の照合は今までどおり（符号を見ない）",
           not wording_problems("ceiling#d", ["500"], [{"quote": "差枚は−500枚です"}]))
 
