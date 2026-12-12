@@ -114,7 +114,7 @@
   "dumbbell": {
    "release": "2024-12-16",
    "url": "https://p-town.dmm.com/machines/4669",
-   "checked": "2026-11-11"
+   "checked": "2026-12-13"
   },
   "enen": {
    "release": "2024-05-07",
@@ -246,6 +246,11 @@
    "url": "https://p-town.dmm.com/machines/4360",
    "checked": "2026-12-06"
   },
+  "karakuri2": {
+   "release": "2026-07-06",
+   "url": "https://p-town.dmm.com/machines/5019",
+   "checked": "2026-12-13"
+  },
   "kengan_ashura": {
    "release": "2023-11-20",
    "url": "https://p-town.dmm.com/machines/4434",
@@ -319,7 +324,7 @@
   "mr_juggler": {
    "release": "2024-07-22",
    "url": "https://p-town.dmm.com/machines/4588",
-   "checked": "2026-11-11"
+   "checked": "2026-12-13"
   },
   "mushoku": {
    "release": "2025-12-22",
@@ -404,7 +409,7 @@
   "revue_starlight": {
    "release": "2025-03-03",
    "url": "https://p-town.dmm.com/machines/4706",
-   "checked": "2026-11-11"
+   "checked": "2026-12-13"
   },
   "rezero2": {
    "release": "2024-10-21",
@@ -425,6 +430,11 @@
    "release": "2026-06-08",
    "url": "https://p-town.dmm.com/machines/5025",
    "checked": "2026-12-07"
+  },
+  "sengoku_collection6": {
+   "release": "2026-07-06",
+   "url": "https://p-town.dmm.com/machines/5010",
+   "checked": "2026-12-13"
   },
   "sengoku_otome4": {
    "release": "2023-09-04",
@@ -615,7 +625,7 @@
   "discup_ur": "2026-11-27",
   "dmc5_st": "2026-11-16",
   "dragon_hanahana_senko": "2026-11-19",
-  "dumbbell": "2026-11-11",
+  "dumbbell": "2026-12-13",
   "enen": "2026-11-14",
   "enen2": "2026-12-08",
   "eva_yakusoku": "2026-11-26",
@@ -642,6 +652,7 @@
   "kabaneri": "2026-12-08",
   "kaguya": "2026-11-29",
   "karakuri": "2026-12-06",
+  "karakuri2": "2026-12-13",
   "kengan_ashura": "2026-11-14",
   "kerot5bt": "2026-11-22",
   "king_hanahana": "2026-11-22",
@@ -656,7 +667,7 @@
   "midoridon_viva": "2026-11-14",
   "milliongod_kiseki": "2026-12-01",
   "monkeyv": "2026-12-09",
-  "mr_juggler": "2026-11-11",
+  "mr_juggler": "2026-12-13",
   "mushoku": "2026-12-06",
   "my_juggler_v": "2026-11-22",
   "nanatsuma": "2026-12-10",
@@ -673,11 +684,12 @@
   "prismnana": "2026-12-06",
   "railgun2": "2026-12-10",
   "revengers": "2026-11-29",
-  "revue_starlight": "2026-11-11",
+  "revue_starlight": "2026-12-13",
   "rezero2": "2026-12-10",
   "rotis": "2026-11-25",
   "sao": "2026-12-11",
   "sao2": "2026-12-07",
+  "sengoku_collection6": "2026-12-13",
   "sengoku_otome4": "2026-12-12",
   "sengoku_otome5": "2026-12-08",
   "sf5": "2026-11-11",
