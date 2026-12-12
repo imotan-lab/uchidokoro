@@ -4366,7 +4366,9 @@
    "title": "戦国コレクション",
    "kind": "ゲーム",
    "search": "戦国コレクション ゲーム"
-  }
+  },
+  "tenjo_games": 999,
+  "tenjo_display": "通常時999G+α"
  },
  {
   "slug": "ultraman_final",
