@@ -4341,7 +4341,6 @@
    "せんこれ6",
    "sengoku_collection6",
    "sencolle6",
-   "L戦国コレクション6",
    "戦国コレクション6スマスロ"
   ],
   "checker": {
@@ -4369,7 +4368,8 @@
    "search": "戦国コレクション ゲーム"
   },
   "tenjo_games": 999,
-  "tenjo_display": "通常時999G+α"
+  "tenjo_display": "通常時999G+α",
+  "series": ""
  },
  {
   "slug": "ultraman_final",
