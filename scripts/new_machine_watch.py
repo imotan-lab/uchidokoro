@@ -373,6 +373,55 @@ def _get(url: str, timeout: int = 20) -> str:
     return text
 
 
+IMAGE_TYPES = ("image/png", "image/jpeg", "image/webp", "image/gif")
+
+
+def image_magic_ok(body: bytes, ctype: str) -> bool:
+    """★中身がその種類の画像の頭で始まるか★（壊れた・違う中身を読ませない）"""
+    b = body or b""
+    return {
+        "image/png": b.startswith(b"\x89PNG\r\n\x1a\n"),
+        "image/jpeg": b.startswith(b"\xff\xd8\xff"),
+        "image/webp": b[:4] == b"RIFF" and b[8:12] == b"WEBP",
+        "image/gif": b[:6] in (b"GIF87a", b"GIF89a"),
+    }.get(ctype, False)
+
+
+def _get_image(url: str, timeout: int = 20) -> tuple:
+    """★画像を1枚取る口★（2026-12-13・朝一リセットの期待値が画像の表だけの機種のため）
+
+    ★関所は _get と同じ★＝黒い名簿・通信の名簿（用途と道筋）・待ち・上限・転送先も行く前に確かめる。
+    ★画像の種類（Content-Type）だけ受け取る・5MBまで・キャッシュしない★。
+    返すもの: (バイト列, 最終URL, Content-Type)
+    """
+    _bh.check(url)
+    check_before_fetch(url)
+    _wait_turn(url)
+    budget_spend(url)
+    FETCH_COUNT["n"] += 1
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with guarded_open(req, timeout=timeout) as r:
+            if r.status != 200:
+                raise WatchError(f"HTTP {r.status}: {url}", status=r.status)
+            final = r.geturl()
+            ctype = (r.headers.get_content_type() or "").lower()
+            body = r.read(MAX_BYTES + 1)
+    except urllib.error.HTTPError as e:
+        raise WatchError(f"取得できません（HTTP {e.code}）: {url}", status=e.code)
+    except WatchError:
+        raise
+    except Exception as e:
+        raise WatchError(f"取得できません（{type(e).__name__}{_tls_note(e)}）: {url}")
+    if ctype not in IMAGE_TYPES:
+        raise WatchError(f"画像ではありません（{ctype[:40]}）: {url}")
+    if not image_magic_ok(body, ctype):
+        raise WatchError(f"画像として読めません（中身が {ctype} の形ではない）: {url}")
+    if len(body) > MAX_BYTES:
+        raise WatchError(f"画像が大きすぎます: {url}")
+    return body, final, ctype
+
+
 # ★機種ではない「年別アーカイブ」を機種と数えない★（2026-07-31・平和で確認）
 #   一覧の直下に 2009 / 2010 … が機種と同じ形で並ぶ社がある。
 #   年だけの見た目は機種名になりえないので、機械的に外してよい。

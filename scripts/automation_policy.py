@@ -80,7 +80,34 @@ def load(path: str | None = None) -> dict:
                 raise PolicyError(
                     f"{h}: 用途と道筋（path_prefixes）が要ります"
                     "／★サイト丸ごとを許可しない★")
+        _purpose_paths_problem(h, c)
     return d
+
+
+def _purpose_paths_problem(h: str, c: dict) -> None:
+    """★用途ごとの道筋（任意の欄 purpose_paths）の形★（2026-12-13）
+
+    書いてある用途は、path_prefixes ではなく★その道筋だけ★を通す
+    （画像の置き場を、記事を読む用途に開けないため）。
+    ★用途は purpose にも載っていること・道筋は空にしない・サイト丸ごと（/）は不可★
+    """
+    pp = c.get("purpose_paths")
+    # ★画像を取る用途（_image で終わる名前）は、用途ごとの道筋が必ず要る★（書き忘れで記事のページまで開けない）
+    img = [x for x in (c.get("purpose") or []) if str(x).endswith("_image")]
+    if "purpose_paths" not in c:
+        if img:
+            raise PolicyError(f"{h}: 画像の用途 {img[0]} には purpose_paths（その用途の道筋）が要ります")
+        return
+    if any(x not in (pp or {}) for x in img):
+        raise PolicyError(f"{h}: 画像の用途には purpose_paths（その用途の道筋）が要ります")
+    if not isinstance(pp, dict) or not pp:
+        raise PolicyError(f"{h}: purpose_paths の形が違います（用途 → 道筋の一覧）")
+    for k, v in pp.items():
+        if k not in (c.get("purpose") or []):
+            raise PolicyError(f"{h}: purpose_paths の用途 {k} が purpose にありません")
+        if not isinstance(v, list) or not v or any(
+                not isinstance(x, str) or not x.strip("/") for x in v):
+            raise PolicyError(f"{h}: purpose_paths の {k} の道筋が空か、サイト丸ごとです")
 
 
 def _host_of(url: str) -> str:
@@ -133,9 +160,15 @@ def allows(url: str, purpose: str = "", today: str = "",
                        f"（{conf.get('recheck_by')}）"
                        "／★読み直して日付を更新してください★")
     path = urllib.parse.urlsplit(str(url)).path or "/"
-    if not any(_under(path, p) for p in conf["path_prefixes"]):
+    # ★用途ごとの道筋が書いてある用途は、その道筋だけ★（2026-12-13）
+    pp = conf.get("purpose_paths") if isinstance(conf.get("purpose_paths"), dict) else {}
+    if str(purpose).endswith("_image") and not pp.get(purpose):
+        # ★画像の用途は、その用途の道筋が無ければ通さない★（記事の道筋へ戻さない・review415 の4）
+        return False, f"{host} に画像の用途 {purpose} の道筋（purpose_paths）がありません"
+    prefixes = pp.get(purpose) or conf["path_prefixes"]
+    if not any(_under(path, p) for p in prefixes):
         return False, (f"{host} で通してよい道筋ではありません"
-                       f"（{path[:40]} / 許可: {conf['path_prefixes']}）")
+                       f"（{path[:40]} / 許可: {prefixes}）")
     # ★用途は必ず名乗ること★（2026-08-16・依頼215の指摘3）
     #   空を「照合しない」にすると、用途を書かずに呼べば検査を素通りできる。
     if not purpose:
@@ -319,6 +352,38 @@ def selftest() -> int:
     bad3 = copy.deepcopy(d)
     bad3["hosts"]["p-town.dmm.com"]["path_prefixes"] = []
     t("★★サイト丸ごとの許可はできない★★", raises(lambda: _check(bad3)))
+
+    # ★★用途ごとの道筋（purpose_paths・2026-12-13）★★＝画像の置き場は、画像を取る用途にだけ開ける
+    ok_img, _w = allows("https://www.slopachi-quest.com/wp-content/uploads/2023/10/a.png",
+                        "reset_ev_image", "2026-12-13", d)
+    t("★★画像の用途は、画像の置き場の道筋を通る★★", ok_img)
+    ok_art, _w = allows("https://www.slopachi-quest.com/wp-content/uploads/2023/10/a.png",
+                        "claim_material", "2026-12-13", d)
+    t("★★記事を読む用途では、画像の置き場を通さない★★", not ok_art)
+    ok_pg, _w = allows("https://www.slopachi-quest.com/article/tensura-tenjou/",
+                       "reset_ev_image", "2026-12-13", d)
+    t("★★画像の用途では、記事のページを通さない（その用途の道筋だけ）★★", not ok_pg)
+    ok_ev, _w = allows("https://www.slopachi-quest.com/article/tensura-tenjou/",
+                       "reset_ev", "2026-12-13", d)
+    t("　（対照）記事の用途は今までどおり記事のページを通る", ok_ev)
+    bad4 = copy.deepcopy(d)
+    bad4["hosts"]["www.slopachi-quest.com"]["purpose_paths"] = {"reset_ev_image": ["/wp-content/uploads"],
+                                                                "x_no_such": ["/wp-content/uploads"]}
+    t("★purpose_paths の用途が purpose に無ければ読まずに止める★", raises(lambda: _check(bad4)))
+    bad5 = copy.deepcopy(d)
+    bad5["hosts"]["www.slopachi-quest.com"]["purpose_paths"] = {"reset_ev_image": ["/"]}
+    t("★purpose_paths でもサイト丸ごとの許可はできない★", raises(lambda: _check(bad5)))
+    bad6 = copy.deepcopy(d)
+    bad6["hosts"]["www.slopachi-quest.com"]["purpose_paths"] = {"reset_ev_image": []}
+    t("★purpose_paths の道筋が空なら読まずに止める★", raises(lambda: _check(bad6)))
+    bad7 = copy.deepcopy(d)
+    bad7["hosts"]["www.slopachi-quest.com"]["purpose_paths"] = None
+    t("★purpose_paths が null なら読まずに止める（記事の道筋へ戻さない・review414 の5）★", raises(lambda: _check(bad7)))
+    bad8 = copy.deepcopy(d)
+    bad8["hosts"]["www.slopachi-quest.com"].pop("purpose_paths")
+    t("★画像の用途があるのに purpose_paths が無ければ読まずに止める★", raises(lambda: _check(bad8)))
+    ok9, _w = allows("https://www.slopachi-quest.com/article/tensura-tenjou/", "reset_ev_image", "2026-12-13", bad8)
+    t("★検査していない名簿を直接渡されても、画像の用途は記事の道筋へ戻さない（review415 の4）★", not ok9)
 
     t("★★黒い名簿と食い違っていない★★（BLOCKED は必ず止まる）",
       not [x for x in disagreements(d) if "黒い名簿" in x])

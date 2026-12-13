@@ -5,6 +5,9 @@
   python scripts/reset_ev.py --apply <決定ファイル> [--dry-run]   … 2AIの決定を書く（EV / NO_EV）
   python scripts/reset_ev.py --tried <slug> --result UNREADABLE|UNDECIDED|ERROR   … 試しただけ（記録は変えない）
   python scripts/reset_ev.py --check                  … 並び順・古さ・進み具合（番人・タスク）
+  python scripts/reset_ev.py --image-list <ページURL>   … ページに載っている画像と alt（表が画像だけのとき）
+  python scripts/reset_ev.py --image-get <ページURL> <画像URL> --slug X   … 2AIに見せる画像を1枚取る（ops/reset_ev_img）
+  python scripts/reset_ev.py --image-clean [--slug X]   … 読み終えた画像を消す（書けたときは自動で消える）
   python scripts/reset_ev.py --selftest
 
 ★なぜ要るか★＝朝一リセットのランキングは「通常時とリセット後の狙い目の差」で並べていたが、
@@ -57,6 +60,19 @@ QUOTE_KEYS = ("title", "header", "row", "conditions")
 #   ★どちらの表を採るかは2AIが原文で決めて why に書く★（機械は語と実在だけ見る）。
 #   直す前は題だけで断り、パリピ孔明・ゴッドイーター・七つの魔剣が2週間決まらないままだった。
 SHORT_KEY = "shortening"
+# ★★表が画像だけのとき（2026-12-13・運営者「画像でも読める方が良い」「2AIでのチェックに」）★★
+#   画像の中の文字は機械が照合できないので、★2AIが別々に画像を読み、読みが一字一句一致したとき★だけ受け取る。
+#   機械が見るのは＝画像が取り直したページに img / source として載っている・alt が一致・画像を取り直して
+#   指紋が2AIの読んだものと同じ・読みが2人で一致・題（か alt）にリセット・見出しに5.6・セルに符号つきの金額。
+#   ★文字で書いてある部分（算出条件）は今までどおり取り直して照合する★。★画像は控えない（指紋だけ）★。
+IMAGE_PURPOSE = "reset_ev_image"
+IMAGE_QUOTE_KEYS = ("conditions",)
+IMAGE_KEYS = ("url", "sha256", "alt", "reads")
+READ_KEYS = ("title", "header", "row", "cell")
+MAX_READ = 120
+IMAGE_DIR = _lp.doc("ops", "reset_ev_img")
+_SHA = re.compile(r"^sha256:[0-9a-f]{64}$")
+_IMG_EXT = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif"}
 COND_KEYS = ("rate", "money", "setting", "stop", "not_included")
 TRY_RESULTS = ("UNREADABLE", "UNDECIDED", "ERROR")
 MIN_WHY = 15
@@ -241,7 +257,18 @@ def record_problems(slug: str, rec) -> list:
         if rec.get("site") not in SITES or _site_of(rec.get("url")) != rec.get("site"):
             out.append("出典のURLとサイトが合いません")
         q = rec.get("quotes")
-        if not isinstance(q, dict) or set(q) - {SHORT_KEY} != set(QUOTE_KEYS):
+        img = rec.get("image")
+        if "image" in rec:          # ★有無は鍵で決める★（null も画像の道として検査し、文字の道へ落とさない）
+            if not isinstance(q, dict) or set(q) - {SHORT_KEY} != set(IMAGE_QUOTE_KEYS):
+                out.append("画像の表のときの引用（quotes）は conditions だけ（と、短縮の表なら shortening）です")
+            else:
+                for k in q:
+                    v = q.get(k)
+                    if not isinstance(v, str) or not (MIN_QUOTE <= len(v.strip()) <= MAX_QUOTE):
+                        out.append(f"引用 {k} は{MIN_QUOTE}〜{MAX_QUOTE}字です")
+            if not out:
+                out += image_problems(img, rec, q)
+        elif not isinstance(q, dict) or set(q) - {SHORT_KEY} != set(QUOTE_KEYS):
             out.append("引用（quotes）は title・header・row・conditions の4つ（と、短縮の表なら shortening）です")
         else:
             for k in q:
@@ -278,6 +305,242 @@ def record_problems(slug: str, rec) -> list:
     return out
 
 
+_RATE56 = re.compile(r"(?<![\d.])(?:5\.6|56)枚")
+_CELL = re.compile(r"^([-▲+]?)(\d{1,3}(?:,\d{3})+|\d+)円$")
+
+
+def cell_amount(cell: str):
+    """★画像のセルの読みを、符号つきの金額1つとして読む★（読めなければ None）
+    セル全体が「符号・数字（桁区切り可）・円」だけのときだけ（NFKC でそろえ、全角のマイナスは - に）"""
+    # ★空白は前後だけ落とす★（flat で全部詰めると「-40 17円」が -4017 になる）
+    t = unicodedata.normalize("NFKC", str(cell or "")).strip().replace("−", "-")
+    m = _CELL.match(t)
+    if not m:
+        return None
+    n = int(m.group(2).replace(",", ""))
+    return -n if m.group(1) in ("-", "▲") else n
+
+
+def _has_reset_word(s: str) -> bool:
+    return any(w in flat(s) for w in ("リセット", "設定変更"))
+
+
+def _shortening_ok(q: dict) -> bool:
+    sh = flat((q or {}).get(SHORT_KEY) or "")
+    return _has_reset_word(sh) and "短縮" in sh
+
+
+def image_problems(img, rec: dict, q: dict) -> list:
+    """★画像の表の記録の形★（純関数・読むたびに同じ検査）＝2AIの読みが一致しているかと、言うだけでは通らない形"""
+    if not isinstance(img, dict) or set(img) != set(IMAGE_KEYS):
+        return ["image は url・sha256・alt・reads の4つです"]
+    out = []
+    if _site_of(img.get("url")) != rec.get("site") or not rec.get("site"):
+        out.append("画像のURLが https でないか、ページと同じサイトではありません")
+    if not isinstance(img.get("sha256"), str) or not _SHA.match(img["sha256"]):
+        out.append("画像の指紋（sha256）の形が違います（sha256:＋64字）")
+    alt = img.get("alt")
+    if not isinstance(alt, str) or not (MIN_QUOTE <= len(alt.strip()) <= MAX_QUOTE):
+        out.append(f"画像の alt は{MIN_QUOTE}〜{MAX_QUOTE}字です")
+    reads = img.get("reads")
+    judges = _judges(rec.get("by"))
+    if not isinstance(reads, dict) or set(reads) != set(judges) or len(reads) < 2:
+        return out + ["画像の読み（reads）は、判断者（by）の2人それぞれの読みです"]
+    for who, r in reads.items():
+        if not isinstance(r, dict) or set(r) != set(READ_KEYS) or any(
+                not isinstance(r[k], str) or not (1 <= len(r[k].strip()) <= MAX_READ) for k in READ_KEYS):
+            out.append(f"{who} の読みは title・header・row・cell の4つ（各1〜{MAX_READ}字）です")
+    if out:
+        return out
+    # ★2人の読みが一字一句そろっていること★（NFKC・空白詰めで比べる）
+    if len({tuple(flat(r[k]) for k in READ_KEYS) for r in reads.values()}) != 1:
+        return ["2人の画像の読みが一致していません（題・見出し・行・セルのどれか）"]
+    # ★題・見出し・セルは、読み手ごとに全員の読みを確かめる★（1人目だけを見ると、読み手の並び順で結果が変わる・review417）
+    rs = list(reads.values())
+    if not (all(_has_reset_word(x["title"]) for x in rs) or _has_reset_word(alt) or _shortening_ok(q)):
+        out.append("画像の題の読みにも alt にも「リセット」か「設定変更」がありません"
+                   "（天井短縮時の表なら、設定変更で天井が短縮されるという逐語を shortening に）")
+    # ★空白は詰めない★（「5 6枚」を 56枚 に、「設定1 5.6枚」を 設定15.6枚 にしない・review416 の3）
+    if not all(_RATE56.search(unicodedata.normalize("NFKC", x["header"])) for x in rs):
+        out.append("画像の見出しの読みに「5.6枚」か「56枚」がありません（15.6・156・56G などは別の数）")
+    ev = rec.get("ev_yen")
+    # ★セルは読み手ごとに読む★（空白を詰めた比べ方では「-40 17円」と「-4017円」が一致してしまう・review415 の1）
+    if type(ev) is int and any(cell_amount(x["cell"]) != ev for x in rs):
+        out.append("画像のセルの読みが、符号つきの金額1つ（例「-4,017円」）として決定の金額と一致しません")
+    return out
+
+
+def srcset_urls(srcset: str) -> list:
+    """★srcset の候補URL★（HTML の決まりどおり＝URLは空白までの続き。URLの中の「,」で切らない・review415 の3）"""
+    out, s, i = [], str(srcset or ""), 0
+    while i < len(s):
+        while i < len(s) and (s[i].isspace() or s[i] == ","):
+            i += 1
+        j = i
+        while j < len(s) and not s[j].isspace():
+            j += 1
+        url = s[i:j]
+        i = j
+        if url.endswith(","):
+            url = url.rstrip(",")
+        else:
+            depth = 0                    # 説明（500w など）を次の「,」まで読み飛ばす（括弧の中の , は区切りでない）
+            while i < len(s) and not (s[i] == "," and depth == 0):
+                depth += {"(": 1, ")": -1}.get(s[i], 0)
+                i += 1
+        if url:
+            out.append(url)
+    return out
+
+
+def page_images(html: str, base: str = "") -> dict:
+    """★ページに載っている画像のURL → その画像の alt★
+    数えるのは img の src・srcset と、★picture の中で★その img より前にある source の srcset だけ
+    （video・audio の source、template・noscript の中は数えない）。
+    ★同じURLに違う alt が付いていたら、そのURLは None★（どの画像要素か決められない＝受け取らない）"""
+    import html.parser as _hp
+    import urllib.parse as _up
+
+    found = {}
+
+    def put(u, alt):
+        if u in found and found[u] is not None and flat(found[u]) != flat(alt):
+            found[u] = None
+        else:
+            found.setdefault(u, alt)
+
+    class P(_hp.HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.pending = []          # picture の中で img より前に出た source の URL
+            self.in_picture = 0
+            self.skip = 0              # template・noscript の中
+
+        def _urls(self, a, with_src=True):
+            out = []
+            if with_src and a.get("src"):
+                out.append(a["src"])
+            out += srcset_urls(a.get("srcset") or "")
+            return [_up.urljoin(base, u.strip()) for u in out if u.strip()]
+
+        def handle_starttag(self, tag, attrs):
+            a = {k: (v or "") for k, v in attrs}
+            if tag in ("template", "noscript"):
+                self.skip += 1
+            if self.skip:
+                return
+            if tag == "picture":
+                self.in_picture += 1
+                self.pending = []
+            elif tag == "source" and self.in_picture:
+                self.pending += self._urls(a, with_src=False)      # ★source は srcset だけ★（src は画像の候補にならない）
+            elif tag == "img":
+                alt = a.get("alt", "")
+                for u in self.pending + self._urls(a):      # pending は picture の中の source だけ
+                    put(u, alt)
+                self.pending = []
+
+        def handle_endtag(self, tag):
+            if tag in ("template", "noscript") and self.skip:
+                self.skip -= 1
+            elif tag == "picture" and not self.skip:
+                self.in_picture = max(0, self.in_picture - 1)
+                self.pending = []
+
+    P().feed(html or "")
+    return found
+
+
+def _fetch_image(url: str) -> tuple:
+    import new_machine_watch as _w
+    with _w.fetching(IMAGE_PURPOSE):
+        return _w._get_image(url)
+
+
+_FINAL = {}      # 取ったページの URL → 転送後の最終URL（相対URLの画像を最終URLで解決するため・review416 の2）
+
+
+def _default_fetch(u: str) -> str:
+    import fetched_page as _fp
+    pg = _fp.fetch(u, PURPOSE)
+    _FINAL[u] = pg.final_url or u
+    return pg.cleaned_html
+
+
+def _base(page_url: str) -> str:
+    return _FINAL.get(page_url) or page_url
+
+
+def check_image(img: dict, site: str, html: str, page_url: str, image_fetch=None) -> None:
+    """★画像の道で、言うだけでは通らないもの★（通らなければ EvError）
+    ①画像が取り直したページにそのまま載っている ②alt が一致 ③画像を取り直して指紋が同じ（2AIが読んだもの）"""
+    imgs = page_images(html, _base(page_url))
+    if img["url"] not in imgs:
+        raise EvError("その画像は、取り直したページに載っていません（img / source の src・srcset）")
+    if imgs[img["url"]] is None:
+        raise EvError("その画像のURLに、ページの中で違う alt が付いています（どの画像か決められません）")
+    if flat(imgs[img["url"]]) != flat(img["alt"]):
+        raise EvError("画像の alt が、取り直したページの alt と違います")
+    try:
+        body, final, _ct = (image_fetch or _fetch_image)(img["url"])
+    except Exception as e:                       # noqa: BLE001
+        raise EvError(f"画像を取り直せません: {type(e).__name__}: {str(e)[:120]}")
+    if _site_of(final) != site:
+        raise EvError("画像の到達先が、ページと同じサイトではありません")
+    if "sha256:" + hashlib.sha256(body).hexdigest() != img["sha256"]:
+        raise EvError("画像が、2AIが読んだものと違います（画像が差し替わった・別の大きさの画像）／読み直してください")
+
+
+def image_get(page_url: str, image_url: str, slug: str, fetch=None, image_fetch=None,
+              out_dir: str = "") -> dict:
+    """★2AIに見せる画像を1枚取る★＝取り直したページに載っている画像だけ。置き場は ops/reset_ev_img（読んだら消す）"""
+    if not _SLUG.match(str(slug or "")):
+        raise EvError("slug の形が違います")
+    site = _site_of(page_url)
+    if not site:
+        raise EvError("ページのURLが名簿のサイト（https）ではありません")
+    if _site_of(image_url) != site:
+        raise EvError("画像のURLがページと同じサイトではありません")
+    try:
+        html = (fetch or _default_fetch)(page_url)
+    except Exception as e:                       # noqa: BLE001
+        raise EvError(f"ページを取れません: {type(e).__name__}: {str(e)[:120]}")
+    imgs = page_images(html, _base(page_url))
+    if image_url not in imgs:
+        raise EvError("その画像は、ページに載っていません（--image-list で載っている画像を見てください）")
+    if imgs[image_url] is None:
+        raise EvError("その画像のURLに、ページの中で違う alt が付いています（どの画像か決められません）")
+    try:
+        body, final, ctype = (image_fetch or _fetch_image)(image_url)
+    except Exception as e:                       # noqa: BLE001
+        raise EvError(f"画像を取れません: {type(e).__name__}: {str(e)[:120]}")
+    if _site_of(final) != site:
+        raise EvError("画像の到達先が、ページと同じサイトではありません")
+    sha = "sha256:" + hashlib.sha256(body).hexdigest()
+    out_dir = out_dir or IMAGE_DIR
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"{slug}_{sha[7:15]}.{_IMG_EXT.get(ctype, 'img')}")
+    with open(path, "wb") as f:
+        f.write(body)
+    return {"path": path, "sha256": sha, "alt": imgs[image_url], "url": image_url}
+
+
+def image_clean(slug: str = "", out_dir: str = "") -> int:
+    """★読み終えた画像を消す★（slug を渡せばその機種の分だけ）。消した数を返す"""
+    out_dir = out_dir or IMAGE_DIR
+    if not os.path.isdir(out_dir):
+        return 0
+    n = 0
+    for name in os.listdir(out_dir):
+        p = os.path.join(out_dir, name)
+        if not os.path.isfile(p) or not re.match(r"^[a-z0-9_]+_[0-9a-f]{8}\.[a-z]+$", name) or (
+                slug and not re.match(r"^%s_[0-9a-f]{8}\.[a-z]+$" % re.escape(slug), name)):
+            continue
+        os.remove(p)
+        n += 1
+    return n
+
+
 def targets(rows=None) -> list:
     """★いまの朝一リセットの表の機種（slug・表の順＝狙える幅の大きい順）★"""
     import build_hub_pages as _bh
@@ -286,8 +549,8 @@ def targets(rows=None) -> list:
     return [r["slug"] for r in _bh.dataset_C(_bh.ranking_pool(rows))]
 
 
-def build_record(dec: dict, fetch=None, today: str = "") -> dict:
-    """★決定ファイルから記録を作る★（通らなければ EvError）。fetch は試験で差し替える"""
+def build_record(dec: dict, fetch=None, today: str = "", image_fetch=None) -> dict:
+    """★決定ファイルから記録を作る★（通らなければ EvError）。fetch・image_fetch は試験で差し替える"""
     rec = {k: dec.get(k) for k in ("state", "by", "why")}
     rec["by"] = ",".join(sorted(_judges(dec.get("by"))))
     rec["why"] = str(dec.get("why") or "").strip()[:600]
@@ -296,12 +559,13 @@ def build_record(dec: dict, fetch=None, today: str = "") -> dict:
         rec["searched"] = dec.get("searched")
         return rec
     rec.update({k: dec.get(k) for k in ("ev_yen", "site", "url", "quotes", "conditions")})
+    if "image" in dec:
+        rec["image"] = dec.get("image")
     bad = record_problems(str(dec.get("slug") or ""), rec)
     if bad:
         raise EvError(bad[0])
     if fetch is None:
-        import fetched_page as _fp
-        fetch = lambda u: _fp.fetch(u, PURPOSE).cleaned_html  # noqa: E731
+        fetch = _default_fetch
     import confirmed_values as _cv
     try:
         html = fetch(rec["url"])
@@ -311,6 +575,8 @@ def build_record(dec: dict, fetch=None, today: str = "") -> dict:
     for k in rec["quotes"]:
         if flat(rec["quotes"][k]) not in body:
             raise EvError(f"引用 {k} が、取り直した本文にそのままありません")
+    if "image" in rec:
+        check_image(rec["image"], rec["site"], html, rec["url"], image_fetch=image_fetch)
     rec["page_sha256"] = "sha256:" + hashlib.sha256(body.encode("utf-8")).hexdigest()
     return rec
 
@@ -334,7 +600,7 @@ def decision_problems(dec, target_slugs: list, machine_slugs: set) -> list:
 # ---------------------------------------------------------------- 書く
 
 def apply(dec_path: str, dry_run: bool = False, store_path: str = "", order_path: str = "",
-          fetch=None, rows=None, today: str = "") -> int:
+          fetch=None, rows=None, today: str = "", image_fetch=None, image_dir: str = "") -> int:
     """0＝並び順は変わらない／10＝並び順が変わった（ページを作り直してコミットする）／1＝断った／2＝控えが読めない"""
     import ranking_note as _rn
     import safe_json as _sj
@@ -364,7 +630,7 @@ def apply(dec_path: str, dry_run: bool = False, store_path: str = "", order_path
         return 1
     slug = dec["slug"]
     try:
-        rec = build_record(dec, fetch=fetch, today=today)
+        rec = build_record(dec, fetch=fetch, today=today, image_fetch=image_fetch)
     except EvError as e:
         print(f"★書きません★ {e}")
         return 1
@@ -381,6 +647,13 @@ def apply(dec_path: str, dry_run: bool = False, store_path: str = "", order_path
     if read_order(order_path) != after_order or read_store(store_path)["records"].get(slug) != rec:
         print("★書いた後の読み直しが合いません★")
         return 1
+    if "image" in rec:
+        # ★読み終えた画像は控えない★（指紋だけ記録に残す）
+        try:
+            image_clean(slug, image_dir)
+        except OSError as e:
+            # ★消せなくても書けた結果は変えない★（終了コード10が届かないと公開が止まる）＝次の --image-clean で消す
+            print(f"（読み終えた画像を消せませんでした・あとで --image-clean: {type(e).__name__}）")
     # ★金額は出さない★（CIのログ・メールに載りうる）
     if after_order == before_order:
         print(f"{slug}: {rec['state']} を記録しました（並び順は変わりません・コミット不要）")
@@ -661,6 +934,201 @@ def selftest() -> int:
         bad_fetch = True
     t("取り直せなければ書かない", bad_fetch)
 
+    # ★★表が画像だけのとき（2026-12-13）★★＝2AIの読みが一致し、画像がページに載っていて、取り直した指紋が同じときだけ
+    img_url = "https://www.slopachi-quest.com/wp-content/uploads/2023/10/abc.png"
+    img_page = ("<html><body><h4>天井期待値</h4><picture>"
+                "<source srcset=\"" + img_url + ".webp 500w\" type=\"image/webp\">"
+                "<img src=\"https://www.slopachi-quest.com/wp-content/uploads/2023/10/abc-250x236.png\" "
+                "alt=\"スマスロ転スラ リセット時の天井期待値\" srcset=\"" + img_url + " 500w\"></picture>"
+                "<img src=\"https://www.slopachi-quest.com/wp-content/uploads/2023/10/other.png\" alt=\"スマスロ転スラ 天井期待値\">"
+                "<p>【算出条件】設定変更後は推定全リセット店舗の朝一1回目のデータのみ。AT終了後即やめ。</p>"
+                "<p>設定変更時は天井が600Gに短縮される。</p></body></html>")
+    img_bytes = b"\x89PNG-fake-image-bytes"
+    img_sha = "sha256:" + hashlib.sha256(img_bytes).hexdigest()
+    page_url2 = "https://slopachi-quest.com/article/tensura-tenjou/"
+    rd = {"title": "【転スラ】リセット｜天井期待値（10/21 現在）", "header": "5.6枚現金", "row": "0G", "cell": "-4017円"}
+    good_img = {"slug": "aaa", "state": "EV", "ev_yen": -4017, "site": "slopachi-quest", "url": page_url2,
+                "quotes": {"conditions": "設定変更後は推定全リセット店舗の朝一1回目のデータのみ。"},
+                "image": {"url": img_url, "sha256": img_sha, "alt": "スマスロ転スラ リセット時の天井期待値",
+                          "reads": {"claude": dict(rd), "codex": dict(rd)}},
+                "conditions": {"rate": "5.6枚交換", "money": "現金投資", "setting": "設定不問",
+                               "stop": "AT終了後即やめ", "not_included": "着席から40G以内の当選"},
+                "by": "claude,codex", "why": "スロパチクエストのリセット時の天井期待値の画像の0G・5.6枚現金を2AIが読んだ"}
+    fi_ = lambda u: img_page  # noqa: E731
+    ifetch = lambda u: (img_bytes, u, "image/png")  # noqa: E731
+
+    def rec_img(d, imf=ifetch):
+        try:
+            return build_record(d, fetch=fi_, today="2026-12-13", image_fetch=imf)
+        except EvError as e:
+            return str(e)
+        except Exception as e:                   # noqa: BLE001  ★落ちたのを「断った」と数えない★
+            return f"例外 {type(e).__name__}"
+    r_img = rec_img(json.loads(json.dumps(good_img)))
+    t("★画像の表：2AIの読みが一致し、画像がページにあり指紋が同じなら記録できる★",
+      isinstance(r_img, dict) and r_img["ev_yen"] == -4017 and r_img["image"]["sha256"] == img_sha)
+    t("　記録を読み直しても決まりに合う（読むたびに同じ検査）", isinstance(r_img, dict) and record_problems("aaa", r_img) == [])
+
+    def bad_img(mut, why, imf=ifetch, word=""):
+        d = json.loads(json.dumps(good_img))
+        mut(d)
+        got = rec_img(d, imf)
+        t(f"画像の道で断る: {why}", isinstance(got, str) and not got.startswith("例外") and word in got)
+    bad_img(lambda d: d["image"]["reads"]["codex"].update(cell="-4071円"), "2人の読みが違う（セル）")
+    bad_img(lambda d: d["image"]["reads"]["codex"].update(header="5.6枚持×500枚"), "2人の読みが違う（列）")
+    bad_img(lambda d: d["image"]["reads"].pop("codex"), "読みが1人分しかない")
+    bad_img(lambda d: d["image"]["reads"].update(gemini=dict(rd)), "判断者（by）に無い読み手がいる")
+    bad_img(lambda d: d["image"]["reads"]["claude"].pop("row"), "読みの項目が足りない")
+    bad_img(lambda d: d.update(ev_yen=4017), "金額の符号が読みと違う")
+    bad_img(lambda d: d.update(ev_yen=-401), "金額の桁が読みと違う")
+    _hdr = lambda d: [r.update(header="5枚等価") for r in d["image"]["reads"].values()]  # noqa: E731
+    bad_img(_hdr, "2人とも見出しを5.6の列でないと読んだ")
+    _ttl = lambda d: ([r.update(title="【転スラ】天井期待値") for r in d["image"]["reads"].values()],  # noqa: E731
+                      d["image"].update(url="https://www.slopachi-quest.com/wp-content/uploads/2023/10/other.png",
+                                        alt="スマスロ転スラ 天井期待値"))
+    bad_img(_ttl, "題の読みにも alt にもリセットの語が無い（通常時の表）")
+    d_sh2 = json.loads(json.dumps(good_img))
+    _ttl(d_sh2)
+    d_sh2["quotes"]["shortening"] = "設定変更時は天井が600Gに短縮される。"
+    r_sh2 = rec_img(d_sh2)
+    t("　（対照）設定変更で短縮される逐語があれば、題にリセットの語が無い画像も受け取る", isinstance(r_sh2, dict))
+    bad_img(lambda d: d["image"].update(url="https://www.slopachi-quest.com/wp-content/uploads/2023/10/zzz.png"),
+            "ページに載っていない画像", word="載っていません")
+    bad_img(lambda d: d["image"].update(alt="スマスロ転スラ リセット時の天井期待値（別）"), "alt がページと違う")
+    bad_img(lambda d: d["image"].update(url="https://nana-press.com/wp-content/uploads/abc.png"), "ページと別のサイトの画像")
+    bad_img(lambda d: None, "画像が差し替わった（取り直した指紋が違う）",
+            imf=lambda u: (b"other-bytes", u, "image/png"))
+    bad_img(lambda d: None, "画像の到達先が別のサイト",
+            imf=lambda u: (img_bytes, "https://evil.example/x.png", "image/png"))
+    bad_img(lambda d: None, "画像を取り直せない",
+            imf=lambda u: (_ for _ in ()).throw(OSError("x")))
+    bad_img(lambda d: d["quotes"].update(conditions="ページに無い算出条件の文です。"), "算出条件の引用がページに無い")
+    bad_img(lambda d: d["quotes"].update(row="設定変更時は天井が600Gに短縮される。"), "画像の道で文字の行の引用を混ぜる（ページに在る文でも）",
+            word="conditions だけ")
+    bad_img(lambda d: d["image"].update(sha256="sha256:abc"), "指紋の形が違う")
+    _two = lambda d: [r.update(cell="-4017円 / -300円") for r in d["image"]["reads"].values()]  # noqa: E731
+    bad_img(_two, "セルの読みに金額が2つある（Codex review413 の1）")
+    _sp = lambda d: [r.update(cell="-40 17円") for r in d["image"]["reads"].values()]  # noqa: E731
+    bad_img(_sp, "セルの数字の途中に空白がある（「-40 17円」を -4017 と読まない・review414 の2）")
+    for _h in ("15.6枚現金", "156枚現金", "5.65枚現金"):
+        bad_img(lambda d, _h=_h: [r.update(header=_h) for r in d["image"]["reads"].values()],
+                f"見出しが5.6と別の数（{_h}・review414 の3）")
+    t("　（対照）見出しの「5.6枚現金」「56枚」は通る形", bool(_RATE56.search(flat("5.6枚現金")))
+      and bool(_RATE56.search(flat("56枚交換"))))
+    _hd = good_img["image"]["reads"]["claude"]
+    t("★見出しは空白を詰めずに見る（「設定1 5.6枚現金」は通り、「5 6枚」は通らない・review416 の3）★",
+      not image_problems(dict(good_img["image"], reads={k: dict(_hd, header="設定1 5.6枚現金") for k in ("claude", "codex")}),
+                         good_img, good_img["quotes"])
+      and image_problems(dict(good_img["image"], reads={k: dict(_hd, header="5 6枚現金") for k in ("claude", "codex")}),
+                         good_img, good_img["quotes"]) != [])
+    for _order in (("codex", "claude"), ("claude", "codex")):
+        _rd2 = {_order[0]: dict(_hd, header="56枚現金"), _order[1]: dict(_hd, header="5 6枚現金")}
+        _rd3 = {_order[0]: dict(_hd, header="5 6枚現金"), _order[1]: dict(_hd, header="56枚現金")}
+        t(f"　悪い読みが先頭（{_order[0]}）でも断る（末尾だけ確かめる戻りも捕まえる）",
+          image_problems(dict(good_img["image"], reads=_rd3), good_img, good_img["quotes"]) != [])
+        t(f"★見出しは2人分とも確かめる（片方だけ「5 6枚」でも、並び順 {_order[0]} 先でも断る・review417）★",
+          image_problems(dict(good_img["image"], reads=_rd2), good_img, good_img["quotes"]) != [])
+    _FINAL["https://slopachi-quest.com/article/rel/"] = "https://www.slopachi-quest.com/article/rel/"
+    t("★相対URLの画像は、転送後の最終URLで解決する（review416 の2）★",
+      "https://www.slopachi-quest.com/wp-content/uploads/r.png" in page_images(
+          "<img src=\"/wp-content/uploads/r.png\" alt=\"リセット時の表の画像\">",
+          _base("https://slopachi-quest.com/article/rel/")))
+    _FINAL.pop("https://slopachi-quest.com/article/rel/", None)
+    for _h in ("5枚等価 (56G)", "5.6%"):
+        bad_img(lambda d, _h=_h: [r.update(header=_h) for r in d["image"]["reads"].values()],
+                f"見出しの5.6が交換率の書き方でない（{_h}・review415 の2）")
+    _ord = json.loads(json.dumps(good_img))
+    _ord["image"]["reads"]["codex"]["cell"] = "-40 17円"
+    _ord2 = json.loads(json.dumps(_ord))
+    _ord2["image"]["reads"] = {"codex": _ord["image"]["reads"]["codex"], "claude": _ord["image"]["reads"]["claude"]}
+    t("★セルは読み手ごとに読む（片方が「-40 17円」なら、並び順によらず断る・review415 の1）★",
+      isinstance(rec_img(_ord), str) and isinstance(rec_img(_ord2), str))
+    t("★srcset の候補は HTML の決まりどおりに切る（URLの中の「,」で切らない・review415 の3）★",
+      srcset_urls("a/table,large.png 500w, b.png 250w") == ["a/table,large.png", "b.png"]
+      and srcset_urls("x.png 1x,y.png 2x") == ["x.png", "y.png"] and srcset_urls("z.png") == ["z.png"])
+    t("セルの読みは符号つきの金額1つだけ（桁区切り・全角のマイナス・▲は読む）",
+      cell_amount("-4,017円") == -4017 and cell_amount("－4017円") == -4017 and cell_amount("▲4017円") == -4017
+      and cell_amount("4017円") == 4017 and cell_amount("+4017円") == 4017
+      and cell_amount("-4017円 / -300円") is None and cell_amount("約-4017円") is None and cell_amount("-4017") is None)
+    _null = json.loads(json.dumps(good))
+    _null["image"] = None
+    try:
+        build_record(_null, fetch=f, today="2026-11-09")
+        _null_ok = False
+    except EvError as e:
+        _null_ok = "conditions だけ" in str(e) or "image は" in str(e)
+    except Exception:                            # noqa: BLE001
+        _null_ok = False
+    t("★image が null でも落ちずに断る（文字の道へ落とさない・Codex review413 の5）★", _null_ok)
+    _vid = ("<video><source srcset=\"https://www.slopachi-quest.com/wp-content/uploads/v.png 500w\"></video>"
+            "<img src=\"https://www.slopachi-quest.com/wp-content/uploads/i.png\" alt=\"別の画像の説明文です\">"
+            "<template><img src=\"https://www.slopachi-quest.com/wp-content/uploads/t.png\" alt=\"テンプレートの画像です\"></template>"
+            "<img src=\"https://www.slopachi-quest.com/wp-content/uploads/d.png\" alt=\"リセット時の表の画像\">"
+            "<img src=\"https://www.slopachi-quest.com/wp-content/uploads/d.png\" alt=\"通常時の表の画像です\">")
+    _pi = page_images(_vid, page_url2)
+    t("★video の source は数えない（後ろの img の alt を付けない）★",
+      "https://www.slopachi-quest.com/wp-content/uploads/v.png" not in _pi)
+    t("★template の中の画像は数えない★", "https://www.slopachi-quest.com/wp-content/uploads/t.png" not in _pi)
+    _srcpic = ("<picture><source src=\"https://www.slopachi-quest.com/wp-content/uploads/s.png\">"
+               "<img src=\"https://www.slopachi-quest.com/wp-content/uploads/m.png\" alt=\"リセット時の表の画像\"></picture>")
+    t("★picture の中でも source の src は画像の候補にしない（srcset だけ・review414 の1）★",
+      "https://www.slopachi-quest.com/wp-content/uploads/s.png" not in page_images(_srcpic, page_url2))
+    t("★同じURLに違う alt があれば、どの画像か決められないので None★",
+      _pi.get("https://www.slopachi-quest.com/wp-content/uploads/d.png", "x") is None)
+    _amb = img_page.replace("</body>", "<img src=\"" + img_url + "\" alt=\"スマスロ転スラ 天井期待値\"></body>")
+    try:
+        check_image(good_img["image"], "slopachi-quest", _amb, page_url2, image_fetch=ifetch)
+        _amb_ok = False
+    except EvError as e:
+        _amb_ok = "違う alt" in str(e)
+    t("★同じ画像URLに違う alt が付いたページでは受け取らない★", _amb_ok)
+    import new_machine_watch as _nmw
+    t("★画像の中身がその種類の頭で始まるときだけ受け取る★",
+      _nmw.image_magic_ok(b"\x89PNG\r\n\x1a\nxxxx", "image/png") and not _nmw.image_magic_ok(b"<html>", "image/png")
+      and _nmw.image_magic_ok(b"\xff\xd8\xffxx", "image/jpeg") and _nmw.image_magic_ok(b"RIFF1234WEBPxx", "image/webp")
+      and not _nmw.image_magic_ok(b"\x89PNG\r\n\x1a\n", "image/jpeg"))
+    t("★page_images は picture の source の srcset も、その img の alt で拾う★",
+      page_images(img_page, page_url2).get(img_url + ".webp") == "スマスロ転スラ リセット時の天井期待値")
+    with tempfile.TemporaryDirectory() as tdi:
+        got_i = image_get(page_url2, img_url, "aaa", fetch=fi_, image_fetch=ifetch, out_dir=tdi)
+        t("★画像を取ると指紋と alt を返し、置き場に1枚置く★",
+          got_i["sha256"] == img_sha and os.path.isfile(got_i["path"]) and got_i["alt"].endswith("天井期待値"))
+        t("★ページに載っていない画像は取らない★", _raises(lambda: image_get(
+            page_url2, "https://www.slopachi-quest.com/wp-content/uploads/zzz.png", "aaa",
+            fetch=fi_, image_fetch=ifetch, out_dir=tdi)))
+        open(os.path.join(tdi, "aaa_b_0123abcd.png"), "wb").write(b"x")
+        t("★消すのはその機種の分だけ（似た名前の機種の画像は残す）★",
+          image_clean("aaa", tdi) == 1 and os.path.isfile(os.path.join(tdi, "aaa_b_0123abcd.png")))
+        dpi = os.path.join(tdi, "dec.json")
+        spi, opi = os.path.join(tdi, "s.json"), os.path.join(tdi, "o.json")
+        with open(dpi, "w", encoding="utf-8") as fh:
+            json.dump(good_img, fh, ensure_ascii=False)
+        got_i2 = image_get(page_url2, img_url, "aaa", fetch=fi_, image_fetch=ifetch, out_dir=tdi)
+        keep_t = globals()["targets"]
+        globals()["targets"] = lambda rows=None: ["aaa"]
+        try:
+            rc_i = apply(dpi, store_path=spi, order_path=opi, fetch=fi_, rows=[{"slug": "aaa"}],
+                         today="2026-12-13", image_fetch=ifetch, image_dir=tdi)
+        finally:
+            globals()["targets"] = keep_t
+        t("★画像の決定を書けて、読み終えた画像は消える（指紋だけ残る）★",
+          rc_i == CHANGED and read_order(opi) == ["aaa"] and not os.path.exists(got_i2["path"])
+          and read_store(spi, opi)["records"]["aaa"]["image"]["sha256"] == img_sha)
+        # ★消せなくても書けた結果（10）は変えない★（Codex review413 の4）
+        spj, opj = os.path.join(tdi, "s2.json"), os.path.join(tdi, "o2.json")
+        keep_clean = globals()["image_clean"]
+        globals()["image_clean"] = lambda slug="", out_dir="": (_ for _ in ()).throw(PermissionError("使用中"))
+        globals()["targets"] = lambda rows=None: ["aaa"]
+        try:
+            rc_j = apply(dpi, store_path=spj, order_path=opj, fetch=fi_, rows=[{"slug": "aaa"}],
+                         today="2026-12-13", image_fetch=ifetch, image_dir=tdi)
+        except Exception:                        # noqa: BLE001
+            rc_j = "例外"
+        finally:
+            globals()["image_clean"] = keep_clean
+            globals()["targets"] = keep_t
+        t("★読み終えた画像を消せなくても、書けたなら10を返す（公開を止めない）★", rc_j == CHANGED)
+
     # 並び順
     st = empty_store()
     st["records"] = {"b": dict(r, ev_yen=500), "a": dict(r, ev_yen=500), "c": dict(r, ev_yen=-3000),
@@ -826,6 +1294,10 @@ def main() -> int:
     ap.add_argument("--result")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--rebuild-order", action="store_true")
+    ap.add_argument("--image-list", metavar="PAGE_URL")
+    ap.add_argument("--image-get", nargs=2, metavar=("PAGE_URL", "IMAGE_URL"))
+    ap.add_argument("--image-clean", action="store_true")
+    ap.add_argument("--slug", default="")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -845,6 +1317,32 @@ def main() -> int:
         _replace_bytes(ORDER, _order_bytes(order))
         print("並び順を控えから作り直しました（ページを作り直してコミットする）")
         return CHANGED
+    if a.image_list:
+        # ★ページに載っている画像と alt を並べるだけ★（どれを読むかは2AIが決める）
+        try:
+            _h = _default_fetch(a.image_list)
+            imgs = page_images(_h, _base(a.image_list))
+        except Exception as e:                   # noqa: BLE001
+            print(f"★ページを取れません★ {type(e).__name__}: {str(e)[:160]}")
+            return 1
+        for u, alt in imgs.items():
+            print(f"{u}\t{alt}")
+        return 0
+    if a.image_get:
+        try:
+            got = image_get(a.image_get[0], a.image_get[1], a.slug)
+        except EvError as e:
+            print(f"★取りません★ {e}")
+            return 1
+        print(f"画像: {got['path']}")
+        print(f"指紋: {got['sha256']}")
+        print(f"alt: {got['alt']}")
+        print("★Claude は先に自分の読みを書いて封をしてから、Codex に同じ画像を添えて読ませる★"
+              "（CODEX_IMAGE=<画像のパス> を付けて codex_with_lock.sh を呼ぶ）")
+        return 0
+    if a.image_clean:
+        print(f"読み終えた画像を{image_clean(a.slug)}件消しました")
+        return 0
     if a.apply:
         return apply(a.apply, dry_run=a.dry_run)
     if a.tried:
