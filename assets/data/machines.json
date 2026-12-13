@@ -14685,7 +14685,7 @@
     "payout_range"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-06",
+   "decided_at": "2026-12-14",
    "input_digest": "sha256:b57c69a79a963e0d796881fe7f4f06f23049ac94aeb77e09defbad93dcd76930"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -14697,7 +14697,11 @@
    "identity_tier": "CATALOG_BOUND",
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5146 型式=未掲載 メーカー=SANKYO 導入=2027-01-25 確認日=2026-12-06",
-   "market_release_date": "2027-01-25"
+   "market_release_date": "2027-01-25",
+   "observed_model_code": "LもののがたりbW",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
   },
   "series": ""
  }
