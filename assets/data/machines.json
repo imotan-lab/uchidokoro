@@ -136,7 +136,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-13",
+   "decided_at": "2026-12-14",
    "input_digest": "sha256:3465f8032fa7fa1312e3fe2cea5130303d69dcf89d51ff9cb92b83550bb3106e"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -160,17 +160,26 @@
     {
      "key": "normal",
      "label": "ボーナス・AT間"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間（液晶ゲーム数）"
     }
    ],
    "normal": {
     "ceiling": 831,
     "caution": 450,
-    "good": 550,
-    "target": 550
+    "good": 560,
+    "target": 560
+   },
+   "cz": {
+    "good": 190,
+    "ceiling": 400,
+    "target": 190
    }
   },
   "series": "",
-  "targetProjection": "32cf3045da5f0dfb"
+  "targetProjection": "85cebfcc7967065e"
  },
  {
   "slug": "tokyo_ghoul",
