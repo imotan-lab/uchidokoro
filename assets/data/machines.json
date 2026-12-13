@@ -175,7 +175,7 @@
    "title": "L 東京喰種 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 CZ間300G〜 / AT間 0スルー350G〜／2スルー250G〜 / リセット60G〜",
+  "strategy": "5.6枚 CZ間350G〜 / AT間 0スルー700G〜 / リセット80G〜",
   "checker": {
    "unit": "G",
    "modes": [
@@ -195,16 +195,16 @@
    ],
    "cz": {
     "excellent": 450,
-    "good": 250,
-    "caution": 180,
+    "good": 350,
+    "caution": 250,
     "note": "液晶右下のG数カウンタで確認。スイカ成立時に複数G加算あり。CZ天井600G+α。",
     "byRate": {
      "eq56": {
-      "caution": 200,
-      "excellent": 400,
-      "target": 300,
-      "good": 300,
-      "note": "5.6枚交換ではCZ間300Gが当サイトの目安です。"
+      "caution": 250,
+      "excellent": 450,
+      "target": 350,
+      "good": 350,
+      "note": "5.6枚交換ではCZ間350Gが当サイトの目安です。"
      },
      "rate55": {
       "caution": 250,
@@ -229,118 +229,118 @@
      }
     },
     "ceiling": 600,
-    "target": 250
+    "target": 350
    },
    "at": {
     "suru": [
      {
       "count": 0,
-      "excellent": 600,
-      "good": 450,
-      "caution": 200,
-      "note": "0スルー。450G〜で候補。AT間G数はメニュー画面で確認。",
+      "excellent": 900,
+      "good": 700,
+      "caution": 550,
+      "note": "0スルー。700G～が目安です。AT間の実ゲーム数はメニュー画面で確認。",
       "byRate": {
        "eq56": {
-        "caution": 180,
-        "excellent": 550,
-        "target": 350,
-        "good": 350,
-        "note": "5.6枚交換のAT間0スルーは350G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "5.6枚交換のAT間0スルーは700G基準です。"
        },
        "rate55": {
-        "caution": 200,
-        "excellent": 600,
-        "target": 400,
-        "good": 400,
-        "note": "6.0枚交換のAT間0スルーは400G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "6.0枚交換のAT間0スルーは700G基準です。"
        },
        "rate50": {
-        "caution": 250,
-        "excellent": 680,
-        "target": 470,
-        "good": 470,
-        "note": "6.5枚交換のAT間0スルーは470G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "6.5枚交換のAT間0スルーは700G基準です。"
        },
        "rate45": {
-        "caution": 320,
-        "excellent": 760,
-        "target": 550,
-        "good": 550,
-        "note": "7.0枚交換のAT間0スルーは550G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "7.0枚交換のAT間0スルーは700G基準です。"
        }
       }
      },
      {
       "count": 1,
-      "excellent": 550,
-      "good": 350,
-      "caution": 150,
-      "note": "1スルー。350G〜で候補。",
+      "excellent": 900,
+      "good": 700,
+      "caution": 550,
+      "note": "1スルー。700G～が目安です。AT間の実ゲーム数はメニュー画面で確認。",
       "byRate": {
        "eq56": {
-        "caution": 150,
-        "excellent": 500,
-        "target": 300,
-        "good": 300,
-        "note": "5.6枚交換のAT間1スルーは300G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "5.6枚交換のAT間1スルーは700G基準です。"
        },
        "rate55": {
-        "caution": 150,
-        "excellent": 550,
-        "target": 350,
-        "good": 350,
-        "note": "6.0枚交換のAT間1スルーは350G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "6.0枚交換のAT間1スルーは700G基準です。"
        },
        "rate50": {
-        "caution": 220,
-        "excellent": 620,
-        "target": 420,
-        "good": 420,
-        "note": "6.5枚交換のAT間1スルーは420G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "6.5枚交換のAT間1スルーは700G基準です。"
        },
        "rate45": {
-        "caution": 280,
-        "excellent": 700,
-        "target": 500,
-        "good": 500,
-        "note": "7.0枚交換のAT間1スルーは500G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "7.0枚交換のAT間1スルーは700G基準です。"
        }
       }
      },
      {
       "count": 2,
-      "excellent": 500,
-      "good": 300,
-      "caution": 100,
-      "note": "2スルー以上。300G〜が目安です。AT間天井1200G+α。",
+      "excellent": 900,
+      "good": 700,
+      "caution": 550,
+      "note": "2スルー以上。700G～が目安です。AT間の実ゲーム数はメニュー画面で確認。AT間天井1200G+α。",
       "byRate": {
        "eq56": {
-        "caution": 80,
-        "excellent": 450,
-        "target": 250,
-        "good": 250,
-        "note": "5.6枚交換のAT間2スルー以上は250G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "5.6枚交換のAT間2スルー以上は700G基準です。"
        },
        "rate55": {
-        "caution": 100,
-        "excellent": 500,
-        "target": 300,
-        "good": 300,
-        "note": "6.0枚交換のAT間2スルー以上は300G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "6.0枚交換のAT間2スルー以上は700G基準です。"
        },
        "rate50": {
-        "caution": 150,
-        "excellent": 570,
-        "target": 370,
-        "good": 370,
-        "note": "6.5枚交換のAT間2スルー以上は370G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "6.5枚交換のAT間2スルー以上は700G基準です。"
        },
        "rate45": {
-        "caution": 220,
-        "excellent": 650,
-        "target": 450,
-        "good": 450,
-        "note": "7.0枚交換のAT間2スルー以上は450G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "7.0枚交換のAT間2スルー以上は700G基準です。"
        }
       }
      }
@@ -355,11 +355,11 @@
     "note": "設定変更後はCZ天井200G+αに短縮。",
     "byRate": {
      "eq56": {
-      "caution": 0,
+      "caution": 30,
       "excellent": 150,
-      "target": 60,
-      "good": 60,
-      "note": "5.6枚交換ならリセット60G前後から候補です。"
+      "target": 80,
+      "good": 80,
+      "note": "5.6枚交換ならリセット80Gから候補です。"
      },
      "rate55": {
       "caution": 30,
@@ -383,7 +383,8 @@
       "note": "7.0枚交換ではリセット180Gが基準です。"
      }
     },
-    "ceiling": 200
+    "ceiling": 200,
+    "target": 80
    },
    "defaultRate": "eq56",
    "exchangeRates": [
@@ -420,10 +421,10 @@
   "tenjo_display": "CZ間600G+α／AT間1200G+α",
   "tenjo_games": 600,
   "strategyByRate": {
-   "eq56": "CZ間300G〜 / AT間 0スルー350G〜／2スルー250G〜 / リセット60G〜",
-   "rate55": "CZ間350G〜 / AT間 0スルー400G〜／2スルー300G〜 / リセット80G〜",
-   "rate50": "CZ間420G〜 / AT間 0スルー470G〜／2スルー370G〜 / リセット120G〜",
-   "rate45": "CZ間500G〜 / AT間 0スルー550G〜／2スルー450G〜 / リセット180G〜"
+   "eq56": "CZ間350G〜 / AT間 0スルー700G〜 / リセット80G〜",
+   "rate55": "CZ間350G〜 / AT間 0スルー700G〜 / リセット80G〜",
+   "rate50": "CZ間420G〜 / AT間 0スルー700G〜 / リセット120G〜",
+   "rate45": "CZ間500G〜 / AT間 0スルー700G〜 / リセット180G〜"
   },
   "original": {
    "title": "東京喰種",
