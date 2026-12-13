@@ -14298,11 +14298,12 @@
    "claims": [
     "at:UPPER_AT",
     "at_prob",
+    "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-03",
-   "input_digest": "sha256:9798729c4bb7ab5bcd3047baac83b783e2d2d9331e32559d764bd710d4db6463"
+   "decided_at": "2026-12-14",
+   "input_digest": "sha256:8e47b8858875882499c157e10b5d30b556829d4e5c3e1bbd1b941931058142bb"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
