@@ -671,7 +671,7 @@
    "coinRate": 31
   },
   "limit": 1200,
-  "tenjo_display": "CZ間499G+α／AT間1200G+α",
+  "tenjo_display": "CZ間499G+α（実ゲーム数）／AT間1200G+α",
   "tenjo_games": 499,
   "original": {
    "title": "ソードアート・オンラインII",
