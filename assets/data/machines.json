@@ -1,5 +1,174 @@
 [
  {
+  "slug": "dmm_5127",
+  "name": "L押忍！番長番付",
+  "seo": {
+   "title": "L押忍！番長番付 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "番長番付",
+   "おすばんちょうばんづけ",
+   "ばんちょうばんづけ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:上位AT後のAT間",
+    "ceiling:GAME:設定変更後のAT間",
+    "cz:漢磨きチャレンジ",
+    "cz:漢磨きバトル",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-09",
+   "input_digest": "sha256:6c6311062a466b3a5172d24bc46b8c2e448f44f8f5ad59d868edfa24b4187d36"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "daitogiken",
+   "official_product_url": "https://p-town.dmm.com/machines/5127",
+   "announced_name": "L押忍！番長番付",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5127 型式=未掲載 メーカー=パオン・ディーピー 導入=2026-12 確認日=2026-10-30",
+   "market_release_date": "2026-12-07",
+   "observed_model_code": "L/押忍番長番付/PA7",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "天井短縮時"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "caution": 550,
+    "good": 650,
+    "excellent": 700,
+    "target": 650
+   },
+   "reset": {
+    "caution": 250,
+    "good": 350,
+    "excellent": 400,
+    "ceiling": 599,
+    "target": 350
+   }
+  },
+  "series": "番長",
+  "targetProjection": "2d810ba6eeb9d8c6"
+ },
+ {
+  "slug": "dmm_5109",
+  "name": "スマスロゼーガペインETR",
+  "seo": {
+   "title": "スマスロゼーガペインETR 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ゼーガペイン",
+   "ゼーガ",
+   "ゼーガETR",
+   "ゼーガペインETR",
+   "スマスロゼーガ",
+   "ぜーがぺいん"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:CZ間",
+    "ceiling:GAME:ボーナス・AT間",
+    "cz:シズノ覚醒ゾーン",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-13",
+   "input_digest": "sha256:3465f8032fa7fa1312e3fe2cea5130303d69dcf89d51ff9cb92b83550bb3106e"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "yamasa_next",
+   "official_product_url": "https://p-town.dmm.com/machines/5109",
+   "announced_name": "スマスロゼーガペインETR",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5109 型式=未掲載 メーカー=山佐ネクスト 導入=2026-12 確認日=2026-09-10",
+   "market_release_date": "2026-12-07",
+   "observed_model_code": "LパチスロゼーガペインETRND06G",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "ボーナス・AT間"
+    }
+   ],
+   "normal": {
+    "ceiling": 831,
+    "caution": 450,
+    "good": 550,
+    "target": 550
+   }
+  },
+  "series": "",
+  "targetProjection": "32cf3045da5f0dfb"
+ },
+ {
   "slug": "tokyo_ghoul",
   "name": "L 東京喰種",
   "seo": {
@@ -265,19 +434,83 @@
   "series": ""
  },
  {
-  "slug": "dmm_5119",
-  "name": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２",
+  "slug": "dmm_5101",
+  "name": "スマスロ 快盗天使ツインエンジェル2",
   "seo": {
-   "title": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２ 天井・狙い目"
+   "title": "スマスロ 快盗天使ツインエンジェル2 スペック・基本情報"
+  },
+  "info": "スマスロA+ART",
+  "strategy": "",
+  "aliases": [
+   "ツイン2",
+   "スマスロツイン2",
+   "ツインエンジェル2"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "NONE",
+   "confirmed_topics": [
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "ceiling",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "cz:エンジェルチャレンジ",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-10",
+   "input_digest": "sha256:ff6875a4aedcd074b651e1045f96b18e6224dae2cbf3cbb3b9091987b72b3d84"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "sammy",
+   "official_product_url": "https://p-town.dmm.com/machines/5101",
+   "announced_name": "スマスロ 快盗天使ツインエンジェル2",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5101 型式=未掲載 メーカー=サミー 導入=2026-12-07 確認日=2026-09-24",
+   "market_release_date": "2026-12-07"
+  },
+  "checker": {
+   "coinRate": 35,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {}
+  },
+  "series": ""
+ },
+ {
+  "slug": "dmm_5147",
+  "name": "Lアサルトリリィ",
+  "seo": {
+   "title": "Lアサルトリリィ 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
   "aliases": [
-   "ゴジエヴァ2",
-   "ゴジエバ2",
-   "ごじえば2",
-   "ゴジラ対エヴァ2",
-   "ゴジラ対エヴァンゲリオン2"
+   "アサルトリリィ",
+   "アサリリ",
+   "スマスロアサルトリリィ"
   ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
@@ -287,12 +520,12 @@
    "ceiling_state": "PRESENT",
    "confirmed_topics": [
     "ceiling",
-    "cz",
     "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
+    "cz",
     "strategy",
     "reset"
    ],
@@ -302,132 +535,46 @@
     "at_prob",
     "ceiling:GAME:AT間",
     "ceiling:GAME:ボーナス間",
-    "cz:集結バトル",
-    "games_per_50",
+    "ceiling:THROUGH:ボーナス",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-01",
-   "input_digest": "sha256:8faf0285ad421aa1efdd17be6336b7994288bcccc43e37c51998bc8fea603dcc"
+   "decided_at": "2026-12-08",
+   "input_digest": "sha256:698f40caf979bc93aa40a0842980ba5dcb2db41dfbacc99cb52c4bbe039e2bb3"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
+  "release_date": "2026-12-07",
   "identity": {
-   "manufacturer_id": "dmm:ビスティ",
-   "official_product_url": "https://p-town.dmm.com/machines/5119",
-   "announced_name": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２",
+   "manufacturer_id": "dmm:スパイキー",
+   "official_product_url": "https://p-town.dmm.com/machines/5147",
+   "announced_name": "Lアサルトリリィ",
    "identity_tier": "CATALOG_CODE_MATCHED",
    "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5119 型式=未掲載 メーカー=ビスティ 導入=2026-11-02 確認日=2026-10-26",
-   "market_release_date": "2026-11-02",
-   "_model_code_sources": [
-    "vote:dmm-ptown"
-   ],
-   "regulatory_model_code": "Lゴジラ対エヴァンゲリオン2S"
-  },
-  "checker": {
-   "coinRate": 30,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 850,
-    "caution": 500,
-    "good": 600,
-    "target": 600
-   }
-  },
-  "series": "ゴジラ",
-  "targetProjection": "deb3b0bf03305c8f"
- },
- {
-  "slug": "pw_10503",
-  "name": "スマスロ リコリス・リコイル",
-  "seo": {
-   "title": "スマスロ リコリス・リコイル 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "リコリコ",
-   "スマスロリコリコ",
-   "リコリス・リコイル",
-   "りこりこ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at_prob",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:CZ間",
-    "cz:オポジットバトル",
-    "cz:ファーストリコリス",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-17",
-   "input_digest": "sha256:9da2a483149e4f9803fd62ae50c57f3a7b799bfed00ee07fc3c08b8aaf52577b"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-09-07",
-  "identity": {
-   "manufacturer_id": "sammy",
-   "official_product_url": "https://p-town.dmm.com/machines/5033",
-   "announced_name": "スマスロ リコリス・リコイル",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5033 型式=L スマスロ リコリス・リコイル KX メーカー=サミー 導入=2026-09-07 確認日=2026-08-16",
-   "market_release_date": "2026-09-07",
+   "identity_evidence_ref": "dmm:5147 型式=LアサルトリリィNA メーカー=スパイキー 導入=2026-12-07 確認日=2026-11-29",
+   "market_release_date": "2026-12-07",
    "_model_code_sources": [
     "p-town.dmm.com",
-    "p-world.co.jp"
+    "pachiseven.jp"
    ],
-   "_legacy_evidence_ref": "pworld:10503 型式=L スマスロ リコリス・リコイル KX 検定=6S0400 確認日=2026-08-13",
-   "_legacy_official_product_url": "https://www.p-world.co.jp/machine/database/10503",
-   "regulatory_model_code": "L スマスロ リコリス・リコイル KX"
+   "regulatory_model_code": "LアサルトリリィNA"
   },
   "checker": {
-   "coinRate": 31.8,
    "unit": "G",
    "modes": [
     {
      "key": "normal",
-     "label": "通常"
+     "label": "ボーナス間"
     }
    ],
    "normal": {
-    "ceiling": 850,
-    "caution": 300,
-    "good": 300,
-    "excellent": 400,
-    "target": 300
+    "ceiling": 800,
+    "good": 550,
+    "target": 550
    }
   },
   "series": "",
-  "targetProjection": "a39769cb5ba2151d"
+  "targetProjection": "39d1a03571710a8d"
  },
  {
   "slug": "sao2",
@@ -539,19 +686,18 @@
   "series": "ソードアート・オンライン"
  },
  {
-  "slug": "dmm_5073",
-  "name": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
+  "slug": "pw_10503",
+  "name": "スマスロ リコリス・リコイル",
   "seo": {
-   "title": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン 天井・狙い目"
+   "title": "スマスロ リコリス・リコイル 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
   "aliases": [
-   "ガンゲイル",
-   "ガンゲイル・オンライン",
-   "GGO",
-   "がんげいる",
-   "SAOオルタナティブ"
+   "リコリコ",
+   "スマスロリコリコ",
+   "リコリス・リコイル",
+   "りこりこ"
   ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
@@ -572,62 +718,137 @@
    ],
    "reason_codes": [],
    "claims": [
-    "ceiling:GAME:",
-    "ceiling:THROUGH:ボーナス",
-    "cz:イエスマム",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:CZ間",
+    "cz:オポジットバトル",
+    "cz:ファーストリコリス",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-09",
-   "input_digest": "sha256:4bf3f470689215d5a05c28be561c27f2a5e2bfdd4f87c7ee04022139466cff6d"
+   "decided_at": "2026-11-17",
+   "input_digest": "sha256:9da2a483149e4f9803fd62ae50c57f3a7b799bfed00ee07fc3c08b8aaf52577b"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
+  "release_date": "2026-09-07",
   "identity": {
-   "manufacturer_id": "kyoraku",
-   "official_product_url": "https://p-town.dmm.com/machines/5073",
-   "announced_name": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
+   "manufacturer_id": "sammy",
+   "official_product_url": "https://p-town.dmm.com/machines/5033",
+   "announced_name": "スマスロ リコリス・リコイル",
    "identity_tier": "CATALOG_CODE_MATCHED",
    "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5073 型式=Lガンゲイル・オンラインMD メーカー=京楽 導入=2026-11-02 確認日=2026-10-26",
-   "market_release_date": "2026-11-02",
+   "identity_evidence_ref": "dmm:5033 型式=L スマスロ リコリス・リコイル KX メーカー=サミー 導入=2026-09-07 確認日=2026-08-16",
+   "market_release_date": "2026-09-07",
    "_model_code_sources": [
-    "vote:dmm-ptown"
+    "p-town.dmm.com",
+    "p-world.co.jp"
    ],
-   "regulatory_model_code": "Lガンゲイル・オンラインMD"
+   "_legacy_evidence_ref": "pworld:10503 型式=L スマスロ リコリス・リコイル KX 検定=6S0400 確認日=2026-08-13",
+   "_legacy_official_product_url": "https://www.p-world.co.jp/machine/database/10503",
+   "regulatory_model_code": "L スマスロ リコリス・リコイル KX"
   },
   "checker": {
-   "coinRate": 31.0,
+   "coinRate": 31.8,
    "unit": "G",
    "modes": [
     {
      "key": "normal",
      "label": "通常"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
     }
    ],
    "normal": {
-    "ceiling": 975,
-    "caution": 700,
-    "good": 800,
-    "excellent": 900,
-    "target": 800
-   },
-   "reset": {
-    "caution": 150,
-    "good": 200,
-    "excellent": 250,
-    "target": 200,
-    "ceiling": 300
+    "ceiling": 850,
+    "caution": 300,
+    "good": 300,
+    "excellent": 400,
+    "target": 300
    }
   },
-  "series": "ソードアート・オンライン",
-  "targetProjection": "262a30cec9f5b8f6"
+  "series": "",
+  "targetProjection": "a39769cb5ba2151d"
+ },
+ {
+  "slug": "dmm_5119",
+  "name": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２",
+  "seo": {
+   "title": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２ 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ゴジエヴァ2",
+   "ゴジエバ2",
+   "ごじえば2",
+   "ゴジラ対エヴァ2",
+   "ゴジラ対エヴァンゲリオン2"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:ボーナス間",
+    "cz:集結バトル",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-01",
+   "input_digest": "sha256:8faf0285ad421aa1efdd17be6336b7994288bcccc43e37c51998bc8fea603dcc"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "dmm:ビスティ",
+   "official_product_url": "https://p-town.dmm.com/machines/5119",
+   "announced_name": "Ｌパチスロ ゴジラ対エヴァンゲリオン ２",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5119 型式=未掲載 メーカー=ビスティ 導入=2026-11-02 確認日=2026-10-26",
+   "market_release_date": "2026-11-02",
+   "_model_code_sources": [
+    "vote:dmm-ptown"
+   ],
+   "regulatory_model_code": "Lゴジラ対エヴァンゲリオン2S"
+  },
+  "checker": {
+   "coinRate": 30,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 850,
+    "caution": 500,
+    "good": 600,
+    "target": 600
+   }
+  },
+  "series": "ゴジラ",
+  "targetProjection": "deb3b0bf03305c8f"
  },
  {
   "slug": "pw_10521",
@@ -866,111 +1087,6 @@
   "tenjo_display": "通常時999G+α"
  },
  {
-  "slug": "dmm_5095",
-  "name": "スマスロ モンスターハンターライズ：サンブレイク",
-  "seo": {
-   "title": "スマスロ モンスターハンターライズ：サンブレイク 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "サンブレイク",
-   "モンハンサンブレイク",
-   "モンハンサンブレ",
-   "サンブレ",
-   "もんはんさんぶれいく"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at_prob",
-    "ceiling:CYCLE:リプレイ20回（オトモ潜水艇）",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:CZ間",
-    "ceiling:THROUGH:CZの連続失敗",
-    "cz:アイルー福引",
-    "cz:ブレイクゾーン",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-24",
-   "input_digest": "sha256:c23a056948b4fb05959b43b65041de34772e4a33c1b43775db4c1f2473a9e503"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-10-05",
-  "identity": {
-   "manufacturer_id": "adelion",
-   "official_product_url": "https://p-town.dmm.com/machines/5095",
-   "announced_name": "スマスロ モンスターハンターライズ：サンブレイク",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5095 型式=L MHRサンブレイクXA メーカー=アデリオン 導入=2026-10-05 確認日=2026-09-24",
-   "market_release_date": "2026-10-05",
-   "observed_model_code": "L MHRサンブレイクXA",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "AT間"
-    },
-    {
-     "key": "cz",
-     "label": "CZ間"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
-    }
-   ],
-   "normal": {
-    "ceiling": 999,
-    "caution": 470,
-    "good": 490,
-    "excellent": 580,
-    "target": 490
-   },
-   "cz": {
-    "caution": 210,
-    "good": 210,
-    "excellent": 210,
-    "ceiling": 333,
-    "target": 210
-   },
-   "reset": {
-    "caution": 380,
-    "good": 390,
-    "excellent": 480,
-    "ceiling": 999,
-    "target": 390
-   }
-  },
-  "series": "モンスターハンター",
-  "targetProjection": "cf663efe2b860baa"
- },
- {
   "slug": "kabaneri",
   "name": "スマスロ 甲鉄城のカバネリ 海門(うなと)決戦",
   "seo": {
@@ -1103,6 +1219,111 @@
   "tenjo_display": "ST間996G+α"
  },
  {
+  "slug": "dmm_5095",
+  "name": "スマスロ モンスターハンターライズ：サンブレイク",
+  "seo": {
+   "title": "スマスロ モンスターハンターライズ：サンブレイク 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "サンブレイク",
+   "モンハンサンブレイク",
+   "モンハンサンブレ",
+   "サンブレ",
+   "もんはんさんぶれいく"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at_prob",
+    "ceiling:CYCLE:リプレイ20回（オトモ潜水艇）",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:CZ間",
+    "ceiling:THROUGH:CZの連続失敗",
+    "cz:アイルー福引",
+    "cz:ブレイクゾーン",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-24",
+   "input_digest": "sha256:c23a056948b4fb05959b43b65041de34772e4a33c1b43775db4c1f2473a9e503"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-10-05",
+  "identity": {
+   "manufacturer_id": "adelion",
+   "official_product_url": "https://p-town.dmm.com/machines/5095",
+   "announced_name": "スマスロ モンスターハンターライズ：サンブレイク",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5095 型式=L MHRサンブレイクXA メーカー=アデリオン 導入=2026-10-05 確認日=2026-09-24",
+   "market_release_date": "2026-10-05",
+   "observed_model_code": "L MHRサンブレイクXA",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "AT間"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "caution": 470,
+    "good": 490,
+    "excellent": 580,
+    "target": 490
+   },
+   "cz": {
+    "caution": 210,
+    "good": 210,
+    "excellent": 210,
+    "ceiling": 333,
+    "target": 210
+   },
+   "reset": {
+    "caution": 380,
+    "good": 390,
+    "excellent": 480,
+    "ceiling": 999,
+    "target": 390
+   }
+  },
+  "series": "モンスターハンター",
+  "targetProjection": "cf663efe2b860baa"
+ },
+ {
   "slug": "enen2",
   "name": "Lパチスロ炎炎ノ消防隊2",
   "seo": {
@@ -1158,6 +1379,97 @@
   "release_date": "2026-02-02",
   "tenjo_games": 850,
   "tenjo_display": "ボーナス間850G+α"
+ },
+ {
+  "slug": "dmm_5073",
+  "name": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
+  "seo": {
+   "title": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ガンゲイル",
+   "ガンゲイル・オンライン",
+   "GGO",
+   "がんげいる",
+   "SAOオルタナティブ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "ceiling:GAME:",
+    "ceiling:THROUGH:ボーナス",
+    "cz:イエスマム",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-09",
+   "input_digest": "sha256:4bf3f470689215d5a05c28be561c27f2a5e2bfdd4f87c7ee04022139466cff6d"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "kyoraku",
+   "official_product_url": "https://p-town.dmm.com/machines/5073",
+   "announced_name": "L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5073 型式=Lガンゲイル・オンラインMD メーカー=京楽 導入=2026-11-02 確認日=2026-10-26",
+   "market_release_date": "2026-11-02",
+   "_model_code_sources": [
+    "vote:dmm-ptown"
+   ],
+   "regulatory_model_code": "Lガンゲイル・オンラインMD"
+  },
+  "checker": {
+   "coinRate": 31.0,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後"
+    }
+   ],
+   "normal": {
+    "ceiling": 975,
+    "caution": 700,
+    "good": 800,
+    "excellent": 900,
+    "target": 800
+   },
+   "reset": {
+    "caution": 150,
+    "good": 200,
+    "excellent": 250,
+    "target": 200,
+    "ceiling": 300
+   }
+  },
+  "series": "ソードアート・オンライン",
+  "targetProjection": "262a30cec9f5b8f6"
  },
  {
   "slug": "dmm_5104",
@@ -1330,338 +1642,6 @@
   "targetProjection": "d95631c7d986f4f9"
  },
  {
-  "slug": "toaru_index2",
-  "name": "スマスロ とある魔術の禁書目録2",
-  "release_date": "2026-08-03",
-  "seo": {
-   "title": "スマスロ とある魔術の禁書目録2 狙い目・天井・解析まとめ"
-  },
-  "info": "スマスロAT",
-  "strategy": "AT間700G〜 / 設定変更後350G〜",
-  "aliases": [
-   "禁書目録2",
-   "とある魔術の禁書目録2",
-   "インデックス2",
-   "きんしょもくろく2",
-   "とある2",
-   "とあるまじゅつのきんしょもくろく2"
-  ],
-  "limit": null,
-  "tenjo_display": "AT間1200G／CZ間800G+α",
-  "tenjo_games": 800,
-  "original": {
-   "title": "とある魔術の禁書目録",
-   "kind": "ライトノベル",
-   "search": "とある魔術の禁書目録 小説"
-  },
-  "identity": {
-   "manufacturer_id": "fujishoji",
-   "regulatory_model_code": "Lとある魔術の禁書目録2FA",
-   "market_release_date": "2026-08-03"
-  },
-  "checker": {
-   "unit": "G",
-   "normal": {
-    "caution": 700,
-    "good": 700,
-    "excellent": 700,
-    "target": 700,
-    "ceiling": 1200
-   },
-   "reset": {
-    "caution": 350,
-    "good": 350,
-    "excellent": 350,
-    "target": 350,
-    "ceiling": 777
-   },
-   "modes": [
-    {
-     "key": "normal",
-     "label": "AT間（実ゲーム数）"
-    },
-    {
-     "key": "reset",
-     "label": "設定変更後（AT間）"
-    }
-   ],
-   "coinRate": 30.8
-  },
-  "series": "とある"
- },
- {
-  "slug": "dmm_5120",
-  "name": "スロット Vivy -Fluorite Eye’s Song-",
-  "seo": {
-   "title": "スロット Vivy -Fluorite Eye’s Song- 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "Vivy",
-   "ヴィヴィ",
-   "ゔぃゔぃ",
-   "ビビ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at_prob",
-    "ceiling:CYCLE:規定ポイント到達",
-    "ceiling:GAME:AT間",
-    "cz:アクセスチャンスex",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-24",
-   "input_digest": "sha256:72475a1dd0d0fdcb08cf5d736ad955d457a2b493263b6da52e623bb07fc9fbff"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
-  "identity": {
-   "manufacturer_id": "daitogiken",
-   "official_product_url": "https://p-town.dmm.com/machines/5120",
-   "announced_name": "スロット Vivy -Fluorite Eye’s Song-",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5120 型式=L/Vivy/A5 メーカー=大都技研 導入=2026-11-02 確認日=2026-10-15",
-   "market_release_date": "2026-11-02",
-   "observed_model_code": "L/Vivy/A5",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 31,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {
-    "ceiling": 800,
-    "caution": 450,
-    "good": 550,
-    "target": 550
-   }
-  },
-  "series": "",
-  "targetProjection": "d9017d3adaea3f1b"
- },
- {
-  "slug": "dmm_5127",
-  "name": "L押忍！番長番付",
-  "seo": {
-   "title": "L押忍！番長番付 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "番長番付",
-   "おすばんちょうばんづけ",
-   "ばんちょうばんづけ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at_prob",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:上位AT後のAT間",
-    "ceiling:GAME:設定変更後のAT間",
-    "cz:漢磨きチャレンジ",
-    "cz:漢磨きバトル",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-09",
-   "input_digest": "sha256:6c6311062a466b3a5172d24bc46b8c2e448f44f8f5ad59d868edfa24b4187d36"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "daitogiken",
-   "official_product_url": "https://p-town.dmm.com/machines/5127",
-   "announced_name": "L押忍！番長番付",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5127 型式=未掲載 メーカー=パオン・ディーピー 導入=2026-12 確認日=2026-10-30",
-   "market_release_date": "2026-12-07",
-   "observed_model_code": "L/押忍番長番付/PA7",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    },
-    {
-     "key": "reset",
-     "label": "天井短縮時"
-    }
-   ],
-   "normal": {
-    "ceiling": 999,
-    "caution": 550,
-    "good": 650,
-    "excellent": 700,
-    "target": 650
-   },
-   "reset": {
-    "caution": 250,
-    "good": 350,
-    "excellent": 400,
-    "ceiling": 599,
-    "target": 350
-   }
-  },
-  "series": "番長",
-  "targetProjection": "2d810ba6eeb9d8c6"
- },
- {
-  "slug": "dmm_5079",
-  "name": "スマスロ ラグナドール",
-  "seo": {
-   "title": "スマスロ ラグナドール 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ラグナドール",
-   "らぐなどーる",
-   "ラグナ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at:UPPER_AT",
-    "at_prob",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:CZ間",
-    "cz:ラグナドールバトル",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-18",
-   "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
-  "identity": {
-   "manufacturer_id": "universal",
-   "official_product_url": "https://p-town.dmm.com/machines/5079",
-   "announced_name": "スマスロ ラグナドール",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5079 型式=未掲載 メーカー=ミズホ 導入=2026-11 確認日=2026-09-03",
-   "market_release_date": "2026-11-02",
-   "observed_model_code": "LラグナドールZI",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 31.0,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "AT間"
-    },
-    {
-     "key": "cz",
-     "label": "CZ間"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
-    }
-   ],
-   "normal": {
-    "ceiling": 999,
-    "caution": 720,
-    "good": 720,
-    "excellent": 720,
-    "target": 720
-   },
-   "cz": {
-    "caution": 390,
-    "good": 390,
-    "excellent": 390,
-    "ceiling": 500,
-    "target": 390
-   },
-   "reset": {
-    "caution": 120,
-    "good": 120,
-    "excellent": 120,
-    "ceiling": 500,
-    "target": 120
-   }
-  },
-  "series": "",
-  "targetProjection": "b49a6d3a08dc2560"
- },
- {
   "slug": "shinuchi_yoshimune",
   "name": "真打 吉宗",
   "seo": {
@@ -1795,6 +1775,66 @@
   },
   "release_date": "2026-04-06",
   "series": "吉宗"
+ },
+ {
+  "slug": "toaru_index2",
+  "name": "スマスロ とある魔術の禁書目録2",
+  "release_date": "2026-08-03",
+  "seo": {
+   "title": "スマスロ とある魔術の禁書目録2 狙い目・天井・解析まとめ"
+  },
+  "info": "スマスロAT",
+  "strategy": "AT間700G〜 / 設定変更後350G〜",
+  "aliases": [
+   "禁書目録2",
+   "とある魔術の禁書目録2",
+   "インデックス2",
+   "きんしょもくろく2",
+   "とある2",
+   "とあるまじゅつのきんしょもくろく2"
+  ],
+  "limit": null,
+  "tenjo_display": "AT間1200G／CZ間800G+α",
+  "tenjo_games": 800,
+  "original": {
+   "title": "とある魔術の禁書目録",
+   "kind": "ライトノベル",
+   "search": "とある魔術の禁書目録 小説"
+  },
+  "identity": {
+   "manufacturer_id": "fujishoji",
+   "regulatory_model_code": "Lとある魔術の禁書目録2FA",
+   "market_release_date": "2026-08-03"
+  },
+  "checker": {
+   "unit": "G",
+   "normal": {
+    "caution": 700,
+    "good": 700,
+    "excellent": 700,
+    "target": 700,
+    "ceiling": 1200
+   },
+   "reset": {
+    "caution": 350,
+    "good": 350,
+    "excellent": 350,
+    "target": 350,
+    "ceiling": 777
+   },
+   "modes": [
+    {
+     "key": "normal",
+     "label": "AT間（実ゲーム数）"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後（AT間）"
+    }
+   ],
+   "coinRate": 30.8
+  },
+  "series": "とある"
  },
  {
   "slug": "monkeyv",
@@ -2137,566 +2177,17 @@
   "release_date": "2023-12-04"
  },
  {
-  "slug": "valvrave2",
-  "name": "Lパチスロ 革命機ヴァルヴレイヴ2",
+  "slug": "dmm_5079",
+  "name": "スマスロ ラグナドール",
   "seo": {
-   "title": "Lパチスロ 革命機ヴァルヴレイヴ2 狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "5.6枚 CZ間550G〜 / ボーナス間950G〜 / 決戦スルー 0スルー550G〜／3スルー0G〜 / 周期 1周期目550G〜／5周期目0G〜 / リセット550G〜",
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "cz",
-     "label": "CZ間"
-    },
-    {
-     "key": "bonus",
-     "label": "ボーナス間"
-    },
-    {
-     "key": "suru",
-     "label": "決戦スルー",
-     "hasSuru": true
-    },
-    {
-     "key": "cycle",
-     "label": "周期",
-     "hasCycle": true
-    },
-    {
-     "key": "reset",
-     "label": "リセット"
-    }
-   ],
-   "cz": {
-    "excellent": 800,
-    "good": 600,
-    "caution": 400,
-    "note": "CZ間天井999G+α。液晶のG数カウンタで確認。",
-    "byRate": {
-     "eq56": {
-      "caution": 380,
-      "excellent": 750,
-      "target": 550,
-      "good": 550,
-      "note": "5.6枚交換ならCZ間550Gから狙い目です。"
-     },
-     "rate55": {
-      "caution": 400,
-      "excellent": 800,
-      "target": 600,
-      "good": 600,
-      "note": "6.0枚交換ではCZ間600Gが基準です。"
-     },
-     "rate50": {
-      "caution": 500,
-      "excellent": 900,
-      "target": 700,
-      "good": 700,
-      "note": "6.5枚交換ではCZ間700Gから見ます。"
-     },
-     "rate45": {
-      "caution": 600,
-      "excellent": 999,
-      "target": 800,
-      "good": 800,
-      "note": "7.0枚交換ではCZ間800Gからが実戦ラインです。"
-     }
-    },
-    "ceiling": 999
-   },
-   "bonus": {
-    "excellent": 1200,
-    "good": 1000,
-    "caution": 700,
-    "note": "ボーナス間天井1500G+α。長期ハマり台を宵越しで狙う形が基本。",
-    "byRate": {
-     "eq56": {
-      "caution": 700,
-      "excellent": 1150,
-      "target": 950,
-      "good": 950,
-      "note": "5.6枚交換ならボーナス間950Gが目安です。"
-     },
-     "rate55": {
-      "caution": 700,
-      "excellent": 1200,
-      "target": 1000,
-      "good": 1000,
-      "note": "6.0枚交換ではボーナス間1000Gが基準です。"
-     },
-     "rate50": {
-      "caution": 800,
-      "excellent": 1300,
-      "target": 1100,
-      "good": 1100,
-      "note": "6.5枚交換ではボーナス間1100Gから。"
-     },
-     "rate45": {
-      "caution": 900,
-      "excellent": 1400,
-      "target": 1200,
-      "good": 1200,
-      "note": "7.0枚交換ではボーナス間1200G基準で見ます。"
-     }
-    },
-    "ceiling": 1500,
-    "target": 1000
-   },
-   "suru": {
-    "suruMax": 3,
-    "suru": [
-     {
-      "count": 0,
-      "excellent": 800,
-      "good": 600,
-      "caution": 400,
-      "note": "0スルー。CZ間ボーダーと同じ600G〜が目安です。ボーナス間やリセットの台とは前提を分けてください。",
-      "byRate": {
-       "eq56": {
-        "caution": 380,
-        "excellent": 750,
-        "target": 550,
-        "good": 550,
-        "note": "5.6枚交換の0スルーはCZ間と同じ550G基準です。"
-       },
-       "rate55": {
-        "caution": 400,
-        "excellent": 800,
-        "target": 600,
-        "good": 600,
-        "note": "6.0枚交換の0スルーは600Gが基準です。"
-       },
-       "rate50": {
-        "caution": 500,
-        "excellent": 900,
-        "target": 700,
-        "good": 700,
-        "note": "6.5枚交換の0スルーは700Gから見ます。"
-       },
-       "rate45": {
-        "caution": 600,
-        "excellent": 1000,
-        "target": 800,
-        "good": 800,
-        "note": "7.0枚交換の0スルーは800Gからが実戦ラインです。"
-       }
-      }
-     },
-     {
-      "count": 1,
-      "excellent": 600,
-      "good": 400,
-      "caution": 200,
-      "note": "1スルー。0スルーよりひと回り浅くなるので、決戦回数が見える台を優先してください。",
-      "byRate": {
-       "eq56": {
-        "caution": 180,
-        "excellent": 550,
-        "target": 350,
-        "good": 350,
-        "note": "5.6枚交換の1スルーは350Gから候補です。"
-       },
-       "rate55": {
-        "caution": 200,
-        "excellent": 600,
-        "target": 400,
-        "good": 400,
-        "note": "6.0枚交換の1スルーは400G基準です。"
-       },
-       "rate50": {
-        "caution": 280,
-        "excellent": 700,
-        "target": 500,
-        "good": 500,
-        "note": "6.5枚交換の1スルーは500G前後から。"
-       },
-       "rate45": {
-        "caution": 380,
-        "excellent": 800,
-        "target": 600,
-        "good": 600,
-        "note": "7.0枚交換の1スルーは600G近辺からが実戦ラインです。"
-       }
-      }
-     },
-     {
-      "count": 2,
-      "excellent": 300,
-      "good": 100,
-      "caution": 0,
-      "note": "2スルー。かなり浅いG数から積極的に狙えます。CZ間やボーナス間より、決戦回数の方を優先して判断してください。",
-      "byRate": {
-       "eq56": {
-        "caution": 0,
-        "excellent": 300,
-        "target": 50,
-        "good": 50,
-        "note": "5.6枚交換の2スルーは50G前後から見られます。"
-       },
-       "rate55": {
-        "caution": 0,
-        "excellent": 300,
-        "target": 100,
-        "good": 100,
-        "note": "6.0枚交換の2スルーは100G基準です。"
-       },
-       "rate50": {
-        "caution": 40,
-        "excellent": 380,
-        "target": 150,
-        "good": 150,
-        "note": "6.5枚交換の2スルーは150G前後から。"
-       },
-       "rate45": {
-        "caution": 100,
-        "excellent": 460,
-        "target": 200,
-        "good": 200,
-        "note": "7.0枚交換の2スルーは200G前後からが実戦ラインです。"
-       }
-      }
-     },
-     {
-      "count": 3,
-      "excellent": 50,
-      "good": 0,
-      "caution": 0,
-      "note": "3スルー。次回ボーナスが革命ボーナス濃厚。0G〜で着席OK。",
-      "byRate": {
-       "eq56": {
-        "caution": 0,
-        "excellent": 50,
-        "target": 0,
-        "good": 0,
-        "note": "3スルーは交換率不問で0Gからです。"
-       },
-       "rate55": {
-        "caution": 0,
-        "excellent": 50,
-        "target": 0,
-        "good": 0,
-        "note": "3スルーは交換率不問で0Gからです。"
-       },
-       "rate50": {
-        "caution": 0,
-        "excellent": 50,
-        "target": 0,
-        "good": 0,
-        "note": "3スルーは交換率不問で0Gからです。"
-       },
-       "rate45": {
-        "caution": 0,
-        "excellent": 50,
-        "target": 0,
-        "good": 0,
-        "note": "3スルーは交換率不問で0Gからです。"
-       }
-      }
-     }
-    ]
-   },
-   "cycle": {
-    "cycle": [
-     {
-      "count": 1,
-      "excellent": 800,
-      "good": 600,
-      "caution": 400,
-      "note": "1周期目。CZ間天井狙いと同じ基準です。周期が浅いのでG数重視で見てください。",
-      "byRate": {
-       "eq56": {
-        "excellent": 750,
-        "good": 550,
-        "caution": 380,
-        "note": "5.6枚交換の1周期目はCZ間と同じ550G基準です。"
-       },
-       "rate55": {
-        "excellent": 800,
-        "good": 600,
-        "caution": 400,
-        "note": "6.0枚交換の1周期目は600G基準です。"
-       },
-       "rate50": {
-        "excellent": 900,
-        "good": 700,
-        "caution": 500,
-        "note": "6.5枚交換の1周期目は700Gから見ます。"
-       },
-       "rate45": {
-        "excellent": 1000,
-        "good": 800,
-        "caution": 600,
-        "note": "7.0枚交換の1周期目は800Gからが実戦ラインです。"
-       }
-      }
-     },
-     {
-      "count": 2,
-      "excellent": 700,
-      "good": 500,
-      "caution": 300,
-      "note": "2周期目。通常Aなら約30%でCZ当選のゾーンですが、まだG数も必要です。",
-      "byRate": {
-       "eq56": {
-        "excellent": 600,
-        "good": 400,
-        "caution": 250,
-        "note": "5.6枚交換の2周期目は400Gから候補です。"
-       },
-       "rate55": {
-        "excellent": 700,
-        "good": 500,
-        "caution": 300,
-        "note": "6.0枚交換の2周期目は500G基準です。"
-       },
-       "rate50": {
-        "excellent": 800,
-        "good": 600,
-        "caution": 400,
-        "note": "6.5枚交換の2周期目は600Gから見ます。"
-       },
-       "rate45": {
-        "excellent": 900,
-        "good": 700,
-        "caution": 500,
-        "note": "7.0枚交換の2周期目は700Gからが実戦ラインです。"
-       }
-      }
-     },
-     {
-      "count": 3,
-      "excellent": 500,
-      "good": 300,
-      "caution": 150,
-      "note": "3周期目。通常Bなら天井ですがモード判別は困難。G数300G〜なら候補に入ります。",
-      "byRate": {
-       "eq56": {
-        "excellent": 400,
-        "good": 250,
-        "caution": 100,
-        "note": "5.6枚交換の3周期目は250Gから候補です。"
-       },
-       "rate55": {
-        "excellent": 500,
-        "good": 300,
-        "caution": 150,
-        "note": "6.0枚交換の3周期目は300G基準です。"
-       },
-       "rate50": {
-        "excellent": 600,
-        "good": 400,
-        "caution": 200,
-        "note": "6.5枚交換の3周期目は400Gから見ます。"
-       },
-       "rate45": {
-        "excellent": 700,
-        "good": 500,
-        "caution": 300,
-        "note": "7.0枚交換の3周期目は500Gからが実戦ラインです。"
-       }
-      }
-     },
-     {
-      "count": 4,
-      "excellent": 300,
-      "good": 150,
-      "caution": 0,
-      "note": "4周期目。狙い目に入り始めます。",
-      "byRate": {
-       "eq56": {
-        "excellent": 200,
-        "good": 100,
-        "caution": 0,
-        "note": "5.6枚交換の4周期目は100Gから候補です。"
-       },
-       "rate55": {
-        "excellent": 300,
-        "good": 150,
-        "caution": 0,
-        "note": "6.0枚交換の4周期目は150G基準です。"
-       },
-       "rate50": {
-        "excellent": 400,
-        "good": 200,
-        "caution": 50,
-        "note": "6.5枚交換の4周期目は200Gから見ます。"
-       },
-       "rate45": {
-        "excellent": 500,
-        "good": 300,
-        "caution": 100,
-        "note": "7.0枚交換の4周期目は300Gからが実戦ラインです。"
-       }
-      }
-     },
-     {
-      "count": 5,
-      "excellent": 100,
-      "good": 0,
-      "caution": 0,
-      "note": "5周期目。通常Cなら天井。0G近辺から積極的に狙えます。",
-      "byRate": {
-       "eq56": {
-        "excellent": 50,
-        "good": 0,
-        "caution": 0,
-        "note": "5.6枚交換の5周期目は0Gから見られます。"
-       },
-       "rate55": {
-        "excellent": 100,
-        "good": 0,
-        "caution": 0,
-        "note": "6.0枚交換の5周期目は0Gから候補です。"
-       },
-       "rate50": {
-        "excellent": 150,
-        "good": 50,
-        "caution": 0,
-        "note": "6.5枚交換の5周期目は50G前後から。"
-       },
-       "rate45": {
-        "excellent": 200,
-        "good": 100,
-        "caution": 0,
-        "note": "7.0枚交換の5周期目は100Gからが目安です。"
-       }
-      }
-     },
-     {
-      "count": 6,
-      "excellent": 0,
-      "good": 0,
-      "caution": 0,
-      "note": "6周期目。CZ天井確定。G数不問で着席OK。",
-      "byRate": {
-       "eq56": {
-        "excellent": 0,
-        "good": 0,
-        "caution": 0,
-        "note": "6周期目は交換率不問で0Gからです。"
-       },
-       "rate55": {
-        "excellent": 0,
-        "good": 0,
-        "caution": 0,
-        "note": "6周期目は交換率不問で0Gからです。"
-       },
-       "rate50": {
-        "excellent": 0,
-        "good": 0,
-        "caution": 0,
-        "note": "6周期目は交換率不問で0Gからです。"
-       },
-       "rate45": {
-        "excellent": 0,
-        "good": 0,
-        "caution": 0,
-        "note": "6周期目は交換率不問で0Gからです。"
-       }
-      }
-     }
-    ]
-   },
-   "reset": {
-    "excellent": 650,
-    "good": 600,
-    "caution": 500,
-    "note": "設定変更後はボーナス・AT間天井1000G、周期天井は最大3周期に短縮。",
-    "byRate": {
-     "eq56": {
-      "caution": 450,
-      "excellent": 600,
-      "target": 550,
-      "good": 550,
-      "note": "5.6枚交換ならリセット後550Gから狙い目です。"
-     },
-     "rate55": {
-      "caution": 500,
-      "excellent": 650,
-      "target": 600,
-      "good": 600,
-      "note": "6.0枚交換ではリセット後600Gが基準です。"
-     },
-     "rate50": {
-      "caution": 550,
-      "excellent": 700,
-      "target": 650,
-      "good": 650,
-      "note": "6.5枚交換ではリセット後650Gを目安にします。"
-     },
-     "rate45": {
-      "caution": 600,
-      "excellent": 750,
-      "target": 700,
-      "good": 700,
-      "note": "7.0枚交換ではリセット後700Gからが目安です。"
-     }
-    },
-    "ceiling": 1000,
-    "target": 600
-   },
-   "defaultRate": "eq56",
-   "exchangeRates": [
-    {
-     "key": "eq56",
-     "label": "5.6枚"
-    },
-    {
-     "key": "rate55",
-     "label": "6.0枚"
-    },
-    {
-     "key": "rate50",
-     "label": "6.5枚"
-    },
-    {
-     "key": "rate45",
-     "label": "7.0枚"
-    }
-   ],
-   "limit": 1500,
-   "coinRate": 32.7
-  },
-  "limit": 1500,
-  "tenjo_display": "CZ間999G+α／ボーナス&AT間1500G+α",
-  "tenjo_games": 999,
-  "strategyByRate": {
-   "eq56": "CZ間550G〜 / ボーナス間950G〜 / 決戦スルー 0スルー550G〜／3スルー0G〜 / 周期 1周期目550G〜／5周期目0G〜 / リセット550G〜",
-   "rate55": "CZ間600G〜 / ボーナス間1000G〜 / 決戦スルー 0スルー600G〜／3スルー0G〜 / 周期 1周期目600G〜／5周期目0G〜 / リセット600G〜",
-   "rate50": "CZ間700G〜 / ボーナス間1100G〜 / 決戦スルー 0スルー700G〜／3スルー0G〜 / 周期 1周期目700G〜／6周期目0G〜 / リセット650G〜",
-   "rate45": "CZ間800G〜 / ボーナス間1200G〜 / 決戦スルー 0スルー800G〜／3スルー0G〜 / 周期 1周期目800G〜／6周期目0G〜 / リセット700G〜"
-  },
-  "aliases": [
-   "ヴァルヴレイヴ",
-   "バルブレイブ",
-   "ヴヴヴ",
-   "VVV"
-  ],
-  "original": {
-   "title": "革命機ヴァルヴレイヴ",
-   "kind": "アニメ",
-   "search": "革命機ヴァルヴレイヴ Blu-ray"
-  },
-  "series": "革命機ヴァルヴレイヴ",
-  "release_date": "2025-11-04"
- },
- {
-  "slug": "pw_10543",
-  "name": "Lパチスロ 彼女、お借りします",
-  "seo": {
-   "title": "Lパチスロ 彼女、お借りします 天井・狙い目"
+   "title": "スマスロ ラグナドール 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
   "aliases": [
-   "かのかり",
-   "カノカリ",
-   "彼女お借りします",
-   "レンタル彼女",
-   "かのじょおかりします"
+   "ラグナドール",
+   "らぐなどーる",
+   "ラグナ"
   ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
@@ -2718,37 +2209,33 @@
    "reason_codes": [],
    "claims": [
     "at:MAIN_AT",
-    "ceiling:GAME:BIG後",
-    "ceiling:GAME:REG後",
-    "ceiling:THROUGH:レンチャンス",
-    "cz:レンカノチャレンジ",
-    "cz:妄想dt(デート)チャレンジ",
+    "at:UPPER_AT",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:CZ間",
+    "cz:ラグナドールバトル",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-11",
-   "input_digest": "sha256:59cac968887ae2878c03fdcfbc6cca8661b5d5bca6a7fb5ebc9420c7ddce4ef9"
+   "decided_at": "2026-11-18",
+   "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-09-07",
+  "release_date": "2026-11-02",
   "identity": {
-   "manufacturer_id": "sankyo",
-   "official_product_url": "https://p-town.dmm.com/machines/5065",
-   "announced_name": "Lパチスロ 彼女、お借りします",
-   "identity_tier": "CATALOG_CODE_MATCHED",
+   "manufacturer_id": "universal",
+   "official_product_url": "https://p-town.dmm.com/machines/5079",
+   "announced_name": "スマスロ ラグナドール",
+   "identity_tier": "CATALOG_BOUND",
    "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5065 型式=Lレンタル彼女bK メーカー=SANKYO 導入=2026-09-07 確認日=2026-08-16",
-   "market_release_date": "2026-09-07",
-   "_model_code_sources": [
-    "chonborista.com",
-    "p-town.dmm.com",
-    "p-world.co.jp"
-   ],
-   "_legacy_evidence_ref": "pworld:10543 型式=Lレンタル彼女bK 検定=630270 確認日=2026-08-13",
-   "_legacy_official_product_url": "https://www.p-world.co.jp/machine/database/10543",
-   "regulatory_model_code": "Lレンタル彼女bK"
+   "identity_evidence_ref": "dmm:5079 型式=未掲載 メーカー=ミズホ 導入=2026-11 確認日=2026-09-03",
+   "market_release_date": "2026-11-02",
+   "observed_model_code": "LラグナドールZI",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
   },
   "checker": {
    "coinRate": 31.0,
@@ -2756,186 +2243,41 @@
    "modes": [
     {
      "key": "normal",
-     "label": "BIG後"
+     "label": "AT間"
     },
     {
-     "key": "reg",
-     "label": "REG後"
+     "key": "cz",
+     "label": "CZ間"
     },
     {
      "key": "reset",
-     "label": "設定変更後"
+     "label": "リセット後"
     }
    ],
    "normal": {
-    "ceiling": 1000,
-    "caution": 600,
-    "good": 700,
-    "excellent": 770,
-    "target": 700
+    "ceiling": 999,
+    "caution": 720,
+    "good": 720,
+    "excellent": 720,
+    "target": 720
    },
-   "reg": {
-    "caution": 400,
-    "good": 500,
-    "excellent": 500,
-    "ceiling": 800,
-    "target": 500
+   "cz": {
+    "caution": 390,
+    "good": 390,
+    "excellent": 390,
+    "ceiling": 500,
+    "target": 390
    },
    "reset": {
-    "caution": 250,
-    "good": 350,
-    "excellent": 350,
-    "ceiling": 600,
-    "target": 350
+    "caution": 120,
+    "good": 120,
+    "excellent": 120,
+    "ceiling": 500,
+    "target": 120
    }
   },
   "series": "",
-  "targetProjection": "0f840156e7d6b83c"
- },
- {
-  "slug": "dmm_5101",
-  "name": "スマスロ 快盗天使ツインエンジェル2",
-  "seo": {
-   "title": "スマスロ 快盗天使ツインエンジェル2 スペック・基本情報"
-  },
-  "info": "スマスロA+ART",
-  "strategy": "",
-  "aliases": [
-   "ツイン2",
-   "スマスロツイン2",
-   "ツインエンジェル2"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "NONE",
-   "confirmed_topics": [
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "ceiling",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "cz:エンジェルチャレンジ",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-10",
-   "input_digest": "sha256:ff6875a4aedcd074b651e1045f96b18e6224dae2cbf3cbb3b9091987b72b3d84"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "sammy",
-   "official_product_url": "https://p-town.dmm.com/machines/5101",
-   "announced_name": "スマスロ 快盗天使ツインエンジェル2",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5101 型式=未掲載 メーカー=サミー 導入=2026-12-07 確認日=2026-09-24",
-   "market_release_date": "2026-12-07"
-  },
-  "checker": {
-   "coinRate": 35,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {}
-  },
-  "series": ""
- },
- {
-  "slug": "dmm_5109",
-  "name": "スマスロゼーガペインETR",
-  "seo": {
-   "title": "スマスロゼーガペインETR 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ゼーガペイン",
-   "ゼーガ",
-   "ゼーガETR",
-   "ゼーガペインETR",
-   "スマスロゼーガ",
-   "ぜーがぺいん"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "ceiling:GAME:CZ間",
-    "ceiling:GAME:ボーナス・AT間",
-    "cz:シズノ覚醒ゾーン",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-13",
-   "input_digest": "sha256:3465f8032fa7fa1312e3fe2cea5130303d69dcf89d51ff9cb92b83550bb3106e"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "yamasa_next",
-   "official_product_url": "https://p-town.dmm.com/machines/5109",
-   "announced_name": "スマスロゼーガペインETR",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5109 型式=未掲載 メーカー=山佐ネクスト 導入=2026-12 確認日=2026-09-10",
-   "market_release_date": "2026-12-07",
-   "observed_model_code": "LパチスロゼーガペインETRND06G",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "ボーナス・AT間"
-    }
-   ],
-   "normal": {
-    "ceiling": 831,
-    "caution": 450,
-    "good": 550,
-    "target": 550
-   }
-  },
-  "series": "",
-  "targetProjection": "32cf3045da5f0dfb"
+  "targetProjection": "b49a6d3a08dc2560"
  },
  {
   "slug": "dmm_5096",
@@ -3021,83 +2363,6 @@
   "targetProjection": "bb44a610619619f6"
  },
  {
-  "slug": "dmm_5147",
-  "name": "Lアサルトリリィ",
-  "seo": {
-   "title": "Lアサルトリリィ 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "アサルトリリィ",
-   "アサリリ",
-   "スマスロアサルトリリィ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "cz",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at_prob",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:ボーナス間",
-    "ceiling:THROUGH:ボーナス",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-08",
-   "input_digest": "sha256:698f40caf979bc93aa40a0842980ba5dcb2db41dfbacc99cb52c4bbe039e2bb3"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "dmm:スパイキー",
-   "official_product_url": "https://p-town.dmm.com/machines/5147",
-   "announced_name": "Lアサルトリリィ",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5147 型式=LアサルトリリィNA メーカー=スパイキー 導入=2026-12-07 確認日=2026-11-29",
-   "market_release_date": "2026-12-07",
-   "_model_code_sources": [
-    "p-town.dmm.com",
-    "pachiseven.jp"
-   ],
-   "regulatory_model_code": "LアサルトリリィNA"
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "ボーナス間"
-    }
-   ],
-   "normal": {
-    "ceiling": 800,
-    "good": 550,
-    "target": 550
-   }
-  },
-  "series": "",
-  "targetProjection": "39d1a03571710a8d"
- },
- {
   "slug": "dmm_5090",
   "name": "スマート沖スロ ハイハイシオサイRe",
   "seo": {
@@ -3172,6 +2437,85 @@
   },
   "targetProjection": "8274ea204095e581",
   "series": ""
+ },
+ {
+  "slug": "dmm_5120",
+  "name": "スロット Vivy -Fluorite Eye’s Song-",
+  "seo": {
+   "title": "スロット Vivy -Fluorite Eye’s Song- 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "Vivy",
+   "ヴィヴィ",
+   "ゔぃゔぃ",
+   "ビビ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at_prob",
+    "ceiling:CYCLE:規定ポイント到達",
+    "ceiling:GAME:AT間",
+    "cz:アクセスチャンスex",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-24",
+   "input_digest": "sha256:72475a1dd0d0fdcb08cf5d736ad955d457a2b493263b6da52e623bb07fc9fbff"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "daitogiken",
+   "official_product_url": "https://p-town.dmm.com/machines/5120",
+   "announced_name": "スロット Vivy -Fluorite Eye’s Song-",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5120 型式=L/Vivy/A5 メーカー=大都技研 導入=2026-11-02 確認日=2026-10-15",
+   "market_release_date": "2026-11-02",
+   "observed_model_code": "L/Vivy/A5",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 31,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 800,
+    "caution": 450,
+    "good": 550,
+    "target": 550
+   }
+  },
+  "series": "",
+  "targetProjection": "d9017d3adaea3f1b"
  },
  {
   "slug": "dmm_5121",
@@ -3653,6 +2997,115 @@
    ]
   },
   "series": "ジャグラー"
+ },
+ {
+  "slug": "pw_10543",
+  "name": "Lパチスロ 彼女、お借りします",
+  "seo": {
+   "title": "Lパチスロ 彼女、お借りします 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "かのかり",
+   "カノカリ",
+   "彼女お借りします",
+   "レンタル彼女",
+   "かのじょおかりします"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:BIG後",
+    "ceiling:GAME:REG後",
+    "ceiling:THROUGH:レンチャンス",
+    "cz:レンカノチャレンジ",
+    "cz:妄想dt(デート)チャレンジ",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-11",
+   "input_digest": "sha256:59cac968887ae2878c03fdcfbc6cca8661b5d5bca6a7fb5ebc9420c7ddce4ef9"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-09-07",
+  "identity": {
+   "manufacturer_id": "sankyo",
+   "official_product_url": "https://p-town.dmm.com/machines/5065",
+   "announced_name": "Lパチスロ 彼女、お借りします",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5065 型式=Lレンタル彼女bK メーカー=SANKYO 導入=2026-09-07 確認日=2026-08-16",
+   "market_release_date": "2026-09-07",
+   "_model_code_sources": [
+    "chonborista.com",
+    "p-town.dmm.com",
+    "p-world.co.jp"
+   ],
+   "_legacy_evidence_ref": "pworld:10543 型式=Lレンタル彼女bK 検定=630270 確認日=2026-08-13",
+   "_legacy_official_product_url": "https://www.p-world.co.jp/machine/database/10543",
+   "regulatory_model_code": "Lレンタル彼女bK"
+  },
+  "checker": {
+   "coinRate": 31.0,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "BIG後"
+    },
+    {
+     "key": "reg",
+     "label": "REG後"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
+    }
+   ],
+   "normal": {
+    "ceiling": 1000,
+    "caution": 600,
+    "good": 700,
+    "excellent": 770,
+    "target": 700
+   },
+   "reg": {
+    "caution": 400,
+    "good": 500,
+    "excellent": 500,
+    "ceiling": 800,
+    "target": 500
+   },
+   "reset": {
+    "caution": 250,
+    "good": 350,
+    "excellent": 350,
+    "ceiling": 600,
+    "target": 350
+   }
+  },
+  "series": "",
+  "targetProjection": "0f840156e7d6b83c"
  },
  {
   "slug": "pw_10510",
@@ -7467,6 +6920,553 @@
   "tenjo_games": 777,
   "tenjo_display": "ボーナス間777G+α",
   "series": ""
+ },
+ {
+  "slug": "valvrave2",
+  "name": "Lパチスロ 革命機ヴァルヴレイヴ2",
+  "seo": {
+   "title": "Lパチスロ 革命機ヴァルヴレイヴ2 狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "5.6枚 CZ間550G〜 / ボーナス間950G〜 / 決戦スルー 0スルー550G〜／3スルー0G〜 / 周期 1周期目550G〜／5周期目0G〜 / リセット550G〜",
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "cz",
+     "label": "CZ間"
+    },
+    {
+     "key": "bonus",
+     "label": "ボーナス間"
+    },
+    {
+     "key": "suru",
+     "label": "決戦スルー",
+     "hasSuru": true
+    },
+    {
+     "key": "cycle",
+     "label": "周期",
+     "hasCycle": true
+    },
+    {
+     "key": "reset",
+     "label": "リセット"
+    }
+   ],
+   "cz": {
+    "excellent": 800,
+    "good": 600,
+    "caution": 400,
+    "note": "CZ間天井999G+α。液晶のG数カウンタで確認。",
+    "byRate": {
+     "eq56": {
+      "caution": 380,
+      "excellent": 750,
+      "target": 550,
+      "good": 550,
+      "note": "5.6枚交換ならCZ間550Gから狙い目です。"
+     },
+     "rate55": {
+      "caution": 400,
+      "excellent": 800,
+      "target": 600,
+      "good": 600,
+      "note": "6.0枚交換ではCZ間600Gが基準です。"
+     },
+     "rate50": {
+      "caution": 500,
+      "excellent": 900,
+      "target": 700,
+      "good": 700,
+      "note": "6.5枚交換ではCZ間700Gから見ます。"
+     },
+     "rate45": {
+      "caution": 600,
+      "excellent": 999,
+      "target": 800,
+      "good": 800,
+      "note": "7.0枚交換ではCZ間800Gからが実戦ラインです。"
+     }
+    },
+    "ceiling": 999
+   },
+   "bonus": {
+    "excellent": 1200,
+    "good": 1000,
+    "caution": 700,
+    "note": "ボーナス間天井1500G+α。長期ハマり台を宵越しで狙う形が基本。",
+    "byRate": {
+     "eq56": {
+      "caution": 700,
+      "excellent": 1150,
+      "target": 950,
+      "good": 950,
+      "note": "5.6枚交換ならボーナス間950Gが目安です。"
+     },
+     "rate55": {
+      "caution": 700,
+      "excellent": 1200,
+      "target": 1000,
+      "good": 1000,
+      "note": "6.0枚交換ではボーナス間1000Gが基準です。"
+     },
+     "rate50": {
+      "caution": 800,
+      "excellent": 1300,
+      "target": 1100,
+      "good": 1100,
+      "note": "6.5枚交換ではボーナス間1100Gから。"
+     },
+     "rate45": {
+      "caution": 900,
+      "excellent": 1400,
+      "target": 1200,
+      "good": 1200,
+      "note": "7.0枚交換ではボーナス間1200G基準で見ます。"
+     }
+    },
+    "ceiling": 1500,
+    "target": 1000
+   },
+   "suru": {
+    "suruMax": 3,
+    "suru": [
+     {
+      "count": 0,
+      "excellent": 800,
+      "good": 600,
+      "caution": 400,
+      "note": "0スルー。CZ間ボーダーと同じ600G〜が目安です。ボーナス間やリセットの台とは前提を分けてください。",
+      "byRate": {
+       "eq56": {
+        "caution": 380,
+        "excellent": 750,
+        "target": 550,
+        "good": 550,
+        "note": "5.6枚交換の0スルーはCZ間と同じ550G基準です。"
+       },
+       "rate55": {
+        "caution": 400,
+        "excellent": 800,
+        "target": 600,
+        "good": 600,
+        "note": "6.0枚交換の0スルーは600Gが基準です。"
+       },
+       "rate50": {
+        "caution": 500,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "6.5枚交換の0スルーは700Gから見ます。"
+       },
+       "rate45": {
+        "caution": 600,
+        "excellent": 1000,
+        "target": 800,
+        "good": 800,
+        "note": "7.0枚交換の0スルーは800Gからが実戦ラインです。"
+       }
+      }
+     },
+     {
+      "count": 1,
+      "excellent": 600,
+      "good": 400,
+      "caution": 200,
+      "note": "1スルー。0スルーよりひと回り浅くなるので、決戦回数が見える台を優先してください。",
+      "byRate": {
+       "eq56": {
+        "caution": 180,
+        "excellent": 550,
+        "target": 350,
+        "good": 350,
+        "note": "5.6枚交換の1スルーは350Gから候補です。"
+       },
+       "rate55": {
+        "caution": 200,
+        "excellent": 600,
+        "target": 400,
+        "good": 400,
+        "note": "6.0枚交換の1スルーは400G基準です。"
+       },
+       "rate50": {
+        "caution": 280,
+        "excellent": 700,
+        "target": 500,
+        "good": 500,
+        "note": "6.5枚交換の1スルーは500G前後から。"
+       },
+       "rate45": {
+        "caution": 380,
+        "excellent": 800,
+        "target": 600,
+        "good": 600,
+        "note": "7.0枚交換の1スルーは600G近辺からが実戦ラインです。"
+       }
+      }
+     },
+     {
+      "count": 2,
+      "excellent": 300,
+      "good": 100,
+      "caution": 0,
+      "note": "2スルー。かなり浅いG数から積極的に狙えます。CZ間やボーナス間より、決戦回数の方を優先して判断してください。",
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "excellent": 300,
+        "target": 50,
+        "good": 50,
+        "note": "5.6枚交換の2スルーは50G前後から見られます。"
+       },
+       "rate55": {
+        "caution": 0,
+        "excellent": 300,
+        "target": 100,
+        "good": 100,
+        "note": "6.0枚交換の2スルーは100G基準です。"
+       },
+       "rate50": {
+        "caution": 40,
+        "excellent": 380,
+        "target": 150,
+        "good": 150,
+        "note": "6.5枚交換の2スルーは150G前後から。"
+       },
+       "rate45": {
+        "caution": 100,
+        "excellent": 460,
+        "target": 200,
+        "good": 200,
+        "note": "7.0枚交換の2スルーは200G前後からが実戦ラインです。"
+       }
+      }
+     },
+     {
+      "count": 3,
+      "excellent": 50,
+      "good": 0,
+      "caution": 0,
+      "note": "3スルー。次回ボーナスが革命ボーナス濃厚。0G〜で着席OK。",
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "excellent": 50,
+        "target": 0,
+        "good": 0,
+        "note": "3スルーは交換率不問で0Gからです。"
+       },
+       "rate55": {
+        "caution": 0,
+        "excellent": 50,
+        "target": 0,
+        "good": 0,
+        "note": "3スルーは交換率不問で0Gからです。"
+       },
+       "rate50": {
+        "caution": 0,
+        "excellent": 50,
+        "target": 0,
+        "good": 0,
+        "note": "3スルーは交換率不問で0Gからです。"
+       },
+       "rate45": {
+        "caution": 0,
+        "excellent": 50,
+        "target": 0,
+        "good": 0,
+        "note": "3スルーは交換率不問で0Gからです。"
+       }
+      }
+     }
+    ]
+   },
+   "cycle": {
+    "cycle": [
+     {
+      "count": 1,
+      "excellent": 800,
+      "good": 600,
+      "caution": 400,
+      "note": "1周期目。CZ間天井狙いと同じ基準です。周期が浅いのでG数重視で見てください。",
+      "byRate": {
+       "eq56": {
+        "excellent": 750,
+        "good": 550,
+        "caution": 380,
+        "note": "5.6枚交換の1周期目はCZ間と同じ550G基準です。"
+       },
+       "rate55": {
+        "excellent": 800,
+        "good": 600,
+        "caution": 400,
+        "note": "6.0枚交換の1周期目は600G基準です。"
+       },
+       "rate50": {
+        "excellent": 900,
+        "good": 700,
+        "caution": 500,
+        "note": "6.5枚交換の1周期目は700Gから見ます。"
+       },
+       "rate45": {
+        "excellent": 1000,
+        "good": 800,
+        "caution": 600,
+        "note": "7.0枚交換の1周期目は800Gからが実戦ラインです。"
+       }
+      }
+     },
+     {
+      "count": 2,
+      "excellent": 700,
+      "good": 500,
+      "caution": 300,
+      "note": "2周期目。通常Aなら約30%でCZ当選のゾーンですが、まだG数も必要です。",
+      "byRate": {
+       "eq56": {
+        "excellent": 600,
+        "good": 400,
+        "caution": 250,
+        "note": "5.6枚交換の2周期目は400Gから候補です。"
+       },
+       "rate55": {
+        "excellent": 700,
+        "good": 500,
+        "caution": 300,
+        "note": "6.0枚交換の2周期目は500G基準です。"
+       },
+       "rate50": {
+        "excellent": 800,
+        "good": 600,
+        "caution": 400,
+        "note": "6.5枚交換の2周期目は600Gから見ます。"
+       },
+       "rate45": {
+        "excellent": 900,
+        "good": 700,
+        "caution": 500,
+        "note": "7.0枚交換の2周期目は700Gからが実戦ラインです。"
+       }
+      }
+     },
+     {
+      "count": 3,
+      "excellent": 500,
+      "good": 300,
+      "caution": 150,
+      "note": "3周期目。通常Bなら天井ですがモード判別は困難。G数300G〜なら候補に入ります。",
+      "byRate": {
+       "eq56": {
+        "excellent": 400,
+        "good": 250,
+        "caution": 100,
+        "note": "5.6枚交換の3周期目は250Gから候補です。"
+       },
+       "rate55": {
+        "excellent": 500,
+        "good": 300,
+        "caution": 150,
+        "note": "6.0枚交換の3周期目は300G基準です。"
+       },
+       "rate50": {
+        "excellent": 600,
+        "good": 400,
+        "caution": 200,
+        "note": "6.5枚交換の3周期目は400Gから見ます。"
+       },
+       "rate45": {
+        "excellent": 700,
+        "good": 500,
+        "caution": 300,
+        "note": "7.0枚交換の3周期目は500Gからが実戦ラインです。"
+       }
+      }
+     },
+     {
+      "count": 4,
+      "excellent": 300,
+      "good": 150,
+      "caution": 0,
+      "note": "4周期目。狙い目に入り始めます。",
+      "byRate": {
+       "eq56": {
+        "excellent": 200,
+        "good": 100,
+        "caution": 0,
+        "note": "5.6枚交換の4周期目は100Gから候補です。"
+       },
+       "rate55": {
+        "excellent": 300,
+        "good": 150,
+        "caution": 0,
+        "note": "6.0枚交換の4周期目は150G基準です。"
+       },
+       "rate50": {
+        "excellent": 400,
+        "good": 200,
+        "caution": 50,
+        "note": "6.5枚交換の4周期目は200Gから見ます。"
+       },
+       "rate45": {
+        "excellent": 500,
+        "good": 300,
+        "caution": 100,
+        "note": "7.0枚交換の4周期目は300Gからが実戦ラインです。"
+       }
+      }
+     },
+     {
+      "count": 5,
+      "excellent": 100,
+      "good": 0,
+      "caution": 0,
+      "note": "5周期目。通常Cなら天井。0G近辺から積極的に狙えます。",
+      "byRate": {
+       "eq56": {
+        "excellent": 50,
+        "good": 0,
+        "caution": 0,
+        "note": "5.6枚交換の5周期目は0Gから見られます。"
+       },
+       "rate55": {
+        "excellent": 100,
+        "good": 0,
+        "caution": 0,
+        "note": "6.0枚交換の5周期目は0Gから候補です。"
+       },
+       "rate50": {
+        "excellent": 150,
+        "good": 50,
+        "caution": 0,
+        "note": "6.5枚交換の5周期目は50G前後から。"
+       },
+       "rate45": {
+        "excellent": 200,
+        "good": 100,
+        "caution": 0,
+        "note": "7.0枚交換の5周期目は100Gからが目安です。"
+       }
+      }
+     },
+     {
+      "count": 6,
+      "excellent": 0,
+      "good": 0,
+      "caution": 0,
+      "note": "6周期目。CZ天井確定。G数不問で着席OK。",
+      "byRate": {
+       "eq56": {
+        "excellent": 0,
+        "good": 0,
+        "caution": 0,
+        "note": "6周期目は交換率不問で0Gからです。"
+       },
+       "rate55": {
+        "excellent": 0,
+        "good": 0,
+        "caution": 0,
+        "note": "6周期目は交換率不問で0Gからです。"
+       },
+       "rate50": {
+        "excellent": 0,
+        "good": 0,
+        "caution": 0,
+        "note": "6周期目は交換率不問で0Gからです。"
+       },
+       "rate45": {
+        "excellent": 0,
+        "good": 0,
+        "caution": 0,
+        "note": "6周期目は交換率不問で0Gからです。"
+       }
+      }
+     }
+    ]
+   },
+   "reset": {
+    "excellent": 650,
+    "good": 600,
+    "caution": 500,
+    "note": "設定変更後はボーナス・AT間天井1000G、周期天井は最大3周期に短縮。",
+    "byRate": {
+     "eq56": {
+      "caution": 450,
+      "excellent": 600,
+      "target": 550,
+      "good": 550,
+      "note": "5.6枚交換ならリセット後550Gから狙い目です。"
+     },
+     "rate55": {
+      "caution": 500,
+      "excellent": 650,
+      "target": 600,
+      "good": 600,
+      "note": "6.0枚交換ではリセット後600Gが基準です。"
+     },
+     "rate50": {
+      "caution": 550,
+      "excellent": 700,
+      "target": 650,
+      "good": 650,
+      "note": "6.5枚交換ではリセット後650Gを目安にします。"
+     },
+     "rate45": {
+      "caution": 600,
+      "excellent": 750,
+      "target": 700,
+      "good": 700,
+      "note": "7.0枚交換ではリセット後700Gからが目安です。"
+     }
+    },
+    "ceiling": 1000,
+    "target": 600
+   },
+   "defaultRate": "eq56",
+   "exchangeRates": [
+    {
+     "key": "eq56",
+     "label": "5.6枚"
+    },
+    {
+     "key": "rate55",
+     "label": "6.0枚"
+    },
+    {
+     "key": "rate50",
+     "label": "6.5枚"
+    },
+    {
+     "key": "rate45",
+     "label": "7.0枚"
+    }
+   ],
+   "limit": 1500,
+   "coinRate": 32.7
+  },
+  "limit": 1500,
+  "tenjo_display": "CZ間999G+α／ボーナス&AT間1500G+α",
+  "tenjo_games": 999,
+  "strategyByRate": {
+   "eq56": "CZ間550G〜 / ボーナス間950G〜 / 決戦スルー 0スルー550G〜／3スルー0G〜 / 周期 1周期目550G〜／5周期目0G〜 / リセット550G〜",
+   "rate55": "CZ間600G〜 / ボーナス間1000G〜 / 決戦スルー 0スルー600G〜／3スルー0G〜 / 周期 1周期目600G〜／5周期目0G〜 / リセット600G〜",
+   "rate50": "CZ間700G〜 / ボーナス間1100G〜 / 決戦スルー 0スルー700G〜／3スルー0G〜 / 周期 1周期目700G〜／6周期目0G〜 / リセット650G〜",
+   "rate45": "CZ間800G〜 / ボーナス間1200G〜 / 決戦スルー 0スルー800G〜／3スルー0G〜 / 周期 1周期目800G〜／6周期目0G〜 / リセット700G〜"
+  },
+  "aliases": [
+   "ヴァルヴレイヴ",
+   "バルブレイブ",
+   "ヴヴヴ",
+   "VVV"
+  ],
+  "original": {
+   "title": "革命機ヴァルヴレイヴ",
+   "kind": "アニメ",
+   "search": "革命機ヴァルヴレイヴ Blu-ray"
+  },
+  "series": "革命機ヴァルヴレイヴ",
+  "release_date": "2025-11-04"
  },
  {
   "slug": "railgun2",
