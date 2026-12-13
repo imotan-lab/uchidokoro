@@ -418,7 +418,7 @@
    "グールFT"
   ],
   "limit": 1200,
-  "tenjo_display": "CZ間600G+α／AT間1200G+α",
+  "tenjo_display": "CZ間600G+α（液晶ゲーム数）／AT間1200G+α（実ゲーム数）",
   "tenjo_games": 600,
   "strategyByRate": {
    "eq56": "CZ間350G〜 / AT間 0スルー700G〜 / リセット80G〜",
