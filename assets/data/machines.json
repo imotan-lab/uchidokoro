@@ -14507,7 +14507,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-20",
+   "decided_at": "2026-12-14",
    "input_digest": "sha256:a452075fd5cd7a3d1aa00a10de27a6ddeb71b45f2b348c6450442f04cc4605ca"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -14519,7 +14519,11 @@
    "identity_tier": "CATALOG_BOUND",
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5136 型式=未掲載 メーカー=セブンリーグ 導入=2027-01 確認日=2026-10-22",
-   "market_release_date": "2027-01-12"
+   "market_release_date": "2027-01-12",
+   "observed_model_code": "LモンキーターンREDSC04H",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
   },
   "series": "モンキーターン"
  },
