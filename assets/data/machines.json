@@ -534,12 +534,12 @@
    "ceiling_state": "PRESENT",
    "confirmed_topics": [
     "ceiling",
+    "cz",
     "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
-    "cz",
     "strategy",
     "reset"
    ],
@@ -550,12 +550,13 @@
     "ceiling:GAME:AT間",
     "ceiling:GAME:ボーナス間",
     "ceiling:THROUGH:ボーナス",
+    "cz:リリィチャレンジ",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
    "decided_at": "2026-12-14",
-   "input_digest": "sha256:698f40caf979bc93aa40a0842980ba5dcb2db41dfbacc99cb52c4bbe039e2bb3"
+   "input_digest": "sha256:565adaa14d5850d39cd8df297725ee48c83f2451df083ae365fd1ac6375abd43"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
