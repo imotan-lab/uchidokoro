@@ -554,7 +554,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-08",
+   "decided_at": "2026-12-14",
    "input_digest": "sha256:698f40caf979bc93aa40a0842980ba5dcb2db41dfbacc99cb52c4bbe039e2bb3"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -579,16 +579,25 @@
     {
      "key": "normal",
      "label": "ボーナス間"
+    },
+    {
+     "key": "at",
+     "label": "AT間"
     }
    ],
    "normal": {
     "ceiling": 800,
-    "good": 550,
-    "target": 550
+    "good": 590,
+    "target": 590
+   },
+   "at": {
+    "good": 830,
+    "ceiling": 1400,
+    "target": 830
    }
   },
   "series": "",
-  "targetProjection": "39d1a03571710a8d"
+  "targetProjection": "a53deea70dd94f2e"
  },
  {
   "slug": "sao2",
