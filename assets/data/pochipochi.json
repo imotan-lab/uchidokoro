@@ -746,10 +746,23 @@
           "label": "合算",
           "rateKey": "bonusTotal",
           "sub": "BIGとREGの合計"
+        },
+        {
+          "id": "big",
+          "label": "BIG",
+          "rateKey": "big",
+          "sub": "BIGだけの回数"
         }
       ],
-      "note": "BIGとREGを合わせた回数をカウントします。",
+      "note": "合算はBIGとREGを合わせた回数、BIGはBIGだけの回数をカウントします。",
       "rates": {
+        "big": {
+          "1": "1/268.8",
+          "2": "1/262.0",
+          "4": "1/228.8",
+          "5": "1/218.7",
+          "6": "1/199.6"
+        },
         "bonusTotal": {
           "1": "1/193.3",
           "2": "1/188.4",
@@ -5050,8 +5063,8 @@
       "result": "NONE"
     },
     "dmm_5090": {
-      "checked": "2026-12-10",
-      "result": "NONE"
+      "checked": "2026-12-17",
+      "result": "HAS"
     },
     "dmm_5095": {
       "checked": "2026-12-15",
