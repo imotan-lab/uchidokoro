@@ -7689,15 +7689,18 @@
     "good": 750,
     "caution": 650,
     "note": "天井ボーナス間1250G+α。750G〜から狙い目です。",
-    "target": 750
+    "target": 750,
+    "ceiling": 1250
    },
    "reset": {
     "excellent": 850,
     "good": 400,
     "caution": 300,
     "note": "設定変更後は天井が850G+αに短縮。リセット台は400G〜から狙い目です。",
-    "target": 400
-   }
+    "target": 400,
+    "ceiling": 850
+   },
+   "coinRate": 32.2
   },
   "limit": 1250,
   "original": {
@@ -7707,7 +7710,8 @@
   },
   "release_date": "2025-10-06",
   "tenjo_games": 1250,
-  "tenjo_display": "1250G+α（通常A）"
+  "tenjo_display": "1250G+α（通常A）",
+  "series": "ルパン三世"
  },
  {
   "slug": "babel",
