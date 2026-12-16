@@ -6648,7 +6648,9 @@
     "excellent": 650,
     "good": 400,
     "caution": 300,
-    "note": "リセット後はST間800G+αで天井。400G〜が狙い目。"
+    "note": "リセット後はST間800G+αで天井。400G〜が狙い目。",
+    "ceiling": 800,
+    "target": 400
    },
    "limit": 1000
   },
@@ -6659,7 +6661,9 @@
    "search": "銀河英雄伝説 田中芳樹"
   },
   "release_date": "2025-12-08",
-  "series": ""
+  "series": "",
+  "tenjo_games": 1000,
+  "tenjo_display": "ST間1000G+α"
  },
  {
   "slug": "bakemonogatari",
