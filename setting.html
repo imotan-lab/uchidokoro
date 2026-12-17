@@ -940,8 +940,12 @@ const MACHINE_CONFIGS = {
     fields: [
       {"id": "weakCherry", "label": "弱チェリー", "sub": "通常時", "rateKey": "weakCherry"},
       {"id": "weakNami", "label": "弱波", "sub": "通常時", "rateKey": "weakNami"},
+      {"id": "bonusHit", "label": "ボーナス初当たり", "sub": "通常時の初当たり（BIG・REG合算）", "rateKey": "bonusHit"},
+      {"id": "atHit", "label": "AT初当たり", "sub": "通常時の初当たり", "rateKey": "atHit"},
     ],
     rates: {
+      atHit: {1:1/561.0,2:1/555.7,3:1/502.0,4:1/464.4,5:1/424.3,6:1/400.8},
+      bonusHit: {1:1/275.4,2:1/274.0,3:1/267.3,4:1/251.1,5:1/229.9,6:1/223.4},
       weakCherry: {1:1/72.8,2:1/72.0,3:1/71.2,4:1/70.5,5:1/68.3,6:1/66.9},
       weakNami: {1:1/109.2,2:1/107.4,3:1/105.7,4:1/104.0,5:1/102.4,6:1/99.3},
     }
