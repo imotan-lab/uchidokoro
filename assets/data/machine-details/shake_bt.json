@@ -197,6 +197,18 @@
     {
      "trigger": "REG中チャレンジベルボイス：Amazing",
      "hint": "設定5以上濃厚"
+    },
+    {
+     "trigger": "REG中チャレンジベルボイス：Feel so good",
+     "hint": "高設定示唆（弱）"
+    },
+    {
+     "trigger": "REG中チャレンジベルボイス：Excellent",
+     "hint": "高設定示唆（中）"
+    },
+    {
+     "trigger": "REG中チャレンジベルボイス：Unbelievable",
+     "hint": "高設定示唆（強）"
     }
    ]
   }
