@@ -14958,6 +14958,31 @@ MUTATIONS = [
         "after": '    return bool(_re.fullmatch(r"[0-9]+/[0-9][0-9.,]*", f1)) \\\n',
         "run": ["scripts/confirmed_values.py"],
     },
+    # ─── 2026-12-19・配列の札（[きっかけ, 示唆]）を記事直しの道具で直す（朝の更新タスクの自己修正） ─────────
+    {
+        "why": "★記事直し：配列の札（[きっかけ, 示唆]）を読まない"
+               "（★where=settei でも「実データに無い行」で断られ、出典と違う札を直せない★）★",
+        "file": "scripts/decide_now.py",
+        "before": "        return [(i, row[i]) for i in range(min(len(row), 2)) if isinstance(row[i], str)]\n",
+        "after": "        return []\n",
+        "run": ["scripts/decide_now.py"],
+    },
+    {
+        "why": "★記事直し：配列の札の一部だけの置き換えを受ける"
+               "（★検査が一文で切れ、セルの残りの数字が検査から外れる★）★",
+        "file": "scripts/decide_now.py",
+        "before": "                        if not exact and isinstance(row, dict) and before and v.count(before) == 1:\n",
+        "after": "                        if not exact and before and v.count(before) == 1:\n",
+        "run": ["scripts/decide_now.py"],
+    },
+    {
+        "why": "★記事直し：replace の after に辞書を受ける"
+               "（★{text, badge} を渡すと強さの印の決まりを抜けて書ける★）★",
+        "file": "scripts/decide_now.py",
+        "before": "        if a[\"op\"] == \"replace\" and not (isinstance(a.get(\"before\"), str) and isinstance(a.get(\"after\"), str)):\n",
+        "after": "        if False:\n",
+        "run": ["scripts/decide_now.py"],
+    },
 ]
 
 

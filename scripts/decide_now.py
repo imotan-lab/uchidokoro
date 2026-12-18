@@ -678,9 +678,18 @@ def _elems(d: dict, where: str) -> list:
         for sec in (d.get("sections") or []):
             if isinstance(sec, dict) and sec.get("type") == "settei":
                 for r in (sec.get("rows") or []):
-                    if isinstance(r, dict):
-                        out += [r[k] for k in ("trigger", "hint") if isinstance(r.get(k), str)]
+                    out += [v for _k, v in _settei_cells(r)]
     return out
+
+
+def _settei_cells(row) -> list:
+    """★札の (場所, 文字) を並べる1か所★（2026-12-19）＝dict の札は trigger / hint、
+    配列の札（["きっかけ", "示唆"]）は 0 / 1。文字でないものは並べない。"""
+    if isinstance(row, dict):
+        return [(k, row[k]) for k in ("trigger", "hint") if isinstance(row.get(k), str)]
+    if isinstance(row, (list, tuple)):
+        return [(i, row[i]) for i in range(min(len(row), 2)) if isinstance(row[i], str)]
+    return []
 
 
 def check_range(d: dict, a: dict) -> tuple:
@@ -751,8 +760,8 @@ def _where_hits(d: dict, before, settei: bool = False) -> list:
                 if isinstance(t, dict) and t.get("label") == before]
         if settei and sec.get("type") == "settei":
             # ★札は where に settei と言ったときだけ数える★（言わない決定の動きを変えない・Codexの指摘）
-            got += ["設定示唆の札" for r in (sec.get("rows") or []) if isinstance(r, dict)
-                    for k in ("trigger", "hint") if r.get(k) == before]
+            got += ["設定示唆の札" for r in (sec.get("rows") or [])
+                    for _k, v in _settei_cells(r) if v == before]
     for row in (d.get("factTable") or []):
         if isinstance(row, (list, tuple)):
             got += ["基本情報表" for c in row if c == before]
@@ -1084,15 +1093,12 @@ def _outside_plan(d: dict, a: dict, where: str = "") -> tuple | None:
                 if not (isinstance(sec, dict) and sec.get("type") == "settei"):
                     continue
                 for ri, row in enumerate(sec.get("rows") or []):
-                    if not isinstance(row, dict):
-                        continue
-                    for key in ("trigger", "hint"):
-                        v = row.get(key)
-                        if not isinstance(v, str):
-                            continue
+                    for key, v in _settei_cells(row):
                         if exact and v == before:
                             return ("settei", (si, ri), key, a)
-                        if not exact and before and v.count(before) == 1:
+                        # ★配列の札は丸ごと一致だけ★（2026-12-19・Codexの指摘＝一部置換は検査を一文で切るので、
+                        #   セルの残りの数字が検査から外れる。名指しの経路と同じ決まり）
+                        if not exact and isinstance(row, dict) and before and v.count(before) == 1:
                             return ("settei_in", (si, ri), key, a)
         return None
     # ★★丸ごと一致を先に見る★★（部分一致より優先＝いままでの動きを変えない）
@@ -1196,6 +1202,10 @@ def _load_decision(path: str) -> dict:
             raise ValueError("drop には消す行の逐語が要ります")
         if a["op"] == "replace" and not (a.get("before") and a.get("after")):
             raise ValueError("replace には before と after が要ります")
+        # ★★before / after は文字だけ★★（2026-12-19・Codexの指摘＝after に {"text","badge"} を渡すと、
+        #   検査は文字に直して通り、書くときは辞書のまま入って強さの印の決まり（badge の検査）を抜けられた）
+        if a["op"] == "replace" and not (isinstance(a.get("before"), str) and isinstance(a.get("after"), str)):
+            raise ValueError("replace の before と after は文字で書いてください（印を変えるときは badge で）")
         if a["op"] == "drop_section" and not a.get("text"):
             raise ValueError("drop_section には消す節の見出し（text）が要ります")
         if a["op"] == "drop_row" and not (
@@ -3451,6 +3461,59 @@ def _selftest_body() -> int:
                                   "after": "白", "why": "色の取り違え",
                                   "meaning_why": "2AIで出典を読み、画面の色の取り違えだと判断しました"}])
         t("　札の一部だけ（settei_in）も直せる", not _g6["problems"])
+
+        # ★★配列の札（["きっかけ", "示唆"]）も where=settei で直せる★★（2026-12-19・朝タスク）
+        #   ★直す前は★ dict の札だけを見ていたので、配列の札は「実データに無い行」で断られ、
+        #   出典と違う札（バーディーウイングのキャラ紹介「逆順」など）を直せなかった
+        SRL = {"slug": "srl", "sections": [
+            {"title": "設定示唆まとめ", "type": "settei", "rows": [
+                ["キャラ紹介が逆順（全て青背景）", "設定6濃厚"],
+                ["紹介の背景", "全て青背景＝デフォルト／緑背景で設定示唆"]]}]}
+        with io.open(os.path.join(td, "srl.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(SRL, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        _rsl = os.path.join(td, "dsrl.json")
+        io.open(_rsl, "w", encoding="utf-8").write(json.dumps(
+            {"schema_version": SCHEMA, "slug": "srl", "source_sha256": _sha_of("srl"),
+             "decided_by": ["Claude", "codex"],
+             "actions": [{"op": "replace", "where": "settei", "before": "キャラ紹介が逆順（全て青背景）",
+                          "after": "キャラ紹介の周期交差", "why": "逆順ではなく周期交差",
+                          "meaning_why": "2AIで出典を読み、条件は周期交差だと判断しました"},
+                         {"op": "replace", "where": "settei",
+                          "before": "全て青背景＝デフォルト／緑背景で設定示唆", "after": "デフォルト",
+                          "why": "緑背景は設定示唆ではない",
+                          "meaning_why": "2AIで出典を読み、緑背景は別の演出の話だと判断しました"}]},
+            ensure_ascii=False))
+        _gsl = apply_decision(_rsl, apply_it=True, guard=False)
+        _now_sl = json.loads(io.open(os.path.join(td, "srl.json"), encoding="utf-8").read())
+        t("★★配列の札（[きっかけ, 示唆]）も where=settei で直せる★★（2026-12-19）",
+          not _gsl["problems"]
+          and _now_sl["sections"][0]["rows"] == [["キャラ紹介の周期交差", "設定6濃厚"],
+                                                  ["紹介の背景", "デフォルト"]])
+        _rsl2 = os.path.join(td, "dsrl2.json")
+        io.open(_rsl2, "w", encoding="utf-8").write(json.dumps(
+            {"schema_version": SCHEMA, "slug": "srl", "source_sha256": _sha_of("srl"),
+             "decided_by": ["Claude", "codex"],
+             "actions": [{"op": "replace", "where": "settei", "before": "周期",
+                          "after": "周期の交差", "why": "一部だけ",
+                          "meaning_why": "2AIで読み比べ、意味は変わらないと判断しました"}]},
+            ensure_ascii=False))
+        t("　配列の札は一部だけの置き換えを受けない（検査が一文で切れて残りの数字が外れるため）",
+          bool(apply_decision(_rsl2)["problems"]))
+        _rsl3 = os.path.join(td, "dsrl3.json")
+        io.open(_rsl3, "w", encoding="utf-8").write(json.dumps(
+            {"schema_version": SCHEMA, "slug": "srl", "source_sha256": _sha_of("srl"),
+             "decided_by": ["Claude", "codex"],
+             "actions": [{"op": "replace", "where": "settei", "before": "デフォルト",
+                          "after": {"text": "デフォルト", "badge": "ok"}, "why": "辞書で印を変える",
+                          "meaning_why": "2AIで読み比べ、意味は変わらないと判断しました"}]},
+            ensure_ascii=False))
+        try:
+            _bad3 = apply_decision(_rsl3)
+            _bad3_ok = bool(_bad3.get("problems"))
+        except ValueError:
+            _bad3_ok = True
+        t("　after に辞書（{text, badge}）を渡すと断る（印の決まりを抜けさせない）", _bad3_ok)
 
         # ★★同じ札の文字が何行もあるときは、行を名指しして直せる★★（2026-12-05・朝タスク）
         #   ★直す前は★ where="settei" では「3か所あります」で断られ、24記事で直せなかった
