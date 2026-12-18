@@ -14300,7 +14300,7 @@
   "slug": "dmm_5100",
   "name": "スマスロ バジリスク～甲賀忍法帖～Ⅳ",
   "seo": {
-   "title": "スマスロ バジリスク～甲賀忍法帖～Ⅳ スペック・基本情報"
+   "title": "スマスロ バジリスク～甲賀忍法帖～Ⅳ 天井・スペック"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -14316,15 +14316,15 @@
    "schema_version": "page-decision/v2",
    "indexable": true,
    "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
+   "ceiling_state": "PRESENT",
    "confirmed_topics": [
+    "ceiling",
     "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
     "cz",
-    "ceiling",
     "strategy",
     "reset"
    ],
@@ -14332,12 +14332,13 @@
    "claims": [
     "at:UPPER_AT",
     "at_prob",
+    "ceiling:GAME:BT間",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-14",
-   "input_digest": "sha256:8e47b8858875882499c157e10b5d30b556829d4e5c3e1bbd1b941931058142bb"
+   "decided_at": "2026-12-19",
+   "input_digest": "sha256:f372628cccf40fd0b686b4ac6a0fb96ed8e150b7b97521a516e667b2574b1fd4"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
@@ -14353,6 +14354,18 @@
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 1200
+   }
   },
   "series": "バジリスク"
  },
