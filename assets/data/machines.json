@@ -4333,7 +4333,9 @@
     "excellent": 500,
     "good": 250,
     "caution": 150,
-    "note": "設定変更時は650G+αに短縮。"
+    "note": "設定変更時は650G+αに短縮。",
+    "ceiling": 650,
+    "target": 250
    },
    "suru": {
     "suru": [
