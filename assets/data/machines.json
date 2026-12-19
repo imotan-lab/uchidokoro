@@ -14335,12 +14335,13 @@
     "at:UPPER_AT",
     "at_prob",
     "ceiling:GAME:BT間",
+    "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-19",
-   "input_digest": "sha256:f372628cccf40fd0b686b4ac6a0fb96ed8e150b7b97521a516e667b2574b1fd4"
+   "decided_at": "2026-12-20",
+   "input_digest": "sha256:3424f17dae58a58c6444a5019c36a515a2dfb6c7e66e7f76a1047ae93621459f"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
@@ -14358,6 +14359,7 @@
    ]
   },
   "checker": {
+   "coinRate": 30.6,
    "unit": "G",
    "modes": [
     {
