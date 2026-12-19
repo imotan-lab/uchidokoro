@@ -49,7 +49,7 @@
   "scripts/claim_inventory.py": "80d58f1e483edfd4828dc16a9b568d824c251ead2beb498d5ef4f6898ded9e87",
   "scripts/claim_ledger.py": "fedda71a58ba7648ec76b34a69ca7eb9d7b21601a19393a93bcd37fb13b521c6",
   "scripts/claim_reconcile.py": "aa913c3f06f5a2b6021c6ec9aa2277e11d2c527472d4808afe7b2855da385a27",
-  "scripts/decide_now.py": "5d169f46bab6515e0bff6bdcd1e452d589d546e076dc983c85f817ab00e609b5",
+  "scripts/decide_now.py": "495f097d6014fe83c35e873028eba6d99e2214b1e6bad2f7d1703269d893ff16",
   "scripts/derived_sections.py": "2866c0737340a2a0b0adc5351f152c06f5492694b1f835a154a464ead41d1947",
   "scripts/extract_setting_rates.py": "967989f6804dea9cd10d88ac2cb288ccfd2ea7cb08f03bc9351106f7f334249e",
   "scripts/fix_plain_style.py": "b8af9b83920fa38aea0210f9bcaa5ddadbc742dca902b39eb0762746743c6d56",
@@ -70,7 +70,7 @@
   "scripts/strip_model_code.py": "d33516022a49198a846df628298328a326b5c04a8f20d4ccc6e416daf6340c68",
   "scripts/tableize_spec.py": "199138ea598a073dc7b8b00da1615d3fd0c4a51b0e8f5d32b5725c66156c36d0",
   "scripts/target_display.py": "4a40e30d6fc0093895ff9c36d8bc8c1069b7b9b3f8ef96c36c318c3e4bfaff79",
-  "service-worker.js": "2373167c038a661c45863ed1d019ac8337d8986d3b73a0bac3cdcb267456f781",
+  "service-worker.js": "12c9e9a6dac977d48815e85b626f36b522016334bbc92525fb81f9400ff6f94c",
   "setting.html": "72053aa3718eb8da52df21eb241fb8aa155ad6a43dfd87d772e05f8ba9964bfe",
   "terms.html": "c40acf3ac184319ca7931c407201391954880005d99cd9e67a3b585abff585a0"
  }
