@@ -642,8 +642,10 @@ const MACHINE_CONFIGS = {
       {"id": "cherry", "label": "チェリー", "sub": "通常時", "rateKey": "cherry"},
       {"id": "gcCherry", "label": "GC チェリー", "sub": "通常時", "rateKey": "gcCherry"},
       {"id": "hone", "label": "ホネ", "sub": "通常時", "rateKey": "hone"},
+      {"id": "barA", "label": "BAR揃い（片方）", "sub": "通常時・狙ったBARの払い出し2枚の単チェリー", "rateKey": "barA"},
     ],
     rates: {
+      barA: {1:1/8192.0,2:1/8192.0,5:1/6554.0,6:1/5461.0},
       bell: {1:1/15.5,2:1/15.2,5:1/14.7,6:1/14.3},
       big: {1:1/295.2,2:1/292.6,5:1/284.9,6:1/277.7},
       cherry: {1:1/32.8,2:1/32.3,5:1/31.7,6:1/31.2},
