@@ -132,12 +132,13 @@
     "ceiling:GAME:CZ間",
     "ceiling:GAME:ボーナス・AT間",
     "cz:シズノ覚醒ゾーン",
+    "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-15",
-   "input_digest": "sha256:3465f8032fa7fa1312e3fe2cea5130303d69dcf89d51ff9cb92b83550bb3106e"
+   "decided_at": "2026-12-20",
+   "input_digest": "sha256:a3b30e84589b714af2f8a14c4f08a5f9acd394e36a009f9e59eff612d54611a5"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -155,6 +156,7 @@
    ]
   },
   "checker": {
+   "coinRate": 32,
    "unit": "G",
    "modes": [
     {
