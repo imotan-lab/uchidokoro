@@ -2416,7 +2416,7 @@
   "slug": "dmm_5129",
   "name": "スマスロ 魔女と野獣",
   "seo": {
-   "title": "スマスロ 魔女と野獣 スペック・基本情報"
+   "title": "スマスロ 魔女と野獣 天井・スペック"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -2428,30 +2428,31 @@
    "schema_version": "page-decision/v2",
    "indexable": false,
    "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
+   "ceiling_state": "PRESENT",
    "confirmed_topics": [
+    "ceiling",
     "setting",
     "spec"
    ],
    "pending_topics": [
     "gameplay",
     "cz",
-    "ceiling",
     "strategy",
     "reset"
    ],
    "reason_codes": [
-    "CATEGORIES_LT_2",
     "NO_UNIQUE_GAMEPLAY"
    ],
    "claims": [
     "at_prob",
+    "ceiling:GAME:CZ間",
+    "ceiling:GAME:ST間",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-14",
-   "input_digest": "sha256:a452075fd5cd7a3d1aa00a10de27a6ddeb71b45f2b348c6450442f04cc4605ca"
+   "decided_at": "2026-12-21",
+   "input_digest": "sha256:5be0cef27b2c31daf26d913190807644257883390dd5345ebb4eb4cf28ee19bb"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
