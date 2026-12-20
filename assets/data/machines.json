@@ -2416,7 +2416,7 @@
   "slug": "dmm_5129",
   "name": "スマスロ 魔女と野獣",
   "seo": {
-   "title": "スマスロ 魔女と野獣 天井・スペック"
+   "title": "スマスロ 魔女と野獣 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -2470,7 +2470,57 @@
    ],
    "regulatory_model_code": "L魔女と野獣RV"
   },
-  "series": ""
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常時（ST間）"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後（ST間）"
+    },
+    {
+     "key": "reset_cz",
+     "label": "設定変更後（CZ間）"
+    }
+   ],
+   "normal": {
+    "caution": 500,
+    "good": 600,
+    "excellent": 800,
+    "ceiling": 999,
+    "target": 600
+   },
+   "cz": {
+    "caution": 350,
+    "good": 400,
+    "excellent": 500,
+    "ceiling": 600,
+    "target": 400
+   },
+   "reset": {
+    "caution": 300,
+    "good": 350,
+    "excellent": 500,
+    "ceiling": 666,
+    "target": 350
+   },
+   "reset_cz": {
+    "caution": 150,
+    "good": 200,
+    "excellent": 300,
+    "ceiling": 400,
+    "target": 200
+   }
+  },
+  "series": "",
+  "targetProjection": "e1ffadf6f57ca3b5"
  },
  {
   "slug": "dmm_5096",
