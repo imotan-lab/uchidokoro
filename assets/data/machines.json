@@ -14304,7 +14304,7 @@
   "slug": "dmm_5100",
   "name": "スマスロ バジリスク～甲賀忍法帖～Ⅳ",
   "seo": {
-   "title": "スマスロ バジリスク～甲賀忍法帖～Ⅳ 天井・スペック"
+   "title": "スマスロ バジリスク～甲賀忍法帖～Ⅳ 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -14342,7 +14342,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-20",
+   "decided_at": "2026-12-21",
    "input_digest": "sha256:3424f17dae58a58c6444a5019c36a515a2dfb6c7e66e7f76a1047ae93621459f"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -14367,13 +14367,28 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
     }
    ],
    "normal": {
-    "ceiling": 1200
+    "ceiling": 1200,
+    "caution": 650,
+    "good": 800,
+    "excellent": 900,
+    "target": 800
+   },
+   "reset": {
+    "caution": 250,
+    "good": 400,
+    "ceiling": 800,
+    "target": 400
    }
   },
-  "series": "バジリスク"
+  "series": "バジリスク",
+  "targetProjection": "2d852c04248439ed"
  },
  {
   "slug": "dmm_5131",
