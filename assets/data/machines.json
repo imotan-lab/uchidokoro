@@ -14394,7 +14394,7 @@
   "slug": "dmm_5131",
   "name": "Ｌブルーリフレクション帝",
   "seo": {
-   "title": "Ｌブルーリフレクション帝 天井・スペック"
+   "title": "Ｌブルーリフレクション帝 天井・狙い目"
   },
   "info": "スマスロ",
   "strategy": "",
@@ -14426,12 +14426,13 @@
    ],
    "claims": [
     "ceiling:GAME:CZ間",
+    "ceiling:THROUGH:CZ",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-19",
-   "input_digest": "sha256:378d388da6cb89b2790371c73ea0067c1d0e9fad9f643e3bca39745dcf76b3ce"
+   "decided_at": "2026-12-21",
+   "input_digest": "sha256:334886db5b3ea8fd5826770adf52aa55d0ca3fb0670f1dffc0063fe3244b761c"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
@@ -14453,14 +14454,29 @@
    "modes": [
     {
      "key": "normal",
-     "label": "通常"
+     "label": "CZ間（液晶ゲーム数）"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
     }
    ],
    "normal": {
-    "ceiling": 300
+    "ceiling": 300,
+    "caution": 150,
+    "good": 200,
+    "excellent": 250,
+    "target": 200
+   },
+   "reset": {
+    "caution": 50,
+    "good": 100,
+    "ceiling": 200,
+    "target": 100
    }
   },
-  "series": ""
+  "series": "",
+  "targetProjection": "a80546c372f0663d"
  },
  {
   "slug": "dmm_5129",
