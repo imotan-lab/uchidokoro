@@ -401,6 +401,7 @@ def selftest() -> int:
             _redir = "通った"
         except Exception as e:                               # noqa: BLE001
             _redir = str(e)
+        _went_redir = list(_went)              # ★この転送試験の履歴だけを残す（次のループで消える）★
         # ★★http への転送・「..」で外へ出る転送も、行く前に止める★★（Codex review431 の1・2）
         _other = []
         for _d in ("http://flick7.net/slot/zzz_test2.php", "https://flick7.net/slot/../logout"):
@@ -418,7 +419,7 @@ def selftest() -> int:
       bool(_idslug) and all("通信の名簿が通しません" in m for m in _msgs) and _went_direct == [])
     t("★★許された記事から禁じた道筋へ転送されても、転送先へ行く前に止める★★（Codex review430 の①）",
       bool(_idslug) and "転送先が通信の名簿にありません" in _redir
-      and _went == ["https://flick7.net/slot/zzz_test.php"])
+      and _went_redir == ["https://flick7.net/slot/zzz_test.php"])
     t("★★https から http への転送は、行く前に止める★★（https→http→https を通さない）",
       bool(_idslug) and "https ではありません" in _other[0][0]
       and _other[0][1] == ["https://flick7.net/slot/zzz_test.php"])

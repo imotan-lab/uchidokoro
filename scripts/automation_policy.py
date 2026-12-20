@@ -163,8 +163,12 @@ def allows(url: str, purpose: str = "", today: str = "",
     # ★★「.」「..」の段を含む道筋は通さない★★（2026-12-20・Codex review431 の2）＝
     #   `/slot/../logout` は文字では /slot の下に見えるが、相手は /logout として読む。
     #   %2e のように符号化した形も戻してから見る（戻すのは判定の写しだけ）。
+    #   ★前後に空白のあるURLも通さない★（Codex review432 の1＝urllib の Request が送る前に空白を削るので、
+    #   「/slot/.. 」は判定では通り、相手には /slot/.. が届いていた）。段の比べ方も空白を外してから。
+    if str(url) != str(url).strip():
+        return False, f"{host} のURLの前後に空白があります"
     _segs = urllib.parse.unquote(path).replace("\\", "/").split("/")
-    if any(s in (".", "..") for s in _segs):
+    if any(s.strip() in (".", "..") for s in _segs):
         return False, f"{host} の道筋に「.」「..」の段があります（{path[:60]}）"
     # ★用途ごとの道筋が書いてある用途は、その道筋だけ★（2026-12-13）
     pp = conf.get("purpose_paths") if isinstance(conf.get("purpose_paths"), dict) else {}
@@ -336,6 +340,12 @@ def selftest() -> int:
         "https://p-town.dmm.com/machines/./5086")]
     t("★★「.」「..」の段を含む道筋は通さない★★（/machines/../shops・%2e%2e の形も）",
       _dots == [False, False, False])
+    _sp = [allows(u, "machine_identity", "2026-08-16", d)[0] for u in (
+        "https://p-town.dmm.com/machines/.. ",
+        "https://p-town.dmm.com/machines/%2e%2e ",
+        " https://p-town.dmm.com/machines/5086")]
+    t("★★前後に空白のあるURLは通さない★★（送る前に空白が削られ「..」が相手に届く・review432）",
+      _sp == [False, False, False])
     t("　（部品）区切りで比べている",
       _under("/machines/5086", "/machines") and _under("/machines", "/machines")
       and not _under("/machines-secret/1", "/machines")

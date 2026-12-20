@@ -15379,7 +15379,15 @@ MUTATIONS = [
         "why": "★通信の名簿で「.」「..」の段を含む道筋を通す"
                "（★/slot/../logout が文字では /slot の下に見え、許していない道筋へ取りに行ける★）★",
         "file": "scripts/automation_policy.py",
-        "before": "    if any(s in (\".\", \"..\") for s in _segs):\n",
+        "before": "    if any(s.strip() in (\".\", \"..\") for s in _segs):\n",
+        "after": "    if False:\n",
+        "run": ["scripts/automation_policy.py"],
+    },
+    {
+        "why": "★通信の名簿で、前後に空白のあるURLを通す"
+               "（★送る前に空白が削られ、判定では通った「/slot/.. 」が相手には /slot/.. として届く★）★",
+        "file": "scripts/automation_policy.py",
+        "before": "    if str(url) != str(url).strip():\n",
         "after": "    if False:\n",
         "run": ["scripts/automation_policy.py"],
     },
