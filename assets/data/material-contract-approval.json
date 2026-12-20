@@ -44,7 +44,7 @@
   "scripts/slug_binding.py": "17c235c10cd7fed94d4c774bbe7b88c87349eff214bedaa22182d3fe79f26af6",
   "scripts/source_lineage.py": "b8f94ff553378786635f31da11123488bc8022655ee02fa9be287a435788d424",
   "scripts/spec_lookup.py": "8c165305e7fb540dc7c517b5d40101b0b2cf8a216255ca3099b607c3b9d58bfe",
-  "scripts/user_area.py": "0400dba64626d586411b9204afd6817d11ebacf1ba45a6572d3a09fceb3c6fe9"
+  "scripts/user_area.py": "b74b75c9a7ef7c7172a459bb90f5b3d0f1722bf0fed0ecdc5c16ab3b9fc1f7c7"
  },
  "imports": {
   "scripts/add_machine_run.py": [

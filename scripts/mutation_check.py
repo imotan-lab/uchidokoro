@@ -15391,6 +15391,14 @@ MUTATIONS = [
         "after": "    if False:\n",
         "run": ["scripts/automation_policy.py"],
     },
+    {
+        "why": "★投稿欄の名前を、語のつなぎ目をまたいだ部分一致で探す"
+               "（★「SPECIAL BEAST BONUS（SBB）」の飛び先が bbs に見え、投稿欄の無いDMMの機種ページを丸ごと使えなくする★）★",
+        "file": "scripts/user_area.py",
+        "before": "                    if _k in _starts or _k + len(w) in _ends:",
+        "after": "                    if True:",
+        "run": ["scripts/user_area.py"],
+    },
 ]
 
 

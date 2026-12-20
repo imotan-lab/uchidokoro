@@ -694,9 +694,32 @@ def looks_like_user_area(html: str) -> list:
             names = str(d.get("id", "")) + " " + str(d.get("class", ""))
             toks = {x.lower() for x in _re3.findall(
                 r"[A-Z]+(?![a-z])|[A-Z][a-z]+|[a-z]+|[0-9]+", names)}
-            joined = "".join(sorted(toks))
+            # ★★語をつないだ名前は、語のつなぎ目どうしで合うときだけ★★
+            #   （2026-12-21・DMM機種5129）＝並べた語を1本の文字にして
+            #   部分一致で探すと「bonus|sbb|special」の途中に bbs が見つかり、
+            #   投稿欄の無いページを止めていた。★一致が「語の終わり」で終わるときだけ拾う★
+            #   （1つの語の中〈mybbs〉・語をまたぐ連結〈comment|list・blogcomment|list・
+            #   addcomment|form・myuser|post〉は今までどおり。次の語の途中で終わる一致だけ外す）。
+            _st = sorted(toks)
+            joined = "".join(_st)
+            #   ★語の頭で始まる一致〈comment|lists〉も拾う★（Codexの2回目の指摘）＝
+            #   語の頭でも語の終わりでもない一致（両端とも語の途中）だけを外す。
+            _ends, _starts, _p = set(), set(), 0
+            for _tk in _st:
+                _starts.add(_p)
+                _p += len(_tk)
+                _ends.add(_p)
+
+            def _hit(w):
+                _k = joined.find(w)
+                while _k >= 0:
+                    if _k in _starts or _k + len(w) in _ends:
+                        return True
+                    _k = joined.find(w, _k + 1)
+                return any(w in _tk for _tk in _st)
+
             for w in _UA_ATTR_STRONG:
-                if w in toks or w in joined:
+                if w in toks or _hit(w):
                     found.append(f"箱の名前: {w}")
                     return ""
             for w in _UA_ATTR_WEAK:
@@ -1657,6 +1680,37 @@ def selftest() -> int:
              '<html><body><section class="entry">'
              '<input type="comment" /><table><tr><td>x</td></tr></table>'
              "</section></body></html>",
+             True),
+            # ★★語のつなぎ目をまたいで名前を作らない★★（2026-12-21・DMM機種5129で実際に止まった）
+            #   見出しの飛び先「SPECIAL BEAST BONUS（SBB）概要」が、並べた語の
+            #   「…bonus|sbb|special…」のつなぎ目で bbs に当たり、
+            #   ★投稿欄の無いページを丸ごと使えなくしていた★。
+            ("語のつなぎ目をまたいだ bbs では止めない",
+             '<html><body><div id="anc-title-96288-SPECIAL BEAST BONUS'
+             '（SBB）概要"><h3>SBB概要</h3><table><tr><td>1/300</td></tr>'
+             "</table></div></body></html>",
+             False),
+            # ★対照★＝語をつないだ名前（comment-list）は今までどおり強い名前として見る
+            ("語をつないだ名前 comment-list は今までどおり止める",
+             '<html><body><div class="comment-list"><p>x</p></div>'
+             "</body></html>",
+             True),
+            # ★対照★（Codexの指摘・2026-12-21）＝語の途中から始まる連結も、語の終わりで終われば止める
+            ("語の途中から始まる blogcomment-list も止める",
+             '<html><body><div class="blogcomment-list"><p>x</p></div>'
+             "</body></html>",
+             True),
+            ("語の途中から始まる addcomment-form も止める",
+             '<html><body><div class="addcomment-form"><p>x</p></div>'
+             "</body></html>",
+             True),
+            ("語の途中から始まる myuser-post も止める",
+             '<html><body><div class="myuser-post"><p>x</p></div>'
+             "</body></html>",
+             True),
+            ("語の頭から始まり語の途中で終わる comment-lists も止める",
+             '<html><body><div class="comment-lists"><p>x</p></div>'
+             "</body></html>",
              True)):
         t("★残存検査：" + _n + "★ → "
           + ("止める" if _want else "通す"),
