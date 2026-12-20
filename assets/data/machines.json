@@ -8469,6 +8469,11 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "suru",
+     "label": "ボーナススルー",
+     "hasSuru": true
     }
    ],
    "normal": {
@@ -8480,12 +8485,71 @@
     "target": 250
    },
    "suru": {
-    "excellent": 8,
-    "good": 6,
-    "caution": 4,
-    "suruMax": 9,
-    "note": "9スルー後の10回目でAT確定。6スルーから積極的に。リセット後は最大6スルー（7回目）に短縮。",
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 200,
+      "good": 250,
+      "excellent": 300
+     },
+     {
+      "count": 1,
+      "caution": 250,
+      "good": 300,
+      "excellent": 330
+     },
+     {
+      "count": 2,
+      "caution": 200,
+      "good": 250,
+      "excellent": 300
+     },
+     {
+      "count": 3,
+      "caution": 250,
+      "good": 300,
+      "excellent": 330
+     },
+     {
+      "count": 4,
+      "caution": 200,
+      "good": 250,
+      "excellent": 300
+     },
+     {
+      "count": 5,
+      "caution": 250,
+      "good": 300,
+      "excellent": 330
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 300,
+      "note": "6スルーの台は7回目のボーナスのAT期待度が高いので、ゲーム数を問わず狙い目です。リセット後は最大6スルー（7回目）に短縮されます。"
+     },
+     {
+      "count": 7,
+      "caution": 250,
+      "good": 300,
+      "excellent": 330
+     },
+     {
+      "count": 8,
+      "caution": 250,
+      "good": 300,
+      "excellent": 330
+     },
+     {
+      "count": 9,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "note": "9スルー後の10回目のボーナスでAT確定です。"
+     }
+    ],
+    "suruMax": 9
    }
   },
   "limit": 350,
