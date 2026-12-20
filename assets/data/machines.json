@@ -626,6 +626,7 @@
     "at_prob",
     "ceiling:GAME:AT間",
     "ceiling:GAME:CZ間",
+    "ceiling:GAME:上位CZ失敗後",
     "cz:オポジットバトル",
     "cz:ファーストリコリス",
     "games_per_50",
@@ -633,8 +634,8 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-17",
-   "input_digest": "sha256:9da2a483149e4f9803fd62ae50c57f3a7b799bfed00ee07fc3c08b8aaf52577b"
+   "decided_at": "2026-12-21",
+   "input_digest": "sha256:7d346fd3de8710a1a4b2f0b372d2e7aa82734f4a1bf9f06724bfb56f699f8b0b"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-09-07",
