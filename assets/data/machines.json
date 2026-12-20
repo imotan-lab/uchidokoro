@@ -94,96 +94,6 @@
   "targetProjection": "2d810ba6eeb9d8c6"
  },
  {
-  "slug": "dmm_5109",
-  "name": "スマスロゼーガペインETR",
-  "seo": {
-   "title": "スマスロゼーガペインETR 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ゼーガペイン",
-   "ゼーガ",
-   "ゼーガETR",
-   "ゼーガペインETR",
-   "スマスロゼーガ",
-   "ぜーがぺいん"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "ceiling:GAME:CZ間",
-    "ceiling:GAME:ボーナス・AT間",
-    "cz:シズノ覚醒ゾーン",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-20",
-   "input_digest": "sha256:a3b30e84589b714af2f8a14c4f08a5f9acd394e36a009f9e59eff612d54611a5"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "yamasa_next",
-   "official_product_url": "https://p-town.dmm.com/machines/5109",
-   "announced_name": "スマスロゼーガペインETR",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5109 型式=未掲載 メーカー=山佐ネクスト 導入=2026-12 確認日=2026-09-10",
-   "market_release_date": "2026-12-07",
-   "observed_model_code": "LパチスロゼーガペインETRND06G",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 32,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "ボーナス・AT間"
-    },
-    {
-     "key": "cz",
-     "label": "CZ間（液晶ゲーム数）"
-    }
-   ],
-   "normal": {
-    "ceiling": 831,
-    "caution": 450,
-    "good": 560,
-    "target": 560
-   },
-   "cz": {
-    "good": 190,
-    "ceiling": 400,
-    "target": 190
-   }
-  },
-  "series": "",
-  "targetProjection": "85cebfcc7967065e"
- },
- {
   "slug": "tokyo_ghoul",
   "name": "L 東京喰種",
   "seo": {
@@ -450,159 +360,6 @@
   "series": ""
  },
  {
-  "slug": "dmm_5101",
-  "name": "スマスロ 快盗天使ツインエンジェル2",
-  "seo": {
-   "title": "スマスロ 快盗天使ツインエンジェル2 スペック・基本情報"
-  },
-  "info": "スマスロA+ART",
-  "strategy": "",
-  "aliases": [
-   "ツイン2",
-   "スマスロツイン2",
-   "ツインエンジェル2"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "NONE",
-   "confirmed_topics": [
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "ceiling",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "cz:エンジェルチャレンジ",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-10",
-   "input_digest": "sha256:ff6875a4aedcd074b651e1045f96b18e6224dae2cbf3cbb3b9091987b72b3d84"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "sammy",
-   "official_product_url": "https://p-town.dmm.com/machines/5101",
-   "announced_name": "スマスロ 快盗天使ツインエンジェル2",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5101 型式=未掲載 メーカー=サミー 導入=2026-12-07 確認日=2026-09-24",
-   "market_release_date": "2026-12-07"
-  },
-  "checker": {
-   "coinRate": 35,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {}
-  },
-  "series": ""
- },
- {
-  "slug": "dmm_5147",
-  "name": "Lアサルトリリィ",
-  "seo": {
-   "title": "Lアサルトリリィ 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "アサルトリリィ",
-   "アサリリ",
-   "スマスロアサルトリリィ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at_prob",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:ボーナス間",
-    "ceiling:THROUGH:ボーナス",
-    "cz:リリィチャレンジ",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-15",
-   "input_digest": "sha256:565adaa14d5850d39cd8df297725ee48c83f2451df083ae365fd1ac6375abd43"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-07",
-  "identity": {
-   "manufacturer_id": "dmm:スパイキー",
-   "official_product_url": "https://p-town.dmm.com/machines/5147",
-   "announced_name": "Lアサルトリリィ",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5147 型式=LアサルトリリィNA メーカー=スパイキー 導入=2026-12-07 確認日=2026-11-29",
-   "market_release_date": "2026-12-07",
-   "_model_code_sources": [
-    "p-town.dmm.com",
-    "pachiseven.jp"
-   ],
-   "regulatory_model_code": "LアサルトリリィNA"
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "ボーナス間"
-    },
-    {
-     "key": "at",
-     "label": "AT間"
-    }
-   ],
-   "normal": {
-    "ceiling": 800,
-    "good": 590,
-    "target": 590
-   },
-   "at": {
-    "good": 830,
-    "ceiling": 1400,
-    "target": 830
-   }
-  },
-  "series": "",
-  "targetProjection": "a53deea70dd94f2e"
- },
- {
   "slug": "sao2",
   "name": "スマスロ ソードアート・オンラインⅡ",
   "release_date": "2026-06-08",
@@ -742,6 +499,96 @@
    "rate45": "通常（CZ間）360G〜 / リセット120G〜 / AT間920G〜"
   },
   "series": "ソードアート・オンライン"
+ },
+ {
+  "slug": "dmm_5109",
+  "name": "スマスロゼーガペインETR",
+  "seo": {
+   "title": "スマスロゼーガペインETR 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ゼーガペイン",
+   "ゼーガ",
+   "ゼーガETR",
+   "ゼーガペインETR",
+   "スマスロゼーガ",
+   "ぜーがぺいん"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:CZ間",
+    "ceiling:GAME:ボーナス・AT間",
+    "cz:シズノ覚醒ゾーン",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-20",
+   "input_digest": "sha256:a3b30e84589b714af2f8a14c4f08a5f9acd394e36a009f9e59eff612d54611a5"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "yamasa_next",
+   "official_product_url": "https://p-town.dmm.com/machines/5109",
+   "announced_name": "スマスロゼーガペインETR",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5109 型式=未掲載 メーカー=山佐ネクスト 導入=2026-12 確認日=2026-09-10",
+   "market_release_date": "2026-12-07",
+   "observed_model_code": "LパチスロゼーガペインETRND06G",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 32,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "ボーナス・AT間"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間（液晶ゲーム数）"
+    }
+   ],
+   "normal": {
+    "ceiling": 831,
+    "caution": 450,
+    "good": 560,
+    "target": 560
+   },
+   "cz": {
+    "good": 190,
+    "ceiling": 400,
+    "target": 190
+   }
+  },
+  "series": "",
+  "targetProjection": "85cebfcc7967065e"
  },
  {
   "slug": "pw_10503",
@@ -909,109 +756,6 @@
   "targetProjection": "deb3b0bf03305c8f"
  },
  {
-  "slug": "pw_10521",
-  "name": "スマスロ 獣王",
-  "seo": {
-   "title": "スマスロ 獣王 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "獣王",
-   "じゅうおう",
-   "ジュウオウ",
-   "スマスロ獣王"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "cz",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at_prob",
-    "ceiling:GAME:通常時",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-09",
-   "input_digest": "sha256:86b831056449691b89bf9ceaa38e34428616bfa19a8232ee0fd69dca9c5d4546"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-10-05",
-  "identity": {
-   "manufacturer_id": "sammy",
-   "official_product_url": "https://p-town.dmm.com/machines/5061",
-   "announced_name": "スマスロ 獣王",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5061 型式=未掲載 メーカー=サミー 導入=2026-10-05 確認日=2026-08-16",
-   "market_release_date": "2026-10-05",
-   "_legacy_evidence_ref": "pworld:10521 型式=L 獣王 XZ 検定=6S0560 確認日=2026-08-13",
-   "_legacy_official_product_url": "https://www.p-world.co.jp/machine/database/10521",
-   "observed_model_code": "L 獣王 XZ",
-   "_observed_model_code_sources": [
-    "p-world.co.jp"
-   ]
-  },
-  "checker": {
-   "coinRate": 31.8,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "非サバ連後"
-    },
-    {
-     "key": "savaren",
-     "label": "サバ連後"
-    },
-    {
-     "key": "reset",
-     "label": "設定変更後"
-    }
-   ],
-   "normal": {
-    "ceiling": 999,
-    "caution": 590,
-    "good": 610,
-    "excellent": 650,
-    "target": 610
-   },
-   "savaren": {
-    "caution": 540,
-    "good": 590,
-    "excellent": 660,
-    "ceiling": 999,
-    "target": 590
-   },
-   "reset": {
-    "caution": 250,
-    "good": 250,
-    "excellent": 320,
-    "target": 250,
-    "ceiling": 599
-   }
-  },
-  "series": "",
-  "targetProjection": "91582bf9ac70e6ea"
- },
- {
   "slug": "sengoku_otome5",
   "name": "L戦国乙女5 業火を穿つ宿焔の双刃",
   "release_date": "2026-06-08",
@@ -1143,6 +887,262 @@
   "series": "戦国乙女",
   "tenjo_games": 999,
   "tenjo_display": "通常時999G+α（実ゲーム数）"
+ },
+ {
+  "slug": "dmm_5147",
+  "name": "Lアサルトリリィ",
+  "seo": {
+   "title": "Lアサルトリリィ 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "アサルトリリィ",
+   "アサリリ",
+   "スマスロアサルトリリィ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:ボーナス間",
+    "ceiling:THROUGH:ボーナス",
+    "cz:リリィチャレンジ",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-15",
+   "input_digest": "sha256:565adaa14d5850d39cd8df297725ee48c83f2451df083ae365fd1ac6375abd43"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "dmm:スパイキー",
+   "official_product_url": "https://p-town.dmm.com/machines/5147",
+   "announced_name": "Lアサルトリリィ",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5147 型式=LアサルトリリィNA メーカー=スパイキー 導入=2026-12-07 確認日=2026-11-29",
+   "market_release_date": "2026-12-07",
+   "_model_code_sources": [
+    "p-town.dmm.com",
+    "pachiseven.jp"
+   ],
+   "regulatory_model_code": "LアサルトリリィNA"
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "ボーナス間"
+    },
+    {
+     "key": "at",
+     "label": "AT間"
+    }
+   ],
+   "normal": {
+    "ceiling": 800,
+    "good": 590,
+    "target": 590
+   },
+   "at": {
+    "good": 830,
+    "ceiling": 1400,
+    "target": 830
+   }
+  },
+  "series": "",
+  "targetProjection": "a53deea70dd94f2e"
+ },
+ {
+  "slug": "pw_10521",
+  "name": "スマスロ 獣王",
+  "seo": {
+   "title": "スマスロ 獣王 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "獣王",
+   "じゅうおう",
+   "ジュウオウ",
+   "スマスロ獣王"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "cz",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at_prob",
+    "ceiling:GAME:通常時",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-09",
+   "input_digest": "sha256:86b831056449691b89bf9ceaa38e34428616bfa19a8232ee0fd69dca9c5d4546"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-10-05",
+  "identity": {
+   "manufacturer_id": "sammy",
+   "official_product_url": "https://p-town.dmm.com/machines/5061",
+   "announced_name": "スマスロ 獣王",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5061 型式=未掲載 メーカー=サミー 導入=2026-10-05 確認日=2026-08-16",
+   "market_release_date": "2026-10-05",
+   "_legacy_evidence_ref": "pworld:10521 型式=L 獣王 XZ 検定=6S0560 確認日=2026-08-13",
+   "_legacy_official_product_url": "https://www.p-world.co.jp/machine/database/10521",
+   "observed_model_code": "L 獣王 XZ",
+   "_observed_model_code_sources": [
+    "p-world.co.jp"
+   ]
+  },
+  "checker": {
+   "coinRate": 31.8,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "非サバ連後"
+    },
+    {
+     "key": "savaren",
+     "label": "サバ連後"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "caution": 590,
+    "good": 610,
+    "excellent": 650,
+    "target": 610
+   },
+   "savaren": {
+    "caution": 540,
+    "good": 590,
+    "excellent": 660,
+    "ceiling": 999,
+    "target": 590
+   },
+   "reset": {
+    "caution": 250,
+    "good": 250,
+    "excellent": 320,
+    "target": 250,
+    "ceiling": 599
+   }
+  },
+  "series": "",
+  "targetProjection": "91582bf9ac70e6ea"
+ },
+ {
+  "slug": "dmm_5101",
+  "name": "スマスロ 快盗天使ツインエンジェル2",
+  "seo": {
+   "title": "スマスロ 快盗天使ツインエンジェル2 スペック・基本情報"
+  },
+  "info": "スマスロA+ART",
+  "strategy": "",
+  "aliases": [
+   "ツイン2",
+   "スマスロツイン2",
+   "ツインエンジェル2"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "NONE",
+   "confirmed_topics": [
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "ceiling",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "cz:エンジェルチャレンジ",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-10",
+   "input_digest": "sha256:ff6875a4aedcd074b651e1045f96b18e6224dae2cbf3cbb3b9091987b72b3d84"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-07",
+  "identity": {
+   "manufacturer_id": "sammy",
+   "official_product_url": "https://p-town.dmm.com/machines/5101",
+   "announced_name": "スマスロ 快盗天使ツインエンジェル2",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5101 型式=未掲載 メーカー=サミー 導入=2026-12-07 確認日=2026-09-24",
+   "market_release_date": "2026-12-07"
+  },
+  "checker": {
+   "coinRate": 35,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {}
+  },
+  "series": ""
  },
  {
   "slug": "kabaneri",
@@ -1277,6 +1277,63 @@
   "tenjo_display": "ST間996G+α"
  },
  {
+  "slug": "enen2",
+  "name": "Lパチスロ炎炎ノ消防隊2",
+  "seo": {
+   "title": "炎炎ノ消防隊2 狙い目・天井・期待値まとめ"
+  },
+  "info": "スマスロST",
+  "strategy": "5.6枚交換 630G〜 / リセット400G〜（他交換率は算定条件を確認中）",
+  "aliases": [
+   "炎炎",
+   "消防隊",
+   "enen"
+  ],
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常（5.6枚交換基準）"
+    },
+    {
+     "key": "reset",
+     "label": "リセット"
+    }
+   ],
+   "normal": {
+    "excellent": 800,
+    "good": 630,
+    "caution": 500,
+    "note": "通常A天井850G+α。5.6枚交換の当サイト基準では630G〜が狙い目（他交換率・投資方法で異なる）。650G+αの前兆・当否を抜けて非当選なら通常A濃厚。",
+    "ceiling": 850,
+    "target": 630
+   },
+   "reset": {
+    "excellent": 450,
+    "good": 400,
+    "caution": 300,
+    "note": "リセット時は天井650G+α。88G・250G前後に前兆発生ポイント。",
+    "target": 400,
+    "ceiling": 650
+   },
+   "coinRate": 33.1
+  },
+  "limit": {
+   "normal": 850,
+   "reset": 650
+  },
+  "original": {
+   "title": "炎炎ノ消防隊",
+   "kind": "漫画",
+   "search": "炎炎ノ消防隊 漫画"
+  },
+  "series": "炎炎ノ消防隊",
+  "release_date": "2026-02-02",
+  "tenjo_games": 850,
+  "tenjo_display": "ボーナス間850G+α"
+ },
+ {
   "slug": "dmm_5095",
   "name": "スマスロ モンスターハンターライズ：サンブレイク",
   "seo": {
@@ -1382,61 +1439,94 @@
   "targetProjection": "cf663efe2b860baa"
  },
  {
-  "slug": "enen2",
-  "name": "Lパチスロ炎炎ノ消防隊2",
+  "slug": "dmm_5100",
+  "name": "スマスロ バジリスク～甲賀忍法帖～Ⅳ",
   "seo": {
-   "title": "炎炎ノ消防隊2 狙い目・天井・期待値まとめ"
+   "title": "スマスロ バジリスク～甲賀忍法帖～Ⅳ 天井・狙い目"
   },
-  "info": "スマスロST",
-  "strategy": "5.6枚交換 630G〜 / リセット400G〜（他交換率は算定条件を確認中）",
+  "info": "スマスロAT",
+  "strategy": "",
   "aliases": [
-   "炎炎",
-   "消防隊",
-   "enen"
+   "バジリスク4",
+   "バジリスクⅣ",
+   "バジ4",
+   "甲賀忍法帖4",
+   "ばじりすく4"
   ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "cz",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:UPPER_AT",
+    "at_prob",
+    "ceiling:GAME:BT間",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-21",
+   "input_digest": "sha256:3424f17dae58a58c6444a5019c36a515a2dfb6c7e66e7f76a1047ae93621459f"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-21",
+  "identity": {
+   "manufacturer_id": "universal",
+   "official_product_url": "https://p-town.dmm.com/machines/5100",
+   "announced_name": "スマスロ バジリスク～甲賀忍法帖～Ⅳ",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5100 型式=未掲載 メーカー=アクロス 導入=2026-12 確認日=2026-09-13",
+   "market_release_date": "2026-12-21",
+   "observed_model_code": "L/バジリスクIVXB",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
   "checker": {
+   "coinRate": 30.6,
    "unit": "G",
    "modes": [
     {
      "key": "normal",
-     "label": "通常（5.6枚交換基準）"
+     "label": "通常"
     },
     {
      "key": "reset",
-     "label": "リセット"
+     "label": "設定変更後"
     }
    ],
    "normal": {
-    "excellent": 800,
-    "good": 630,
-    "caution": 500,
-    "note": "通常A天井850G+α。5.6枚交換の当サイト基準では630G〜が狙い目（他交換率・投資方法で異なる）。650G+αの前兆・当否を抜けて非当選なら通常A濃厚。",
-    "ceiling": 850,
-    "target": 630
+    "ceiling": 1200,
+    "caution": 650,
+    "good": 800,
+    "excellent": 900,
+    "target": 800
    },
    "reset": {
-    "excellent": 450,
+    "caution": 250,
     "good": 400,
-    "caution": 300,
-    "note": "リセット時は天井650G+α。88G・250G前後に前兆発生ポイント。",
-    "target": 400,
-    "ceiling": 650
-   },
-   "coinRate": 33.1
+    "ceiling": 800,
+    "target": 400
+   }
   },
-  "limit": {
-   "normal": 850,
-   "reset": 650
-  },
-  "original": {
-   "title": "炎炎ノ消防隊",
-   "kind": "漫画",
-   "search": "炎炎ノ消防隊 漫画"
-  },
-  "series": "炎炎ノ消防隊",
-  "release_date": "2026-02-02",
-  "tenjo_games": 850,
-  "tenjo_display": "ボーナス間850G+α"
+  "series": "バジリスク",
+  "targetProjection": "2d852c04248439ed"
  },
  {
   "slug": "dmm_5073",
@@ -1528,176 +1618,6 @@
   },
   "series": "ソードアート・オンライン",
   "targetProjection": "262a30cec9f5b8f6"
- },
- {
-  "slug": "dmm_5104",
-  "name": "L聖闘士星矢 黄金十二宮",
-  "seo": {
-   "title": "L聖闘士星矢 黄金十二宮 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "聖闘士星矢",
-   "星矢",
-   "星矢黄金十二宮",
-   "黄金十二宮",
-   "せいんとせいや"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at:UPPER_AT",
-    "at_prob",
-    "ceiling:CYCLE:",
-    "ceiling:GAME:AT間",
-    "ceiling:GAME:CZ間",
-    "cz:whoareyou",
-    "cz:影ノ襲来",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-08",
-   "input_digest": "sha256:269f0352e1d7d1c33011477e86f602dafb642f9f070e46d1c3c0ec0c7029c9ec"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-11-02",
-  "identity": {
-   "manufacturer_id": "sanslay",
-   "official_product_url": "https://p-town.dmm.com/machines/5104",
-   "announced_name": "L聖闘士星矢 黄金十二宮",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5104 型式=L聖闘士星矢黄金十二宮TG メーカー=サンスリー 導入=2026-11-02 確認日=2026-10-20",
-   "market_release_date": "2026-11-02",
-   "observed_model_code": "L聖闘士星矢黄金十二宮TG",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 31.3,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "AT間"
-    }
-   ],
-   "normal": {
-    "ceiling": 1200,
-    "caution": 860,
-    "good": 860,
-    "excellent": 860,
-    "target": 860
-   }
-  },
-  "series": "",
-  "targetProjection": "a91974b73f2ffe5c"
- },
- {
-  "slug": "ssb1",
-  "name": "L青春ブタ野郎はバニーガール先輩の夢を見ない",
-  "seo": {
-   "title": "L青春ブタ野郎はバニーガール先輩の夢を見ない 天井・狙い目"
-  },
-  "info": "スマスロST",
-  "strategy": "",
-  "aliases": [
-   "青ブタ",
-   "青春ブタ野郎",
-   "スマスロ青ブタ",
-   "せいしゅんぶたやろう",
-   "せいしゅんぶたやろうはばにーがーるせんぱいのゆめをみない"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "ceiling:GAME:CZ間",
-    "ceiling:GAME:ボーナス間",
-    "ceiling:POINT:思春期ポイント",
-    "ceiling:THROUGH:CZ",
-    "cz:エピソードチャンス",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-11-19",
-   "input_digest": "sha256:b2d91d628e98c8405b08ad5dd2bccb966b852861e038241618d4ab918ae5250e"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-09-07",
-  "identity": {
-   "manufacturer_id": "heiwa",
-   "official_product_url": "https://p-town.dmm.com/machines/5064",
-   "announced_name": "L青春ブタ野郎はバニーガール先輩の夢を見ない",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5064 型式=L青春ブタ野郎L1 メーカー=オリンピア 導入=2026-09-07 確認日=2026-08-16",
-   "market_release_date": "2026-09-07",
-   "_model_code_sources": [
-    "p-town.dmm.com",
-    "p-world.co.jp"
-   ],
-   "_legacy_official_product_url": "https://www.heiwanet.co.jp/products/pachislot/ssb1/",
-   "regulatory_model_code": "L青春ブタ野郎L1"
-  },
-  "checker": {
-   "coinRate": 31.5,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "ボーナス間"
-    }
-   ],
-   "normal": {
-    "ceiling": 899,
-    "caution": 450,
-    "good": 550,
-    "excellent": 700,
-    "target": 550
-   }
-  },
-  "series": "",
-  "targetProjection": "d95631c7d986f4f9"
  },
  {
   "slug": "shinuchi_yoshimune",
@@ -1893,6 +1813,91 @@
    "coinRate": 30.8
   },
   "series": "とある"
+ },
+ {
+  "slug": "ssb1",
+  "name": "L青春ブタ野郎はバニーガール先輩の夢を見ない",
+  "seo": {
+   "title": "L青春ブタ野郎はバニーガール先輩の夢を見ない 天井・狙い目"
+  },
+  "info": "スマスロST",
+  "strategy": "",
+  "aliases": [
+   "青ブタ",
+   "青春ブタ野郎",
+   "スマスロ青ブタ",
+   "せいしゅんぶたやろう",
+   "せいしゅんぶたやろうはばにーがーるせんぱいのゆめをみない"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:CZ間",
+    "ceiling:GAME:ボーナス間",
+    "ceiling:POINT:思春期ポイント",
+    "ceiling:THROUGH:CZ",
+    "cz:エピソードチャンス",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-19",
+   "input_digest": "sha256:b2d91d628e98c8405b08ad5dd2bccb966b852861e038241618d4ab918ae5250e"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-09-07",
+  "identity": {
+   "manufacturer_id": "heiwa",
+   "official_product_url": "https://p-town.dmm.com/machines/5064",
+   "announced_name": "L青春ブタ野郎はバニーガール先輩の夢を見ない",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5064 型式=L青春ブタ野郎L1 メーカー=オリンピア 導入=2026-09-07 確認日=2026-08-16",
+   "market_release_date": "2026-09-07",
+   "_model_code_sources": [
+    "p-town.dmm.com",
+    "p-world.co.jp"
+   ],
+   "_legacy_official_product_url": "https://www.heiwanet.co.jp/products/pachislot/ssb1/",
+   "regulatory_model_code": "L青春ブタ野郎L1"
+  },
+  "checker": {
+   "coinRate": 31.5,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "ボーナス間"
+    }
+   ],
+   "normal": {
+    "ceiling": 899,
+    "caution": 450,
+    "good": 550,
+    "excellent": 700,
+    "target": 550
+   }
+  },
+  "series": "",
+  "targetProjection": "d95631c7d986f4f9"
  },
  {
   "slug": "monkeyv",
@@ -2235,17 +2240,19 @@
   "release_date": "2023-12-04"
  },
  {
-  "slug": "dmm_5079",
-  "name": "スマスロ ラグナドール",
+  "slug": "dmm_5104",
+  "name": "L聖闘士星矢 黄金十二宮",
   "seo": {
-   "title": "スマスロ ラグナドール 天井・狙い目"
+   "title": "L聖闘士星矢 黄金十二宮 天井・狙い目"
   },
   "info": "スマスロAT",
   "strategy": "",
   "aliases": [
-   "ラグナドール",
-   "らぐなどーる",
-   "ラグナ"
+   "聖闘士星矢",
+   "星矢",
+   "星矢黄金十二宮",
+   "黄金十二宮",
+   "せいんとせいや"
   ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
@@ -2269,73 +2276,200 @@
     "at:MAIN_AT",
     "at:UPPER_AT",
     "at_prob",
+    "ceiling:CYCLE:",
     "ceiling:GAME:AT間",
     "ceiling:GAME:CZ間",
-    "cz:ラグナドールバトル",
+    "cz:whoareyou",
+    "cz:影ノ襲来",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-18",
-   "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
+   "decided_at": "2026-12-08",
+   "input_digest": "sha256:269f0352e1d7d1c33011477e86f602dafb642f9f070e46d1c3c0ec0c7029c9ec"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-11-02",
   "identity": {
-   "manufacturer_id": "universal",
-   "official_product_url": "https://p-town.dmm.com/machines/5079",
-   "announced_name": "スマスロ ラグナドール",
+   "manufacturer_id": "sanslay",
+   "official_product_url": "https://p-town.dmm.com/machines/5104",
+   "announced_name": "L聖闘士星矢 黄金十二宮",
    "identity_tier": "CATALOG_BOUND",
    "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5079 型式=未掲載 メーカー=ミズホ 導入=2026-11 確認日=2026-09-03",
+   "identity_evidence_ref": "dmm:5104 型式=L聖闘士星矢黄金十二宮TG メーカー=サンスリー 導入=2026-11-02 確認日=2026-10-20",
    "market_release_date": "2026-11-02",
-   "observed_model_code": "LラグナドールZI",
+   "observed_model_code": "L聖闘士星矢黄金十二宮TG",
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
   },
   "checker": {
-   "coinRate": 31.0,
+   "coinRate": 31.3,
    "unit": "G",
    "modes": [
     {
      "key": "normal",
      "label": "AT間"
-    },
-    {
-     "key": "cz",
-     "label": "CZ間"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
     }
    ],
    "normal": {
-    "ceiling": 999,
-    "caution": 720,
-    "good": 720,
-    "excellent": 720,
-    "target": 720
-   },
-   "cz": {
-    "caution": 390,
-    "good": 390,
-    "excellent": 390,
-    "ceiling": 500,
-    "target": 390
-   },
-   "reset": {
-    "caution": 120,
-    "good": 120,
-    "excellent": 120,
-    "ceiling": 500,
-    "target": 120
+    "ceiling": 1200,
+    "caution": 860,
+    "good": 860,
+    "excellent": 860,
+    "target": 860
    }
   },
   "series": "",
-  "targetProjection": "b49a6d3a08dc2560"
+  "targetProjection": "a91974b73f2ffe5c"
+ },
+ {
+  "slug": "dmm_5131",
+  "name": "Ｌブルーリフレクション帝",
+  "seo": {
+   "title": "Ｌブルーリフレクション帝 天井・狙い目"
+  },
+  "info": "スマスロ",
+  "strategy": "",
+  "aliases": [
+   "ブルーリフレクション帝",
+   "ブルリフ帝",
+   "ブルリフ",
+   "ぶるーりふれくしょんたい"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "cz",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "NO_UNIQUE_GAMEPLAY"
+   ],
+   "claims": [
+    "ceiling:GAME:CZ間",
+    "ceiling:THROUGH:CZ",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-21",
+   "input_digest": "sha256:334886db5b3ea8fd5826770adf52aa55d0ca3fb0670f1dffc0063fe3244b761c"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-21",
+  "identity": {
+   "manufacturer_id": "heiwa",
+   "official_product_url": "https://p-town.dmm.com/machines/5131",
+   "announced_name": "Ｌブルーリフレクション帝",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5131 型式=未掲載 メーカー=オリンピア 導入=2026-12-21 確認日=2026-10-20",
+   "market_release_date": "2026-12-21",
+   "observed_model_code": "Lブルーリフレクション帝L1",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "CZ間（液晶ゲーム数）"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
+    }
+   ],
+   "normal": {
+    "ceiling": 300,
+    "caution": 150,
+    "good": 200,
+    "excellent": 250,
+    "target": 200
+   },
+   "reset": {
+    "caution": 50,
+    "good": 100,
+    "ceiling": 200,
+    "target": 100
+   }
+  },
+  "series": "",
+  "targetProjection": "a80546c372f0663d"
+ },
+ {
+  "slug": "dmm_5129",
+  "name": "スマスロ 魔女と野獣",
+  "seo": {
+   "title": "スマスロ 魔女と野獣 スペック・基本情報"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "まじょとやじゅう"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "cz",
+    "ceiling",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "CATEGORIES_LT_2",
+    "NO_UNIQUE_GAMEPLAY"
+   ],
+   "claims": [
+    "at_prob",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-14",
+   "input_digest": "sha256:a452075fd5cd7a3d1aa00a10de27a6ddeb71b45f2b348c6450442f04cc4605ca"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-12-21",
+  "identity": {
+   "manufacturer_id": "dmm:オレンジ",
+   "official_product_url": "https://p-town.dmm.com/machines/5129",
+   "announced_name": "スマスロ 魔女と野獣",
+   "identity_tier": "CATALOG_CODE_MATCHED",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5129 型式=L魔女と野獣RV メーカー=オレンジ 導入=2026-12-21 確認日=2026-12-10",
+   "market_release_date": "2026-12-21",
+   "_model_code_sources": [
+    "vote:dmm-ptown",
+    "vote:pachiseven"
+   ],
+   "regulatory_model_code": "L魔女と野獣RV"
+  },
+  "series": ""
  },
  {
   "slug": "dmm_5096",
@@ -2495,6 +2629,109 @@
   },
   "targetProjection": "8274ea204095e581",
   "series": ""
+ },
+ {
+  "slug": "dmm_5079",
+  "name": "スマスロ ラグナドール",
+  "seo": {
+   "title": "スマスロ ラグナドール 天井・狙い目"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ラグナドール",
+   "らぐなどーる",
+   "ラグナ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [
+    "ceiling",
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at:UPPER_AT",
+    "at_prob",
+    "ceiling:GAME:AT間",
+    "ceiling:GAME:CZ間",
+    "cz:ラグナドールバトル",
+    "games_per_50",
+    "payout_range",
+    "payout_rate"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-11-18",
+   "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2026-11-02",
+  "identity": {
+   "manufacturer_id": "universal",
+   "official_product_url": "https://p-town.dmm.com/machines/5079",
+   "announced_name": "スマスロ ラグナドール",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5079 型式=未掲載 メーカー=ミズホ 導入=2026-11 確認日=2026-09-03",
+   "market_release_date": "2026-11-02",
+   "observed_model_code": "LラグナドールZI",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 31.0,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "AT間"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後"
+    }
+   ],
+   "normal": {
+    "ceiling": 999,
+    "caution": 720,
+    "good": 720,
+    "excellent": 720,
+    "target": 720
+   },
+   "cz": {
+    "caution": 390,
+    "good": 390,
+    "excellent": 390,
+    "ceiling": 500,
+    "target": 390
+   },
+   "reset": {
+    "caution": 120,
+    "good": 120,
+    "excellent": 120,
+    "ceiling": 500,
+    "target": 120
+   }
+  },
+  "series": "",
+  "targetProjection": "b49a6d3a08dc2560"
  },
  {
   "slug": "dmm_5120",
@@ -14301,243 +14538,6 @@
   "series": "ジャグラー"
  },
  {
-  "slug": "dmm_5100",
-  "name": "スマスロ バジリスク～甲賀忍法帖～Ⅳ",
-  "seo": {
-   "title": "スマスロ バジリスク～甲賀忍法帖～Ⅳ 天井・狙い目"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "バジリスク4",
-   "バジリスクⅣ",
-   "バジ4",
-   "甲賀忍法帖4",
-   "ばじりすく4"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "cz",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:UPPER_AT",
-    "at_prob",
-    "ceiling:GAME:BT間",
-    "games_per_50",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-21",
-   "input_digest": "sha256:3424f17dae58a58c6444a5019c36a515a2dfb6c7e66e7f76a1047ae93621459f"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-21",
-  "identity": {
-   "manufacturer_id": "universal",
-   "official_product_url": "https://p-town.dmm.com/machines/5100",
-   "announced_name": "スマスロ バジリスク～甲賀忍法帖～Ⅳ",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5100 型式=未掲載 メーカー=アクロス 導入=2026-12 確認日=2026-09-13",
-   "market_release_date": "2026-12-21",
-   "observed_model_code": "L/バジリスクIVXB",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 30.6,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    },
-    {
-     "key": "reset",
-     "label": "設定変更後"
-    }
-   ],
-   "normal": {
-    "ceiling": 1200,
-    "caution": 650,
-    "good": 800,
-    "excellent": 900,
-    "target": 800
-   },
-   "reset": {
-    "caution": 250,
-    "good": 400,
-    "ceiling": 800,
-    "target": 400
-   }
-  },
-  "series": "バジリスク",
-  "targetProjection": "2d852c04248439ed"
- },
- {
-  "slug": "dmm_5131",
-  "name": "Ｌブルーリフレクション帝",
-  "seo": {
-   "title": "Ｌブルーリフレクション帝 天井・狙い目"
-  },
-  "info": "スマスロ",
-  "strategy": "",
-  "aliases": [
-   "ブルーリフレクション帝",
-   "ブルリフ帝",
-   "ブルリフ",
-   "ぶるーりふれくしょんたい"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": false,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [
-    "ceiling",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "cz",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [
-    "NO_UNIQUE_GAMEPLAY"
-   ],
-   "claims": [
-    "ceiling:GAME:CZ間",
-    "ceiling:THROUGH:CZ",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-21",
-   "input_digest": "sha256:334886db5b3ea8fd5826770adf52aa55d0ca3fb0670f1dffc0063fe3244b761c"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-21",
-  "identity": {
-   "manufacturer_id": "heiwa",
-   "official_product_url": "https://p-town.dmm.com/machines/5131",
-   "announced_name": "Ｌブルーリフレクション帝",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5131 型式=未掲載 メーカー=オリンピア 導入=2026-12-21 確認日=2026-10-20",
-   "market_release_date": "2026-12-21",
-   "observed_model_code": "Lブルーリフレクション帝L1",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "CZ間（液晶ゲーム数）"
-    },
-    {
-     "key": "reset",
-     "label": "設定変更後"
-    }
-   ],
-   "normal": {
-    "ceiling": 300,
-    "caution": 150,
-    "good": 200,
-    "excellent": 250,
-    "target": 200
-   },
-   "reset": {
-    "caution": 50,
-    "good": 100,
-    "ceiling": 200,
-    "target": 100
-   }
-  },
-  "series": "",
-  "targetProjection": "a80546c372f0663d"
- },
- {
-  "slug": "dmm_5129",
-  "name": "スマスロ 魔女と野獣",
-  "seo": {
-   "title": "スマスロ 魔女と野獣 スペック・基本情報"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "まじょとやじゅう"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": false,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
-   "confirmed_topics": [
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "cz",
-    "ceiling",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
-   ],
-   "claims": [
-    "at_prob",
-    "payout_range",
-    "payout_rate"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-14",
-   "input_digest": "sha256:a452075fd5cd7a3d1aa00a10de27a6ddeb71b45f2b348c6450442f04cc4605ca"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2026-12-21",
-  "identity": {
-   "manufacturer_id": "dmm:オレンジ",
-   "official_product_url": "https://p-town.dmm.com/machines/5129",
-   "announced_name": "スマスロ 魔女と野獣",
-   "identity_tier": "CATALOG_CODE_MATCHED",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5129 型式=L魔女と野獣RV メーカー=オレンジ 導入=2026-12-21 確認日=2026-12-10",
-   "market_release_date": "2026-12-21",
-   "_model_code_sources": [
-    "vote:dmm-ptown",
-    "vote:pachiseven"
-   ],
-   "regulatory_model_code": "L魔女と野獣RV"
-  },
-  "series": ""
- },
- {
   "slug": "dmm_5136",
   "name": "スマスロモンキーターンRED",
   "seo": {
@@ -14655,6 +14655,64 @@
   "series": ""
  },
  {
+  "slug": "dmm_5108",
+  "name": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家",
+  "seo": {
+   "title": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家 スペック・基本情報"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "ライザ",
+   "ライザのアトリエ",
+   "らいざのあとりえ",
+   "スマスロライザ",
+   "スマスロライザのアトリエ"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [],
+   "pending_topics": [
+    "gameplay",
+    "cz",
+    "ceiling",
+    "spec",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "CLAIMS_LT_3",
+    "CATEGORIES_LT_2",
+    "NO_UNIQUE_GAMEPLAY"
+   ],
+   "claims": [],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-21",
+   "input_digest": "sha256:0f7d4ad6f4d35f11b7d97f83fbcf8cc288878da4bbbce9f6f7a2e5533f685f98"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2027-01-12",
+  "identity": {
+   "manufacturer_id": "kitadenshi",
+   "official_product_url": "https://p-town.dmm.com/machines/5108",
+   "announced_name": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5108 型式=LライザのアトリエKD メーカー=北電子 導入=2027-01-12 確認日=2026-12-21",
+   "market_release_date": "2027-01-12",
+   "observed_model_code": "LライザのアトリエKD",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "series": ""
+ },
+ {
   "slug": "dmm_5126",
   "name": "スマスロ シャカラッシュ",
   "seo": {
@@ -14764,64 +14822,6 @@
    "identity_evidence_ref": "dmm:5146 型式=未掲載 メーカー=SANKYO 導入=2027-01-25 確認日=2026-12-06",
    "market_release_date": "2027-01-25",
    "observed_model_code": "LもののがたりbW",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "series": ""
- },
- {
-  "slug": "dmm_5108",
-  "name": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家",
-  "seo": {
-   "title": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家 スペック・基本情報"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "ライザ",
-   "ライザのアトリエ",
-   "らいざのあとりえ",
-   "スマスロライザ",
-   "スマスロライザのアトリエ"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": false,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "PRESENT",
-   "confirmed_topics": [],
-   "pending_topics": [
-    "gameplay",
-    "cz",
-    "ceiling",
-    "spec",
-    "setting",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
-   ],
-   "claims": [],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-21",
-   "input_digest": "sha256:0f7d4ad6f4d35f11b7d97f83fbcf8cc288878da4bbbce9f6f7a2e5533f685f98"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2027-01-12",
-  "identity": {
-   "manufacturer_id": "kitadenshi",
-   "official_product_url": "https://p-town.dmm.com/machines/5108",
-   "announced_name": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5108 型式=LライザのアトリエKD メーカー=北電子 導入=2027-01-12 確認日=2026-12-21",
-   "market_release_date": "2027-01-12",
-   "observed_model_code": "LライザのアトリエKD",
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
