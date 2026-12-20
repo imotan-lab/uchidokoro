@@ -14745,9 +14745,15 @@
   "seo": {
    "title": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家 スペック・基本情報"
   },
-  "info": "",
+  "info": "スマスロAT",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "ライザ",
+   "ライザのアトリエ",
+   "らいざのあとりえ",
+   "スマスロライザ",
+   "スマスロライザのアトリエ"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -14788,6 +14794,7 @@
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
-  }
+  },
+  "series": ""
  }
 ]
