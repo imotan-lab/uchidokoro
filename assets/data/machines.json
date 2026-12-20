@@ -14738,5 +14738,56 @@
    ]
   },
   "series": ""
+ },
+ {
+  "slug": "dmm_5108",
+  "name": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家",
+  "seo": {
+   "title": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家 スペック・基本情報"
+  },
+  "info": "",
+  "strategy": "",
+  "aliases": [],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "PRESENT",
+   "confirmed_topics": [],
+   "pending_topics": [
+    "gameplay",
+    "cz",
+    "ceiling",
+    "spec",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "CLAIMS_LT_3",
+    "CATEGORIES_LT_2",
+    "NO_UNIQUE_GAMEPLAY"
+   ],
+   "claims": [],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-21",
+   "input_digest": "sha256:0f7d4ad6f4d35f11b7d97f83fbcf8cc288878da4bbbce9f6f7a2e5533f685f98"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2027-01-12",
+  "identity": {
+   "manufacturer_id": "kitadenshi",
+   "official_product_url": "https://p-town.dmm.com/machines/5108",
+   "announced_name": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5108 型式=LライザのアトリエKD メーカー=北電子 導入=2027-01-12 確認日=2026-12-21",
+   "market_release_date": "2027-01-12",
+   "observed_model_code": "LライザのアトリエKD",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  }
  }
 ]
