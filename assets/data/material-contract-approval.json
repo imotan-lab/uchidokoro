@@ -6,7 +6,7 @@
   "assets/data/directory-catalogs.json": "51313eecf3522da4625efc85fae564f4ac67fc380bed7e16cbb43960a7521d83",
   "assets/data/maker-catalogs.json": "c1bfaa9377e999f95bcefc5d1958a88e07356d2dbb40f2e1f6ef2a68e2952308",
   "assets/data/source-registry.json": "04a755e507c115889e5b35a3c0206be3612f9dd3130113ae2c3f694b662a2341",
-  "scripts/add_machine_run.py": "6cef878c58dd90834bcc11de32cc0ad78ecd74fd456d15a1135027f6c3fdd6e4",
+  "scripts/add_machine_run.py": "888f9dbc30351c8011da87ac07979976aa2a786c98def33ef61b9984d8f6aec4",
   "scripts/adoption_basis.py": "b816e9cabae59738572420fbf6d77b888ad70fc5d6585aacf6e783ac9188c2d0",
   "scripts/at_spec_lookup.py": "74f11d27f804891ec42eba1568d500405469457ed95502396fff9f3627e084f2",
   "scripts/automation_policy.py": "4e6e01a21c249f855c8393188b805c92ba2aa2b8ad6bf90ebad3bb97dccc1606",
@@ -18,8 +18,8 @@
   "scripts/cz_lookup.py": "93282730edbe8af2ed7b5af0ef7acc3d3ce3f7ee8268922ae82642ccc9b49acf",
   "scripts/directory_index.py": "5f8d9ae8689a3b57f6300607b8b5e35a4bf4a1f8f5436414171f71ecf73aa4b9",
   "scripts/dmm_calendar.py": "ad0ae2ffb3977307cf361e4a137288e9bccdd1f15fb43e560aa629c5942a6930",
-  "scripts/dmm_discover.py": "d063ca427d6d477ff7d5464f73f8a369d44d592f277aec1723375bf9b67815ac",
-  "scripts/dmm_machine.py": "6994e344256d4c2830658cd7b921756aa3c4bdd1c008a2fd57afc1c15bd3aabc",
+  "scripts/dmm_discover.py": "2b20e86bf8f6a1147f564a2d12e8c08e37fa5a4054a76d8ede927160db1fc56b",
+  "scripts/dmm_machine.py": "cace1f9137d8b6368c3e464031f4a2abccdaaa9f29388aaeaba7c97085ed22b0",
   "scripts/fetched_page.py": "825d7d5280e5dde535a271be76eac73bcb1e0c158552b6daf5e1ce0587e9a5ef",
   "scripts/html_check.py": "2d58882be96adbeb8710638ccb47d3f784ab3d1b091f5eff74894ca7bba1d112",
   "scripts/html_tables.py": "5d0f32d7e988ce0696e07b4ac118d119ea4c4e2280b57acee89e0c6ebaa78c3e",
@@ -37,8 +37,9 @@
   "scripts/page_corpus.py": "7019d1e19ec774a228111b7f5271324d7d5f7e6c92db8c025998f90642affa02",
   "scripts/page_probe.py": "25d0411b1552d018ab1e528a58be1ce1d53a4e47de68f84fc2f951ccaa1f182d",
   "scripts/page_reading.py": "d993398c2b658fa06753f45262b5b8795e9591a739d1b1d75d2e35f273642589",
-  "scripts/pending_machines.py": "f4f3f44fabbef6d00c8d3a6d88e96463352617f55acffaac5035ab2aa762e5d7",
+  "scripts/pending_machines.py": "369fdcaaf20a131541e17b499a30fbf290718c82fdb04646926606eee677f159",
   "scripts/read_failure.py": "be1280280387ea03708afdd281a97289c311a9aa70ef53a62dffd438de9b96fe",
+  "scripts/release_verdict.py": "1f75b91128734391d3a29c0ddedfe2f54322c9addffc2a5c7de0e4b888ac6c75",
   "scripts/selftest_log_guard.py": "0de496b6ac4774489492a6c66f47c80ca3c546aa30f77209bbd0c69fee8b3aab",
   "scripts/slug_binding.py": "17c235c10cd7fed94d4c774bbe7b88c87349eff214bedaa22182d3fe79f26af6",
   "scripts/source_lineage.py": "930ab5ec437d47a0bebfdfc915de65adc5c617e5fa6aa6db2d9a002eb40442ea",
@@ -72,6 +73,7 @@
    "prepush_gate",
    "publish_new_machine",
    "read_failure",
+   "release_verdict",
    "selftest_log_guard",
    "slug_binding",
    "source_lineage",
@@ -174,7 +176,8 @@
    "html_tables",
    "new_machine_watch",
    "page_reading",
-   "read_failure"
+   "read_failure",
+   "release_verdict"
   ],
   "scripts/fetched_page.py": [
    "at_spec_lookup",
@@ -278,9 +281,13 @@
   "scripts/pending_machines.py": [
    "blocked_hosts",
    "claim_identity",
-   "dmm_discover"
+   "dmm_discover",
+   "dmm_machine"
   ],
   "scripts/read_failure.py": [],
+  "scripts/release_verdict.py": [
+   "confirmed_values"
+  ],
   "scripts/selftest_log_guard.py": [],
   "scripts/slug_binding.py": [
    "blocked_hosts",
@@ -306,5 +313,6 @@
    "page_reading",
    "read_failure"
   ]
- }
+ },
+ "_deps_changed_why": "DMMの導入カレンダーの日付を機種ページと食い違ったとき2AIが決める控え release_verdict.py を足した（2026-12-20・運営者の判断A）。dmm_machine と add_machine_run がこれを読んでカレンダーの日付を使うかを決めるので、材料の採否の集合に入れた。pending_machines の dmm_machine は移行の関数が「未定」の印の文字を読むためで、dmm_machine はもう集合に入っている。"
 }

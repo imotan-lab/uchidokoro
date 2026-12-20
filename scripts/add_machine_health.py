@@ -278,6 +278,7 @@ def check_stuck(today=None) -> list:
     実測（2026-08-22）＝q_0001 は13回、q_0004 は20回試して未達だった。
     """
     import pending_machines as _pend
+    import release_verdict as _rv
     ng = []
     try:
         data = _pend.load()
@@ -299,24 +300,45 @@ def check_stuck(today=None) -> list:
         #   3回だと夜間タスク3回ぶんを失って遅い（Codexの助言）。
         streak = int(it.get("blocker_streak") or 0)
         code = str(it.get("last_blocker") or "")
-        rel = _pend.release_of(it)
+        # ★機種ページで確かめた日付を先に読む★（Codex review423＝発見がカレンダーの古い日付で release_day を書き直し、
+        #   機種ページが取れなかった晩に延期前の日付で🔴を出した）
+        rel = _pend.alert_release(it)
         # ★★DMMが導入日を「未定」と書いている機種は知らせない★★（2026-10-02）
         #   導入が決まっていないので、情報が無いのは当たり前。
         #   ★見るのは印だけ★＝符丁（RELEASE_TBD）は導入日が決まった晩も
         #   次に止まるまで古いまま残るので、符丁で黙ると決まった機種まで隠れる。
-        if it.get("release_tbd"):
+        _page_tbd = bool(it.get("release_tbd") or it.get("page_undecided"))
+        if _page_tbd:
             # ★★ただし DMMのカレンダーが日付まで出しているなら、導入3日前から🔴★★（2026-11-10・代役の指摘＝
             #   機種ページは「未定」のまま、カレンダーには 12/7 導入と載っている新台が3機種あり、毎晩「未定」の印が
             #   付き直って記事づくりにも🔴にも乗らなかった）。カレンダーの日付は毎晩の発見（dmm_discover）が取り直している
             # ★導入日を受け取ったのが2日以内（今もカレンダーに載っている）で、導入日当日までだけ★（代役の指摘＝
             #   終わりが無く毎朝🔴が出続ける・カレンダーから消えた古い日付でも出ていた）
-            _seen = str(it.get("release_seen") or "")
+            # ★見るのはカレンダー専用の欄★（2026-12-20・Codex review420＝release_seen・release_day は機種ページの日付でも、
+            #   毎晩の発見がカレンダーの日付で書き直しても動く）
+            rel = str(it.get("calendar_day") or "")
+            _seen = str(it.get("calendar_seen") or "")
             _td = str(today or date.today().isoformat())[:10]
-            _fresh = bool(_seen) and (date.fromisoformat(_td) - date.fromisoformat(_seen[:10])).days <= 2
-            if len(str(rel)) == 10 and _fresh and _td <= str(rel) and not far_from_release(rel, today):
-                ng.append(
-                    f"{RED}{it.get('name')} は機種ページの導入日が「未定」のままですが、DMMのカレンダーでは"
-                    f"{rel} 導入で、{OWNER_ALERT_DAYS}日前を過ぎても記事にできていません（{it.get('identity_url')}）")
+            try:
+                _fresh = bool(_seen) and 0 <= (date.fromisoformat(_td) - date.fromisoformat(_seen[:10])).days <= 2
+            except ValueError:
+                _fresh = False
+            if len(rel) == 10 and _fresh and _td <= rel and not far_from_release(rel, today):
+                # ★★カレンダーの日付だけでは🔴にしない★★（2026-12-20・運営者の判断「A」＝カレンダーはその1つだけでは足りない。
+                #   ドラゴンズドグマ2は機種ページ「未定」・なな徹「2027/3/8」なのに、カレンダーだけ 12/21 のまま残り毎朝🔴が出た）。
+                #   ★2AIが「その日付で正しい」と決めた（release_verdict の CONFIRM）ときだけ🔴★。
+                #   決まっていなければ🟡で「2AIの判断待ち」を見せる。UNDECIDED（延期・未定と決めた）なら黙る
+                _mid = re.match(r"^https?://p-town\.dmm\.com/machines/(\d{1,7})/?$", str(it.get("identity_url") or ""))
+                _v = _rv.verdict(_mid.group(1), rel, today=_td) if _mid else ""
+                if _v == "CONFIRM":
+                    ng.append(
+                        f"{RED}{it.get('name')} は機種ページの導入日が「未定」のままですが、DMMのカレンダーでは"
+                        f"{rel} 導入（2AIが正しいと確かめ済み）で、{OWNER_ALERT_DAYS}日前を過ぎても記事にできていません"
+                        f"（{it.get('identity_url')}）")
+                elif _v != "UNDECIDED":
+                    ng.append(
+                        f"{it.get('name')} は導入日が食い違っています（DMMのカレンダーは {rel}・機種ページは「未定」）。"
+                        f"夜の新台タスクの2AIが、どちらが正しいかを決めるまで待っています（{it.get('identity_url')}）")
             continue
         # ★★一度外して、30日ごとの試し直しで戻した機種は🔴にしない★★（2026-11-10・Codexの指摘）＝
         #   導入から60日以上たった機種なので、ここを通すと戻した翌朝に毎回🔴になる。
@@ -326,9 +348,45 @@ def check_stuck(today=None) -> list:
         # ★★導入3日前を過ぎても記事にできていない＝運営者へ🔴★★（2026-10-02）
         #   ★止まった理由は問わない★（Codex review200 の指摘）＝取得の失敗や
         #   うちの都合で止まっていても、読者から見れば「導入日に記事が無い」。
-        if rel and not far_from_release(rel, today) and not it.get("revived_at"):
+        # ★★導入日の根拠がDMMのカレンダーだけの行（機種ページで日付をまだ一度も確かめていない）は、2AIの判断で分ける★★
+        #   （2026-12-20・Codex review425＝初めの晩に機種ページが取れないと、カレンダーの日付だけで🔴が出た。
+        #   2AIが「未定」と決めていても出た）。CONFIRM＝🔴／UNDECIDED＝黙る／決まっていない＝🟡（夜の2AIへ問いが出る）
+        #   ★根拠は「機種ページで確かめた日付（page_release）があるか」だけで見る★（Codex review426＝日付の一致で見ると、
+        #   番号の移し替え・2行のまとめで calendar_day が消えたり別の行の日付が来たりして、カレンダーだけの🔴が戻った）。
+        #   ★3日前の判定・判断の照会・知らせる文は同じ1つの日付で★（Codex review427＝12/28 への CONFIRM で 12/21 の🔴が出た）。
+        #   その日付＝calendar_day（日まで）があればそれ、無ければ使う導入日
+        _mid_c = re.match(r"^https?://p-town\.dmm\.com/machines/(\d{1,7})/?$", str(it.get("identity_url") or ""))
+        _cal_only = bool(_mid_c) and not it.get("page_release")
+        _cal_raw = str(it.get("calendar_day") or "")
+        _rel_a = (_cal_raw if len(_cal_raw) == 10 else rel) if _cal_only else rel
+        if _rel_a and not far_from_release(_rel_a, today) and not it.get("revived_at"):
+            if _cal_only:
+                _v_c = (_rv.verdict(_mid_c.group(1), _rel_a, today=str(today or date.today().isoformat())[:10])
+                        if len(_rel_a) == 10 else "")
+                if _v_c == "UNDECIDED":
+                    continue
+                if _v_c != "CONFIRM":
+                    # ★夜のタスクが問いを出すのは、カレンダーで見た日が新しい（2日以内）ときだけ★（Codex review428＝古いと問いは出ない）
+                    _seen_c = str(it.get("calendar_seen") or "")[:10]
+                    try:
+                        _fresh_c = bool(_seen_c) and 0 <= (date.fromisoformat(str(today or date.today().isoformat())[:10])
+                                                           - date.fromisoformat(_seen_c)).days <= 2
+                    except ValueError:
+                        _fresh_c = False
+                    if len(_cal_raw) == 10 and _fresh_c:
+                        ng.append(
+                            f"{it.get('name')} は、機種ページで導入日をまだ確かめられていません（DMMのカレンダーでは {_rel_a}）。"
+                            f"カレンダーの日付だけでは🔴にしません。夜の新台タスクの2AIが、その日付で正しいかを決めます"
+                            f"（理由: {code or '記録なし'}／{it.get('identity_url')}）")
+                    else:
+                        # ★カレンダーの日付も無い（番号の移し替えなどで消えた）ときは、2AIへの問いは出ていない★（Codex review427 の2）
+                        ng.append(
+                            f"{it.get('name')} は、いまのカレンダーでも機種ページでも導入日を確かめられていません"
+                            f"（待ち行列に残っている導入日は {_rel_a}）。🔴にはしません。カレンダーか機種ページで読めた晩に確かめます"
+                            f"（理由: {code or '記録なし'}／{it.get('identity_url')}）")
+                    continue
             ng.append(
-                f"{RED}{it.get('name')} は導入日（{rel}）の"
+                f"{RED}{it.get('name')} は導入日（{_rel_a}）の"
                 f"{OWNER_ALERT_DAYS}日前を過ぎましたが、まだ記事にできていません"
                 f"（理由: {code or '記録なし'}／{it.get('identity_url')}）")
             continue
@@ -336,7 +394,7 @@ def check_stuck(today=None) -> list:
         #   （2026-08-30・台帳#507）
         #   ★実測＝導入65日前の2機種が10回続けて出ていた★。
         #   このままだと導入日まで毎朝出続けて、本物の警告が埋もれる。
-        if code in PRE_RELEASE_QUIET and far_from_release(rel, today):
+        if code in PRE_RELEASE_QUIET and far_from_release(_rel_a, today):   # ★同じ日付で見る（Codex review428）★
             continue
         if code and streak >= BLOCKER_STREAK:
             ng.append(
@@ -503,6 +561,13 @@ def selftest() -> int:
     _keep_load = _pend_t.load
     try:
         def _fake(items):
+            # ★試験の行は「機種ページで日付を確かめ済み」（page_release あり）として作る★（2026-12-20＝機種ページで一度も
+            #   確かめていない行は2AIの判断で分けるので、その形は別の試験で calendar_day を持たせて見る）
+            for _v in items.values():
+                if not (_v.get("release_tbd") or _v.get("page_undecided") or "calendar_day" in _v or "page_release" in _v):
+                    _r = _pend_t.release_of(_v)
+                    if _r:
+                        _v["page_release"] = _r
             _pend_t.load = lambda: {"schema": "x", "next_id": 9, "items": items}
 
         _fake({"q_1": {"name": "詰まっている機種", "state": "READY",
@@ -559,7 +624,7 @@ def selftest() -> int:
           len(_red) == 1 and _red[0].startswith(RED)
           and "導入がまだ先の機種" in _red[0])
         _fake({"q_1": dict(_far["q_1"], release="2026-10",
-                           release_day="2026-10-19")})
+                           release_day="2026-10-19", page_release="2026-10")})
         t("★★日まで分かっていれば、その日で数える★★"
           "（月のままだと10/19導入を10/1と読んで誤って知らせた・ウミンチュ）",
           check_stuck("2026-10-02") == []
@@ -594,25 +659,96 @@ def selftest() -> int:
           "（ゴジラ対エヴァ2・アサルトリリィが毎朝出ていた）",
           check_stuck(_T7) == [])
         _fake({"q_1": {"name": "カレンダーでは日付が出ている未定の機種", "state": "READY",
-                       "release": "2026-10-19", "release_seen": "2026-10-16", "tries": 30,
+                       "release": "2026-10", "calendar_day": "2026-10-19", "calendar_seen": "2026-10-16", "tries": 30,
                        "last_blocker": "RELEASE_TBD", "blocker_streak": 11,
                        "release_tbd": True,
                        "identity_url": "https://p-town.dmm.com/machines/1"}})
+        # ★★カレンダーの日付だけでは🔴にしない＝2AIの判断で分ける★★（2026-12-20・運営者の判断「A」・ドラゴンズドグマ2）
+        import release_verdict as _rv_t
+        _keep_rv = _rv_t.STORE
+        _rv_t.STORE = os.path.join(d, "release_verdicts.json")
+        _rt0 = check_stuck("2026-10-17")
+        t("★★2AIの判断がまだ無ければ🔴にせず、🟡で「判断待ち」を見せる★★",
+          len(_rt0) == 1 and not _rt0[0].startswith(RED) and "食い違っています" in _rt0[0])
+        _rv_t.apply({"machine_id": "1", "day": "2026-10-19", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                     "why": "なな徹は別の日付で機種ページも未定・延期とみられる"}, today="2026-10-16")
+        t("★★2AIが「未定」と決めた（延期）なら黙る★★", check_stuck("2026-10-17") == [])
+        _rv_t.apply({"machine_id": "1", "day": "2026-10-19", "decision": "CONFIRM", "by": ["claude", "codex"],
+                     "why": "カレンダーとなな徹が同じ日付で導入日として正しい"}, today="2026-10-16")
         _rt = check_stuck("2026-10-17")
-        t("★★機種ページは未定でも、カレンダーに日付があれば導入3日前から🔴★★（代役の指摘＝12/7導入の新台が見張りから外れていた）",
+        t("★★機種ページは未定でも、2AIがカレンダーの日付を正しいと決めたら導入3日前から🔴★★（代役の指摘＝12/7導入の新台が見張りから外れていた）",
           len(_rt) == 1 and _rt[0].startswith(RED) and check_stuck("2026-10-01") == [])
         t("　導入日を過ぎたら🔴を出し続けない／古い日付（3日以上受け取っていない）でも出さない（代役の指摘）",
           check_stuck("2026-10-21") == [] and check_stuck("2026-10-20") == [])
         _fake({"q_1": {"name": "導入日を過ぎた未定の機種", "state": "READY",
-                       "release": "2026-10-19", "release_seen": "2026-10-20", "tries": 30,
+                       "release": "2026-10", "calendar_day": "2026-10-19", "calendar_seen": "2026-10-20", "tries": 30,
                        "last_blocker": "RELEASE_TBD", "blocker_streak": 11, "release_tbd": True,
                        "identity_url": "https://p-town.dmm.com/machines/1"}})
         t("　（単独で）日付が新しくても、導入日を過ぎたら出さない", check_stuck("2026-10-20") == [])
         _fake({"q_1": {"name": "古い日付の未定の機種", "state": "READY",
-                       "release": "2026-10-19", "release_seen": "2026-10-10", "tries": 30,
+                       "release": "2026-10", "calendar_day": "2026-10-19", "calendar_seen": "2026-10-10", "tries": 30,
                        "last_blocker": "RELEASE_TBD", "blocker_streak": 11, "release_tbd": True,
                        "identity_url": "https://p-town.dmm.com/machines/1"}})
         t("　（単独で）導入日の前でも、日付を3日以上受け取っていなければ出さない", check_stuck("2026-10-17") == [])
+        # ★★2AIが正しいと決めたカレンダーの日付で記事づくりへ進み release_tbd が外れても、機種ページの「未定」の印で見る★★（Codex review420）
+        _fake({"q_1": {"name": "確かめ済みの日付で進んだ未定の機種", "state": "READY",
+                       "release": "2026-10", "release_day": "2026-10-19", "calendar_day": "2026-10-19",
+                       "calendar_seen": "2026-10-18", "tries": 30, "last_blocker": "NO_MATERIAL", "blocker_streak": 3,
+                       "page_undecided": True, "identity_url": "https://p-town.dmm.com/machines/1"}})
+        t("★★機種ページが「未定」なら、release_tbd が外れていても導入日を過ぎて🔴を出し続けない★★",
+          check_stuck("2026-10-20") == [] and len(check_stuck("2026-10-18")) == 1
+          and check_stuck("2026-10-18")[0].startswith(RED))
+        _rv_t.apply({"machine_id": "1", "day": "2026-10-19", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                     "why": "なな徹は別の日付で機種ページも未定・延期とみられる"}, today="2026-10-18")
+        t("★★2AIが「未定」に変えたら、待ち行列が書き直される前でも🔴を出さない★★", check_stuck("2026-10-18") == [])
+        _fake({"q_1": {"name": "発見が日付で上書きした未定の機種", "state": "READY",
+                       "release": "2026-10", "release_day": "2026-10-19", "calendar_day": "2026-10-19",
+                       "calendar_seen": "2026-10-18", "tries": 30, "page_undecided": True,
+                       "identity_url": "https://p-town.dmm.com/machines/1"}})
+        t("★★毎晩の発見が release_tbd を外し release_day を書いても、2AIが「未定」と決めた機種に🔴を出さない★★（Codex review420 の1）",
+          check_stuck("2026-10-18") == [])
+        # ★★導入日の根拠がDMMのカレンダーだけの行（初めの晩に機種ページが取れなかった）も、2AIの判断で分ける★★（Codex review425 の2）
+        import tempfile as _tf_co
+        _rv_t.STORE = os.path.join(_tf_co.mkdtemp(prefix="uchi_rv_co_"), "release_verdicts.json")
+        _fake({"q_1": {"name": "機種ページが取れなかった新台", "state": "READY", "release": "2026-12",
+                       "release_day": "2026-12-21", "calendar_day": "2026-12-21", "calendar_seen": "2026-12-19",
+                       "tries": 1, "last_blocker": "IDENTITY_FAILED", "identity_url": "https://p-town.dmm.com/machines/2"}})
+        _co = check_stuck("2026-12-19")
+        t("★★機種ページで導入日を確かめていない行は、カレンダーの日付だけで🔴にしない（🟡で見せる）★★",
+          len(_co) == 1 and not _co[0].startswith(RED) and "確かめられていません" in _co[0])
+        _rv_t.apply({"machine_id": "2", "day": "2026-12-21", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                     "why": "なな徹は別の日付で機種ページも未定・延期とみられる"}, today="2026-12-19")
+        t("　2AIが「未定」と決めていれば黙る", check_stuck("2026-12-19") == [])
+        _rv_t.apply({"machine_id": "2", "day": "2026-12-21", "decision": "CONFIRM", "by": ["claude", "codex"],
+                     "why": "カレンダーとなな徹が同じ日付で導入日として正しい"}, today="2026-12-19")
+        _co3 = check_stuck("2026-12-19")
+        t("　2AIが正しいと決めていれば🔴", len(_co3) == 1 and _co3[0].startswith(RED))
+        _fake({"q_1": {"name": "移し替えた新台", "state": "READY", "release": "2026-12", "release_day": "2026-12-21",
+                       "calendar_day": "", "tries": 1, "last_blocker": "IDENTITY_FAILED",
+                       "identity_url": "https://p-town.dmm.com/machines/3"}})
+        _mv = check_stuck("2026-12-19")
+        t("★★番号を移し替えて calendar_day が消えた行・別の行の日付が来た行も、機種ページで確かめていなければ🔴にしない★★（Codex review426 の2）",
+          len(_mv) == 1 and not _mv[0].startswith(RED))
+        _rv_t.apply({"machine_id": "4", "day": "2026-12-28", "decision": "CONFIRM", "by": ["claude", "codex"],
+                     "why": "カレンダーとなな徹が同じ日付で導入日として正しい"}, today="2026-12-19")
+        _fake({"q_1": {"name": "まとめた新台", "state": "READY", "release": "2026-12", "release_day": "2026-12-21",
+                       "calendar_day": "2026-12-28", "calendar_seen": "2026-12-19", "tries": 1,
+                       "last_blocker": "IDENTITY_FAILED", "identity_url": "https://p-town.dmm.com/machines/4"}})
+        _mg = check_stuck("2026-12-19")
+        _mg2 = check_stuck("2026-12-26")
+        _fake({"q_1": {"name": "古いカレンダーの新台", "state": "READY", "release": "2026-12", "release_day": "2026-12-28",
+                       "calendar_day": "2026-12-28", "calendar_seen": "2026-12-19", "tries": 1,
+                       "last_blocker": "IDENTITY_FAILED", "identity_url": "https://p-town.dmm.com/machines/5"}})
+        _old = check_stuck("2026-12-26")
+        _fake({"q_1": {"name": "まだ先の新台", "state": "READY", "release": "2026-12", "release_day": "2026-12-21",
+                       "calendar_day": "2026-12-28", "calendar_seen": "2026-12-19", "tries": 3, "blocker_streak": 3,
+                       "last_blocker": "NO_MATERIAL", "identity_url": "https://p-town.dmm.com/machines/4"}})
+        _q = check_stuck("2026-12-19")
+        t("　カレンダーで見た日が古ければ「夜の2AIが決めます」とは書かない／材料待ちの🟡も同じ日付で黙る（Codex review428）",
+          len(_old) == 1 and "夜の新台タスクの2AI" not in _old[0] and _q == [])
+        t("★★確かめていない行は、3日前の判定・判断・知らせる文を同じ日付（カレンダーの日）で見る★★（Codex review427 の1）",
+          _mg == [] and len(_mg2) == 1 and _mg2[0].startswith(RED) and "2026-12-28" in _mg2[0])
+        _rv_t.STORE = _keep_rv
         _fake({"q_1": {"name": "試し直しで戻した機種", "state": "READY",
                        "release": "2026-07", "release_day": "2026-07-06", "runs": 0,
                        "revived_at": "2026-10-16",
@@ -804,6 +940,68 @@ def selftest() -> int:
     t("★★🔴が1件でもあれば終了コード2、それ以外の知らせは1★★"
       "（番兵が終了コードで🔴メールと🟡メールを分ける）",
       _rmain == [2, 1])
+
+    import dmm_discover as _dd_n
+    import dmm_machine as _dm_n
+    import pending_machines as _pm_n
+    import datetime as _dt_n
+    # ★★2晩つづけて通す：機種ページで延期後の日付を確かめた翌晩に機種ページが取れなくても、番兵はカレンダーの古い日付で🔴を出さない★★
+    #   （2026-12-20・Codex review423＝発見がカレンダーの日付で release_day を書き直していた。ドラゴンズドグマ2の形）
+    import tempfile as _tf_n
+    _keep_store, _keep_cand, _keep_f = _pm_n.STORE, _dd_n.candidates, _dm_n.fetch
+    _row_n = {"id": "5125", "name": "スマスロ 試験機ドグマ2", "url": "https://p-town.dmm.com/machines/5125",
+              "release_date": "2026-12-21", "kind": "パチスロ"}
+
+    def _page_dated(_mid, get=None):
+        return {"heading": "スマスロ 試験機ドグマ2", "maker": "エンターライズ", "release_date": "2027-03-08",
+                "model_code": "", "has_model_code": False, "url": "https://p-town.dmm.com/machines/5125",
+                "release_from_calendar": False}
+
+    def _page_down(_mid, get=None):
+        raise _dm_n.MachineError("取得できません（HTTP 503）")
+    try:
+        _pm_n.STORE = os.path.join(_tf_n.mkdtemp(prefix="uchi_disc_n_"), "pending.json")
+        _dd_n.candidates = lambda today=None, months_ahead=_dd_n.MONTHS_AHEAD: ([dict(_row_n)], [])
+        _dm_n.fetch = _page_dated
+        _dd_n.run(apply_it=True)
+        _n1 = check_stuck("2026-12-19")
+        _it1 = dict(next(iter(_pm_n.load()["items"].values())))
+        _dm_n.fetch = _page_down
+        _dd_n.run(apply_it=True)
+        _n2 = check_stuck("2026-12-19")
+        _it2 = dict(next(iter(_pm_n.load()["items"].values())))
+    finally:
+        _pm_n.STORE, _dm_n.fetch = _keep_store, _keep_f
+        _dd_n.candidates = _keep_cand
+    # ★★機種ページが月まで・カレンダーが日まで：発見→記事づくりと通しても、番兵は月の1日で早すぎる🔴を出さない★★（Codex review424 の2）
+    import add_machine_run as _amr_n
+
+    def _page_month(_mid, get=None):
+        return {"id": _mid, "heading": "スマスロ 試験機ドグマ2", "maker": "エンターライズ", "release_date": "2026-12",
+                "model_code": "", "has_model_code": False, "url": "https://p-town.dmm.com/machines/5125",
+                "release_from_calendar": False}
+    try:
+        _pm_n.STORE = os.path.join(_tf_n.mkdtemp(prefix="uchi_disc_m_"), "pending.json")
+        _dd_n.candidates = lambda today=None, months_ahead=_dd_n.MONTHS_AHEAD: ([dict(_row_n)], [])
+        _dm_n.fetch = _page_month
+        _dd_n.run(apply_it=True, today=_dt_n.date(2026, 12, 5))
+        _dm_m = _pm_n.load()
+        _qm = next(iter(_dm_m["items"]))
+        _dm_m["items"][_qm]["calendar_seen"] = "2026-12-05"
+        _dm_m["items"][_qm] = _amr_n.fill_missing(_dm_m["items"][_qm])
+        _pm_n.save(_dm_m)
+        _nm = check_stuck("2026-12-05")
+        _nm_late = check_stuck("2026-12-19")
+    finally:
+        _pm_n.STORE, _dm_n.fetch = _keep_store, _keep_f
+        _dd_n.candidates = _keep_cand
+    t("★★機種ページが月までなら、同じ月のカレンダーの日で番兵が読む（月の1日で早すぎる🔴を出さない・導入3日前からは出す）★★",
+      _nm == [] and len(_nm_late) == 1)
+    t("★★延期後の日付を機種ページで確かめた晩は、待ち行列の導入日をその日付にして、番兵は黙る★★（Codex review422・423）",
+      _it1.get("page_release") == "2027-03-08" and _it1.get("release_day") == "2027-03-08"
+      and _it1.get("calendar_day") == "2026-12-21" and _n1 == [])
+    t("★★翌晩に機種ページが取れなくても、確かめた日付を覚えていて、カレンダーの古い日付で🔴を出さない★★（Codex review423 の1）",
+      _it2.get("page_release") == "2027-03-08" and _n2 == [])
 
     ng = [n for n, ok in results if not ok]
     print(f"{nl}{len(results) - len(ng)}/{len(results)} 合格")

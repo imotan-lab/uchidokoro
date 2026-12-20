@@ -3207,21 +3207,48 @@ def _fill_missing_dmm(work: dict) -> dict:
     if not mid:
         return work
     # ★★機種ページが「未定」でも、2日以内にカレンダーで見た日付があればそれを使う★★（2026-11-11・運営者の判断「2A」）
+    #   ★★ただし2AIが「その日付で正しい」と決めたときだけ★★（2026-12-20・運営者の判断「A」＝カレンダーはその1つだけでは足りない。
+    #   受け取るかは dmm_machine.use_calendar_day が release_verdict を見て決める）
     _cal = calendar_day(work)
-    if _cal and _dm.use_calendar_day(mid, _cal):
-        _log(f"  DMMの導入カレンダーの日付を控えます（機種ページが未定のときに使う）: {_cal}")
+    # ★候補が空でも呼ぶ★（前に受け取った日付をここで消す・Codex review421）
+    if _dm.use_calendar_day(mid, _cal):
+        _log(f"  DMMの導入カレンダーの日付を控えます（機種ページが未定のときに使う・2AIが正しいと確かめ済み）: {_cal}")
     try:
         got = _dm.fetch(mid)
-    except _dm.ReleaseUndecided:
+    except _dm.ReleaseUndecided as _e_u:
         # ★DMMが導入日を「未定」と書いている★（2026-10-02）
         #   読めないのではなく決まっていない。印を残し、番兵は知らせない。
         _pend.clear_page_gone(work)       # ★ページは在る★
+        # ★★名前が合わないページの「未定」では何も書き換えない★★（Codex review425・426＝別の機種のページで
+        #   release_tbd を付け release_day を消し、正しい導入日の🔴が消えた）。名前の食い違いとして止める
+        _nm_u = str(work.get("name") or "")
+        if _nm_u:
+            _ok_u, _why_u = _dm.name_matches(str(getattr(_e_u, "heading", "") or ""), _nm_u)
+            if not _ok_u:
+                work["_name_conflict"] = str(getattr(_e_u, "heading", "") or "")[:60]
+                _log(f"  ★待ち行列の名前が機種ページと合いません: {_why_u[:110]}★")
+                return work
         work["release_tbd"] = True
+        _pend.note_page_release(work, True)   # ★番兵が見る印（機種ページそのものが「未定」）★
         work.pop("release_day", None)     # ★未定になったら古い日は使わない★
         _log(f"  導入日はまだ未定です（DMM）: {work.get('identity_url', '')}")
+        # ★★カレンダーには日付があるのに機種ページが「未定」＝食い違い。どちらが正しいかは2AIが決める★★（2026-12-20・運営者の判断「A」）
+        #   2AIが「未定」と決めた（UNDECIDED）なら聞き直さない（カレンダーの日付が変わるか、7日たつと聞き直す）
+        if _cal:
+            import release_verdict as _rv
+            if _rv.verdict(mid, _cal) == "UNDECIDED":
+                _log(f"  DMMの導入カレンダーは {_cal} ですが、2AIが「未定」と決めています（その日付は使いません）")
+            else:
+                _log(f"  ★2AIに聞くこと（待ち行列）: {_rv.question_text(str(work.get('name') or ''), mid, _cal)}")
         return work
     except _dm.MachineError as e:
         _log(f"  機種ページを見直せませんでした: {str(e)[:110]}")
+        # ★★機種ページで日付を一度も確かめていないなら、カレンダーの日付で正しいかを2AIへ問う★★（Codex review425＝
+        #   番兵はカレンダーだけの日付では🔴にしないので、2AIが決めないと導入日を過ぎても誰も知らせない）
+        if _cal and not work.get("page_release"):
+            import release_verdict as _rv_e
+            if _rv_e.verdict(mid, _cal) == "":
+                _log(f"  ★2AIに聞くこと（待ち行列）: {_rv_e.question_text(str(work.get('name') or ''), mid, _cal, page_unread=True)}")
         # ★★ページが無い（404）晩を数える★★（2026-11-14）＝DMMが機種IDを振り直した古い行を見つけるため。
         #   ★外す・まとめるは2AI★（2026-11-15・pending_questions → pending_same.py）
         if (getattr(e, "observations", None) or {}).get("http_status") == 404:
@@ -3245,6 +3272,11 @@ def _fill_missing_dmm(work: dict) -> dict:
             work["_name_conflict"] = got["heading"][:60]
             _log(f"  ★待ち行列の名前が機種ページと合いません: {why[:110]}★")
             return work
+    # ★機種ページが日付を書いていた時だけ「未定」の印を外す★（2AIが正しいと決めたカレンダーの日付で読めた時は残す＝番兵が導入日を過ぎて🔴を出し続けない）
+    #   ★名前の照合を通ってから★（別の機種のページの日付・印で、正しい記録を書き換えない・Codex review425）
+    _pend.note_page_release(work, bool(got.get("release_from_calendar")))
+    if not got.get("release_from_calendar"):
+        _pend.note_page_date(work, got.get("release_date") or "")   # ★機種ページで確かめた日付を残す（Codex review423）★
     if got.get("release_date"):
         work["release"] = got["release_date"][:7]   # 待ち行列は年月まで
         # ★日まで分かったら別の欄に残す★（2026-10-02）
@@ -5949,15 +5981,37 @@ def _selftest_body() -> int:
                 _w_day = fill_missing(
                     {"name": "LB試験機X-300", "maker": "seiryu_japan",
                      "identity_url": "https://p-town.dmm.com/machines/5089",
-                     "release": "2026-10", "release_tbd": True})
+                     "release": "2026-10", "release_tbd": True, "page_undecided": True})
+                # ★★2AIが正しいと決めたカレンダーの日付で読めた晩は、記事づくりには進むが「未定」の印は残す★★（Codex review420 の2）
+                _real_day_f = _dm_fm.fetch
+                _dm_fm.fetch = lambda mid, get=None: dict(_real_day_f(mid), release_date="2026-12-07",
+                                                          release_from_calendar=True)
+                _w_calday = fill_missing(
+                    {"name": "LB試験機X-300", "maker": "seiryu_japan",
+                     "identity_url": "https://p-town.dmm.com/machines/5089",
+                     "release": "2026-12", "release_tbd": True, "page_undecided": True})
 
-                def _tbd(mid, get=None):
-                    raise _dm_fm.ReleaseUndecided("導入開始日は未定です: 未定")
+                def _tbd(mid, get=None, heading="LB試験機X-300 （新台スマスロ）パチスロ｜天井"):
+                    _e = _dm_fm.ReleaseUndecided("導入開始日は未定です: 未定")
+                    _e.heading = heading
+                    raise _e
                 _dm_fm.fetch = _tbd
                 _w_tbd = fill_missing(
                     {"name": "LB試験機X-300", "maker": "seiryu_japan",
                      "identity_url": "https://p-town.dmm.com/machines/5089",
                      "release": ""})
+                # ★★別の機種の名前のページ（未定・日付つき）では、機種ページ由来の印と日付を書き換えない★★（Codex review425 の1）
+                _dm_fm.fetch = lambda mid, get=None: _tbd(mid, heading="L 別の機種Y")
+                _w_tbd_other = fill_missing(
+                    {"name": "LB試験機X-300", "maker": "seiryu_japan",
+                     "identity_url": "https://p-town.dmm.com/machines/5089",
+                     "release": "2026-12", "release_day": "2026-12-21", "page_release": "2026-12-21"})
+                _dm_fm.fetch = lambda mid, get=None: dict(_real_day_f(mid), heading="L 別の機種Y",
+                                                          release_date="2027-03-08")
+                _w_ok_other = fill_missing(
+                    {"name": "LB試験機X-300", "maker": "seiryu_japan",
+                     "identity_url": "https://p-town.dmm.com/machines/5089",
+                     "release": "2026-12", "page_release": "2026-12-21", "page_undecided": True})
             finally:
                 _dm_fm.fetch = _real_dm_fetch
             t("★★DMMで日まで分かったら待ち行列に日を残す★★（年月の欄は変えない）",
@@ -5965,10 +6019,22 @@ def _selftest_body() -> int:
               and _w_day.get("release") == "2026-10")
             t("　取れた晩は「導入日を確かめた日」を残す（打ち切りの前提・review201）",
               _w_day.get("release_checked") == _pend._today())
-            t("　導入日が決まったら「未定」の印を外す",
-              "release_tbd" not in _w_day)
-            t("★★DMMが「未定」と書いていれば印を付ける★★（番兵が知らせないため）",
-              _w_tbd.get("release_tbd") is True)
+            t("　導入日が決まったら「未定」の印を外す（機種ページの「未定」の印も）",
+              "release_tbd" not in _w_day and "page_undecided" not in _w_day)
+            t("★★2AIが正しいと決めたカレンダーの日付で読めた晩は、記事づくりの印は外し、機種ページの「未定」の印は残す★★",
+              "release_tbd" not in _w_calday and _w_calday.get("page_undecided") is True
+              and _w_calday.get("release_day") == "2026-12-07")
+            t("　機種ページで確かめた日付は page_release に残す（カレンダー由来の読みは残さない・Codex review423）",
+              _w_day.get("page_release") == "2026-10-19" and "page_release" not in _w_calday)
+            t("★★DMMが「未定」と書いていれば印を付ける★★（番兵が知らせないため・機種ページの「未定」の印も）",
+              _w_tbd.get("release_tbd") is True and _w_tbd.get("page_undecided") is True)
+            t("★★別の機種の名前のページの「未定」では、機種ページの印を付けず確かめた日付も消さない★★（Codex review425 の1）",
+              "page_undecided" not in _w_tbd_other and _w_tbd_other.get("page_release") == "2026-12-21"
+              and "release_tbd" not in _w_tbd_other and _w_tbd_other.get("release_day") == "2026-12-21"
+              and _w_tbd_other.get("_name_conflict"))
+            t("★★別の機種の名前のページが日付を書いていても、確かめた日付と印を書き換えない★★（Codex review425 の1）",
+              _w_ok_other.get("page_release") == "2026-12-21" and _w_ok_other.get("page_undecided") is True
+              and _w_ok_other.get("_name_conflict"))
             # ★★DMMの機種ページが404なら、404の晩を数える（ほかの失敗では数えない）★★（2026-11-14・5118→5147）
             def _gone(mid, get=None):
                 raise _dm_fm.MachineError("取得できません（HTTP 404）", observations={"http_status": 404})
@@ -6016,14 +6082,37 @@ def _selftest_body() -> int:
               "（機種ページから取った日付と release_seen では使わない・Codexの指摘）",
               _cdk == ["2026-12-07", "", "", "", ""])
             _keep_cal = dict(_dm_fm._CALENDAR_DAYS)
+            import release_verdict as _rv_t
+            _keep_rv, _keep_lg = _rv_t.STORE, globals()["_log"]
+            _rv_t.STORE = os.path.join(_tmpdir, "release_verdicts_fill.json")
+            _said = []
             try:
                 _dm_fm._CALENDAR_DAYS.clear()
                 _dm_fm.fetch = _tbd
+                globals()["_log"] = lambda m: _said.append(str(m)) or True
+                # ★★2AIの判断が無ければカレンダーの日付を渡さず、食い違いを2AIへ問う★★（2026-12-20・運営者の判断「A」）
+                _w_q = fill_missing({"name": "LB試験機X-300", "maker": "seiryu_japan",
+                                     "identity_url": "https://p-town.dmm.com/machines/5089",
+                                     "calendar_day": "2026-12-07", "calendar_seen": _pend._today()})
+                _hint_none = dict(_dm_fm._CALENDAR_DAYS)
+                _asked = [x for x in _said if "★2AIに聞くこと（待ち行列）" in x and "release_verdict.py --apply" in x
+                          and "day=2026-12-07" in x and "machine_id=5089" in x]
+                _rv_t.apply({"machine_id": "5089", "day": "2026-12-07", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                             "why": "機種ページが未定で名鑑も別の日付・延期とみられる"})
+                _said.clear()
+                fill_missing({"name": "LB試験機X-300", "maker": "seiryu_japan",
+                              "identity_url": "https://p-town.dmm.com/machines/5089",
+                              "calendar_day": "2026-12-07", "calendar_seen": _pend._today()})
+                _asked_again = [x for x in _said if "★2AIに聞くこと（待ち行列）" in x]
+                _rv_t.apply({"machine_id": "5089", "day": "2026-12-07", "decision": "CONFIRM", "by": ["claude", "codex"],
+                             "why": "カレンダーとなな徹が同じ日付で導入日として正しい"})
+                globals()["_log"] = _keep_lg
+                _dm_fm._CALENDAR_DAYS.clear()
                 fill_missing({"name": "LB試験機X-300", "maker": "seiryu_japan",
                               "identity_url": "https://p-town.dmm.com/machines/5089",
                               "calendar_day": "2026-12-07", "calendar_seen": _pend._today()})
                 _hint = dict(_dm_fm._CALENDAR_DAYS)
-                _dm_fm._CALENDAR_DAYS.clear()
+                # ★前に受け取った日付を消さないまま、古い候補の晩を通す★（候補が空でも前の日付を消すこと・Codex review421）
                 fill_missing({"name": "LB試験機X-300", "maker": "seiryu_japan",
                               "identity_url": "https://p-town.dmm.com/machines/5089",
                               "calendar_day": "2026-12-07", "calendar_seen": "2000-01-01"})
@@ -6032,7 +6121,12 @@ def _selftest_body() -> int:
                 _dm_fm.fetch = _real_dm_fetch
                 _dm_fm._CALENDAR_DAYS.clear()
                 _dm_fm._CALENDAR_DAYS.update(_keep_cal)
-            t("★★新台の晩：2日以内にカレンダーで見た日付を、機種ページを読む前に渡す★★（古い日付は渡さない）",
+                _rv_t.STORE = _keep_rv
+                globals()["_log"] = _keep_lg
+            t("★★新台の晩：2AIの判断が無いカレンダーの日付は渡さず、未定の印を付けて、食い違いを2AIへ問う★★（2026-12-20・運営者の判断「A」）",
+              _hint_none == {} and _w_q.get("release_tbd") is True and len(_asked) == 1)
+            t("　2AIが「未定」と決めたら聞き直さない", _asked_again == [])
+            t("★★新台の晩：2AIが正しいと決めた、2日以内にカレンダーで見た日付を、機種ページを読む前に渡す★★（古い日付は渡さない）",
               _hint == {"5089": "2026-12-07"} and _hint_old == {})
 
             def _fake_month(rows_by):
@@ -6063,7 +6157,9 @@ def _selftest_body() -> int:
                 _w_back = fill_missing(dict(_w_day))
 
                 def _tbd2(mid, get=None):
-                    raise _dm_fm.ReleaseUndecided("導入開始日は未定です: 未定")
+                    _e2 = _dm_fm.ReleaseUndecided("導入開始日は未定です: 未定")
+                    _e2.heading = "LB試験機X-300 （新台スマスロ）パチスロ｜天井"
+                    raise _e2
                 _dm_fm.fetch = _tbd2
                 _w_tbd2 = fill_missing(dict(_w_day))
             finally:

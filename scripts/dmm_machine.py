@@ -323,8 +323,16 @@ def parse(html: str, want_id: str = "") -> dict:
                 #   （2026-11-11・運営者の判断「2A」＝どちらもDMMの情報。読者に記事が無い状態を避ける）。
                 #   ★日付は呼ぶ側がこの実行の間だけ渡す（use_calendar_day）★＝2日以内にカレンダーで見た日だけ
                 cal = _CALENDAR_DAYS.get(said or str(want_id), "")
+                # ★使うときにも2AIの判断を確かめる★（受け取ったあとで判断が変わっても古い日付で読まない・Codex review420）
+                if cal:
+                    import release_verdict as _rv_p
+                    if not _rv_p.calendar_ok(said or str(want_id), cal):
+                        cal = ""
                 if not cal:
-                    raise ReleaseUndecided(f"{RELEASE_UNDECIDED_MARK}: {rel_raw[:40]}")
+                    _e_u = ReleaseUndecided(f"{RELEASE_UNDECIDED_MARK}: {rel_raw[:40]}")
+                    # ★見出しを持たせる★（呼ぶ側が機種名を照合してから「未定」の印を付ける・Codex review425）
+                    _e_u.heading = _machine_name(html, _w.page_title(html) or "")
+                    raise _e_u
                 rel, prec, from_cal = cal, "day", True
                 rel_raw = f"{rel_raw[:40]}（DMMの導入カレンダーでは{cal}）"
             else:
@@ -362,9 +370,20 @@ _CALENDAR_DAYS: dict = {}
 
 
 def use_calendar_day(machine_id: str, day: str) -> bool:
-    """カレンダーの日付を渡す。形が違えば受け取らない（False）。"""
+    """カレンダーの日付を渡す。形が違えば受け取らない（False）。
+
+    ★★2AIが「その日付で正しい」と決めた日付しか受け取らない★★（2026-12-20・運営者の判断「A」＝カレンダーはその1つだけでは足りない）。
+    ドラゴンズドグマ2は機種ページ「未定」・なな徹「2027/3/8」なのに、カレンダーだけ 12/21 のまま残っていた。
+    判断の控えは release_verdict.py（CONFIRM のときだけ True・控えが読めなければ受け取らない）。
+    ★呼ぶ側（夜の新台・育成）がどこでも、この1か所を通る★
+    """
     mid, d = str(machine_id or ""), str(day or "")
+    # ★前に受け取った日付は、受け付ける前に消す★（Codex review420＝断ったあとも古い日付で読んでいた）
+    _CALENDAR_DAYS.pop(mid, None)
     if not re.fullmatch(r"\d{1,7}", mid) or not re.fullmatch(r"20\d\d-\d\d-\d\d", d):
+        return False
+    import release_verdict as _rv
+    if not _rv.calendar_ok(mid, d):
         return False
     _CALENDAR_DAYS[mid] = d
     return True
@@ -705,23 +724,63 @@ def selftest() -> int:
           _tbd != h and (lambda: (
               [isinstance(e, ReleaseUndecided)
                for e in [_catch(lambda: parse(_tbd, "5049"))]][0]))())
+        _e_h = _catch(lambda: parse(_tbd, "5049"))
+        t("　「未定」の例外は機種ページの見出しを持つ（呼ぶ側が機種名を照合してから印を付ける・Codex review425）",
+          isinstance(_e_h, ReleaseUndecided) and name_matches(str(getattr(_e_h, "heading", "") or ""),
+                                                              "スマスロ タコスロ")[0])
         # ★★機種ページが「未定」でも、渡されたカレンダーの日付で読む★★（2026-11-11・運営者の判断「2A」）
         _keep_cal = dict(_CALENDAR_DAYS)
+        import tempfile as _tf_rv
+        import release_verdict as _rv_t
+        _keep_rv = _rv_t.STORE
+        _td_rv = _tf_rv.mkdtemp(prefix="uchi_rv_")
         try:
             _CALENDAR_DAYS.clear()
-            _bad = [use_calendar_day("5049", "2026-9-7"), use_calendar_day("x", "2026-12-07")]
+            _rv_t.STORE = os.path.join(_td_rv, "release_verdicts.json")
+            # ★★2AIの判断が無いカレンダーの日付は受け取らない★★（2026-12-20・運営者の判断「A」）
+            _no_verdict = use_calendar_day("5049", "2026-12-07")
+            _rv_t.apply({"machine_id": "5049", "day": "2026-12-07", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                         "why": "機種ページが未定でなな徹も別の日付・延期とみられる"})
+            _undecided = use_calendar_day("5049", "2026-12-07")
+            _rv_t.apply({"machine_id": "5049", "day": "2026-12-07", "decision": "CONFIRM", "by": ["claude", "codex"],
+                         "why": "カレンダーとなな徹が同じ日付で導入日として正しい"})
+            _bad = [use_calendar_day("5049", "2026-9-7"), use_calendar_day("x", "2026-12-07"),
+                    use_calendar_day("5049", "2026-12-14")]
             _ok_set = use_calendar_day("5049", "2026-12-07")
             try:
                 _gc = parse(_tbd, "5049")
             except MachineError as e:
                 _gc = e
+            # ★★受け取ったあとで2AIの判断が「未定」に変わったら、残っている日付で読まない★★（Codex review420 の4）
+            _rv_t.apply({"machine_id": "5049", "day": "2026-12-07", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                         "why": "機種ページが未定でなな徹も別の日付・延期とみられる"})
+            _stale = _catch(lambda: parse(_tbd, "5049"))
+            _rv_t.apply({"machine_id": "5049", "day": "2026-12-07", "decision": "CONFIRM", "by": ["claude", "codex"],
+                         "why": "カレンダーとなな徹が同じ日付で導入日として正しい"})
+            use_calendar_day("5049", "2026-12-07")
+            _refused = use_calendar_day("5049", "2026-12-14")
+            _stale2 = _catch(lambda: parse(_tbd, "5049"))
+            use_calendar_day("5049", "2026-12-07")
+            _empty_call = use_calendar_day("5049", "")
+            _stale3 = _catch(lambda: parse(_tbd, "5049"))
+            use_calendar_day("5049", "2026-12-07")
             _other = _catch(lambda: parse(_tbd.replace("/machines/5049", "/machines/5050"), "5050"))
             _dated = parse(h, "5049")
         finally:
             _CALENDAR_DAYS.clear()
             _CALENDAR_DAYS.update(_keep_cal)
-        t("★★機種ページが「未定」なら、渡されたカレンダーの日付（日まで）で読み、カレンダー由来と印を付ける★★",
-          _ok_set and _bad == [False, False] and isinstance(_gc, dict) and _gc["release_date"] == "2026-12-07"
+            _rv_t.STORE = _keep_rv
+            import shutil as _sh_rv
+            _sh_rv.rmtree(_td_rv, ignore_errors=True)
+        t("★★2AIの判断が無い・「未定」と決めたカレンダーの日付は受け取らない★★（2026-12-20・運営者の判断「A」＝"
+          "ドラゴンズドグマ2のカレンダーだけが古い日付を残していた）",
+          _no_verdict is False and _undecided is False)
+        t("★★受け取ったあとで判断が変わった・別の日付を断ったときは、前に受け取った日付で読まない★★（Codex review420 の4）",
+          isinstance(_stale, ReleaseUndecided) and _refused is False and isinstance(_stale2, ReleaseUndecided))
+        t("　空の候補で呼んでも、前に受け取った日付を消す（Codex review421 の3）",
+          _empty_call is False and isinstance(_stale3, ReleaseUndecided))
+        t("★★2AIが正しいと決めた日付だけ受け取る（別の日付は受け取らない）★★、機種ページが「未定」ならその日付（日まで）で読み、カレンダー由来と印を付ける",
+          _ok_set and _bad == [False, False, False] and isinstance(_gc, dict) and _gc["release_date"] == "2026-12-07"
           and _gc["release_precision"] == "day" and _gc["release_from_calendar"] is True)
         t("　（対照）別の機種IDには使わない・機種ページに日付があればそちらを使う",
           isinstance(_other, ReleaseUndecided) and _dated["release_date"] == "2026-09-07"

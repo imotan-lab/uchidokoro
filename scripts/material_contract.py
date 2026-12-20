@@ -73,6 +73,9 @@ CONTRACT_INPUTS = frozenset({
     #     ここが集合の外だと、書き換えても承認をやり直さずに通ってしまう。
     #   ★関門だけを守っても、その関門が信用している側が野放しなら意味がない★
     "scripts/dmm_machine.py",
+    # ★★DMMの導入カレンダーの日付を使ってよいかの2AIの判断★★（2026-12-20・運営者の判断「A」）＝
+    #   dmm_machine.use_calendar_day がこれを見て、機種ページが「未定」のときの導入日を決める
+    "scripts/release_verdict.py",
     "scripts/dmm_calendar.py",
     "scripts/dmm_discover.py",
     "scripts/slug_binding.py",

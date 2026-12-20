@@ -312,6 +312,84 @@ def note_calendar(item, day: str) -> bool:
     return True
 
 
+def note_page_release(item, undecided: bool) -> None:
+    """★DMMの機種ページそのものが導入日を「未定」と書いているか★を専用の欄（page_undecided）に残す（2026-12-20・Codex review420）
+
+    release_tbd は毎晩の発見（add）がカレンダーの日付で外し、記事づくりが付け直す＝その晩の順番しだいで外れたまま残る。
+    また、2AIが正しいと決めたカレンダーの日付で記事を作ると release_tbd は外れる（記事づくりには使える日付があるため）。
+    ★番兵が見るのはこちら★＝機種ページで日付を確かめられた時だけ外す（取れなかった晩は触らない＝呼ぶ側が呼ばない）。
+    """
+    if not isinstance(item, dict):
+        return
+    if undecided:
+        item["page_undecided"] = True
+        item.pop("page_release", None)     # ★機種ページが「未定」になった＝前に確かめた日付はもう使わない★
+    else:
+        item.pop("page_undecided", None)
+
+
+def set_page_release_date(item, release: str) -> None:
+    """★待ち行列の導入日を、機種ページで確かめた日付にする★（年月は release・日まであれば release_day）（Codex review422）"""
+    r = str(release or "").strip()
+    if not isinstance(item, dict) or not r:
+        return
+    item["release"] = r[:7]
+    if len(r) >= 10:
+        item["release_day"] = r[:10]
+    else:
+        item.pop("release_day", None)
+    item["release_seen"] = _today()
+    note_page_date(item, r)
+
+
+def note_page_date(item, release: str) -> None:
+    """★機種ページで確かめた導入日を専用の欄（page_release）に残す★（Codex review423）
+
+    毎晩の発見（add）はカレンダーの日付で release・release_day を書き直すので、機種ページが取れなかった晩に
+    延期前の古い日付へ戻る。番兵はこの欄があれば、こちらを導入日として読む（release_of と同じ月なら日まで使う）。
+    """
+    r = str(release or "").strip()
+    if isinstance(item, dict) and r:
+        item["page_release"] = r[:10]
+
+
+def alert_release(item: dict) -> str:
+    """★番兵が導入日として読む日付★（Codex review423）
+
+    機種ページで確かめた日付（page_release）があればそれ。release_of が同じ月を日まで言っていれば日まで使う
+    （機種ページが月までのときはカレンダーの日を使う決まり）。無ければ release_of。
+    """
+    rel = release_of(item)
+    pr = str(item.get("page_release") or "").strip()
+    if not pr:
+        return rel
+    if len(pr) >= 10:
+        return pr
+    # ★機種ページが月までなら、同じ月を日まで言っている方を使う★（待ち行列の日→カレンダーの日の順・Codex review424＝
+    #   記事づくりが release_day を外したあと、月の1日として早すぎる🔴が出た）
+    for c in (rel, str(item.get("calendar_day") or "").strip()):
+        if len(c) == 10 and c.startswith(pr):
+            return c
+    return pr
+
+
+def migrate_page_undecided(data: dict) -> list:
+    """★「未定」の印（page_undecided）を作る前からある行に、印を付ける★（2026-12-20・Codex review421・一度だけ流す）
+
+    付けるのは release_tbd の行と、最後の理由が機種ページの「未定」だった行だけ（機種ページを取れた晩に外れる）。
+    付けた行の queue_id を返す。
+    """
+    import dmm_machine as _dmg
+    out = []
+    for qid, it in (data.get("items") or {}).items():
+        if not isinstance(it, dict) or "page_undecided" in it:
+            continue
+        if it.get("release_tbd") or _dmg.RELEASE_UNDECIDED_MARK in str(it.get("last_reason") or ""):
+            it["page_undecided"] = True
+            out.append(qid)
+    return out
+
+
 def fetch_url(item: dict) -> str:
     """★取りに行ってよいURL★（移行前のURLは絶対に返さない）
 
@@ -682,6 +760,8 @@ def move_page(data: dict, queue_id: str, url: str, machine_id: str, by=None, why
         "identity_url": it.get("identity_url", ""), "source_machine_id": it.get("source_machine_id", ""),
         "calendar_day": it.pop("calendar_day", ""), "calendar_seen": it.pop("calendar_seen", ""),
         "moved_at": today, "by": list(by or []), "why": str(why or "")})
+    # ★「未定」の印は外さない★（Codex review421＝外すと、古い番号の導入日 release_day で番兵が🔴を出した）。
+    #   新しい番号の機種ページを取れた晩に、発見・記事づくりが付け直す（取れるまでは「未定」の機種として黙る）
     it["identity_url"] = str(url)
     it["source_machine_id"] = str(machine_id)
     it["state"] = READY
@@ -1162,7 +1242,54 @@ def selftest() -> int:
     import inspect as _ins_c
     import dmm_discover as _ddc
     t("　（配線）DMMの巡回は、待ち行列へ入れた2か所とも カレンダーの日付を残す",
-      _ins_c.getsource(_ddc).count("_pend.note_calendar(_pend.add(") == 2)
+      _ins_c.getsource(_ddc).count("_pend.note_calendar(_it_h, row.get(\"release_date\") or \"\")") == 1
+      and _ins_c.getsource(_ddc).count("_pend.note_calendar(_it_q, row[\"release_date\"])") == 1)
+    # ★★機種ページそのものが「未定」かは専用の欄★★（2026-12-20・Codex review420）
+    _pu = {"release_tbd": True}
+    note_page_release(_pu, True)
+    _pu1 = dict(_pu)
+    note_page_release(_pu, False)
+    _mg = {"items": {"q_1": {"release_tbd": True}, "q_2": {"last_reason": "機種ページを確かめられません: 導入開始日は未定です: 未定"},
+                     "q_3": {"last_reason": "材料が無い"}, "q_4": {"release_tbd": True, "page_undecided": False}}}
+    _mg_ids = migrate_page_undecided(_mg)
+    t("★★印を作る前からある「未定」の行に印を付ける（release_tbd・最後の理由が未定）／ほかの行と、印の欄がある行は触らない★★（Codex review421 の1）",
+      _mg_ids == ["q_1", "q_2"] and _mg["items"]["q_1"].get("page_undecided") is True
+      and _mg["items"]["q_2"].get("page_undecided") is True and "page_undecided" not in _mg["items"]["q_3"]
+      and _mg["items"]["q_4"]["page_undecided"] is False)
+    _mvp = _empty()
+    add(_mvp, "未定の機種", DMM + "30", "m", "2026-12-21", source_machine_id="30")
+    _mvp["items"]["q_0001"]["page_undecided"] = True
+    _mvp["items"]["q_0001"]["page_gone"] = {"nights": 1, "last": _today()}
+    move_page(_mvp, "q_0001", DMM + "31", "31", ["claude", "codex"], "新しい番号のページが見つかった")
+    t("★★新しい番号へ移しても「未定」の印は外さない（古い番号の導入日で🔴を出さない）★★（Codex review421 の2）",
+      _mvp["items"]["q_0001"].get("page_undecided") is True)
+    _spr = {"release": "2026-12", "release_day": "2026-12-21", "calendar_day": "2026-12-21"}
+    set_page_release_date(_spr, "2027-03-08")
+    _spr2 = {"release": "2026-12", "release_day": "2026-12-21"}
+    set_page_release_date(_spr2, "2027-03")
+    t("★★機種ページで確かめた日付を待ち行列の導入日にする（カレンダーの日付は calendar_day に残す）★★（Codex review422）",
+      _spr["release"] == "2027-03" and _spr["release_day"] == "2027-03-08" and _spr["calendar_day"] == "2026-12-21"
+      and _spr2["release"] == "2027-03" and "release_day" not in _spr2)
+    _apd = {"release": "2026-12", "release_day": "2026-12-21"}
+    note_page_date(_apd, "2027-03-08")
+    _apd_m = {"release": "2026-12", "release_day": "2026-12-21", "page_release": "2026-12"}
+    _apu = {"page_release": "2027-03-08", "release_day": "2026-12-21"}
+    note_page_release(_apu, True)
+    t("★★番兵が読む導入日は、機種ページで確かめた日付が先（同じ月を日まで言っていれば日まで）★★（Codex review423）",
+      alert_release(_apd) == "2027-03-08" and alert_release(_apd_m) == "2026-12-21"
+      and alert_release({"release": "2026-12", "page_release": "2026-12", "calendar_day": "2026-12-21"}) == "2026-12-21"
+      and alert_release({"release": "2026-12", "page_release": "2026-12", "calendar_day": "2027-01-05"}) == "2026-12"
+      and alert_release({"release": "2026-12", "release_day": "2026-12-21"}) == "2026-12-21"
+      and "page_release" not in _apu)
+    t("　（配線）巡回は、食い違った晩に機種ページの日付を書く",
+      "_pend.set_page_release_date(_it_h, got[\"page_release\"])" in _ins_c.getsource(_ddc)
+      and "out[\"page_release\"] = got[\"release_date\"]" in _ins_c.getsource(_ddc)
+      and "_pend.note_page_date(_it_q, got[\"page_date\"])" in _ins_c.getsource(_ddc))
+    t("★★機種ページの「未定」の印（page_undecided）は付けた・外したとおりに残り、release_tbd とは別★★",
+      _pu1 == {"release_tbd": True, "page_undecided": True} and _pu == {"release_tbd": True})
+    t("　（配線）巡回は、機種ページが取れた晩だけ「未定」の印を書く（取れなかった晩は触らない）",
+      "if \"page_undecided\" in got:\n                    _pend.note_page_release(_it_h, got[\"page_undecided\"])" in _ins_c.getsource(_ddc)
+      and "_pend.note_page_release(_it_q, got.get(\"page_undecided\", False))" in _ins_c.getsource(_ddc))
     d10 = _empty()
     add(d10, "覚えている機種", DMM + "10", "maker_x", "2026-10-19",
         source_machine_id="10")

@@ -176,14 +176,26 @@ def check_one(row: dict, index: dict) -> dict:
     except _dm.MachineError as e:
         out["ok"] = False
         out["reason"] = f"機種ページを確かめられません: {str(e)[:200]}"
+        # ★機種ページそのものが「未定」と書いている★（2026-12-20・Codex review420＝取れなかったのとは分ける）
+        # ★ただし機種名が合うときだけ★（別の機種のページの「未定」で、正しい記録を消さない・Codex review425）
+        if isinstance(e, _dm.ReleaseUndecided) and _dm.name_matches(str(getattr(e, "heading", "") or ""), row["name"])[0]:
+            out["page_undecided"] = True
         return out
     ok, why = _dm.name_matches(got["heading"], row["name"])
     if not ok:
+        # ★名前が合わないページの日付・「未定」の印は待ち行列へ持ち込まない★（Codex review424＝印が外れて🔴が戻った）
         out["ok"] = False
         out["reason"] = f"カレンダーと機種ページの機種名が合いません: {why[:200]}"
         return out
+    # ★機種ページで日付を確かめられたか★（2AIが正しいと決めたカレンダーの日付で読めた時は、機種ページは「未定」のまま）
+    out["page_undecided"] = bool(got.get("release_from_calendar"))
+    if not out["page_undecided"]:
+        out["page_date"] = got.get("release_date") or ""
     # ★導入日は日まで分かるカレンダー側を正とする★
     if not row["release_date"].startswith(got["release_date"]):
+        # ★機種ページで確かめた日付を持ち帰る★（Codex review422＝待ち行列にカレンダーの古い日付が入り、延期後に番兵が🔴を出した）
+        if not got.get("release_from_calendar"):
+            out["page_release"] = got["release_date"]
         out["ok"] = False
         out["reason"] = (f"導入日が食い違います"
                          f"（カレンダー{row['release_date']} / "
@@ -313,12 +325,20 @@ def run(apply_it: bool = False, today=None) -> dict:
             if apply_it:
                 # ★あとで引き直せない手掛かりを必ず残す★（台帳#335の項目4）
                 # ★カレンダーの導入日は渡す★（2026-10-02・Codex review201）
-                _pend.note_calendar(_pend.add(data, row["name"], row["url"], "",
-                          row.get("release_date") or "",
-                          reason=got["reason"],
-                          source_machine_id=row["id"], identity_source="dmm",
-                          extra={"dmm_maker": got.get("dmm_maker", ""),
-                                 "dmm_id": row["id"]}), row.get("release_date") or "")
+                _it_h = _pend.add(data, row["name"], row["url"], "",
+                                  row.get("release_date") or "",
+                                  reason=got["reason"],
+                                  source_machine_id=row["id"], identity_source="dmm",
+                                  extra={"dmm_maker": got.get("dmm_maker", ""),
+                                         "dmm_id": row["id"]})
+                _pend.note_calendar(_it_h, row.get("release_date") or "")
+                # ★機種ページの「未定」は取れた晩だけ書く★（取れなかった晩は前の記録のまま）
+                if "page_undecided" in got:
+                    _pend.note_page_release(_it_h, got["page_undecided"])
+                # ★機種ページとカレンダーの日付が食い違ったら、待ち行列の導入日は機種ページの日付にする★
+                #   （カレンダーの日付は calendar_day に別に残っている・Codex review422）
+                if got.get("page_release"):
+                    _pend.set_page_release_date(_it_h, got["page_release"])
             continue
         out["queued"].append({"name": row["name"], "url": got["url"],
                               "maker": got["maker_id"],
@@ -328,12 +348,17 @@ def run(apply_it: bool = False, today=None) -> dict:
             # ★最初に確かめた表示名を覚える★（台帳#335の項目5）
             #   公開直前の再確認で内部IDしか無いと、同じIDにぶら下がる
             #   別名（ミズホ／メーシー…）のどれでも通ってしまう。
-            _pend.note_calendar(_pend.add(data, row["name"], got["url"], got["maker_id"],
-                      row["release_date"], reason="DMMのカレンダーから",
-                      source_machine_id=row["id"], identity_source="dmm",
-                      extra={"dmm_maker": got.get("dmm_maker", ""),
-                             "dmm_id": row["id"],
-                             "dmm_model_code": got.get("model_code", "")}), row["release_date"])
+            _it_q = _pend.add(data, row["name"], got["url"], got["maker_id"],
+                              row["release_date"], reason="DMMのカレンダーから",
+                              source_machine_id=row["id"], identity_source="dmm",
+                              extra={"dmm_maker": got.get("dmm_maker", ""),
+                                     "dmm_id": row["id"],
+                                     "dmm_model_code": got.get("model_code", "")})
+            _pend.note_calendar(_it_q, row["release_date"])
+            _pend.note_page_release(_it_q, got.get("page_undecided", False))
+            # ★機種ページで確かめた日付を残す★（カレンダー由来の読みは除く・Codex review423）
+            if not got.get("page_undecided") and got.get("page_date"):
+                _pend.note_page_date(_it_q, got["page_date"])
     if apply_it:
         _pend.save(data)
     return out
@@ -504,6 +529,43 @@ def selftest() -> int:
     finally:
         _dc.fetch = _keep
 
+    _keep_f = _dm0.fetch
+    _row_n = {"id": "5125", "name": "スマスロ 試験機ドグマ2", "url": "https://p-town.dmm.com/machines/5125",
+              "release_date": "2026-12-21", "kind": "パチスロ"}
+
+    def _page_dated(_mid, get=None):
+        return {"heading": "スマスロ 試験機ドグマ2", "maker": "エンターライズ", "release_date": "2027-03-08",
+                "model_code": "", "has_model_code": False, "url": "https://p-town.dmm.com/machines/5125",
+                "release_from_calendar": False}
+
+    def _page_down(_mid, get=None):
+        raise _dm0.MachineError("取得できません（HTTP 503）")
+    # ★発見の run() から番兵まで2晩通す試験は add_machine_health の自己試験にある★（材料の契約の顔ぶれを増やさないため）
+    def _page_tbd(_mid, get=None, heading="スマスロ 試験機ドグマ2"):
+        _e = _dm0.ReleaseUndecided(_dm0.RELEASE_UNDECIDED_MARK + ": 未定")
+        _e.heading = heading
+        raise _e
+    try:
+        _dm0.fetch = _page_tbd
+        _g_tbd = check_one(dict(_row_n), {})
+        _dm0.fetch = lambda _mid, get=None: _page_tbd(_mid, heading="L 別の機種X")
+        _g_tbd_other = check_one(dict(_row_n), {})
+        _dm0.fetch = _page_down
+        _g_down = check_one(dict(_row_n), {})
+    finally:
+        _dm0.fetch = _keep_f
+    try:
+        _dm0.fetch = lambda _mid, get=None: dict(_page_dated(_mid), heading="L 別の機種X")
+        _g_other = check_one(dict(_row_n), {})
+    finally:
+        _dm0.fetch = _keep_f
+    t("★★名前が合わないページの日付・「未定」の印は返さない（待ち行列の印をそのまま残す）★★（Codex review424 の1）",
+      _g_other["ok"] is False and "page_undecided" not in _g_other and "page_date" not in _g_other
+      and "page_release" not in _g_other)
+    t("★★機種ページそのものが「未定」なら印を付け、取れなかっただけなら印の欄を返さない★★（Codex review420）",
+      _g_tbd.get("page_undecided") is True and _g_tbd["ok"] is False and "page_undecided" not in _g_down)
+    t("★★別の機種の名前のページが「未定」でも、印を付けない（正しい記録を消さない）★★（Codex review425 の1）",
+      "page_undecided" not in _g_tbd_other)
     ng = sum(1 for _, o in results if not o)
     print()
     print("%d/%d 合格" % (len(results) - ng, len(results)))

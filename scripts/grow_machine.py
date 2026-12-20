@@ -228,9 +228,14 @@ def retry_with_calendar(vo: dict, url: str, near: str, again, lookup=None) -> di
         return vo
     mid = _amr_c._dmm_machine_id(url)
     cal = (lookup or _amr_c.calendar_lookup)(mid, near) if mid else ""
-    if cal and _dm_c.use_calendar_day(mid, cal):
-        _log(f"  機種ページは未定なので、DMMの導入カレンダーの日付（{cal}）で確かめ直します")
+    # ★★カレンダーの日付は、2AIが「その日付で正しい」と決めたときだけ使う★★（2026-12-20・運営者の判断「A」＝
+    #   受け取るかは use_calendar_day が release_verdict を見て決める）。使えなければ候補を問いへ渡す
+    # ★候補が空でも呼ぶ★（前に受け取った日付をここで消す・Codex review421）
+    if mid and _dm_c.use_calendar_day(mid, cal):
+        _log(f"  機種ページは未定なので、DMMの導入カレンダーの日付（{cal}・2AIが正しいと確かめ済み）で確かめ直します")
         return again()
+    if cal and mid:
+        return dict(vo, calendar_candidate={"machine_id": mid, "day": cal})
     return vo
 
 
@@ -945,14 +950,31 @@ def release_change_questions(slug: str, old_release: str, problems) -> list:
     return out
 
 
-def release_undecided_questions(slug: str, old_release: str, problems) -> list:
+def release_undecided_questions(slug: str, old_release: str, problems, calendar=None) -> list:
     """★機種ページが「未定」で、導入カレンダーでも今の導入日を確かめられずに止まったら2AIへ問う★（2026-11-11・Codexの指摘）
 
     直す前は問いが出ず、育成が黙って止まり続けた（未定の失敗には段階の印が無く、導入日の変化の問いは変更後の日付を要する）。
+    ★カレンダーに日付があるのに2AIの判断がまだ無い（calendar＝{machine_id, day}）ときは、その日付が正しいかを問う★
+    （2026-12-20・運営者の判断「A」・release_verdict）。2AIが「未定」と決めた日付なら今までどおりの問い
     """
     import dmm_machine as _dmq
+    import release_verdict as _rvq
     if not any(_dmq.RELEASE_UNDECIDED_MARK in str(x) for x in problems or []):
         return []
+    _c = calendar if isinstance(calendar, dict) else {}
+    if _c.get("machine_id") and _c.get("day"):
+        if _rvq.verdict(_c["machine_id"], _c["day"]) != "UNDECIDED":
+            return [{"kind": "grow_identity", "slug": slug,
+                     "text": _rvq.question_text(slug, str(_c["machine_id"]), str(_c["day"]))
+                     + f"／延期で別の日付が分かれば、今までどおり --accept-identity（slug={slug}・field=market_release_date）でも受け取れます"}]
+        # ★カレンダーには日付があるが、2AIが「未定」と決めた★（Codex review420＝「カレンダーでも見つかりません」と書いていた）
+        return [{"kind": "grow_identity", "slug": slug, "text":
+                 f"★DMMの機種ページの導入日が「未定」です★（登録 {old_release or '不明'}）／導入カレンダーは {_c['day']} ですが、"
+                 "2AIが「未定（延期など）」と判断済みです"
+                 "／DMMの機種ページ・導入カレンダー（登録の月より先も）・なな徹などを2AIで読み、★延期・中止か・今の導入日はいつか★を決めてください"
+                 f"／同じ機種の新しい導入日が見つかれば決定ファイル（slug={slug}・field=market_release_date・before={old_release}・after=新しい日・by・why 15字以上）"
+                 "を書いて python scripts/grow_machine.py --accept-identity <決定ファイル>"
+                 "／見つからなければ育成は止まったまま（記事は無傷・毎朝この問いが出る）"}]
     return [{"kind": "grow_identity", "slug": slug, "text":
              f"★DMMの機種ページの導入日が「未定」で、導入カレンダーでも見つかりません★（登録 {old_release or '不明'}）"
              "／DMMの導入カレンダー（登録の月より先も）と機種ページを2AIで読み、★延期・中止か・今の導入日はいつか★を決めてください"
@@ -2358,9 +2380,23 @@ def _carry_meta_tests(t) -> None:
     import dmm_machine as _dm_rt
     _keep_rt = dict(_dm_rt._CALENDAR_DAYS)
     _calls_rt = []
+    import release_verdict as _rv_rt
+    import tempfile as _tf_rt
+    _keep_rv_rt = _rv_rt.STORE
+    _rv_rt.STORE = os.path.join(_tf_rt.mkdtemp(prefix="uchi_rv_grow_"), "release_verdicts.json")
     try:
         _dm_rt._CALENDAR_DAYS.clear()
         _und = {"problems": ["IDENTITY_FAILED " + _dm_rt.RELEASE_UNDECIDED_MARK + ": 未定"]}
+        # ★★2AIの判断が無いカレンダーの日付では確かめ直さず、候補として問いへ渡す★★（2026-12-20・運営者の判断「A」）
+        _r0 = retry_with_calendar(_und, "https://p-town.dmm.com/machines/5118", "2026-12-07",
+                                  lambda: (_calls_rt.append(0), {"problems": [], "release": "2026-12-07"})[1],
+                                  lambda mid, near: "2026-12-07" if mid == "5118" else "")
+        _ruq0 = release_undecided_questions("zzz", "2026-12-07", _r0["problems"], _r0.get("calendar_candidate"))
+        _rv_rt.apply({"machine_id": "5118", "day": "2026-12-07", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                      "why": "機種ページが未定で名鑑も別の日付・延期とみられる"})
+        _ruq_u = release_undecided_questions("zzz", "2026-12-07", _r0["problems"], _r0.get("calendar_candidate"))
+        _rv_rt.apply({"machine_id": "5118", "day": "2026-12-07", "decision": "CONFIRM", "by": ["claude", "codex"],
+                      "why": "カレンダーとなな徹が同じ日付で導入日として正しい"})
         _r1 = retry_with_calendar(_und, "https://p-town.dmm.com/machines/5118", "2026-12-07",
                                   lambda: (_calls_rt.append(1), {"problems": [], "release": "2026-12-07"})[1],
                                   lambda mid, near: "2026-12-07" if mid == "5118" else "")
@@ -2372,7 +2408,13 @@ def _carry_meta_tests(t) -> None:
     finally:
         _dm_rt._CALENDAR_DAYS.clear()
         _dm_rt._CALENDAR_DAYS.update(_keep_rt)
-    t("★★育成：機種ページが「未定」なら、カレンダーの日付を渡して1回だけ確かめ直す★★",
+    t("★★育成：2AIの判断が無いカレンダーの日付では確かめ直さず、その日付が正しいかを2AIへ問う★★（2026-12-20・運営者の判断「A」）",
+      _r0.get("calendar_candidate") == {"machine_id": "5118", "day": "2026-12-07"} and _r0["problems"] == _und["problems"]
+      and len(_ruq0) == 1 and "release_verdict.py --apply" in _ruq0[0]["text"] and "day=2026-12-07" in _ruq0[0]["text"])
+    t("★★育成：2AIが「未定」と決めた日付は「カレンダーでも見つかりません」と書かず、判断済みと書いて延期先を問う★★（Codex review420 の3）",
+      len(_ruq_u) == 1 and "2AIが「未定（延期など）」と判断済み" in _ruq_u[0]["text"]
+      and "見つかりません" not in _ruq_u[0]["text"] and "--accept-identity" in _ruq_u[0]["text"])
+    t("★★育成：機種ページが「未定」なら、2AIが正しいと決めたカレンダーの日付を渡して1回だけ確かめ直す★★",
       _r1 == {"problems": [], "release": "2026-12-07"} and _h1 == {"5118": "2026-12-07"})
     # ★★見送りの前の導入日確認も、機種ページが「未定」ならカレンダーを見る★★（2026-11-11・Codexの指摘）
     import add_machine_run as _amr_rn
@@ -2383,15 +2425,38 @@ def _carry_meta_tests(t) -> None:
     try:
         _dm_rt.fetch = _tbd_f
         _amr_rn.calendar_lookup = lambda mid, near: "2027-01-12" if (mid, near) == ("5118", "2026-12-07") else ""
+        _rn_no = dmm_release_now({"release_date": "2026-12-07",
+                                  "identity": {"official_product_url": "https://p-town.dmm.com/machines/5118"}})
+        _rv_rt.apply({"machine_id": "5118", "day": "2027-01-12", "decision": "CONFIRM", "by": ["claude", "codex"],
+                      "why": "カレンダーとなな徹が同じ日付で延期後の導入日として正しい"})
         _rn = dmm_release_now({"release_date": "2026-12-07",
                                "identity": {"official_product_url": "https://p-town.dmm.com/machines/5118"}})
         _amr_rn.calendar_lookup = lambda mid, near: ""
         _rn2 = dmm_release_now({"release_date": "2026-12-07",
                                 "identity": {"official_product_url": "https://p-town.dmm.com/machines/5118"}})
+        # ★★前に受け取った日付が残っていても、初回の読みで使わない★★（Codex review422 の2）
+
+        def _cal_f(mid, get=None):
+            if _dm_rt._CALENDAR_DAYS.get(str(mid)):
+                return {"release_date": _dm_rt._CALENDAR_DAYS[str(mid)]}
+            raise _dm_rt.ReleaseUndecided(_dm_rt.RELEASE_UNDECIDED_MARK + ": 未定")
+        _dm_rt.fetch = _cal_f
+        _rv_rt.apply({"machine_id": "5118", "day": "2026-12-07", "decision": "CONFIRM", "by": ["claude", "codex"],
+                      "why": "カレンダーとなな徹が同じ日付で導入日として正しい"})
+        _dm_rt._CALENDAR_DAYS["5118"] = "2026-12-07"
+        _rn3 = dmm_release_now({"release_date": "2026-12-07",
+                                "identity": {"official_product_url": "https://p-town.dmm.com/machines/5118"}})
     finally:
+        _dm_rt._CALENDAR_DAYS.pop("5118", None)
         _dm_rt.fetch, _amr_rn.calendar_lookup = _keep_f, _keep_l
-    t("★★見送りの前の導入日確認：機種ページが未定なら、カレンダーの日付で延期に気づく★★",
-      _rn == "2027-01-12" and _rn2 == RELEASE_UNCONFIRMED)
+        _rv_rt.STORE = _keep_rv_rt
+    t("★★見送りの前の導入日確認：機種ページが未定なら、2AIが正しいと決めたカレンダーの日付で延期に気づく★★"
+      "（判断が無ければ「確かめられない」＝2026-12-20・運営者の判断「A」）",
+      _rn_no == RELEASE_UNCONFIRMED and _rn == "2027-01-12" and _rn2 == RELEASE_UNCONFIRMED)
+    t("　前に受け取ったカレンダーの日付が残っていても、初回の読みで使わずに探し直す（Codex review422 の2）",
+      _rn3 == RELEASE_UNCONFIRMED)
+    t("　（配線）育成の初回の確かめの前にも、前に受け取った日付を消す",
+      "_dm_v.use_calendar_day(_amr_v._dmm_machine_id(url), \"\")\n    vo = verify(" in inspect.getsource(plan_one))
     _rdu = release_drift({"release_date": "2026-12-07"}, {}, lambda c: RELEASE_UNCONFIRMED, _dt.date(2026, 11, 20))
     t("　カレンダーでも確かめられなければ見送らない（Codexの再指摘）", "確かめられません" in _rdu)
     _ruq = release_undecided_questions("zzz", "2026-12-07", ["IDENTITY_FAILED " + _dm_rt.RELEASE_UNDECIDED_MARK + ": 未定"])
@@ -2399,7 +2464,8 @@ def _carry_meta_tests(t) -> None:
       len(_ruq) == 1 and "before=2026-12-07" in _ruq[0]["text"]
       and release_undecided_questions("zzz", "2026-12-07", ["別の理由"]) == [])
     t("　（配線）本人性で止まったときの問いに入っている",
-      "out[\"questions\"] += release_undecided_questions(slug, old_release, vo[\"problems\"])" in inspect.getsource(plan_one))
+      "out[\"questions\"] += release_undecided_questions(slug, old_release, vo[\"problems\"], vo.get(\"calendar_candidate\"))"
+      in inspect.getsource(plan_one))
     t("　カレンダーで見つからなければ止まったまま・未定以外の失敗では探さない",
       _r2 is _und and _r3 == {"problems": ["別の理由"]} and _calls_rt == [1])
     # ★昔の機種も載っている中身だけを名乗る★（2026-11-11・運営者の判断）＝判定はチェッカーのデータだけ
@@ -3192,13 +3258,17 @@ def dmm_release_now(cur: dict) -> str:
     if not m:
         return ""
     try:
+        _dmr.use_calendar_day(m.group(1), "")     # ★前に受け取ったカレンダーの日付を消してから読む★（Codex review422）
         return str(_dmr.fetch(m.group(1)).get("release_date") or "")
     except _dmr.ReleaseUndecided:
         # ★★機種ページが「未定」なら、DMMの導入カレンダーの日付を見る★★（2026-11-11・Codexの指摘＝実害）＝
         #   出典が変わらない日は見送りで、カレンダーだけの延期に気づけなかった
         import add_machine_run as _amr_r
         # ★カレンダーでも確かめられなければ「確かめられない」の印を返す★（Codexの再指摘＝空だと見送りに落ちた）
-        return _amr_r.calendar_lookup(m.group(1), str((cur or {}).get("release_date") or "")) or RELEASE_UNCONFIRMED
+        # ★★カレンダーの日付は、2AIが「その日付で正しい」と決めたときだけ使う★★（2026-12-20・運営者の判断「A」）
+        import release_verdict as _rv_r
+        _cal_r = _amr_r.calendar_lookup(m.group(1), str((cur or {}).get("release_date") or ""))
+        return _cal_r if _cal_r and _rv_r.calendar_ok(m.group(1), _cal_r) else RELEASE_UNCONFIRMED
     except Exception:                     # noqa: BLE001
         return ""
 
@@ -3234,6 +3304,7 @@ def plan_one(slug: str, gather=None, verify=None, probe=None,
       **計画中に別の処理が書き換えると、その新しい姿を指紋にしてしまい**、
       古い計画で相手の追加を消せた。読む前に取れば必ず食い違って止まる。
     """
+    import release_verdict as _rv_fp
     out = {"slug": slug, "problems": [], "machine": None, "detail": None,
            "was": None, "now": None, "checked": False, "unchanged": False,
            # ★お知らせは「問題」に入れない★（2026-08-14・依頼190のP1）
@@ -3248,9 +3319,10 @@ def plan_one(slug: str, gather=None, verify=None, probe=None,
            #   計画のあと・書き込みの前に確定値を取り消しても、
            #   古い計画のまま公開できてしまう。
            #   ★無い状態も指紋に入れる★（後から現れた場合も食い違わせる）
+           # ★導入カレンダーの日付への2AIの判断も入れる★（Codex review423＝計画のあとに CONFIRM が取り消されても気づかなかった）
            "fingerprint": {p: (_file_sha(p) if os.path.isfile(p) else "")
                            for p in (_detail_path(slug), _pub._page_path(slug),
-                                     MACHINES, SITEMAP, _cv.STORE)}}
+                                     MACHINES, SITEMAP, _cv.STORE, _rv_fp.STORE)}}
     rows = _read_rows()
     cur = next((m for m in rows if m.get("slug") == slug), None)
     if cur is None:
@@ -3386,6 +3458,10 @@ def plan_one(slug: str, gather=None, verify=None, probe=None,
     # ★★2AIが受け取った導入日の変化（延期など）を当てて確かめ直す★★（2026-11-10）＝
     #   当てた導入日は機種行の作り直し（vo["release"]）に流れ、identity_same が (項目, 前, 後) を受け取り済みとして通す
     _chk_release = accepted_release(old_release, _id_ok)
+    # ★前に受け取ったカレンダーの日付を、初回の確かめの前に消す★（Codex review422＝前の CONFIRM のまま確かめて、探し直しまで進まなかった）
+    import add_machine_run as _amr_v
+    import dmm_machine as _dm_v
+    _dm_v.use_calendar_day(_amr_v._dmm_machine_id(url), "")
     vo = verify(name, url, maker, _chk_release, require_recent=False)
     # ★★機種ページが「未定」のままなら、DMMの導入カレンダーで日付を探し直して1回だけ確かめ直す★★
     #   （2026-11-11・運営者の判断「2A」＝カレンダーの日付で公開した機種が、毎朝ここで止まらないように。延期にも追いつく）
@@ -3398,7 +3474,7 @@ def plan_one(slug: str, gather=None, verify=None, probe=None,
         # ★★DMMの導入日が変わったときも、延期として受け取るかを2AIへ問う★★（2026-11-10）
         out["questions"] += release_change_questions(slug, old_release, vo["problems"])
         # ★★機種ページが未定で、カレンダーでも確かめられずに止まったときも問う★★（2026-11-11・Codexの指摘）
-        out["questions"] += release_undecided_questions(slug, old_release, vo["problems"])
+        out["questions"] += release_undecided_questions(slug, old_release, vo["problems"], vo.get("calendar_candidate"))
         # ★★型のついた失敗は、必ず問いにして返す★★（2026-09-10・CodexのP0）
         #   ★直す前はここで戻っていた★ので、
         #   ★育成レーンで毎朝止まる機種の問いが、どこにも出なかった★。
@@ -3804,6 +3880,16 @@ def _file_sha(path: str) -> str:
     import hashlib
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
+
+
+def verdict_unchanged(got: dict) -> bool:
+    """★計画の指紋のうち、導入カレンダーの日付への2AIの判断（release_verdict）が今も同じか★（Codex review424）"""
+    import release_verdict as _rv_u
+    fp = (got or {}).get("fingerprint") or {}
+    if _rv_u.STORE not in fp:
+        return False
+    now = _file_sha(_rv_u.STORE) if os.path.isfile(_rv_u.STORE) else ""
+    return fp[_rv_u.STORE] == now
 
 
 def refine_release_date(slug: str, old: str, new: str,
@@ -5230,6 +5316,24 @@ def selftest() -> int:
     t("　2AIの確定値も計画の指紋に入っている"
       "（計画のあとに取り消されたら食い違って止まる）",
       _cv.STORE in (_fp_out.get("fingerprint") or {}))
+    import release_verdict as _rv_fpt
+    t("　導入カレンダーの日付への2AIの判断も計画の指紋に入っている（Codex review423）",
+      _rv_fpt.STORE in (_fp_out.get("fingerprint") or {}))
+    _vu_keep = _rv_fpt.STORE
+    try:
+        import tempfile as _tf_vu
+        _rv_fpt.STORE = os.path.join(_tf_vu.mkdtemp(prefix="uchi_vu_"), "release_verdicts.json")
+        _vu_got = {"fingerprint": {_rv_fpt.STORE: ""}}
+        _vu1 = verdict_unchanged(_vu_got)
+        _rv_fpt.apply({"machine_id": "5118", "day": "2026-12-07", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                       "why": "機種ページが未定で名鑑も別の日付・延期とみられる"})
+        _vu2 = verdict_unchanged(_vu_got)
+        _vu3 = verdict_unchanged({"fingerprint": {}})
+    finally:
+        _rv_fpt.STORE = _vu_keep
+    t("　導入日だけを細かくする経路も、計画のあとに2AIの判断が変わっていたら書かない（Codex review424 の3）",
+      _vu1 is True and _vu2 is False and _vu3 is False
+      and "if not verdict_unchanged(got):" in inspect.getsource(main))
 
     # ── ★計画後に中身が変われば、1文字も書かずに止まる★
     wrote = []
@@ -7344,8 +7448,12 @@ def _main() -> int:
     _rr = got.get("release_refine") or {}
     if _rr and a.apply:
         with _pub._OnlyOne():              # ★書き込みは同時に2つ走らせない★
-            _ok_rr, _why_rr = refine_release_date(
-                a.slug, _rr.get("old") or "", _rr.get("new") or "")
+            # ★計画のあとに導入カレンダーの日付への2AIの判断が変わっていたら書かない★（Codex review424）
+            if not verdict_unchanged(got):
+                _ok_rr, _why_rr = False, "計画のあとに導入カレンダーの日付への2AIの判断が変わりました（もう一度動かしてください）"
+            else:
+                _ok_rr, _why_rr = refine_release_date(
+                    a.slug, _rr.get("old") or "", _rr.get("new") or "")
         if _ok_rr:
             print("  " + _why_rr + "／次の実行から新しい間隔で見ます")
             _log(f"{a.slug}: {_why_rr}")
