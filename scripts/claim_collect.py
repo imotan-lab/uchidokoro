@@ -64,7 +64,10 @@ class CollectError(RuntimeError):
 
 
 def _check_target(url: str) -> None:
-    """★取りに行ってよい先か★＝発行者の登録・禁止先・通信の名簿（用途と道筋）の3つ。"""
+    """★取りに行ってよい先か★＝https・発行者の登録・禁止先・通信の名簿（用途と道筋）。"""
+    # ★★転送先も https だけ★★（2026-12-20・Codex review431 の1＝https→http→https の転送が通っていた）
+    if urllib.parse.urlsplit(str(url)).scheme != "https":
+        raise CollectError(f"転送先が https ではありません: {str(url)[:80]}")
     if _host(url) not in allowed_hosts():
         raise CollectError(f"転送先が出典レジストリにありません: {_host(url)}")
     _bh.check(url)
@@ -373,15 +376,15 @@ def selftest() -> int:
     global _OPENER
     _real_opener = _OPENER
     _went = []
+    _dest = ["https://flick7.net/logout"]
 
     class _FakeOpener:
-        """★通信はせず、許可された記事から /logout へ302で転送された形を作る★"""
+        """★通信はせず、許可された記事から別の先へ302で転送された形を作る★"""
 
         def open(self, req, timeout=20):
             _went.append(req.full_url)
-            _GuardedRedirect().redirect_request(req, None, 302, "Found", {},
-                                                "https://flick7.net/logout")
-            _went.append("https://flick7.net/logout")    # ★ここへ来たら転送先へ行った★
+            _GuardedRedirect().redirect_request(req, None, 302, "Found", {}, _dest[0])
+            _went.append(_dest[0])                       # ★ここへ来たら転送先へ行った★
             raise RuntimeError("試験の通信: 転送先へ進みました")
     _OPENER = _FakeOpener()
     try:
@@ -398,6 +401,16 @@ def selftest() -> int:
             _redir = "通った"
         except Exception as e:                               # noqa: BLE001
             _redir = str(e)
+        # ★★http への転送・「..」で外へ出る転送も、行く前に止める★★（Codex review431 の1・2）
+        _other = []
+        for _d in ("http://flick7.net/slot/zzz_test2.php", "https://flick7.net/slot/../logout"):
+            _dest[0] = _d
+            _went.clear()
+            try:
+                fetch("https://flick7.net/slot/zzz_test.php", _idslug or "zzz_none")
+                _other.append(("通った", list(_went)))
+            except Exception as e:                           # noqa: BLE001
+                _other.append((str(e), list(_went)))
     finally:
         _OPENER = _real_opener
     t("★★発行者を登録していても、名簿が許していない道筋からは取らない★★（アミュタメの / ・フリック7の /logout）"
@@ -406,6 +419,12 @@ def selftest() -> int:
     t("★★許された記事から禁じた道筋へ転送されても、転送先へ行く前に止める★★（Codex review430 の①）",
       bool(_idslug) and "転送先が通信の名簿にありません" in _redir
       and _went == ["https://flick7.net/slot/zzz_test.php"])
+    t("★★https から http への転送は、行く前に止める★★（https→http→https を通さない）",
+      bool(_idslug) and "https ではありません" in _other[0][0]
+      and _other[0][1] == ["https://flick7.net/slot/zzz_test.php"])
+    t("★★「..」で許した道筋の外へ出る転送も、行く前に止める★★",
+      bool(_idslug) and "転送先が通信の名簿にありません" in _other[1][0]
+      and _other[1][1] == ["https://flick7.net/slot/zzz_test.php"])
     t("　本番の通信口に転送の見張りが付いている",
       any(isinstance(h, _GuardedRedirect) for h in _real_opener.handlers))
     # ★★2026-08-16・台帳#376★★ 規約で自動取得を禁じている先には通信しない。
@@ -470,7 +489,7 @@ def main() -> int:
     p = sub.add_parser("show", help="保存済みの証拠を見る")
     p.add_argument("--sha", required=True)
 
-    p = sub.add_parser("hosts", help="取ってよいホストの一覧")
+    p = sub.add_parser("hosts", help="登録済みの発行者のホストの一覧（実際に取れるかは通信の名簿も見る）")
 
     args = ap.parse_args()
     if args.selftest:

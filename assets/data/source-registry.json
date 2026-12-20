@@ -139,7 +139,7 @@
    "content_lineage_id": "lin-amuse-p",
    "tier": "MAJOR_ANALYSIS",
    "status": "ACTIVE",
-   "_note": "2026-12-20 出典に追加（運営者「大手サイトであればいい」）。名鑑の巡回はせず、2AIが機種ごとの控え（machine_sources）にURLを記録したときだけ読む。★他社と同じ系列（転載）と分かったら系列IDを合わせる★"
+   "_note": "2026-12-20 出典に追加（運営者「大手サイトであればいい」）。名鑑の巡回はせず、2AIがその機種のページだと決めたURL（機種ごとの控え machine_sources に記録したもの、または証拠を取る道具 claim_collect fetch に渡したもの）だけを読む。★他社と同じ系列（転載）と分かったら系列IDを合わせる★"
   },
   "flick7": {
    "name": "フリック7",
@@ -151,7 +151,7 @@
    "content_lineage_id": "lin-flick7",
    "tier": "MAJOR_ANALYSIS",
    "status": "ACTIVE",
-   "_note": "2026-12-20 出典に追加（運営者「大手サイトであればいい」）。名鑑の巡回はせず、2AIが機種ごとの控え（machine_sources）にURLを記録したときだけ読む。★他社と同じ系列（転載）と分かったら系列IDを合わせる★"
+   "_note": "2026-12-20 出典に追加（運営者「大手サイトであればいい」）。名鑑の巡回はせず、2AIがその機種のページだと決めたURL（機種ごとの控え machine_sources に記録したもの、または証拠を取る道具 claim_collect fetch に渡したもの）だけを読む。★他社と同じ系列（転載）と分かったら系列IDを合わせる★"
   }
  },
  "_excluded": {

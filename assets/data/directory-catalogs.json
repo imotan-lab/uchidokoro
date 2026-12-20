@@ -771,7 +771,7 @@
         }
       ],
       "status": "SOURCE_ONLY",
-      "_why": "★名鑑としては巡回しない（status が ACTIVE でないので directory_index も控えの自動追加も使わない）★。2AIが機種ごとの控え（machine_sources）にURLを記録したときだけ材料として読む。ここに置くのは、出典の投稿欄の見張り（監査53）が見る記録のため（2026-12-20）。",
+      "_why": "★名鑑としては巡回しない（status が ACTIVE でないので directory_index も控えの自動追加も使わない）★。2AIがその機種のページだと決めたURL（機種ごとの控え machine_sources に記録したもの、または証拠を取る道具 claim_collect fetch に渡したもの）だけを材料として読む。ここに置くのは、出典の投稿欄の見張り（監査53）が見る記録のため（2026-12-20）。",
       "user_area": {
         "hosts": [
           "amuse-p.com"
@@ -792,7 +792,7 @@
         }
       ],
       "status": "SOURCE_ONLY",
-      "_why": "★名鑑としては巡回しない（status が ACTIVE でないので directory_index も控えの自動追加も使わない）★。2AIが機種ごとの控え（machine_sources）にURLを記録したときだけ材料として読む。ここに置くのは、出典の投稿欄の見張り（監査53）が見る記録のため（2026-12-20）。",
+      "_why": "★名鑑としては巡回しない（status が ACTIVE でないので directory_index も控えの自動追加も使わない）★。2AIがその機種のページだと決めたURL（機種ごとの控え machine_sources に記録したもの、または証拠を取る道具 claim_collect fetch に渡したもの）だけを材料として読む。ここに置くのは、出典の投稿欄の見張り（監査53）が見る記録のため（2026-12-20）。",
       "user_area": {
         "hosts": [
           "flick7.net"

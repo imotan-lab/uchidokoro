@@ -160,6 +160,12 @@ def allows(url: str, purpose: str = "", today: str = "",
                        f"（{conf.get('recheck_by')}）"
                        "／★読み直して日付を更新してください★")
     path = urllib.parse.urlsplit(str(url)).path or "/"
+    # ★★「.」「..」の段を含む道筋は通さない★★（2026-12-20・Codex review431 の2）＝
+    #   `/slot/../logout` は文字では /slot の下に見えるが、相手は /logout として読む。
+    #   %2e のように符号化した形も戻してから見る（戻すのは判定の写しだけ）。
+    _segs = urllib.parse.unquote(path).replace("\\", "/").split("/")
+    if any(s in (".", "..") for s in _segs):
+        return False, f"{host} の道筋に「.」「..」の段があります（{path[:60]}）"
     # ★用途ごとの道筋が書いてある用途は、その道筋だけ★（2026-12-13）
     pp = conf.get("purpose_paths") if isinstance(conf.get("purpose_paths"), dict) else {}
     if str(purpose).endswith("_image") and not pp.get(purpose):
@@ -323,6 +329,13 @@ def selftest() -> int:
     ok, why = allows("https://p-town.dmm.com/machines/5086",
                      "machine_identity", "2026-08-16", d)
     t("　（対照）その下のページも通る", ok)
+    # ★★「..」で許した道筋の外へ出る形を通さない★★（2026-12-20・Codex review431 の2）
+    _dots = [allows(u, "machine_identity", "2026-08-16", d)[0] for u in (
+        "https://p-town.dmm.com/machines/../shops/1",
+        "https://p-town.dmm.com/machines/%2e%2e/shops/1",
+        "https://p-town.dmm.com/machines/./5086")]
+    t("★★「.」「..」の段を含む道筋は通さない★★（/machines/../shops・%2e%2e の形も）",
+      _dots == [False, False, False])
     t("　（部品）区切りで比べている",
       _under("/machines/5086", "/machines") and _under("/machines", "/machines")
       and not _under("/machines-secret/1", "/machines")

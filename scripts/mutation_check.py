@@ -15367,6 +15367,22 @@ MUTATIONS = [
         "after": "        pass\n",
         "run": ["scripts/claim_collect.py"],
     },
+    {
+        "why": "★証拠を取る入口（claim_collect）で、転送先が https かを見ない"
+               "（★https→http→https の転送で、途中の http へ取りに行く★）★",
+        "file": "scripts/claim_collect.py",
+        "before": "    if urllib.parse.urlsplit(str(url)).scheme != \"https\":\n        raise CollectError(f\"転送先が https ではありません",
+        "after": "    if False:\n        raise CollectError(f\"転送先が https ではありません",
+        "run": ["scripts/claim_collect.py"],
+    },
+    {
+        "why": "★通信の名簿で「.」「..」の段を含む道筋を通す"
+               "（★/slot/../logout が文字では /slot の下に見え、許していない道筋へ取りに行ける★）★",
+        "file": "scripts/automation_policy.py",
+        "before": "    if any(s in (\".\", \"..\") for s in _segs):\n",
+        "after": "    if False:\n",
+        "run": ["scripts/automation_policy.py"],
+    },
 ]
 
 
