@@ -293,6 +293,11 @@ def scan_directory(dir_id: str, conf: dict) -> dict:
     pages = int(conf.get("max_pages") or (NEXT_PAGE_MAX
                                           if conf.get("follow_next_page")
                                           else 1))
+    # ★★出典だけのサイト（SOURCE_ONLY）は巡回しない★★（2026-12-20・Codex review429 の5）＝
+    #   名鑑の作り（link_pattern 等）を持たないので、指名されても通信の前に止める。
+    if conf.get("status") == "SOURCE_ONLY":
+        out["problems"].append(f"{dir_id}: 出典だけのサイトなので巡回しません（SOURCE_ONLY）")
+        return out
     for sf in conf.get("surfaces") or []:
         out["surfaces_total"] += 1
         try:
@@ -526,6 +531,21 @@ def selftest() -> int:
     def t(name, cond):
         results.append((name, bool(cond)))
         print(("✅" if cond else "❌") + " " + name)
+
+    # ★★出典だけのサイト（SOURCE_ONLY）は指名されても通信しない★★（2026-12-20・Codex review429 の5）
+    _keep_so = _w._get
+    _so_hits = []
+    _w._get = lambda u, timeout=20: _so_hits.append(u) or "<html></html>"  # noqa: E731
+    try:
+        _so = scan_directory("x", {"status": "SOURCE_ONLY", "name": "x",
+                                   "surfaces": [{"url": "https://flick7.net/slot/"}]})
+    except Exception as e:                                   # noqa: BLE001
+        _so = {"surfaces_ok": 0, "problems": [f"例外: {type(e).__name__}"]}
+    finally:
+        _w._get = _keep_so
+    t("★★出典だけのサイト（SOURCE_ONLY）は指名されても巡回しない（通信の前に止める）★★",
+      _so_hits == [] and _so["surfaces_ok"] == 0
+      and any("SOURCE_ONLY" in p for p in _so["problems"]))
 
     # ★宣伝文句がくっついたままの芯を索引に入れていた★（2026-08-07・台帳#264）
     #   末尾から剥がす作りなので、**最後の語**が飾り一覧に無いと1つも剥がせない。

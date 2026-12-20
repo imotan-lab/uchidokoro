@@ -93,8 +93,11 @@ def _conf(host: str) -> dict:
         # ★相手の拒否でやめた名鑑（OFF_REFUSED）の決まりも残す★（2026-11-04）
         #   取りには行かないが、ページの作りの知識は正しいまま。外すと、手元に残った
         #   本文を読むときに投稿欄が落ちなくなる（試験で実際に落ちた）。
+        # ★出典だけのサイト（SOURCE_ONLY）の決まりも読む★（2026-12-20）＝巡回はしないが、
+        #   2AIが控えに記録したページを材料として読むので、投稿欄は落とす必要がある。
         if not isinstance(c, dict) or c.get("status") not in ("ACTIVE",
-                                                               "OFF_REFUSED"):
+                                                               "OFF_REFUSED",
+                                                               "SOURCE_ONLY"):
             continue
         ua = c.get("user_area")
         if not isinstance(ua, dict):
@@ -1107,6 +1110,12 @@ def selftest() -> int:
       "（ちょんぼりすた・2026-11-03〜）",
       _bh2.is_blocked("https://chonborista.com/slot/x/1/")
       and bool(_conf("chonborista.com")))
+    # ★★出典だけのサイト（SOURCE_ONLY・巡回しない）の決まりも読む★★（2026-12-20）
+    #   読まないと、フリック7の問い合わせフォーム（formWrapper）が落ちずに見張りで止まる。
+    _f7 = _conf("flick7.net")
+    t("★★出典だけのサイト（フリック7）の決まりも読む★★（問い合わせフォームを箱ごと落とす）",
+      {"id": "formWrapper"} in (_f7.get("drop") or [])
+      and bool(_conf("www.flick7.net")))
     # ★★他の名鑑も登録されているか（2026-08-14・台帳#348）★★
     #   ★一律に同じ規則をコピーしていない★＝サイトごとに実HTMLを見て決めた。
     _dmm = _conf("p-town.dmm.com")

@@ -44,6 +44,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 
 import blocked_hosts as _bh     # noqa: E402
+import automation_policy as _ap  # noqa: E402  ★通信の名簿（用途と道筋）も通す★（2026-12-20）
 
 import claim_evidence as ce           # noqa: E402
 import claim_inventory as ci          # noqa: E402
@@ -60,6 +61,32 @@ MAX_BYTES = 5 * 1024 * 1024
 
 class CollectError(RuntimeError):
     pass
+
+
+def _check_target(url: str) -> None:
+    """★取りに行ってよい先か★＝発行者の登録・禁止先・通信の名簿（用途と道筋）の3つ。"""
+    if _host(url) not in allowed_hosts():
+        raise CollectError(f"転送先が出典レジストリにありません: {_host(url)}")
+    _bh.check(url)
+    ok, why = _ap.allows(url, "claim_material")
+    if not ok:
+        raise CollectError(f"転送先が通信の名簿にありません: {why}")
+
+
+class _GuardedRedirect(urllib.request.HTTPRedirectHandler):
+    """★★転送先も、行く前に確かめる★★（2026-12-20・Codex review430 の①）
+
+    urlopen は転送を自動で追うので、最終URLを後で見るだけだと、名簿が禁じた先へ
+    **一度取りに行ってから**止まっていた。new_machine_watch._GuardedRedirect と同じ形。
+    """
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        _check_target(newurl)            # ★行く前に断る★
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+# ★このモジュール専用の通信口★（プログラム全体の urlopen は差し替えない）
+_OPENER = urllib.request.build_opener(_GuardedRedirect)
 
 
 def _now() -> str:
@@ -259,15 +286,23 @@ def fetch(url: str, slug: str, timeout: int = 20) -> dict:
             f"出典レジストリに無いホストです: {host}"
             f" — 先に assets/data/source-registry.json へ運営元・系列を登録してください"
             f"（誰の情報か分からないものを証拠にしない）")
+    # ★★通信の名簿（用途と道筋）も通す★★（2026-12-20・Codex review429 の3）
+    #   発行者の登録だけで取りに行っていたので、名簿が禁じた道筋（slobase の /api・
+    #   flick7 の /logout など）や、名簿に無い登録先にも行けた。ほかの取得と同じ決まりにそろえる。
+    _pol_ok, _pol_why = _ap.allows(url, "claim_material")
+    if not _pol_ok:
+        raise CollectError(f"通信の名簿が通しません: {_pol_why}")
 
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         _bh.check(url)          # ★禁止先へは通信しない★（台帳#376）
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with _OPENER.open(req, timeout=timeout) as r:
             body = r.read(MAX_BYTES + 1)
             status = r.status
             final_url = r.geturl()
             charset = (r.headers.get_content_charset() or "utf-8")
+    except CollectError:
+        raise                   # ★転送先を断った理由はそのまま伝える★
     except urllib.error.HTTPError as e:
         raise CollectError(f"取得できません（HTTP {e.code}）: {url}")
     except Exception as e:
@@ -279,6 +314,9 @@ def fetch(url: str, slug: str, timeout: int = 20) -> dict:
     if _host(final_url) not in allow:
         # ★転送先が知らないホストなら受け取らない★
         raise CollectError(f"転送先が出典レジストリにありません: {_host(final_url)}")
+    if not _ap.allows(final_url, "claim_material")[0]:
+        # ★転送先も名簿の用途と道筋で見る★（2026-12-20・Codex review429 の3）
+        raise CollectError(f"転送先が通信の名簿にありません: {final_url}")
 
     raw_sha = hashlib.sha256(body).hexdigest()
     os.makedirs(RAW_DIR, exist_ok=True)
@@ -324,6 +362,52 @@ def selftest() -> int:
       raises(lambda: fetch("https://nana-press.com/x", "zzz_none"), "ありません"))
     t("★★型式が未登録の機種では証拠にしない★★（別機種に流用されるため）",
       raises(lambda: fetch("https://nana-press.com/x", "hokuto"), "型式"))
+    # ★★2026-12-20・Codex review429 の3★★ 発行者の登録だけでは通さない＝名簿の用途と道筋も見る。
+    #   型式の登録がある機種は条件で探す（本物のslugを決め打ちしない）。通信は差し替えて、
+    #   守りが外れても外へ出ないようにする（出たら「通信した」と分かる）。
+    try:
+        _rows = _sj.read_rows(os.path.join(BASE, "assets", "data", "machines.json"))
+        _idslug = next((m.get("slug") for m in _rows if not ci.identity_missing(m)), None)
+    except Exception:                                        # noqa: BLE001
+        _idslug = None
+    global _OPENER
+    _real_opener = _OPENER
+    _went = []
+
+    class _FakeOpener:
+        """★通信はせず、許可された記事から /logout へ302で転送された形を作る★"""
+
+        def open(self, req, timeout=20):
+            _went.append(req.full_url)
+            _GuardedRedirect().redirect_request(req, None, 302, "Found", {},
+                                                "https://flick7.net/logout")
+            _went.append("https://flick7.net/logout")    # ★ここへ来たら転送先へ行った★
+            raise RuntimeError("試験の通信: 転送先へ進みました")
+    _OPENER = _FakeOpener()
+    try:
+        _msgs = []
+        for _u in ("https://www.amuse-p.com/", "https://flick7.net/logout"):
+            try:
+                fetch(_u, _idslug or "zzz_none")
+                _msgs.append("通った")
+            except Exception as e:                           # noqa: BLE001
+                _msgs.append(str(e))
+        _went_direct = list(_went)
+        try:
+            fetch("https://flick7.net/slot/zzz_test.php", _idslug or "zzz_none")
+            _redir = "通った"
+        except Exception as e:                               # noqa: BLE001
+            _redir = str(e)
+    finally:
+        _OPENER = _real_opener
+    t("★★発行者を登録していても、名簿が許していない道筋からは取らない★★（アミュタメの / ・フリック7の /logout）"
+      "＝通信の前に止まる",
+      bool(_idslug) and all("通信の名簿が通しません" in m for m in _msgs) and _went_direct == [])
+    t("★★許された記事から禁じた道筋へ転送されても、転送先へ行く前に止める★★（Codex review430 の①）",
+      bool(_idslug) and "転送先が通信の名簿にありません" in _redir
+      and _went == ["https://flick7.net/slot/zzz_test.php"])
+    t("　本番の通信口に転送の見張りが付いている",
+      any(isinstance(h, _GuardedRedirect) for h in _real_opener.handlers))
     # ★★2026-08-16・台帳#376★★ 規約で自動取得を禁じている先には通信しない。
     t("★★規約で外した先からは取らない★★（P-WORLD・一撃）"
       "／レジストリからも外したので、そちらで先に止まる",

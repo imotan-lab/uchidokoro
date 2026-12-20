@@ -128,11 +128,35 @@
    "content_lineage_id": "lin-pachiseven",
    "tier": "MAJOR_ANALYSIS",
    "status": "ACTIVE"
+  },
+  "amuse-p": {
+   "name": "アミュタメ",
+   "canonical_hosts": [
+    "www.amuse-p.com",
+    "amuse-p.com"
+   ],
+   "ownership_group_id": "own-amuse-p",
+   "content_lineage_id": "lin-amuse-p",
+   "tier": "MAJOR_ANALYSIS",
+   "status": "ACTIVE",
+   "_note": "2026-12-20 出典に追加（運営者「大手サイトであればいい」）。名鑑の巡回はせず、2AIが機種ごとの控え（machine_sources）にURLを記録したときだけ読む。★他社と同じ系列（転載）と分かったら系列IDを合わせる★"
+  },
+  "flick7": {
+   "name": "フリック7",
+   "canonical_hosts": [
+    "flick7.net",
+    "www.flick7.net"
+   ],
+   "ownership_group_id": "own-flick7",
+   "content_lineage_id": "lin-flick7",
+   "tier": "MAJOR_ANALYSIS",
+   "status": "ACTIVE",
+   "_note": "2026-12-20 出典に追加（運営者「大手サイトであればいい」）。名鑑の巡回はせず、2AIが機種ごとの控え（machine_sources）にURLを記録したときだけ読む。★他社と同じ系列（転載）と分かったら系列IDを合わせる★"
   }
  },
  "_excluded": {
-  "slobase.jp": "2026-07-28: ゴーゴージャグラー3で BIG・REG・機械割・ぶどうの全項目が他サイトと食い違った。原因未特定のため票に数えない",
-  "slot-lab": "有料サイト。情報の転用不可（CLAUDE.mdの方針）"
+  "slot-lab": "有料サイト。情報の転用不可（CLAUDE.mdの方針）",
+  "slobase.jp": "2026-07-28: ゴーゴージャグラー3で BIG・REG・機械割・ぶどうの全項目が他サイトと食い違った。原因未特定のため票に数えない／2026-12-20 再検討：数値はゴーゴージャグラー3で北電子公式と一致したが、利用規約（https://slobase.jp/terms）が『本サービスを通じて取得した情報を、商業目的で第三者に提供・販売する行為』を禁じ、『独立した個人運営サイト』と明記している（大手ではない）。うちどころは広告・アフィリエイトのあるサイトなので、ハイエナくんと同じ理由で使わない（Codex review429 の指摘を原文で確かめた）"
  },
  "_policy": [
   "ここに無いホストは票に数えない（default deny）",

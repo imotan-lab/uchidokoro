@@ -747,6 +747,8 @@ def _selftest_body() -> int:
       resolve_publisher("https://nazo-site.example/x", reg) is None)
     t("★除外したサイト（スロベース）は引けない",
       resolve_publisher("https://slobase.jp/machines/x", reg) is None)
+    t("★除外したサイト（P-WORLD・規約で外した）は引けない",
+      resolve_publisher("https://www.p-world.co.jp/machine/database/1", reg) is None)
 
     def reg_claim(host_b=None, pub_b=None):
         """既定は実在の2社。host_b/pub_b を渡すと2つ目を差し替える。"""

@@ -387,7 +387,8 @@ def selftest() -> int:
 
     ok = False
     try:
-        vote_key("slobase", reg)
+        # ★実在しない名前で試す★（2026-12-20・登録の有無が変わりうる実在のサイト名に頼らない）
+        vote_key("zzz-unregistered-publisher", reg)
     except LineageError:
         ok = True
     t("★★登録されていない出典は数えずに止める★★（黙って1票にしない）", ok)

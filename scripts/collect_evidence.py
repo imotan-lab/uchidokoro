@@ -316,6 +316,14 @@ def collect(slug: str, topics: list, fetch=None, name: str = "") -> dict:
                     continue
                 seen_urls.add(_ms.url_key(url))
                 where = "控え:" + str(rec.get("publisher") or "?")
+                # ★★同じ発行者の2ページ目で1ページ目を上書きしない★★（2026-12-20・Codex review429 の4）＝
+                #   DMMの機種ページと特集ページ（/specials）を両方控えると、後の方が前の方を消していた
+                #   （後が読めないと使える出典が0件になる）。票は発行者で数える（vote_key）ので、名前だけ分ける。
+                if where in got:
+                    _n = 2
+                    while f"{where}#{_n}" in got:
+                        _n += 1
+                    where = f"{where}#{_n}"
                 pub = rec.get("publisher")
                 held = _ms.quarantined(rec)
                 # ★読む直前に「本当にこの機種のページか」を確かめる★
@@ -653,6 +661,22 @@ def _selftest_body() -> int:
           "＝確かめてから解くまでに人が控えを変えていた場合",
           "text_len" not in s2["控え:p3"]
           and "解けませんでした" in s2["控え:p3"]["error"])
+
+        # ★★同じ発行者の控えが2ページあっても、後のページで前のページを消さない★★
+        #   （2026-12-20・Codex review429 の4＝DMMの機種ページと特集ページ）
+        _ms.release_quarantine = lambda slug, url, marks=None: {"state": "RELEASED"}
+        _ms.urls_for = lambda slug, data=None: [
+            {"url": "https://a.example/ok", "publisher": "p1"},
+            {"url": "https://a.example/ng", "publisher": "p1"}]
+        _ms.recheck = lambda slug, rec, html=None, pubs=None: (
+            {"state": _ms.CHECK_OK, "why": "", "html": "<body>" + T + "</body>"}
+            if "/ok" in str(rec["url"])
+            else {"state": _ms.CHECK_CHANGED, "why": "題が変わりました",
+                  "html": None})
+        s5 = collect("t2c", ["ceiling"], name="試験機")["sources"]
+        t("★★同じ発行者の2ページ目が読めなくても、1ページ目の原文は残る★★（上書きしない）",
+          s5.get("控え:p1", {}).get("text_len") and not s5["控え:p1"].get("error")
+          and s5.get("控え:p1#2", {}).get("error"))
 
         # ★名鑑が同じURLを先に読んで同定を飛ばす経路★（依頼135のP0-2）
         #   ★末尾の「/」が違うだけの形も同じページとして扱う★（依頼136のP0-1）

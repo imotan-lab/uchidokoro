@@ -10905,8 +10905,8 @@ MUTATIONS = [
     {
         "why": "★相手の拒否でやめた名鑑の投稿欄の決まりを捨てる（★手元の本文から投稿欄が落ちない★）★",
         "file": "scripts/user_area.py",
-        "before": "        if not isinstance(c, dict) or c.get(\"status\") not in (\"ACTIVE\",\n                                                               \"OFF_REFUSED\"):",
-        "after": "        if not isinstance(c, dict) or c.get(\"status\") not in (\"ACTIVE\",):",
+        "before": "        if not isinstance(c, dict) or c.get(\"status\") not in (\"ACTIVE\",\n                                                               \"OFF_REFUSED\",",
+        "after": "        if not isinstance(c, dict) or c.get(\"status\") not in (\"ACTIVE\",",
         "run": ["scripts/user_area.py"],
         "issues": [],
     },
@@ -15325,6 +15325,47 @@ MUTATIONS = [
         "before": "        if a[\"op\"] == \"replace\" and not (isinstance(a.get(\"before\"), str) and isinstance(a.get(\"after\"), str)):\n",
         "after": "        if False:\n",
         "run": ["scripts/decide_now.py"],
+    },
+    # ─── 2026-12-20・出典を足した（運営者「DMMにこだわる必要はない・大手サイトであればいい」） ───
+    {
+        "why": "★出典だけのサイト（SOURCE_ONLY）の投稿欄の決まりを読まない"
+               "（★フリック7の問い合わせフォームが落ちず、記録したページが見張りで止まる★）★",
+        "file": "scripts/user_area.py",
+        "before": "                                                               \"SOURCE_ONLY\"):",
+        "after": "                                                               \"OFF_REFUSED\"):",
+        "run": ["scripts/user_area.py"],
+    },
+    {
+        "why": "★証拠を取る入口（claim_collect）で通信の名簿を見ない"
+               "（★発行者を登録しただけで、名簿が禁じた道筋〈/api・/logout〉や名簿に無い先へ取りに行ける★）★",
+        "file": "scripts/claim_collect.py",
+        "before": "    if not _pol_ok:\n        raise CollectError(f\"通信の名簿が通しません: {_pol_why}\")\n",
+        "after": "    if False:\n        raise CollectError(f\"通信の名簿が通しません: {_pol_why}\")\n",
+        "run": ["scripts/claim_collect.py"],
+    },
+    {
+        "why": "★同じ発行者の控えの2ページ目で1ページ目を上書きする"
+               "（★DMMの機種ページと特集ページを両方控えると、後が読めないとき使える出典が0件になる★）★",
+        "file": "scripts/collect_evidence.py",
+        "before": "                if where in got:\n                    _n = 2\n",
+        "after": "                if False:\n                    _n = 2\n",
+        "run": ["scripts/collect_evidence.py"],
+    },
+    {
+        "why": "★出典だけのサイト（SOURCE_ONLY）を名鑑として巡回する"
+               "（★名鑑の作りを持たないので、指名されると取りに行ってから落ちる★）★",
+        "file": "scripts/directory_index.py",
+        "before": "    if conf.get(\"status\") == \"SOURCE_ONLY\":\n",
+        "after": "    if False:\n",
+        "run": ["scripts/directory_index.py"],
+    },
+    {
+        "why": "★証拠を取る入口（claim_collect）で、転送先を行く前に確かめない"
+               "（★許された記事から禁じた道筋へ転送されると、一度取りに行ってから止まる★）★",
+        "file": "scripts/claim_collect.py",
+        "before": "        _check_target(newurl)            # ★行く前に断る★\n",
+        "after": "        pass\n",
+        "run": ["scripts/claim_collect.py"],
     },
 ]
 

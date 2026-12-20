@@ -2,10 +2,10 @@
  "schema_version": "material-contract-approval/v1",
  "_why": "★どの出典を材料に採るかを決める側の指紋★（台帳#389）。ここと実ファイルが一致する時だけ公開物を作れる。中身を直したらこのファイルも更新すること（python scripts/material_contract.py --approve）＝レビューに載せるための仕組み。",
  "files": {
-  "assets/data/automation-policy.json": "ebbf0f3935d52a682cab077cf5b01e722d87566a7a259f2865af65dd305ebefc",
-  "assets/data/directory-catalogs.json": "51313eecf3522da4625efc85fae564f4ac67fc380bed7e16cbb43960a7521d83",
+  "assets/data/automation-policy.json": "268bb8d1fa41dc4dbbd316996a7801971989b88411d370e05b6e369fbbfc5a7b",
+  "assets/data/directory-catalogs.json": "6b7e7fa2ee102f6a469e54c6a58ada77a75332b758e3af5a49477abde15b148f",
   "assets/data/maker-catalogs.json": "c1bfaa9377e999f95bcefc5d1958a88e07356d2dbb40f2e1f6ef2a68e2952308",
-  "assets/data/source-registry.json": "04a755e507c115889e5b35a3c0206be3612f9dd3130113ae2c3f694b662a2341",
+  "assets/data/source-registry.json": "5e6ebfefe292e80cedb5d4b9ed90fad37e356a24ff90f79c68052e84ae4a7fd0",
   "scripts/add_machine_run.py": "888f9dbc30351c8011da87ac07979976aa2a786c98def33ef61b9984d8f6aec4",
   "scripts/adoption_basis.py": "b816e9cabae59738572420fbf6d77b888ad70fc5d6585aacf6e783ac9188c2d0",
   "scripts/at_spec_lookup.py": "74f11d27f804891ec42eba1568d500405469457ed95502396fff9f3627e084f2",
@@ -13,10 +13,10 @@
   "scripts/blocked_hosts.py": "4ceaea818d61bff2571542622b695fb67295d523ba015667ba89d9829425c2d9",
   "scripts/ceiling_dismiss.py": "a0e9bee6afbea29cbc97e3be9ea58239fc3bf47036d001206aa90f999605e9d8",
   "scripts/ceiling_lookup.py": "25a9c38a7bc9f68e954cfcd22c3cc0c73e71c5c975d70975d0cadcac15c4d327",
-  "scripts/collect_evidence.py": "a3ca8a9f76f057886ad5ad6134b9841fb53eb6ed72b56aa23173f70434d4dbab",
+  "scripts/collect_evidence.py": "f0055020827c28937a1381fcb89cc11260a0b1330c0f2e6e646025f3b0a54547",
   "scripts/confirmed_values.py": "3ce014ea488484882bd5fbc4d1030f41830a833a00a3ddfe42d83f9e6eb08b80",
   "scripts/cz_lookup.py": "93282730edbe8af2ed7b5af0ef7acc3d3ce3f7ee8268922ae82642ccc9b49acf",
-  "scripts/directory_index.py": "5f8d9ae8689a3b57f6300607b8b5e35a4bf4a1f8f5436414171f71ecf73aa4b9",
+  "scripts/directory_index.py": "dacc2a8486ed3f90b68cd2da8e3253273a4b537b8f86e7c583f7954f3ba4b1a4",
   "scripts/dmm_calendar.py": "ad0ae2ffb3977307cf361e4a137288e9bccdd1f15fb43e560aa629c5942a6930",
   "scripts/dmm_discover.py": "2b20e86bf8f6a1147f564a2d12e8c08e37fa5a4054a76d8ede927160db1fc56b",
   "scripts/dmm_machine.py": "cace1f9137d8b6368c3e464031f4a2abccdaaa9f29388aaeaba7c97085ed22b0",
@@ -42,9 +42,9 @@
   "scripts/release_verdict.py": "1f75b91128734391d3a29c0ddedfe2f54322c9addffc2a5c7de0e4b888ac6c75",
   "scripts/selftest_log_guard.py": "0de496b6ac4774489492a6c66f47c80ca3c546aa30f77209bbd0c69fee8b3aab",
   "scripts/slug_binding.py": "17c235c10cd7fed94d4c774bbe7b88c87349eff214bedaa22182d3fe79f26af6",
-  "scripts/source_lineage.py": "930ab5ec437d47a0bebfdfc915de65adc5c617e5fa6aa6db2d9a002eb40442ea",
+  "scripts/source_lineage.py": "b8f94ff553378786635f31da11123488bc8022655ee02fa9be287a435788d424",
   "scripts/spec_lookup.py": "8c165305e7fb540dc7c517b5d40101b0b2cf8a216255ca3099b607c3b9d58bfe",
-  "scripts/user_area.py": "51cbacec30fefc34eb5302531483dfe6f0dad734333720daf69c185676414166"
+  "scripts/user_area.py": "0400dba64626d586411b9204afd6817d11ebacf1ba45a6572d3a09fceb3c6fe9"
  },
  "imports": {
   "scripts/add_machine_run.py": [
@@ -313,6 +313,5 @@
    "page_reading",
    "read_failure"
   ]
- },
- "_deps_changed_why": "DMMの導入カレンダーの日付を機種ページと食い違ったとき2AIが決める控え release_verdict.py を足した（2026-12-20・運営者の判断A）。dmm_machine と add_machine_run がこれを読んでカレンダーの日付を使うかを決めるので、材料の採否の集合に入れた。pending_machines の dmm_machine は移行の関数が「未定」の印の文字を読むためで、dmm_machine はもう集合に入っている。"
+ }
 }

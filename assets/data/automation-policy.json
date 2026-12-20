@@ -22,13 +22,22 @@
     "/makers"
    ],
    "method": "http_get",
-   "terms_url": "https://p-town.dmm.com/utilization",
+   "terms_url": "https://p-town.dmm.com/terms",
    "checked_at": "2026-08-16",
    "checked_by": "運営者",
    "why": "利用規約に、プログラムを用いたアクセスやデータ収集を一律に禁じる条項が見当たらない。新台カレンダーと機種ページを、1機種あたり1回の取得で参照する。 ★2026-08-29に用途を1つ足した★＝人気順のページ（/machines/popularity/slot）を週1回だけ読み、更新タスクが「いま人気の機種」を優先できるようにする（並び順は手で並べ替えるしかなく、約4か月古くなっていた）。 ★2026-11-09にもう1つ足した★＝運営者の決定で、ホールにほとんど無い機種をランキングから外すため、2AIが結び付けた機種ページの設置店ページ（/machines/<ID>/shops・robots.txt は許可）から全国の設置店舗数だけを読む（夕方のタスクが1日20件まで）。",
    "evidence_ref": "docs/tos_review_2026-08-16.md",
    "recheck_by": "2027-02-16",
-   "status": "APPROVED"
+   "status": "APPROVED",
+   "purpose_paths": {
+    "claim_material": [
+     "/machines",
+     "/makers",
+     "/specials"
+    ]
+   },
+   "_why_specials": "★特集ページ（/specials）を材料を読む用途にだけ開けた★（2026-12-20・運営者「DMMにこだわる必要はない・大手サイトであればいい」）。天井狙いの特集（例 /specials/4375 アズールレーン）に、機種ページの本文に無いスルー回数ごとの狙い目などが載っている。規約（https://p-town.dmm.com/terms・旧 /utilization は404）にプログラムでの取得を禁じる条項は無い（第6条(7)(8)は過度の負担・妨害の禁止）。robots.txt は /specials を禁じていない。特集ページに読者の口コミ欄は無い（/specials/4375・3861 で確認）。取得は1機種あたり特集1ページ。記録は docs/tos_review_2026-12-20.md",
+   "_why_terms_url": "★規約のURLを /utilization から /terms へ直した★（2026-12-20・旧URLは404）。第1条3項で基本利用規約・会員規約への同意、第6条1項9号で本来の目的と異なる利用、第12条で権利の帰属を定める。取得を一律に禁じる明文は無い。使い方は数値の照合と短い逐語引用に限り、記事本文・表は転載しない（docs/tos_review_2026-12-20.md）"
   },
   "www.p-world.co.jp": {
    "purpose": [],
@@ -106,14 +115,23 @@
     "/makers"
    ],
    "method": "http_get",
-   "terms_url": "https://p-town.dmm.com/utilization",
+   "terms_url": "https://p-town.dmm.com/terms",
    "checked_at": "2026-08-16",
    "checked_by": "運営者",
    "why": "利用規約に、プログラムを用いたアクセスやデータ収集を一律に禁じる条項が見当たらない。新台カレンダーと機種ページを、1機種あたり1回の取得で参照する。",
    "evidence_ref": "docs/tos_review_2026-08-16.md",
    "recheck_by": "2027-02-16",
    "status": "APPROVED",
-   "_why_alias": "★www の有無をそろえる転送で止まらないように★（2026-08-24・Codexの12回目）。同じ発行者・同じ規約の別名で、許す用途と道筋は元と同じ。"
+   "_why_alias": "★www の有無をそろえる転送で止まらないように★（2026-08-24・Codexの12回目）。同じ発行者・同じ規約の別名で、許す用途と道筋は元と同じ。",
+   "purpose_paths": {
+    "claim_material": [
+     "/machines",
+     "/makers",
+     "/specials"
+    ]
+   },
+   "_why_specials": "★特集ページ（/specials）を材料を読む用途にだけ開けた★（2026-12-20・運営者「DMMにこだわる必要はない・大手サイトであればいい」）。天井狙いの特集（例 /specials/4375 アズールレーン）に、機種ページの本文に無いスルー回数ごとの狙い目などが載っている。規約（https://p-town.dmm.com/terms・旧 /utilization は404）にプログラムでの取得を禁じる条項は無い（第6条(7)(8)は過度の負担・妨害の禁止）。robots.txt は /specials を禁じていない。特集ページに読者の口コミ欄は無い（/specials/4375・3861 で確認）。取得は1機種あたり特集1ページ。記録は docs/tos_review_2026-12-20.md",
+   "_why_terms_url": "★規約のURLを /utilization から /terms へ直した★（2026-12-20・旧URLは404）。第1条3項で基本利用規約・会員規約への同意、第6条1項9号で本来の目的と異なる利用、第12条で権利の帰属を定める。取得を一律に禁じる明文は無い。使い方は数値の照合と短い逐語引用に限り、記事本文・表は転載しない（docs/tos_review_2026-12-20.md）"
   },
   "www.chonborista.com": {
    "purpose": [
@@ -227,6 +245,70 @@
    "evidence_ref": "docs/tos_review_2026-11-04.md",
    "recheck_by": "2027-05-04",
    "why": "★プログラムによるアクセス・スクレイピングを禁じる条項は無い★（第5条は過度な負担・運営妨害の禁止＝1機種あたり数ページの取得なので当たらない）。★第8条2項は『無断で複製その他の利用をすることはできない』で、なな徹（侵害となる行為を禁止）より直接的な書き方★。★2026-11-05に運営者が『なな徹と同じ判断で使う』と決めた★（選択肢B）＝控えには事実の欄の短い逐語引用だけを残し、記事本文や表は写さない・どこから採ったかは記事に出さない。robots.txt はAIのクローラーも『同じ条件で全面的に許可する』と明記。うちどころの名乗りで200（2026-11-04確認）。★読者の口コミ欄（id=kuchikomi）がある★ので名鑑一覧の user_area で箱ごと落とす。★判断が変わる条件★＝解析値・表・記事本文そのものを控えるようになったとき／規約が改定されたとき／相手から申し入れがあったとき",
+   "status": "APPROVED"
+  },
+  "www.amuse-p.com": {
+   "purpose": [
+    "claim_material"
+   ],
+   "path_prefixes": [
+    "/blog"
+   ],
+   "method": "http_get",
+   "terms_url": "https://www.amuse-p.com/",
+   "checked_at": "2026-12-20",
+   "checked_by": "claude,codex",
+   "evidence_ref": "docs/tos_review_2026-12-20.md",
+   "recheck_by": "2027-06-20",
+   "why": "★利用規約のページが無い★（フッターは運営会社・問い合わせ・プライバシーポリシー・著作権表示だけ）。robots.txt は全許可。amuse-p.com は www へ301で転送される。記事ページに読者のコメント欄・会員限定の部分は無い（/blog/l_azur-lane/ で確認）。控えには短い逐語引用だけを残す。★規約が新設されたら読み直す★（2026-12-20・運営者「DMMにこだわる必要はない・大手サイトであればいい」）",
+   "status": "APPROVED"
+  },
+  "amuse-p.com": {
+   "purpose": [
+    "claim_material"
+   ],
+   "path_prefixes": [
+    "/blog"
+   ],
+   "method": "http_get",
+   "terms_url": "https://www.amuse-p.com/",
+   "checked_at": "2026-12-20",
+   "checked_by": "claude,codex",
+   "evidence_ref": "docs/tos_review_2026-12-20.md",
+   "recheck_by": "2027-06-20",
+   "why": "www.amuse-p.com の別名（www へ301で転送される）。理由は www.amuse-p.com と同じ。（2026-12-20・運営者「DMMにこだわる必要はない・大手サイトであればいい」）",
+   "status": "APPROVED"
+  },
+  "flick7.net": {
+   "purpose": [
+    "claim_material"
+   ],
+   "path_prefixes": [
+    "/slot"
+   ],
+   "method": "http_get",
+   "terms_url": "https://flick7.net/slot/mh_rize__c.php",
+   "checked_at": "2026-12-20",
+   "checked_by": "claude,codex",
+   "evidence_ref": "docs/tos_review_2026-12-20.md",
+   "recheck_by": "2027-06-20",
+   "why": "★利用規約のページが無い★（記事末の『サイト利用・免責事項等』は著作権の帰属と『リンクフリー』だけで、取得・複製の禁止は無い）。robots.txt は /logout /goodbye だけ禁止。記事ページに読者のコメント欄・会員限定の部分は無い（/slot/mh_rize__c.php で確認）。控えには短い逐語引用だけを残す。★規約が新設されたら読み直す★（2026-12-20・運営者「DMMにこだわる必要はない・大手サイトであればいい」）",
+   "status": "APPROVED"
+  },
+  "www.flick7.net": {
+   "purpose": [
+    "claim_material"
+   ],
+   "path_prefixes": [
+    "/slot"
+   ],
+   "method": "http_get",
+   "terms_url": "https://flick7.net/slot/mh_rize__c.php",
+   "checked_at": "2026-12-20",
+   "checked_by": "claude,codex",
+   "evidence_ref": "docs/tos_review_2026-12-20.md",
+   "recheck_by": "2027-06-20",
+   "why": "flick7.net の別名（www つきでも同じページが出る）。理由は flick7.net と同じ。（2026-12-20・運営者「DMMにこだわる必要はない・大手サイトであればいい」）",
    "status": "APPROVED"
   }
  }
