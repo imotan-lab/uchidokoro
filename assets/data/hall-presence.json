@@ -123,9 +123,14 @@
    "checked": "2026-12-20",
    "url": "https://p-town.dmm.com/machines/5096"
   },
+  "dmm_5100": {
+   "stores": 1348,
+   "checked": "2026-12-21",
+   "url": "https://p-town.dmm.com/machines/5100"
+  },
   "dmm_5109": {
-   "stores": 2855,
-   "checked": "2026-12-18",
+   "stores": 2882,
+   "checked": "2026-12-21",
    "url": "https://p-town.dmm.com/machines/5109"
   },
   "dmm_5113": {
@@ -134,8 +139,8 @@
    "url": "https://p-town.dmm.com/machines/5113"
   },
   "dmm_5119": {
-   "stores": 3825,
-   "checked": "2026-12-19",
+   "stores": 3832,
+   "checked": "2026-12-21",
    "url": "https://p-town.dmm.com/machines/5119"
   },
   "dmm_5120": {
@@ -152,6 +157,16 @@
    "stores": 3982,
    "checked": "2026-12-21",
    "url": "https://p-town.dmm.com/machines/5127"
+  },
+  "dmm_5129": {
+   "stores": 266,
+   "checked": "2026-12-21",
+   "url": "https://p-town.dmm.com/machines/5129"
+  },
+  "dmm_5131": {
+   "stores": 243,
+   "checked": "2026-12-21",
+   "url": "https://p-town.dmm.com/machines/5131"
   },
   "dmm_5147": {
    "stores": 2439,
@@ -349,8 +364,8 @@
    "url": "https://p-town.dmm.com/machines/5057"
   },
   "pw_10503": {
-   "stores": 4715,
-   "checked": "2026-12-19",
+   "stores": 4716,
+   "checked": "2026-12-21",
    "url": "https://p-town.dmm.com/machines/5033"
   },
   "pw_10521": {
@@ -559,12 +574,15 @@
   "dmm_5090": "2026-12-17",
   "dmm_5095": "2026-12-19",
   "dmm_5096": "2026-12-20",
-  "dmm_5109": "2026-12-18",
+  "dmm_5100": "2026-12-21",
+  "dmm_5109": "2026-12-21",
   "dmm_5113": "2026-12-18",
-  "dmm_5119": "2026-12-19",
+  "dmm_5119": "2026-12-21",
   "dmm_5120": "2026-12-18",
   "dmm_5121": "2026-12-16",
   "dmm_5127": "2026-12-21",
+  "dmm_5129": "2026-12-21",
+  "dmm_5131": "2026-12-21",
   "dmm_5147": "2026-12-18",
   "dumbbell": "2026-12-17",
   "enen": "2026-12-18",
@@ -604,7 +622,7 @@
   "onimusha3": "2026-12-19",
   "prismnana": "2026-12-19",
   "prskkm": "2026-12-18",
-  "pw_10503": "2026-12-19",
+  "pw_10503": "2026-12-21",
   "pw_10521": "2026-12-20",
   "pw_10523": "2026-12-20",
   "pw_10543": "2026-12-16",
