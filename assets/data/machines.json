@@ -13246,7 +13246,7 @@
    "title": "まどマギフォルテ(まどかf) 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 BIG間620G〜 / リセット0G〜",
+  "strategy": "チェッカー基準 BIG間620G〜 / リセット0G〜 / CZスルー 0スルー600G〜／4スルー0G〜",
   "aliases": [
    "まどマギf",
    "まどかフォルテ",
@@ -13267,6 +13267,11 @@
     {
      "key": "reset",
      "label": "リセット"
+    },
+    {
+     "key": "through",
+     "label": "CZスルー",
+     "hasSuru": true
     }
    ],
    "normal": {
@@ -13278,11 +13283,54 @@
     "target": 620
    },
    "through": {
-    "excellent": 6,
-    "good": 4,
-    "caution": 2,
-    "note": "CZ「舞台装置の魔女」6連続失敗後の次回ボーナスでエピソードボーナス（AT確定）。スルー数が多いほど狙い目が浅くなる。",
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 400,
+      "good": 600,
+      "excellent": 999
+     },
+     {
+      "count": 1,
+      "caution": 350,
+      "good": 600,
+      "excellent": 999
+     },
+     {
+      "count": 2,
+      "caution": 300,
+      "good": 600,
+      "excellent": 999
+     },
+     {
+      "count": 3,
+      "caution": 0,
+      "good": 600,
+      "excellent": 999
+     },
+     {
+      "count": 4,
+      "caution": 0,
+      "good": 0,
+      "excellent": 999,
+      "note": "BIG間の規定ゲーム数の天井を抜けた直後からの打ち始めは避けるのが目安です。"
+     },
+     {
+      "count": 5,
+      "caution": 0,
+      "good": 0,
+      "excellent": 999,
+      "note": "BIG間の規定ゲーム数の天井を抜けた直後からの打ち始めは避けるのが目安です。"
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "note": "6スルー後の次回ボーナスでエピソードボーナス（AT確定）。"
+     }
+    ],
+    "suruMax": 6
    },
    "reset": {
     "excellent": 500,

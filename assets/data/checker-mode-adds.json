@@ -228,6 +228,18 @@
    "at": "2026-12-22",
    "seq": 23,
    "had_checker": true
+  },
+  {
+   "slug": "madomagi_forte",
+   "mode": "through",
+   "why": "DMM特集（BIG間 5.6枚600G〜・CZ4スルー〜）とフリック7（0スルー400G・1スルー350G・2スルー300G・3スルー以降どこからでも）を2AIで突き合わせ、3スルーは割れたので深い方（600G）。excellentは今のチェッカーの999G、6スルーは次回ボーナスでエピソードボーナスなので0G",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-22",
+   "seq": 24,
+   "had_checker": true
   }
  ]
 }
