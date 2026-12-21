@@ -1462,12 +1462,12 @@
    "ceiling_state": "PRESENT",
    "confirmed_topics": [
     "ceiling",
+    "cz",
     "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
-    "cz",
     "strategy",
     "reset"
    ],
@@ -1476,13 +1476,14 @@
     "at:UPPER_AT",
     "at_prob",
     "ceiling:GAME:BT間",
+    "cz:開眼チャレンジ",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-21",
-   "input_digest": "sha256:3424f17dae58a58c6444a5019c36a515a2dfb6c7e66e7f76a1047ae93621459f"
+   "decided_at": "2026-12-22",
+   "input_digest": "sha256:5a976fcb54e372b3aa29bf8fa98b1e959d2af701e8f25e5bdebe0cad1dac30ed"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
