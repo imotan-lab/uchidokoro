@@ -2343,32 +2343,31 @@
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
-   "indexable": false,
+   "indexable": true,
    "machine_profile": "AT_CZ",
    "ceiling_state": "PRESENT",
    "confirmed_topics": [
     "ceiling",
+    "cz",
     "setting",
     "spec"
    ],
    "pending_topics": [
     "gameplay",
-    "cz",
     "strategy",
     "reset"
    ],
-   "reason_codes": [
-    "NO_UNIQUE_GAMEPLAY"
-   ],
+   "reason_codes": [],
    "claims": [
     "ceiling:GAME:CZ間",
     "ceiling:THROUGH:CZ",
+    "cz:クラック警戒",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-21",
-   "input_digest": "sha256:334886db5b3ea8fd5826770adf52aa55d0ca3fb0670f1dffc0063fe3244b761c"
+   "decided_at": "2026-12-22",
+   "input_digest": "sha256:cf2ef547f5f48a72ca03bedf5bb92c86e5f7a6f1d349302f4d488bbc2266b5dd"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
