@@ -2492,10 +2492,10 @@
     }
    ],
    "normal": {
+    "ceiling": 999,
     "caution": 500,
     "good": 600,
     "excellent": 800,
-    "ceiling": 999,
     "target": 600
    },
    "cz": {
