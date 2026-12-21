@@ -9961,7 +9961,7 @@
    "title": "スマスロ シャーマンキング 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常500G〜 / リセット後250G〜",
+  "strategy": "5.6枚 通常500G〜 / リセット後250G〜 / ボーナススルー 0スルー550G〜／9スルー0G〜",
   "aliases": [
    "シャーマンキング",
    "マンキン",
@@ -9998,6 +9998,11 @@
     {
      "key": "reset",
      "label": "リセット後"
+    },
+    {
+     "key": "suru",
+     "label": "ボーナススルー",
+     "hasSuru": true
     }
    ],
    "normal": {
@@ -10035,38 +10040,76 @@
     "target": 500
    },
    "suru": {
-    "excellent": 8,
-    "good": 6,
-    "caution": 4,
-    "byRate": {
-     "eq56": {
-      "excellent": 8,
-      "good": 6,
-      "caution": 4,
-      "note": "8スルー以上は0Gから即打ち。6スルーは200G〜から狙い目。"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 410,
+      "good": 550,
+      "excellent": 700
      },
-     "rate55": {
-      "excellent": 8,
-      "good": 6,
-      "caution": 4,
-      "note": "8スルー以上は0Gから即打ち。"
+     {
+      "count": 1,
+      "caution": 410,
+      "good": 550,
+      "excellent": 700
      },
-     "rate50": {
-      "excellent": 9,
-      "good": 7,
-      "caution": 5,
-      "note": "6.5枚は7スルー〜が基準。"
+     {
+      "count": 2,
+      "caution": 310,
+      "good": 550,
+      "excellent": 700
      },
-     "rate45": {
-      "excellent": 9,
-      "good": 8,
-      "caution": 6,
-      "note": "7.0枚は8スルー〜が基準。"
+     {
+      "count": 3,
+      "caution": 310,
+      "good": 550,
+      "excellent": 700
+     },
+     {
+      "count": 4,
+      "caution": 300,
+      "good": 550,
+      "excellent": 700
+     },
+     {
+      "count": 5,
+      "caution": 290,
+      "good": 550,
+      "excellent": 700
+     },
+     {
+      "count": 6,
+      "caution": 270,
+      "good": 430,
+      "excellent": 700
+     },
+     {
+      "count": 7,
+      "caution": 230,
+      "good": 290,
+      "excellent": 700
+     },
+     {
+      "count": 8,
+      "caution": 70,
+      "good": 200,
+      "excellent": 700
+     },
+     {
+      "count": 9,
+      "caution": 0,
+      "good": 0,
+      "excellent": 700
+     },
+     {
+      "count": 10,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "note": "10スルー後（11回目のボーナス）でAT確定。"
      }
-    },
-    "note": "10スルー後（11回目のボーナス）でAT確定。8スルー以上はG数関係なく即打ち可能。",
-    "suruMax": 10,
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    ],
+    "suruMax": 10
    },
    "reset": {
     "excellent": 400,
@@ -10110,10 +10153,10 @@
    "search": "シャーマンキング 漫画"
   },
   "strategyByRate": {
-   "eq56": "通常500G〜 / リセット後250G〜",
-   "rate55": "通常530G〜 / リセット後280G〜",
-   "rate50": "通常560G〜 / リセット後320G〜",
-   "rate45": "通常600G〜 / リセット後350G〜"
+   "eq56": "通常500G〜 / リセット後250G〜 / ボーナススルー 0スルー550G〜／9スルー0G〜",
+   "rate55": "通常530G〜 / リセット後280G〜 / ボーナススルー 0スルー550G〜／9スルー0G〜",
+   "rate50": "通常560G〜 / リセット後320G〜 / ボーナススルー 0スルー550G〜／9スルー0G〜",
+   "rate45": "通常600G〜 / リセット後350G〜 / ボーナススルー 0スルー550G〜／9スルー0G〜"
   },
   "release_date": "2025-02-03",
   "series": ""
