@@ -196,19 +196,19 @@ def build_post_text(entry: dict, release_date: str | None) -> str:
             lines = ["【新台情報】", nm]
             if release_date:
                 lines.append(f"登場時期: {release_date}")
-            lines += ["", "確認が取れた項目のみ掲載（判明次第更新）", url, "", hashtags]
+            lines += ["", "確認が取れた項目のみ掲載（判明次第更新）", "", f"{hashtags} {url}"]
         elif is_preview:
             # 解析待ちの早期告知
             lines = ["【新台情報】", nm]
             if release_date:
                 lines.append(f"登場時期: {release_date}")
-            lines += ["", "機種概要を公開（解析データは判明次第更新）", url, "", hashtags]
+            lines += ["", "機種概要を公開（解析データは判明次第更新）", "", f"{hashtags} {url}"]
         else:
             # 完全記事モード：通常の新台追加告知
             lines = ["【新台追加】", nm]
             if release_date:
                 lines.append(f"導入日: {release_date}")
-            lines += ["", "狙い目・天井・小役カウンターはこちら", url, "", hashtags]
+            lines += ["", "狙い目・天井・小役カウンターはこちら", "", f"{hashtags} {url}"]
         return "\n".join(lines)
 
     # 機種名が長すぎる場合のみ切り詰める

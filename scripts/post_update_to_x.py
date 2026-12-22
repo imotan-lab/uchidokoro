@@ -170,9 +170,11 @@ def build_promotion_text(machine: dict, ceiling: str = "", strategy: str = "") -
             "",
             "先行公開していた記事を本記事に更新しました",
             "天井・狙い目・小役カウンターはこちら",
-            url,
             "",
-            hashtags,
+            # ★ハッシュタグの直後で文を終えない・改行しない★（2026-12-22）＝最後のタグを打った直後に
+            # Xの候補の一覧が開いて投稿ボタンにかぶさり、押せずに失敗していた（改行は候補を選んでしまう）。
+            # タグの後ろに空白とURLを続けて、候補を閉じてから投稿する
+            f"{hashtags} {url}",
         ]
         return "\n".join(lines)
 
@@ -196,9 +198,11 @@ def build_correction_text(machine: dict, change: str = "") -> str:
             nm,
             "",
             "最新情報に訂正しました",
-            url,
             "",
-            hashtags,
+            # ★ハッシュタグの直後で文を終えない・改行しない★（2026-12-22）＝最後のタグを打った直後に
+            # Xの候補の一覧が開いて投稿ボタンにかぶさり、押せずに失敗していた（改行は候補を選んでしまう）。
+            # タグの後ろに空白とURLを続けて、候補を閉じてから投稿する
+            f"{hashtags} {url}",
         ]
         return "\n".join(lines)
 
