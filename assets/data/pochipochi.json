@@ -5263,7 +5263,7 @@
       "result": "NONE"
     },
     "dmm_5073": {
-      "checked": "2026-12-16",
+      "checked": "2026-12-23",
       "result": "NONE"
     },
     "dmm_5079": {
@@ -5279,7 +5279,11 @@
       "result": "HAS"
     },
     "dmm_5095": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-23",
+      "result": "NONE"
+    },
+    "dmm_5100": {
+      "checked": "2026-12-23",
       "result": "NONE"
     },
     "dmm_5101": {
@@ -5423,7 +5427,7 @@
       "result": "HAS"
     },
     "monkeyv": {
-      "checked": "2026-12-16",
+      "checked": "2026-12-23",
       "result": "NONE"
     },
     "mr_juggler": {
@@ -5543,11 +5547,11 @@
       "result": "HAS"
     },
     "shinuchi_yoshimune": {
-      "checked": "2026-12-16",
+      "checked": "2026-12-23",
       "result": "NONE"
     },
     "ssb1": {
-      "checked": "2026-12-16",
+      "checked": "2026-12-23",
       "result": "NONE"
     },
     "super_binmusume": {
@@ -5579,7 +5583,7 @@
       "result": "NONE"
     },
     "toaru_index2": {
-      "checked": "2026-12-16",
+      "checked": "2026-12-23",
       "result": "NONE"
     },
     "tokyo_ghoul": {
