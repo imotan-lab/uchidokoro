@@ -1465,14 +1465,15 @@
     "at:UPPER_AT",
     "at_prob",
     "ceiling:GAME:BT間",
+    "cz:破幻チャレンジ",
     "cz:開眼チャレンジ",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-22",
-   "input_digest": "sha256:5a976fcb54e372b3aa29bf8fa98b1e959d2af701e8f25e5bdebe0cad1dac30ed"
+   "decided_at": "2026-12-23",
+   "input_digest": "sha256:b3133722ee0a0f90ea03e034ad789b21747ed6a161fa2daf2b7765b353def32e"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
