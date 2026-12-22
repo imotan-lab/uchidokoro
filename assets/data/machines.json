@@ -1380,7 +1380,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-15",
+   "decided_at": "2026-12-23",
    "input_digest": "sha256:c23a056948b4fb05959b43b65041de34772e4a33c1b43775db4c1f2473a9e503"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -1408,18 +1408,14 @@
     {
      "key": "cz",
      "label": "CZ間"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
     }
    ],
    "normal": {
     "ceiling": 999,
-    "caution": 470,
-    "good": 490,
-    "excellent": 580,
-    "target": 490
+    "caution": 600,
+    "good": 650,
+    "excellent": 710,
+    "target": 650
    },
    "cz": {
     "caution": 210,
@@ -1427,17 +1423,10 @@
     "excellent": 210,
     "ceiling": 333,
     "target": 210
-   },
-   "reset": {
-    "caution": 380,
-    "good": 390,
-    "excellent": 480,
-    "ceiling": 999,
-    "target": 390
    }
   },
   "series": "モンスターハンター",
-  "targetProjection": "cf663efe2b860baa"
+  "targetProjection": "e8e79d7bf3fa5bdd"
  },
  {
   "slug": "dmm_5100",
