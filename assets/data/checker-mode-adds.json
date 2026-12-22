@@ -264,6 +264,30 @@
    "at": "2026-12-23",
    "seq": 26,
    "had_checker": true
+  },
+  {
+   "slug": "shinuchi_yoshimune",
+   "mode": "after_big",
+   "why": "いまの5.6枚の線（CZ間410G・AT間470G）は導入直後の1社だけの値で、大手2社の5.6枚の目安（AT間850G・CZ間650G）より大幅に浅かった。設定変更後・真BIG後は天井が短くなるので欄を足した。率ごとの個別の値は無いので5.6枚の値にそろえた",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-23",
+   "seq": 27,
+   "had_checker": true
+  },
+  {
+   "slug": "shinuchi_yoshimune",
+   "mode": "reset",
+   "why": "いまの5.6枚の線（CZ間410G・AT間470G）は導入直後の1社だけの値で、大手2社の5.6枚の目安（AT間850G・CZ間650G）より大幅に浅かった。設定変更後・真BIG後は天井が短くなるので欄を足した。率ごとの個別の値は無いので5.6枚の値にそろえた",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-23",
+   "seq": 28,
+   "had_checker": true
   }
  ]
 }
