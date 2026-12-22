@@ -13831,12 +13831,12 @@
    "title": "からくりサーカス 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常590G〜",
+  "strategy": "5.6枚 通常600G〜 / CZスルー（幕間チャンスの失敗は含めない） 0スルー600G〜／3スルー0G〜",
   "strategyByRate": {
-   "eq56": "通常590G〜",
-   "rate55": "通常600G〜",
-   "rate50": "通常650G〜",
-   "rate45": "通常730G〜"
+   "eq56": "通常600G〜 / CZスルー（幕間チャンスの失敗は含めない） 0スルー600G〜／3スルー0G〜",
+   "rate55": "通常600G〜 / CZスルー（幕間チャンスの失敗は含めない） 0スルー600G〜／3スルー0G〜",
+   "rate50": "通常650G〜 / CZスルー（幕間チャンスの失敗は含めない） 0スルー650G〜／3スルー0G〜",
+   "rate45": "通常730G〜 / CZスルー（幕間チャンスの失敗は含めない） 0スルー730G〜／3スルー0G〜"
   },
   "aliases": [
    "からくり",
@@ -13868,18 +13868,23 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "through",
+     "label": "CZスルー（幕間チャンスの失敗は含めない）",
+     "hasSuru": true
     }
    ],
    "normal": {
     "excellent": 1100,
-    "good": 590,
+    "good": 600,
     "caution": 400,
     "byRate": {
      "eq56": {
       "excellent": 1100,
-      "good": 590,
+      "good": 600,
       "caution": 400,
-      "note": "5.6枚交換ならCZ間590Gから狙い目。液晶1200G+αでCZ以上に当選。"
+      "note": "5.6枚交換ならCZ間600Gから狙い目。液晶1200G+αでCZ以上に当選。"
      },
      "rate55": {
       "excellent": 1100,
@@ -13902,40 +13907,109 @@
     },
     "note": "CZ間天井は液晶1200G+α。液晶1400G超えでAT当選濃厚。",
     "ceiling": 1200,
-    "target": 590
+    "target": 600
    },
    "through": {
-    "excellent": 4,
-    "good": 3,
-    "caution": 2,
-    "byRate": {
-     "eq56": {
-      "excellent": 4,
-      "good": 3,
-      "caution": 2,
-      "note": "CZ4スルー（5回目）でAT直撃。3スルーから狙い目。"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 400,
+      "good": 600,
+      "excellent": 1100,
+      "byRate": {
+       "eq56": {
+        "caution": 400,
+        "good": 600,
+        "excellent": 1100
+       },
+       "rate55": {
+        "caution": 420,
+        "good": 600,
+        "excellent": 1100
+       },
+       "rate50": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 1200
+       },
+       "rate45": {
+        "caution": 500,
+        "good": 730,
+        "excellent": 1200
+       }
+      }
      },
-     "rate55": {
-      "excellent": 4,
-      "good": 3,
-      "caution": 2,
-      "note": "3スルーから狙い目。"
+     {
+      "count": 1,
+      "caution": 400,
+      "good": 600,
+      "excellent": 1100,
+      "byRate": {
+       "eq56": {
+        "caution": 400,
+        "good": 600,
+        "excellent": 1100
+       },
+       "rate55": {
+        "caution": 420,
+        "good": 600,
+        "excellent": 1100
+       },
+       "rate50": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 1200
+       },
+       "rate45": {
+        "caution": 500,
+        "good": 730,
+        "excellent": 1200
+       }
+      }
      },
-     "rate50": {
-      "excellent": 4,
-      "good": 3,
-      "caution": 2,
-      "note": "3スルーから狙い目。"
+     {
+      "count": 2,
+      "caution": 300,
+      "good": 600,
+      "excellent": 1100,
+      "byRate": {
+       "eq56": {
+        "caution": 300,
+        "good": 600,
+        "excellent": 1100
+       },
+       "rate55": {
+        "caution": 300,
+        "good": 600,
+        "excellent": 1100
+       },
+       "rate50": {
+        "caution": 300,
+        "good": 650,
+        "excellent": 1200
+       },
+       "rate45": {
+        "caution": 300,
+        "good": 730,
+        "excellent": 1200
+       }
+      }
      },
-     "rate45": {
-      "excellent": 4,
-      "good": 3,
-      "caution": 2,
-      "note": "3スルーから狙い目。"
+     {
+      "count": 3,
+      "caution": 0,
+      "good": 0,
+      "excellent": 1100
+     },
+     {
+      "count": 4,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "note": "4スルー後の5回目のCZはAT直撃。"
      }
-    },
-    "note": "CZ4スルー（5回目）でAT直撃。",
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    ],
+    "suruMax": 4
    },
    "coinRate": 32.9
   },

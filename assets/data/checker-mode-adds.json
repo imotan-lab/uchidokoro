@@ -252,6 +252,18 @@
    "at": "2026-12-23",
    "seq": 25,
    "had_checker": true
+  },
+  {
+   "slug": "karakuri",
+   "mode": "through",
+   "why": "3つの大手が3スルー以上で一致。2スルーの300Gは1社だけで等価の値と読めるので様子見に使い、狙い目は通常の線のまま。4スルー後の次のCZはAT直撃なので0Gから強め",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-23",
+   "seq": 26,
+   "had_checker": true
   }
  ]
 }
