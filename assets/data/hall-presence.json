@@ -94,8 +94,8 @@
    "url": "https://p-town.dmm.com/machines/4814"
   },
   "dmm_5073": {
-   "stores": 3075,
-   "checked": "2026-12-21",
+   "stores": 3081,
+   "checked": "2026-12-23",
    "url": "https://p-town.dmm.com/machines/5073"
   },
   "dmm_5079": {
@@ -114,8 +114,8 @@
    "url": "https://p-town.dmm.com/machines/5090"
   },
   "dmm_5095": {
-   "stores": 4284,
-   "checked": "2026-12-19",
+   "stores": 4329,
+   "checked": "2026-12-23",
    "url": "https://p-town.dmm.com/machines/5095"
   },
   "dmm_5096": {
@@ -124,8 +124,8 @@
    "url": "https://p-town.dmm.com/machines/5096"
   },
   "dmm_5100": {
-   "stores": 1348,
-   "checked": "2026-12-21",
+   "stores": 3086,
+   "checked": "2026-12-23",
    "url": "https://p-town.dmm.com/machines/5100"
   },
   "dmm_5109": {
@@ -439,8 +439,8 @@
    "url": "https://p-town.dmm.com/machines/4719"
   },
   "ssb1": {
-   "stores": 3383,
-   "checked": "2026-12-21",
+   "stores": 3399,
+   "checked": "2026-12-23",
    "url": "https://p-town.dmm.com/machines/5064"
   },
   "super_binmusume": {
@@ -479,8 +479,8 @@
    "url": "https://p-town.dmm.com/machines/4405"
   },
   "toaru_index2": {
-   "stores": 3646,
-   "checked": "2026-12-20",
+   "stores": 3673,
+   "checked": "2026-12-23",
    "url": "https://p-town.dmm.com/machines/5053"
   },
   "tokyo_ghoul": {
@@ -573,13 +573,13 @@
   "dark_haibi": "2026-12-19",
   "darlifra": "2026-12-20",
   "dmc5_st": "2026-12-19",
-  "dmm_5073": "2026-12-21",
+  "dmm_5073": "2026-12-23",
   "dmm_5079": "2026-12-21",
   "dmm_5086": "2026-12-20",
   "dmm_5090": "2026-12-22",
-  "dmm_5095": "2026-12-19",
+  "dmm_5095": "2026-12-23",
   "dmm_5096": "2026-12-20",
-  "dmm_5100": "2026-12-21",
+  "dmm_5100": "2026-12-23",
   "dmm_5109": "2026-12-21",
   "dmm_5113": "2026-12-18",
   "dmm_5119": "2026-12-21",
@@ -642,7 +642,7 @@
   "sengoku_otome4": "2026-12-21",
   "sengoku_otome5": "2026-12-22",
   "shaman_king": "2026-12-22",
-  "ssb1": "2026-12-21",
+  "ssb1": "2026-12-23",
   "super_binmusume": "2026-12-21",
   "super_blackjack": "2026-12-22",
   "super_rio_ace2": "2026-12-21",
@@ -650,7 +650,7 @@
   "tekken6": "2026-12-22",
   "tenken": "2026-12-22",
   "tensura": "2026-12-12",
-  "toaru_index2": "2026-12-20",
+  "toaru_index2": "2026-12-23",
   "tokyo_ghoul": "2026-12-21",
   "tolove_darkness": "2026-12-19",
   "tonsuki": "2026-12-21",
