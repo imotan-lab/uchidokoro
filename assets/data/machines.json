@@ -8077,12 +8077,12 @@
    "title": "新鬼武者3 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常550G〜 / リセット400G〜",
+  "strategy": "5.6枚 通常600G〜 / リセット400G〜 / 周期（現在の周期数） 1周期目600G〜／5周期目0G〜",
   "strategyByRate": {
-   "eq56": "通常550G〜 / リセット400G〜",
-   "rate55": "通常560G〜 / リセット400G〜",
-   "rate50": "通常600G〜 / リセット400G〜",
-   "rate45": "通常630G〜 / リセット420G〜"
+   "eq56": "通常600G〜 / リセット400G〜 / 周期（現在の周期数） 1周期目600G〜／5周期目0G〜",
+   "rate55": "通常600G〜 / リセット400G〜 / 周期（現在の周期数） 1周期目600G〜／5周期目0G〜",
+   "rate50": "通常600G〜 / リセット400G〜 / 周期（現在の周期数） 1周期目600G〜／5周期目0G〜",
+   "rate45": "通常630G〜 / リセット420G〜 / 周期（現在の周期数） 1周期目630G〜／5周期目0G〜"
   },
   "aliases": [
    "鬼武者",
@@ -8120,24 +8120,29 @@
     {
      "key": "reset",
      "label": "リセット"
+    },
+    {
+     "key": "cycle",
+     "label": "周期（現在の周期数）",
+     "hasCycle": true
     }
    ],
    "normal": {
     "excellent": 900,
-    "good": 550,
+    "good": 600,
     "caution": 400,
     "byRate": {
      "eq56": {
       "excellent": 900,
-      "good": 550,
+      "good": 600,
       "caution": 400,
-      "note": "5.6枚交換なら550Gから狙い目。G数天井1000G+α。"
+      "note": "5.6枚交換なら600Gから狙い目。G数天井1000G+α。"
      },
      "rate55": {
       "excellent": 900,
-      "good": 560,
+      "good": 600,
       "caution": 410,
-      "note": "6.0枚交換なら560Gから。"
+      "note": "6.0枚交換なら600Gから。"
      },
      "rate50": {
       "excellent": 900,
@@ -8154,7 +8159,7 @@
     },
     "note": "G数天井1000G+α。周期天井は最大6周期。",
     "ceiling": 1000,
-    "target": 550
+    "target": 600
    },
    "reset": {
     "excellent": 500,
@@ -8189,37 +8194,133 @@
     "note": "リセット時は周期天井が最大4周期に短縮。"
    },
    "cycle": {
-    "excellent": 6,
-    "good": 5,
-    "caution": 4,
-    "byRate": {
-     "eq56": {
-      "excellent": 6,
-      "good": 5,
-      "caution": 4,
-      "note": "周期天井は最大6周期。5周期目から狙い目。"
+    "cycle": [
+     {
+      "count": 1,
+      "caution": 400,
+      "good": 600,
+      "excellent": 900,
+      "byRate": {
+       "eq56": {
+        "caution": 400,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate55": {
+        "caution": 410,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate50": {
+        "caution": 450,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 630,
+        "excellent": 900
+       }
+      }
      },
-     "rate55": {
-      "excellent": 6,
-      "good": 5,
-      "caution": 4,
-      "note": "5周期目から狙い目。"
+     {
+      "count": 2,
+      "caution": 400,
+      "good": 600,
+      "excellent": 900,
+      "byRate": {
+       "eq56": {
+        "caution": 400,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate55": {
+        "caution": 410,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate50": {
+        "caution": 450,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 630,
+        "excellent": 900
+       }
+      }
      },
-     "rate50": {
-      "excellent": 6,
-      "good": 5,
-      "caution": 4,
-      "note": "5周期目から狙い目。"
+     {
+      "count": 3,
+      "caution": 400,
+      "good": 600,
+      "excellent": 900,
+      "byRate": {
+       "eq56": {
+        "caution": 400,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate55": {
+        "caution": 410,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate50": {
+        "caution": 450,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 630,
+        "excellent": 900
+       }
+      }
      },
-     "rate45": {
-      "excellent": 6,
-      "good": 5,
-      "caution": 4,
-      "note": "5周期目から狙い目。"
+     {
+      "count": 4,
+      "caution": 400,
+      "good": 600,
+      "excellent": 900,
+      "byRate": {
+       "eq56": {
+        "caution": 400,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate55": {
+        "caution": 410,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate50": {
+        "caution": 450,
+        "good": 600,
+        "excellent": 900
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 630,
+        "excellent": 900
+       }
+      }
+     },
+     {
+      "count": 5,
+      "caution": 0,
+      "good": 0,
+      "excellent": 900
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "note": "6周期目の到達でAT当選。"
      }
-    },
-    "note": "周期天井は最大6周期。上位AT後は1周期天国濃厚。",
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    ]
    },
    "coinRate": 33
   },

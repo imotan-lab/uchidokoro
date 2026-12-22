@@ -240,6 +240,18 @@
    "at": "2026-12-22",
    "seq": 24,
    "had_checker": true
+  },
+  {
+   "slug": "onimusha3",
+   "mode": "cycle",
+   "why": "3つの大手が通常時は5周期目以降で一致。1〜4周期目はG数の線、6周期目は到達でAT当選なので0Gから強め",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-23",
+   "seq": 25,
+   "had_checker": true
   }
  ]
 }
