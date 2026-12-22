@@ -8076,7 +8076,7 @@
    "title": "スマスロ バベル 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 通常900G〜 / リセット500G〜",
+  "strategy": "チェッカー基準 通常850G〜 / リセット400G〜",
   "aliases": [
    "バベル",
    "ばべる",
@@ -8096,18 +8096,20 @@
     }
    ],
    "normal": {
-    "excellent": 1280,
-    "good": 900,
-    "caution": 730,
-    "note": "天井1280G+α（ボーナス間）。",
+    "excellent": 1000,
+    "good": 850,
+    "caution": 700,
+    "note": "天井1280G（ボーナス間）。",
     "ceiling": 1280,
-    "target": 900
+    "target": 850
    },
    "reset": {
-    "excellent": 900,
-    "good": 500,
-    "caution": 360,
-    "note": "設定変更後は900G+αに短縮。500G〜が狙い目。"
+    "excellent": 600,
+    "good": 400,
+    "caution": 300,
+    "note": "設定変更後は900Gに短縮。",
+    "ceiling": 900,
+    "target": 400
    },
    "coinRate": 31.9
   },
