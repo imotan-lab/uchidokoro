@@ -1873,7 +1873,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-19",
+   "decided_at": "2026-12-23",
    "input_digest": "sha256:b2d91d628e98c8405b08ad5dd2bccb966b852861e038241618d4ab918ae5250e"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -1900,6 +1900,10 @@
     {
      "key": "normal",
      "label": "ボーナス間"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後・ST駆け抜け後"
     }
    ],
    "normal": {
@@ -1908,10 +1912,16 @@
     "good": 550,
     "excellent": 700,
     "target": 550
+   },
+   "reset": {
+    "caution": 300,
+    "good": 400,
+    "ceiling": 699,
+    "target": 400
    }
   },
   "series": "",
-  "targetProjection": "d95631c7d986f4f9"
+  "targetProjection": "975851e1338cb720"
  },
  {
   "slug": "monkeyv",
