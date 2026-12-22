@@ -288,6 +288,30 @@
    "at": "2026-12-23",
    "seq": 28,
    "had_checker": true
+  },
+  {
+   "slug": "gundam_uc2",
+   "mode": "reset",
+   "why": "5.6枚の目安はCZ間500G・550G・560G、AT間800G・950G・720Gに割れたので、深い560Gと950Gにした。設定変更後はCZ間が150Gで一致、AT間は深い550G。CZ間は実ゲーム数、AT間は液晶ゲーム数で数えるので欄の名前で書き分けた",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-23",
+   "seq": 30,
+   "had_checker": true
+  },
+  {
+   "slug": "gundam_uc2",
+   "mode": "reset_at",
+   "why": "5.6枚の目安はCZ間500G・550G・560G、AT間800G・950G・720Gに割れたので、深い560Gと950Gにした。設定変更後はCZ間が150Gで一致、AT間は深い550G。CZ間は実ゲーム数、AT間は液晶ゲーム数で数えるので欄の名前で書き分けた",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-23",
+   "seq": 31,
+   "had_checker": true
   }
  ]
 }

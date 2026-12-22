@@ -5002,7 +5002,7 @@
    "title": "ガンダムユニコーン 覚醒DRIVE 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 CZ間700G〜 / AT間1100G〜 / CZスルー 0スルー700G〜／4スルー0G〜",
+  "strategy": "チェッカー基準 CZ間（実ゲーム数）560G〜 / AT間（液晶ゲーム数）950G〜 / CZスルー 0スルー560G〜／4スルー0G〜 / 設定変更後（CZ間・実ゲーム数）150G〜 / 設定変更後（AT間・液晶ゲーム数）550G〜",
   "aliases": [
    "ガンダムユニコーン",
    "ガンダムUC",
@@ -5017,59 +5017,67 @@
    "modes": [
     {
      "key": "normal",
-     "label": "CZ間"
+     "label": "CZ間（実ゲーム数）"
     },
     {
      "key": "at",
-     "label": "AT間"
+     "label": "AT間（液晶ゲーム数）"
     },
     {
      "key": "suru",
      "label": "CZスルー",
      "hasSuru": true
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後（CZ間・実ゲーム数）"
+    },
+    {
+     "key": "reset_at",
+     "label": "設定変更後（AT間・液晶ゲーム数）"
     }
    ],
    "normal": {
-    "excellent": 800,
-    "good": 700,
-    "caution": 580,
+    "excellent": 700,
+    "good": 560,
+    "caution": 500,
     "note": "CZ間天井800G（リセット後400G）。",
     "ceiling": 800,
-    "target": 700
+    "target": 560
    },
    "at": {
-    "excellent": 1400,
-    "good": 1100,
-    "caution": 950,
+    "excellent": 1100,
+    "good": 950,
+    "caution": 800,
     "note": "AT間天井1400G（液晶G数・リセット後1000G）。",
     "ceiling": 1400,
-    "target": 1100
+    "target": 950
    },
    "suru": {
     "suru": [
      {
       "count": 0,
-      "caution": 580,
-      "good": 700,
-      "excellent": 800
+      "caution": 500,
+      "good": 560,
+      "excellent": 700
      },
      {
       "count": 1,
-      "caution": 580,
-      "good": 700,
-      "excellent": 800
+      "caution": 500,
+      "good": 560,
+      "excellent": 700
      },
      {
       "count": 2,
-      "caution": 580,
-      "good": 700,
-      "excellent": 800
+      "caution": 500,
+      "good": 560,
+      "excellent": 700
      },
      {
       "count": 3,
-      "caution": 580,
-      "good": 700,
-      "excellent": 800
+      "caution": 500,
+      "good": 560,
+      "excellent": 700
      },
      {
       "count": 4,
@@ -5094,10 +5102,24 @@
     "suruMax": 6,
     "ceiling": 800
    },
-   "coinRate": 33
+   "coinRate": 33,
+   "reset": {
+    "caution": 100,
+    "good": 150,
+    "excellent": 250,
+    "ceiling": 400,
+    "target": 150
+   },
+   "reset_at": {
+    "caution": 450,
+    "good": 550,
+    "excellent": 700,
+    "ceiling": 1000,
+    "target": 550
+   }
   },
   "limit": 1400,
-  "tenjo_display": "CZ間800G+α／AT間1400G+α",
+  "tenjo_display": "CZ間800G+α（実ゲーム数）／AT間1400G+α（液晶ゲーム数）",
   "tenjo_games": 800,
   "original": {
    "title": "機動戦士ガンダムUC",
