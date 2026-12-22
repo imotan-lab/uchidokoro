@@ -2310,7 +2310,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-08",
+   "decided_at": "2026-12-23",
    "input_digest": "sha256:269f0352e1d7d1c33011477e86f602dafb642f9f070e46d1c3c0ec0c7029c9ec"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -2335,18 +2335,40 @@
     {
      "key": "normal",
      "label": "AT間"
+    },
+    {
+     "key": "reset",
+     "label": "天井短縮時のAT間"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間"
     }
    ],
    "normal": {
     "ceiling": 1200,
-    "caution": 860,
+    "caution": 750,
     "good": 860,
-    "excellent": 860,
+    "excellent": 950,
     "target": 860
+   },
+   "reset": {
+    "caution": 450,
+    "good": 560,
+    "excellent": 650,
+    "ceiling": 900,
+    "target": 560
+   },
+   "cz": {
+    "caution": 480,
+    "good": 550,
+    "excellent": 580,
+    "ceiling": 600,
+    "target": 550
    }
   },
   "series": "",
-  "targetProjection": "a91974b73f2ffe5c"
+  "targetProjection": "70acc021cff124a2"
  },
  {
   "slug": "dmm_5131",
