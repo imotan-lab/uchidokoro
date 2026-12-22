@@ -784,6 +784,28 @@ def retire_gone(data: dict, queue_id: str, today: str = "", by=None, why: str = 
     return it
 
 
+def calendar_fresh(day: str, seen: str, today: str, days: int = 2) -> bool:
+    """★カレンダーで見た日付 day が、今もカレンダーに載っているとみてよいか★（夜の処理と番兵の1か所・代役 review447・448）
+
+    見た日（seen）が days 日以内なら True。★夜の発見は過ぎた月のカレンダーを読まない★ので、過ぎた月の日付は、
+    その月の終わりから1日以内（最後の晩か、その前の晩）まで載っていたら「消えていない」とみる（月が替わっただけで、確かめた日付を捨てない）。
+    ★効くのは翌月のあいだだけ★（代役 review449＝期限が無く、月末に消えた日付への CONFIRM が何か月も効いた）。
+    """
+    try:
+        t, sn = date.fromisoformat(str(today)[:10]), date.fromisoformat(str(seen)[:10])
+        date.fromisoformat(str(day)[:10])
+    except ValueError:
+        return False
+    if 0 <= (t - sn).days <= days:
+        return True
+    d, s_ = str(day)[:7], str(seen)[:7]
+    _y, _m = int(d[:4]), int(d[5:7])
+    _next = "%04d-%02d" % ((_y + 1, 1) if _m == 12 else (_y, _m + 1))
+    if str(today)[:7] == _next and s_ == d and sn <= t:
+        return 0 <= (date.fromisoformat(month_end(d)) - sn).days <= 1
+    return False
+
+
 def month_end(ym: str) -> str:
     """その月の最終日（★導入日が月までしか分からないときの期限★）。"""
     y, m = int(str(ym)[:4]), int(str(ym)[5:7])
@@ -1461,6 +1483,13 @@ def selftest() -> int:
     mark_tried(_d2, "q_1")
     t("★理由なしの mark_tried は連続を消さない★",
       "blocker_streak" in _d2["items"]["q_1"])
+
+    t("★★カレンダーの日付の新しさ：2日以内／過ぎた月は月末から1日以内まで載っていれば翌月のあいだだけ新しい★★（代役 review448・449）",
+      [calendar_fresh("2026-12-22", "2026-12-20", "2026-12-21"), calendar_fresh("2026-12-22", "2026-12-15", "2026-12-21"),
+       calendar_fresh("2026-12-22", "2026-12-31", "2027-01-03"), calendar_fresh("2026-12-22", "2026-12-27", "2027-01-03"),
+       calendar_fresh("2027-01-05", "2026-12-28", "2027-01-03"), calendar_fresh("x", "2026-12-20", "2026-12-21"),
+       calendar_fresh("2026-12-22", "2026-12-29", "2027-01-03"), calendar_fresh("2026-12-22", "2026-12-31", "2027-02-03")]
+      == [True, False, True, False, False, False, False, False])
 
     # ★★数えるのは、全部の試験が終わったこの場所だけ★★（2026-08-22）
     #   ★実際にやらかしたこと★＝ここより**手前**で ng を計算していたので、

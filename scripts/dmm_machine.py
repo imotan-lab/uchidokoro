@@ -129,6 +129,15 @@ class ReleaseUndecided(MachineError):
     """
 
 
+class PageDayUndecided(ReleaseUndecided):
+    """★機種ページには日付があるが、2AIがその日付を「延期・未定」と記録している★（2026-12-21）
+
+    ★機種ページが「未定」と書いているのとは分ける★（Codex review434 の3＝「未定」の印を付けて機種ページの日付を消すと、
+    取れない晩や判断が CONFIRM に変わったときに番兵が判断を照会できなくなる）。page_day＝機種ページに書いてあった日付。
+    """
+    page_day = ""
+
+
 def _one(pairs: list, label: str) -> str:
     """その表の中の1項目。★2つ以上あって値が違えば止める★"""
     got = [v for k, v in pairs if str(k).strip() == label]
@@ -306,6 +315,7 @@ def parse(html: str, want_id: str = "") -> dict:
         rel_raw = _one(spec["pairs"], "導入開始日")
     d = _DATE.search(rel_raw)
     from_cal = False
+    page_overruled = ""                   # ★2AIが延期と記録した機種ページの日付（カレンダーの日付で読んだとき）★
     # ② 足りなければ同定できない（★型式名は任意★）
     miss = [n for n, v in (("メーカー", maker),
                            ("導入開始日", rel_raw)) if not v]
@@ -315,6 +325,22 @@ def parse(html: str, want_id: str = "") -> dict:
     if d:
         rel, prec = ("%s-%02d-%02d" % (d.group(1), int(d.group(2)),
                                        int(d.group(3))), "day")
+        # ★★機種ページの日付でも、2AIが「延期・未定」と記録していれば「未定」と同じに扱う★★（2026-12-21・運営者「11時以降に直して」＝
+        #   ドラゴンズドグマ2の機種ページが「未定」から延期前の 12/21 に戻り、メーカー公式「2027年3月」と食い違ったまま毎朝🔴が出た）。
+        #   ★効くのは同じ (機種の番号, 日付) のときだけ・7日で切れる★（release_verdict.verdict）
+        import release_verdict as _rv_d
+        if _rv_d.page_day_undecided(said or str(want_id), rel):
+            # ★2AIが正しいと決めた、別のカレンダーの日付があればそちらで読む★（Codex review434 の1）
+            _cal_d = _CALENDAR_DAYS.get(said or str(want_id), "")
+            if _cal_d and _cal_d != rel and _rv_d.calendar_ok(said or str(want_id), _cal_d):
+                rel_raw = f"{rel_raw[:40]}（2AIが延期と記録・DMMの導入カレンダーでは{_cal_d}）"
+                page_overruled = rel
+                rel, from_cal = _cal_d, True
+            else:
+                _e_d = PageDayUndecided(f"{RELEASE_UNDECIDED_MARK}: 機種ページは {rel} ですが、2AIが延期・未定と記録しています")
+                _e_d.heading = _machine_name(html, _w.page_title(html) or "")
+                _e_d.page_day = rel
+                raise _e_d
     else:
         dm = _DATE_MONTH.search(rel_raw)
         if not dm:
@@ -339,6 +365,28 @@ def parse(html: str, want_id: str = "") -> dict:
                 raise MachineError(f"導入開始日を読めません: {rel_raw[:40]}")
         else:
             rel, prec = ("%s-%02d" % (dm.group(1), int(dm.group(2))), "month")
+            # ★★機種ページが年月までで、2AIが正しいと決めたカレンダーの日付があれば、その日で読む★★（Codex review444 の1＝
+            #   年月だけで読むと、カレンダーの日付を2AIが確かめたあとも古い年月で「新台の範囲外」として外れた）。
+            #   呼ぶ側はその年月を機種ページの日付として残す（page_day_overruled・「未定」の印は付けない）
+            #   ★別の月の日付は、判断したときの機種ページの年月が今と同じときだけ★（release_verdict.month_verdict・代役 review445）
+            #   ★2AIが UNDECIDED と決めたカレンダーの日付なら「未定」と同じ★（年月で記事を作らない・待ち行列から外さない）
+            _cal_m = _CALENDAR_SEEN.get(said or str(want_id), "")
+            if _cal_m:
+                import release_verdict as _rv_m
+                _mv = _rv_m.month_verdict(said or str(want_id), _cal_m, rel)
+                if _mv == "CONFIRM":
+                    rel_raw = f"{rel_raw[:40]}（2AIが確かめたDMMの導入カレンダーでは{_cal_m}）"
+                    page_overruled = rel
+                    rel, prec, from_cal = _cal_m, "day", True
+                # ★別の月の日付への UNDECIDED も「未定」と同じ★（代役 review450＝「カレンダーだけ違う」と読むと、問いの文
+                #   「UNDECIDED なら記事に日付を書かない」と食い違い、延期前の古い月で記事を作った）。止まるのは、
+                #   カレンダーの日付が新しいあいだ（calendar_fresh・翌月まで）と、判断の7日だけ
+                elif _mv == "UNDECIDED":
+                    _e_m = PageDayUndecided(f"{RELEASE_UNDECIDED_MARK}: 機種ページは {rel} まで、DMMの導入カレンダーの "
+                                            f"{_cal_m} は2AIが延期・未定と記録しています")
+                    _e_m.heading = _machine_name(html, _w.page_title(html) or "")
+                    _e_m.page_day = rel
+                    raise _e_m
     # ④ パチスロか
     title = _w.page_title(html) or ""
     body = html[:4000]
@@ -360,6 +408,9 @@ def parse(html: str, want_id: str = "") -> dict:
         "planned": "予定" in rel_raw,
         # ★導入日をカレンダーから採ったか★（機種ページは「未定」）
         "release_from_calendar": from_cal,
+        # ★機種ページには日付があったが2AIが延期と記録したので、カレンダーの日付で読んだ★（Codex review435 の2＝
+        #   呼ぶ側はこの日付を機種ページの日付として残す。「未定」の印は付けない）
+        "page_day_overruled": page_overruled,
     }
 
 
@@ -367,6 +418,9 @@ def parse(html: str, want_id: str = "") -> dict:
 #   鍵＝DMMの機種ID／値＝YYYY-MM-DD。呼ぶ側（add_machine_run）が、待ち行列の控えのうち
 #   ★2日以内にカレンダーで見た日付だけ★をこの実行の間だけ渡す。ファイルには残さない。
 _CALENDAR_DAYS: dict = {}
+# ★受け取ったカレンダーの日付（2AIの判断を問わず・形だけ確かめたもの）★＝機種ページが年月までのとき、
+#   その日付への判断（CONFIRM・UNDECIDED・判断したときの年月）を parse が照会するため（代役 review445）
+_CALENDAR_SEEN: dict = {}
 
 
 def use_calendar_day(machine_id: str, day: str) -> bool:
@@ -380,8 +434,10 @@ def use_calendar_day(machine_id: str, day: str) -> bool:
     mid, d = str(machine_id or ""), str(day or "")
     # ★前に受け取った日付は、受け付ける前に消す★（Codex review420＝断ったあとも古い日付で読んでいた）
     _CALENDAR_DAYS.pop(mid, None)
+    _CALENDAR_SEEN.pop(mid, None)
     if not re.fullmatch(r"\d{1,7}", mid) or not re.fullmatch(r"20\d\d-\d\d-\d\d", d):
         return False
+    _CALENDAR_SEEN[mid] = d
     import release_verdict as _rv
     if not _rv.calendar_ok(mid, d):
         return False
@@ -766,9 +822,52 @@ def selftest() -> int:
             use_calendar_day("5049", "2026-12-07")
             _other = _catch(lambda: parse(_tbd.replace("/machines/5049", "/machines/5050"), "5050"))
             _dated = parse(h, "5049")
+            # ★★機種ページの日付に2AIが「延期・未定」と記録していれば「未定」と同じに扱う★★（2026-12-21）
+            _rv_t.apply({"machine_id": "5049", "day": "2026-09-07", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                         "why": "機種ページの日付は延期前のままでメーカー公式は別の月"})
+            _CALENDAR_DAYS.clear()            # ★前の段で受け取ったカレンダーの日付を残さない★（残っていればそちらで読むのが正しい）
+            _pg_und = _catch(lambda: parse(h, "5049"))
+            _pg_other = parse(h.replace("/machines/5049", "/machines/5050"), "5050")
+            # ★2AIが正しいと決めた別のカレンダーの日付があれば、そちらで読む★（Codex review434 の1）
+            _rv_t.apply({"machine_id": "5049", "day": "2027-03-08", "decision": "CONFIRM", "by": ["claude", "codex"],
+                         "why": "カレンダーの新しい日付がメーカー公式と同じで今の導入日"})
+            use_calendar_day("5049", "2027-03-08")
+            try:
+                _pg_cal = parse(h, "5049")
+            except MachineError as _e_pc:
+                _pg_cal = _e_pc
+            _CALENDAR_DAYS.clear()
+            _rv_t.apply({"machine_id": "5049", "day": "2026-09-07", "decision": "CONFIRM", "by": ["claude", "codex"],
+                         "why": "機種ページの日付がメーカー公式と同じで今の導入日"})
+            _pg_conf = parse(h, "5049")
+            # ★★機種ページが年月まで＋2AIが確かめたカレンダーの日付★★（Codex review444 の1）
+            _h_mo = h.replace("2026年09月07日（月）予定", "2026年10月予定", 1)
+            _rv_t.apply({"machine_id": "5049", "day": "2026-12-23", "decision": "CONFIRM", "by": ["claude", "codex"],
+                         "why": "カレンダーの日付がメーカー公式と同じで今の導入日"})
+            use_calendar_day("5049", "2026-12-23")
+            _h_mo12 = h.replace("2026年09月07日（月）予定", "2026年12月予定", 1)
+            _pg_mo = _catch(lambda: parse(_h_mo12, "5049")) or parse(_h_mo12, "5049")
+            _pg_mo_x = _catch(lambda: parse(_h_mo, "5049")) or parse(_h_mo, "5049")
+            _CALENDAR_DAYS.clear()
+            _CALENDAR_SEEN.clear()
+            _pg_mo0 = _catch(lambda: parse(_h_mo, "5049")) or parse(_h_mo, "5049")
+            # ★別の月の CONFIRM は、判断したときの年月が今と同じときだけ★（代役 review445）
+            _rv_t.apply({"machine_id": "5049", "day": "2027-01-05", "decision": "CONFIRM", "by": ["claude", "codex"],
+                         "why": "カレンダーの日付がメーカー公式と同じで今の導入日", "page_month": "2026-10"})
+            use_calendar_day("5049", "2027-01-05")
+            _pg_mo_pm = _catch(lambda: parse(_h_mo, "5049")) or parse(_h_mo, "5049")
+            _h_mo3 = h.replace("2026年09月07日（月）予定", "2027年03月予定", 1)
+            _pg_mo_ch = _catch(lambda: parse(_h_mo3, "5049")) or parse(_h_mo3, "5049")
+            # ★カレンダーの日付を2AIが UNDECIDED と決めたら「未定」と同じ★
+            _rv_t.apply({"machine_id": "5049", "day": "2026-12-28", "decision": "UNDECIDED", "by": ["claude", "codex"],
+                         "why": "延期のお知らせがありカレンダーの日付はまだ決まっていない"})
+            use_calendar_day("5049", "2026-12-28")
+            _pg_mo_u = _catch(lambda: parse(_h_mo12, "5049"))
+            _pg_mo_u2 = _catch(lambda: parse(_h_mo, "5049"))
         finally:
             _CALENDAR_DAYS.clear()
             _CALENDAR_DAYS.update(_keep_cal)
+            _CALENDAR_SEEN.clear()
             _rv_t.STORE = _keep_rv
             import shutil as _sh_rv
             _sh_rv.rmtree(_td_rv, ignore_errors=True)
@@ -785,6 +884,29 @@ def selftest() -> int:
         t("　（対照）別の機種IDには使わない・機種ページに日付があればそちらを使う",
           isinstance(_other, ReleaseUndecided) and _dated["release_date"] == "2026-09-07"
           and _dated["release_from_calendar"] is False)
+        t("★★機種ページの日付でも、2AIが延期・未定と記録していれば「未定」と同じ型で返す（見出しつき）★★（2026-12-21・ドラゴンズドグマ2）",
+          isinstance(_pg_und, PageDayUndecided) and RELEASE_UNDECIDED_MARK in str(_pg_und)
+          and _pg_und.page_day == "2026-09-07"
+          and name_matches(str(getattr(_pg_und, "heading", "") or ""), "スマスロ タコスロ")[0])
+        t("★★機種ページの日付が延期と記録され、2AIが正しいと決めた別のカレンダーの日付があれば、そちらで読む★★（Codex review434 の1）",
+          isinstance(_pg_cal, dict) and _pg_cal["release_date"] == "2027-03-08" and _pg_cal["release_from_calendar"] is True
+          and _pg_cal["page_day_overruled"] == "2026-09-07")
+        t("★★機種ページが年月までで、2AIが確かめた同じ月のカレンダーの日付があればその日で読み、年月を名乗る（判断したときの年月が無い別の月の日付は使わない）★★（Codex review444 の1・代役 review445）",
+          isinstance(_pg_mo, dict) and _pg_mo["release_date"] == "2026-12-23" and _pg_mo["release_from_calendar"] is True
+          and _pg_mo["page_day_overruled"] == "2026-12"
+          and isinstance(_pg_mo_x, dict) and _pg_mo_x["release_date"] == "2026-10"
+          and isinstance(_pg_mo0, dict) and _pg_mo0["release_date"] == "2026-10" and _pg_mo0["page_day_overruled"] == "")
+        t("★★年月までの機種ページ：別の月の CONFIRM は判断したときの年月が今と同じときだけ使い、変わったら年月で読む★★（代役 review445）",
+          isinstance(_pg_mo_pm, dict) and _pg_mo_pm["release_date"] == "2027-01-05"
+          and isinstance(_pg_mo_ch, dict) and _pg_mo_ch["release_date"] == "2027-03" and _pg_mo_ch["page_day_overruled"] == "")
+        t("★★年月までの機種ページ：カレンダーの日付を2AIが UNDECIDED と決めたら（別の月でも）「未定」と同じ型で返す（年月つき）★★（代役 review445・450）",
+          isinstance(_pg_mo_u, PageDayUndecided) and _pg_mo_u.page_day == "2026-12"
+          and isinstance(_pg_mo_u2, PageDayUndecided) and _pg_mo_u2.page_day == "2026-10")
+        t("　（対照）機種ページの日付のまま読んだときは、延期と記録した日付を名乗らない",
+          _dated["page_day_overruled"] == "" and isinstance(_pg_conf, dict) and _pg_conf["page_day_overruled"] == "")
+        t("　（対照）別の機種・CONFIRM なら機種ページの日付のまま読む",
+          isinstance(_pg_other, dict) and _pg_other["release_date"] == "2026-09-07"
+          and isinstance(_pg_conf, dict) and _pg_conf["release_date"] == "2026-09-07")
         t("　（対照）読めない日付は今までどおりの失敗で、未定とは分ける",
           (lambda e: isinstance(e, MachineError)
            and not isinstance(e, ReleaseUndecided))(

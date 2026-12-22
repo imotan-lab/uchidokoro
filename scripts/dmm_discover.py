@@ -178,8 +178,15 @@ def check_one(row: dict, index: dict) -> dict:
         out["reason"] = f"機種ページを確かめられません: {str(e)[:200]}"
         # ★機種ページそのものが「未定」と書いている★（2026-12-20・Codex review420＝取れなかったのとは分ける）
         # ★ただし機種名が合うときだけ★（別の機種のページの「未定」で、正しい記録を消さない・Codex review425）
-        if isinstance(e, _dm.ReleaseUndecided) and _dm.name_matches(str(getattr(e, "heading", "") or ""), row["name"])[0]:
+        # ★機種ページに日付があり、2AIがその日付を延期と記録しただけ（PageDayUndecided）なら「未定」の印は付けない★
+        #   （2026-12-21・Codex review434 の3＝印を付けると機種ページの日付が消え、番兵が判断を照会できない。夜の新台タスクが扱う）
+        if (isinstance(e, _dm.ReleaseUndecided) and not isinstance(e, _dm.PageDayUndecided)
+                and _dm.name_matches(str(getattr(e, "heading", "") or ""), row["name"])[0]):
             out["page_undecided"] = True
+        # ★その代わり、機種ページの日付は持ち帰る★（Codex review435 の3＝持ち帰らないと、前に残った古い日付で番兵が🔴を出した）
+        if (isinstance(e, _dm.PageDayUndecided) and getattr(e, "page_day", "")
+                and _dm.name_matches(str(getattr(e, "heading", "") or ""), row["name"])[0]):
+            out["page_day_undecided"] = e.page_day
         return out
     ok, why = _dm.name_matches(got["heading"], row["name"])
     if not ok:
@@ -188,8 +195,12 @@ def check_one(row: dict, index: dict) -> dict:
         out["reason"] = f"カレンダーと機種ページの機種名が合いません: {why[:200]}"
         return out
     # ★機種ページで日付を確かめられたか★（2AIが正しいと決めたカレンダーの日付で読めた時は、機種ページは「未定」のまま）
-    out["page_undecided"] = bool(got.get("release_from_calendar"))
-    if not out["page_undecided"]:
+    #   ★ただし機種ページに日付があり、2AIが延期と記録したのでカレンダーの日付で読んだときは「未定」の印を付けず、
+    #   機種ページの日付を持ち帰る★（夜の処理と同じ・Codex review435 の2）
+    out["page_undecided"] = bool(got.get("release_from_calendar")) and not got.get("page_day_overruled")
+    if got.get("page_day_overruled"):
+        out["page_day_undecided"] = got["page_day_overruled"]
+    elif not out["page_undecided"]:
         out["page_date"] = got.get("release_date") or ""
     # ★導入日は日まで分かるカレンダー側を正とする★
     if not row["release_date"].startswith(got["release_date"]):
@@ -293,6 +304,20 @@ def _remember(item: dict, key: str, value) -> None:
     item[key] = value
 
 
+def _clear_asked_page_day(it: dict, got: dict) -> None:
+    """★機種ページが、2AIに聞いた日付と違う姿になっていたら、聞いた印（asked_page_day）を外す★（Codex review437 の3）
+
+    「未定」になった・別の日付を出している・延期と記録した日付が別、のどれか。★取れなかった晩は何も変えない★
+    （ここへ来る got の印は、どれも機種名の照合を通ったものだけ）。
+    """
+    asked = str((it or {}).get("asked_page_day") or "")
+    if not asked:
+        return
+    shown = [str(got.get(k) or "") for k in ("page_day_undecided", "page_release", "page_date")]
+    if got.get("page_undecided") is True or any(x and x != asked for x in shown):
+        it.pop("asked_page_day", None)
+
+
 def run(apply_it: bool = False, today=None) -> dict:
     """カレンダーを見て、確かめられた新台を待ち行列へ入れる。"""
     import pending_machines as _pend
@@ -335,10 +360,15 @@ def run(apply_it: bool = False, today=None) -> dict:
                 # ★機種ページの「未定」は取れた晩だけ書く★（取れなかった晩は前の記録のまま）
                 if "page_undecided" in got:
                     _pend.note_page_release(_it_h, got["page_undecided"])
+                # ★機種ページの日付を2AIが延期と記録している＝「未定」の印は外し、機種ページの日付を残す★（Codex review435 の3）
+                if got.get("page_day_undecided"):
+                    _pend.note_page_release(_it_h, False)
+                    _pend.note_page_date(_it_h, got["page_day_undecided"])
                 # ★機種ページとカレンダーの日付が食い違ったら、待ち行列の導入日は機種ページの日付にする★
                 #   （カレンダーの日付は calendar_day に別に残っている・Codex review422）
                 if got.get("page_release"):
                     _pend.set_page_release_date(_it_h, got["page_release"])
+                _clear_asked_page_day(_it_h, got)
             continue
         out["queued"].append({"name": row["name"], "url": got["url"],
                               "maker": got["maker_id"],
@@ -359,6 +389,9 @@ def run(apply_it: bool = False, today=None) -> dict:
             # ★機種ページで確かめた日付を残す★（カレンダー由来の読みは除く・Codex review423）
             if not got.get("page_undecided") and got.get("page_date"):
                 _pend.note_page_date(_it_q, got["page_date"])
+            if got.get("page_day_undecided"):
+                _pend.note_page_date(_it_q, got["page_day_undecided"])
+            _clear_asked_page_day(_it_q, got)
     if apply_it:
         _pend.save(data)
     return out
@@ -552,6 +585,16 @@ def selftest() -> int:
         _g_tbd_other = check_one(dict(_row_n), {})
         _dm0.fetch = _page_down
         _g_down = check_one(dict(_row_n), {})
+
+        def _page_day_und(_mid, get=None):
+            _e = _dm0.PageDayUndecided(_dm0.RELEASE_UNDECIDED_MARK + ": 機種ページは 2026-12-21 ですが、2AIが延期・未定と記録しています")
+            _e.heading, _e.page_day = "スマスロ 試験機ドグマ2", "2026-12-21"
+            raise _e
+        _dm0.fetch = _page_day_und
+        _g_pdu = check_one(dict(_row_n), {})
+        _dm0.fetch = lambda _mid, get=None: dict(_page_dated(_mid), release_date="2026-12-21",
+                                                 release_from_calendar=True, page_day_overruled="2026-12-07")
+        _g_ovr = check_one(dict(_row_n), {})
     finally:
         _dm0.fetch = _keep_f
     try:
@@ -566,6 +609,28 @@ def selftest() -> int:
       _g_tbd.get("page_undecided") is True and _g_tbd["ok"] is False and "page_undecided" not in _g_down)
     t("★★別の機種の名前のページが「未定」でも、印を付けない（正しい記録を消さない）★★（Codex review425 の1）",
       "page_undecided" not in _g_tbd_other)
+    t("★★機種ページの日付を2AIが延期と記録しただけなら「未定」の印を付けない（機種ページの日付を消さない）★★（Codex review434 の3）",
+      _g_pdu["ok"] is False and "page_undecided" not in _g_pdu)
+    t("★★その代わり機種ページの日付を持ち帰る★★（Codex review435 の3）", _g_pdu.get("page_day_undecided") == "2026-12-21")
+    t("★★延期と記録した機種ページの日付の代わりにカレンダーの日付で読めた晩も、「未定」の印を付けず機種ページの日付を持ち帰る★★（Codex review435 の2）",
+      _g_ovr["ok"] is True and _g_ovr.get("page_undecided") is False and _g_ovr.get("page_day_undecided") == "2026-12-07"
+      and "page_date" not in _g_ovr)
+    _src_run_o = __import__("inspect").getsource(run)
+    t("　（配線）読めた晩の取り込みでも、その日付を待ち行列に残す",
+      "_pend.note_page_date(_it_q, got[\"page_day_undecided\"])" in _src_run_o)
+    _ca = [{"asked_page_day": "2026-12-21"} for _ in range(5)]
+    _clear_asked_page_day(_ca[0], {"ok": False, "page_undecided": True})
+    _clear_asked_page_day(_ca[1], {"ok": True, "page_date": "2026-12-24"})
+    _clear_asked_page_day(_ca[2], {"ok": False, "page_day_undecided": "2026-12-28"})
+    _clear_asked_page_day(_ca[3], {"ok": False, "reason": "取得できません"})
+    _clear_asked_page_day(_ca[4], {"ok": True, "page_date": "2026-12-21"})
+    t("★★発見でも、機種ページが「未定」・別の日付になったら聞いた印を外す（取れない晩・同じ日付なら残す）★★（Codex review437 の3）",
+      ["asked_page_day" in x for x in _ca] == [False, False, False, True, True])
+    t("　（配線）発見の取り込みの両方の分岐で外す", __import__("inspect").getsource(run).count("_clear_asked_page_day(") == 2)
+    _src_run = __import__("inspect").getsource(run)
+    t("　（配線）持ち帰った機種ページの日付を待ち行列に残し、「未定」の印を外す",
+      "if got.get(\"page_day_undecided\"):" in _src_run
+      and "_pend.note_page_date(_it_h, got[\"page_day_undecided\"])" in _src_run)
     ng = sum(1 for _, o in results if not o)
     print()
     print("%d/%d 合格" % (len(results) - ng, len(results)))
