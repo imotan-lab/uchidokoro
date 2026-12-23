@@ -312,6 +312,18 @@
    "at": "2026-12-23",
    "seq": 31,
    "had_checker": true
+  },
+  {
+   "slug": "okidoki_encore",
+   "mode": "through",
+   "why": "6スルーから狙えるという目安が2社で一致。0〜5スルーは回数ごとのG数がどこにも無いので通常の線のまま、次の10回目でドキドキ以上濃厚の9スルーだけ強めを0Gにした（ClaudeとCodexが一致）",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-24",
+   "seq": 32,
+   "had_checker": true
   }
  ]
 }

@@ -6662,12 +6662,12 @@
    "title": "沖ドキDUOアンコール 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロ疑似ボーナス",
-  "strategy": "5.6枚 通常550G〜",
+  "strategy": "5.6枚 通常550G〜 / 天国スルー（連チャンしなかった回数） 0スルー550G〜／6スルー0G〜",
   "strategyByRate": {
-   "eq56": "通常550G〜",
-   "rate55": "通常560G〜",
-   "rate50": "通常580G〜",
-   "rate45": "通常600G〜"
+   "eq56": "通常550G〜 / 天国スルー（連チャンしなかった回数） 0スルー550G〜／6スルー0G〜",
+   "rate55": "通常560G〜 / 天国スルー（連チャンしなかった回数） 0スルー560G〜／6スルー0G〜",
+   "rate50": "通常580G〜 / 天国スルー（連チャンしなかった回数） 0スルー580G〜／6スルー0G〜",
+   "rate45": "通常600G〜 / 天国スルー（連チャンしなかった回数） 0スルー600G〜／6スルー0G〜"
   },
   "aliases": [
    "沖ドキ",
@@ -6703,6 +6703,11 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "through",
+     "label": "天国スルー（連チャンしなかった回数）",
+     "hasSuru": true
     }
    ],
    "normal": {
@@ -6740,38 +6745,289 @@
     "ceiling": 800
    },
    "through": {
-    "excellent": 9,
-    "good": 5,
-    "caution": 2,
-    "byRate": {
-     "eq56": {
-      "excellent": 9,
-      "good": 5,
-      "caution": 2,
-      "note": "スルー天井は最大10回。5回到達でドキドキ以上濃厚。"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 430,
+      "good": 550,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 430,
+        "good": 550,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 440,
+        "good": 560,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 460,
+        "good": 580,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 600,
+        "excellent": 750
+       }
+      }
      },
-     "rate55": {
-      "excellent": 9,
-      "good": 5,
-      "caution": 2,
-      "note": "5回到達でドキドキ以上濃厚。"
+     {
+      "count": 1,
+      "caution": 430,
+      "good": 550,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 430,
+        "good": 550,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 440,
+        "good": 560,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 460,
+        "good": 580,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 600,
+        "excellent": 750
+       }
+      }
      },
-     "rate50": {
-      "excellent": 9,
-      "good": 5,
-      "caution": 3,
-      "note": "5回到達でドキドキ以上濃厚。"
+     {
+      "count": 2,
+      "caution": 430,
+      "good": 550,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 430,
+        "good": 550,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 440,
+        "good": 560,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 460,
+        "good": 580,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 600,
+        "excellent": 750
+       }
+      }
      },
-     "rate45": {
-      "excellent": 9,
-      "good": 5,
-      "caution": 3,
-      "note": "5回到達でドキドキ以上濃厚。"
+     {
+      "count": 3,
+      "caution": 430,
+      "good": 550,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 430,
+        "good": 550,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 440,
+        "good": 560,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 460,
+        "good": 580,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 600,
+        "excellent": 750
+       }
+      }
+     },
+     {
+      "count": 4,
+      "caution": 430,
+      "good": 550,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 430,
+        "good": 550,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 440,
+        "good": 560,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 460,
+        "good": 580,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 600,
+        "excellent": 750
+       }
+      }
+     },
+     {
+      "count": 5,
+      "caution": 430,
+      "good": 550,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 430,
+        "good": 550,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 440,
+        "good": 560,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 460,
+        "good": 580,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 600,
+        "excellent": 750
+       }
+      }
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       }
+      }
+     },
+     {
+      "count": 7,
+      "caution": 0,
+      "good": 0,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       }
+      }
+     },
+     {
+      "count": 8,
+      "caution": 0,
+      "good": 0,
+      "excellent": 750,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 750
+       }
+      }
+     },
+     {
+      "count": 9,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 0
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 0
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 0
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 0
+       }
+      }
      }
-    },
-    "note": "スルー天井は最大10回。5回到達でドキドキ以上濃厚。",
-    "suruMax": 9,
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    ],
+    "suruMax": 9
    },
    "coinRate": 25.3
   },
