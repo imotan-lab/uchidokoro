@@ -15452,9 +15452,15 @@
   "seo": {
    "title": "スマスロ 緋弾のアリア 〜緋緋神降臨〜 スペック・基本情報"
   },
-  "info": "",
+  "info": "スマスロAT",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "緋弾のアリア",
+   "アリア",
+   "スマスロアリア",
+   "ひだんのありあ",
+   "緋緋神降臨"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -15510,7 +15516,8 @@
     }
    ],
    "normal": {}
-  }
+  },
+  "series": ""
  },
  {
   "slug": "dmm_5151",
