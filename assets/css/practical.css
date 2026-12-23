@@ -454,6 +454,8 @@ button, input, select { font: inherit; }
 .settei-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line2); margin-bottom: 4px; table-layout: fixed; }
 .settei-table th:last-child { width: 90px; }
 .settei-table--wide th:last-child { width: 118px; }
+/* 札（バッジ）の無い表は長い文が入るので、最後の列を広げる（90pxだと1行3〜4文字で折り返す） */
+.settei-table:not(:has(.settei-badge)) th:last-child { width: 45%; }
 .settei-table th { background: var(--panel); color: var(--muted); font-size: var(--fs-min); font-weight: 700; padding: 7px 8px; border: 1px solid var(--line2); text-align: left; }
 .settei-table td { color: var(--text); font-size: var(--fs-sub); font-weight: 700; padding: 6px 8px; border: 1px solid var(--line2); line-height: 1.5; vertical-align: middle; }
 .settei-table td:last-child { text-align: center; padding: 3px; }
