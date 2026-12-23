@@ -15581,9 +15581,14 @@
   "seo": {
    "title": "スマスロ 北斗の拳 激闘 スペック・基本情報"
   },
-  "info": "",
+  "info": "スマスロAT",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "北斗激闘",
+   "スマスロ北斗激闘",
+   "激闘",
+   "ほくとげきとう"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -15621,6 +15626,7 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5160 型式=未掲載 メーカー=サミー 導入=2027-03-01 確認日=2026-12-24",
    "market_release_date": "2027-03-01"
-  }
+  },
+  "series": "北斗の拳"
  }
 ]
