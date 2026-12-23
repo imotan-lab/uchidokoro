@@ -3189,6 +3189,50 @@
         6
       ]
     },
+    "new_king_hanahana_v": {
+      "fields": [
+        {
+          "id": "big",
+          "label": "BIG",
+          "rateKey": "big",
+          "sub": "当たり回数"
+        },
+        {
+          "id": "reg",
+          "label": "REG",
+          "rateKey": "reg",
+          "sub": "当たり回数"
+        }
+      ],
+      "note": "BIGとREGの回数をカウントします。設定は1・2・3・4・Vの5段階です。",
+      "rates": {
+        "big": {
+          "1": "1/299",
+          "2": "1/291",
+          "3": "1/281",
+          "4": "1/268",
+          "6": "1/253"
+        },
+        "reg": {
+          "1": "1/496",
+          "2": "1/471",
+          "3": "1/442",
+          "4": "1/409",
+          "6": "1/372"
+        }
+      },
+      "resultNote": "設定差はBIGよりREGのほうが大きめです。",
+      "settingLabels": {
+        "6": "設定V"
+      },
+      "settings": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
     "okidoki_black": {
       "fields": [
         {
@@ -5373,9 +5417,6 @@
     "neo_aim_juggler": {
       "checked": "2026-11-22"
     },
-    "new_king_hanahana_v": {
-      "checked": "2026-11-22"
-    },
     "okidoki_gorgeous": {
       "checked": "2026-11-22"
     },
@@ -5637,6 +5678,10 @@
       "result": "NONE"
     },
     "nangoku_special": {
+      "checked": "2026-12-24",
+      "result": "NONE"
+    },
+    "new_king_hanahana_v": {
       "checked": "2026-12-24",
       "result": "NONE"
     },
