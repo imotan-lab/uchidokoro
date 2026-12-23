@@ -15561,5 +15561,53 @@
    "identity_evidence_ref": "dmm:5151 型式=未掲載 メーカー=メーシー 導入=2027-02-08 確認日=2026-12-24",
    "market_release_date": "2027-02-08"
   }
+ },
+ {
+  "slug": "dmm_5160",
+  "name": "スマスロ 北斗の拳 激闘",
+  "seo": {
+   "title": "スマスロ 北斗の拳 激闘 スペック・基本情報"
+  },
+  "info": "",
+  "strategy": "",
+  "aliases": [],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [
+    "cz",
+    "gameplay",
+    "spec"
+   ],
+   "pending_topics": [
+    "ceiling",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "cz:妖星の赤き牙",
+    "payout_range"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-24",
+   "input_digest": "sha256:cecaab39c98ff974c33e416f92b8a103a7436b96058111759eb66c134764bdc3"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2027-03-01",
+  "identity": {
+   "manufacturer_id": "sammy",
+   "official_product_url": "https://p-town.dmm.com/machines/5160",
+   "announced_name": "スマスロ 北斗の拳 激闘",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5160 型式=未掲載 メーカー=サミー 導入=2027-03-01 確認日=2026-12-24",
+   "market_release_date": "2027-03-01"
+  }
  }
 ]
