@@ -15749,7 +15749,7 @@
   "slug": "dmm_5150",
   "name": "Lガールズ＆パンツァー",
   "seo": {
-   "title": "Lガールズ＆パンツァー スペック・基本情報"
+   "title": "Lガールズ＆パンツァー 天井・スペック"
   },
   "info": "スマスロ",
   "strategy": "",
@@ -15761,31 +15761,29 @@
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
-   "indexable": false,
+   "indexable": true,
    "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
+   "ceiling_state": "PRESENT",
    "confirmed_topics": [
+    "ceiling",
+    "gameplay",
     "spec"
    ],
    "pending_topics": [
-    "gameplay",
     "cz",
-    "ceiling",
     "setting",
     "strategy",
     "reset"
    ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
-   ],
+   "reason_codes": [],
    "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:",
     "payout_range"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-06",
-   "input_digest": "sha256:b57c69a79a963e0d796881fe7f4f06f23049ac94aeb77e09defbad93dcd76930"
+   "decided_at": "2026-12-24",
+   "input_digest": "sha256:1559d4a040ccb6c7b8147d0f995f9a9d09f1b9e26c83c8c933341c550ab61cec"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-01-12",
@@ -15797,6 +15795,18 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5150 型式=未掲載 メーカー=オリンピア 導入=2027-01-12 確認日=2026-12-06",
    "market_release_date": "2027-01-12"
+  },
+  "checker": {
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 760
+   }
   },
   "series": ""
  },
