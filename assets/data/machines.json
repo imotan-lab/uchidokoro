@@ -8636,7 +8636,8 @@
    }
   },
   "limit": null,
-  "series": "ジャグラー"
+  "series": "ジャグラー",
+  "release_date": "2025-09-01"
  },
  {
   "slug": "azurlane",
