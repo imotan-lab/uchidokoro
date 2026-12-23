@@ -11800,7 +11800,9 @@
       "note": "7.0枚の判定基準はCZ間320G〜です。天井は320G+αで、基準は天井付近に設定されています。"
      }
     },
-    "note": "CZ間天井320G+α。"
+    "note": "CZ間天井320G+α。",
+    "ceiling": 320,
+    "target": 230
    },
    "suru": {
     "suru": [
@@ -11982,7 +11984,8 @@
      }
     ],
     "suruMax": 6
-   }
+   },
+   "coinRate": 31.9
   },
   "limit": 320,
   "original": {
@@ -11990,7 +11993,10 @@
    "kind": "漫画",
    "search": "ワンパンマン 漫画"
   },
-  "series": ""
+  "series": "",
+  "tenjo_games": 320,
+  "tenjo_display": "CZ間320G+α",
+  "release_date": "2024-08-05"
  },
  {
   "slug": "mr_juggler",

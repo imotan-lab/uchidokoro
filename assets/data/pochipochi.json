@@ -3268,6 +3268,49 @@
         6
       ]
     },
+    "onepunchman": {
+      "fields": [
+        {
+          "id": "weakCherry",
+          "label": "弱チェリー",
+          "rateKey": "weakCherry",
+          "sub": "通常時"
+        },
+        {
+          "id": "watermelon",
+          "label": "スイカ",
+          "rateKey": "watermelon",
+          "sub": "通常時"
+        }
+      ],
+      "note": "弱チェリーとスイカをカウントします。強チェリーは全設定共通のため除いています。",
+      "rates": {
+        "watermelon": {
+          "1": "1/99.1",
+          "2": "1/96.4",
+          "3": "1/93.8",
+          "4": "1/90.4",
+          "5": "1/85.7",
+          "6": "1/79.9"
+        },
+        "weakCherry": {
+          "1": "1/69.7",
+          "2": "1/68.1",
+          "3": "1/66.5",
+          "4": "1/64.8",
+          "5": "1/62.5",
+          "6": "1/59.9"
+        }
+      },
+      "settings": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
     "onimusha3": {
       "fields": [
         {
@@ -5308,9 +5351,6 @@
     "okidoki_gorgeous": {
       "checked": "2026-11-22"
     },
-    "onepunchman": {
-      "checked": "2026-11-21"
-    },
     "thunder_v": {
       "checked": "2026-11-26"
     }
@@ -5582,6 +5622,10 @@
     },
     "okidoki_gold": {
       "checked": "2026-12-03",
+      "result": "HAS"
+    },
+    "onepunchman": {
+      "checked": "2026-12-24",
       "result": "HAS"
     },
     "onimusha3": {
