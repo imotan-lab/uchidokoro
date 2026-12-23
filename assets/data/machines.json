@@ -15804,7 +15804,7 @@
   "slug": "dmm_5108",
   "name": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家",
   "seo": {
-   "title": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家 スペック・基本情報"
+   "title": "パチスロライザのアトリエ 常闇の女王と秘密の隠れ家 天井・スペック"
   },
   "info": "スマスロAT",
   "strategy": "",
@@ -15818,28 +15818,30 @@
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
-   "indexable": false,
+   "indexable": true,
    "machine_profile": "AT_CZ",
    "ceiling_state": "PRESENT",
-   "confirmed_topics": [],
-   "pending_topics": [
-    "gameplay",
-    "cz",
+   "confirmed_topics": [
     "ceiling",
-    "spec",
+    "gameplay",
+    "spec"
+   ],
+   "pending_topics": [
+    "cz",
     "setting",
     "strategy",
     "reset"
    ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:AT間",
+    "games_per_50",
+    "payout_range"
    ],
-   "claims": [],
    "policy_mode": "normal",
-   "decided_at": "2026-12-21",
-   "input_digest": "sha256:0f7d4ad6f4d35f11b7d97f83fbcf8cc288878da4bbbce9f6f7a2e5533f685f98"
+   "decided_at": "2026-12-24",
+   "input_digest": "sha256:17ea11b33e32bb687b81e3ebdbf4c77b8693cc37dc51e23a33800a8a86785026"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-01-12",
@@ -15851,10 +15853,23 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5108 型式=LライザのアトリエKD メーカー=北電子 導入=2027-01-12 確認日=2026-12-21",
    "market_release_date": "2027-01-12",
+   "observed_model_code": "LライザのアトリエKD",
    "_observed_model_code_sources": [
     "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 31.7,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
    ],
-   "observed_model_code": "LライザのアトリエKD"
+   "normal": {
+    "ceiling": 1280
+   }
   },
   "series": ""
  },
