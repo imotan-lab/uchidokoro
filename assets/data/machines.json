@@ -16008,7 +16008,7 @@
   "slug": "dmm_5146",
   "name": "Lパチスロ もののがたり",
   "seo": {
-   "title": "Lパチスロ もののがたり スペック・基本情報"
+   "title": "Lパチスロ もののがたり 天井・スペック"
   },
   "info": "スマスロ",
   "strategy": "",
@@ -16019,31 +16019,30 @@
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
-   "indexable": false,
+   "indexable": true,
    "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
+   "ceiling_state": "PRESENT",
    "confirmed_topics": [
+    "ceiling",
+    "gameplay",
     "spec"
    ],
    "pending_topics": [
-    "gameplay",
     "cz",
-    "ceiling",
     "setting",
     "strategy",
     "reset"
    ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
-   ],
+   "reason_codes": [],
    "claims": [
+    "at:MAIN_AT",
+    "ceiling:GAME:",
+    "games_per_50",
     "payout_range"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-14",
-   "input_digest": "sha256:b57c69a79a963e0d796881fe7f4f06f23049ac94aeb77e09defbad93dcd76930"
+   "decided_at": "2026-12-24",
+   "input_digest": "sha256:14f37219d0dccf4a279a693c201c2d85e4a7d4cb81813c9b39d67097f82178a0"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-01-25",
@@ -16059,6 +16058,19 @@
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
+  },
+  "checker": {
+   "coinRate": 31.3,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {
+    "ceiling": 700
+   }
   },
   "series": ""
  },
