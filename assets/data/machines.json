@@ -15331,6 +15331,79 @@
   "series": ""
  },
  {
+  "slug": "dmm_5138",
+  "name": "スマスロ 緋弾のアリア 〜緋緋神降臨〜",
+  "seo": {
+   "title": "スマスロ 緋弾のアリア 〜緋緋神降臨〜 スペック・基本情報"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "緋弾のアリア",
+   "アリア",
+   "スマスロアリア",
+   "ひだんのありあ",
+   "緋緋神降臨"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "cz",
+    "ceiling",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "CLAIMS_LT_3",
+    "CATEGORIES_LT_2",
+    "NO_UNIQUE_GAMEPLAY"
+   ],
+   "claims": [
+    "games_per_50",
+    "payout_range"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-24",
+   "input_digest": "sha256:b1eafefa2cb4d2d56b4f74b1a64d2bddec4e0a9a827b50205e6a34929288953a"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2027-01-12",
+  "identity": {
+   "manufacturer_id": "dmm:オレンジ",
+   "official_product_url": "https://p-town.dmm.com/machines/5138",
+   "announced_name": "スマスロ 緋弾のアリア 〜緋緋神降臨〜",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5138 型式=L緋弾のアリア緋緋神降臨RZ メーカー=オレンジ 導入=2027-01-12 確認日=2026-12-24",
+   "market_release_date": "2027-01-12",
+   "observed_model_code": "L緋弾のアリア緋緋神降臨RZ",
+   "_observed_model_code_sources": [
+    "p-town.dmm.com"
+   ]
+  },
+  "checker": {
+   "coinRate": 28.7,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {}
+  },
+  "series": ""
+ },
+ {
   "slug": "dmm_5126",
   "name": "スマスロ シャカラッシュ",
   "seo": {
@@ -15443,79 +15516,6 @@
    "_observed_model_code_sources": [
     "p-town.dmm.com"
    ]
-  },
-  "series": ""
- },
- {
-  "slug": "dmm_5138",
-  "name": "スマスロ 緋弾のアリア 〜緋緋神降臨〜",
-  "seo": {
-   "title": "スマスロ 緋弾のアリア 〜緋緋神降臨〜 スペック・基本情報"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "緋弾のアリア",
-   "アリア",
-   "スマスロアリア",
-   "ひだんのありあ",
-   "緋緋神降臨"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": false,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
-   "confirmed_topics": [
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "cz",
-    "ceiling",
-    "setting",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
-   ],
-   "claims": [
-    "games_per_50",
-    "payout_range"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-24",
-   "input_digest": "sha256:b1eafefa2cb4d2d56b4f74b1a64d2bddec4e0a9a827b50205e6a34929288953a"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2027-01-12",
-  "identity": {
-   "manufacturer_id": "dmm:オレンジ",
-   "official_product_url": "https://p-town.dmm.com/machines/5138",
-   "announced_name": "スマスロ 緋弾のアリア 〜緋緋神降臨〜",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5138 型式=L緋弾のアリア緋緋神降臨RZ メーカー=オレンジ 導入=2027-01-12 確認日=2026-12-24",
-   "market_release_date": "2027-01-12",
-   "observed_model_code": "L緋弾のアリア緋緋神降臨RZ",
-   "_observed_model_code_sources": [
-    "p-town.dmm.com"
-   ]
-  },
-  "checker": {
-   "coinRate": 28.7,
-   "unit": "G",
-   "modes": [
-    {
-     "key": "normal",
-     "label": "通常"
-    }
-   ],
-   "normal": {}
   },
   "series": ""
  },
