@@ -2770,7 +2770,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-18",
+   "decided_at": "2026-12-23",
    "input_digest": "sha256:85577b354a48939e630f2ed51e2a126ee8fc56285514e4eb07689713dc8e901b"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -2820,15 +2820,15 @@
     "target": 390
    },
    "reset": {
-    "caution": 120,
-    "good": 120,
-    "excellent": 120,
+    "caution": 200,
+    "good": 250,
+    "excellent": 300,
     "ceiling": 500,
-    "target": 120
+    "target": 250
    }
   },
   "series": "",
-  "targetProjection": "b49a6d3a08dc2560"
+  "targetProjection": "61fd52f6ee43c325"
  },
  {
   "slug": "dmm_5120",
