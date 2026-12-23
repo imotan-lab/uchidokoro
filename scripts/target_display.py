@@ -1241,7 +1241,14 @@ def _real_file_tests(t):
           check() != 0)
         _b["checker"]["normal"]["good"] = _keep_good
         # (2) 一覧だけ動かす
-        _b["strategy"] = _keep_strategy.replace("900G", "800G")
+        #   ★一覧の文にある最初の数を50ずらす★（2026-12-23）＝前は「900G」を「800G」に置き換えていて、
+        #   朝のタスクが babel の線を 850G に直した日から置き換えが空振りし、一覧が動かないまま
+        #   「止まらない」と読んで赤くなっていた（試験が本物の機種のいまの値に貼り付いていた）。
+        #   ずらせたことも確かめる（空振りで別の理由の緑・赤にしない）
+        _moved = re.sub(r"\d+", lambda m_: str(int(m_.group()) + 50),
+                        _keep_strategy, count=1)
+        t("　（前提）一覧の文が実際に変わった", _moved != _keep_strategy)
+        _b["strategy"] = _moved
         _write_machines()
         t("★★書き換え済みの機種で一覧だけ動いたら止める★★", check() != 0)
         # (3) 呼び名が戻る
