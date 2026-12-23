@@ -15434,7 +15434,7 @@
    "title": "パチスロ 革命機ヴァルヴレイヴ 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 AT&ボーナス間850G〜 / CZ間（液晶）400G〜",
+  "strategy": "5.6枚 AT&ボーナス間850G〜 / CZ間（液晶）400G〜 / CZスルー 0スルー410G〜／4スルー90G〜",
   "aliases": [
    "革命機ヴァルヴレイヴ",
    "ヴァルヴレイヴ",
@@ -15471,6 +15471,11 @@
     {
      "key": "cz",
      "label": "CZ間（液晶）"
+    },
+    {
+     "key": "suru",
+     "label": "CZスルー",
+     "hasSuru": true
     }
    ],
    "at_bonus": {
@@ -15542,38 +15547,235 @@
     "target": 400
    },
    "suru": {
-    "excellent": 7,
-    "good": 4,
-    "caution": 2,
-    "byRate": {
-     "eq56": {
-      "excellent": 7,
-      "good": 4,
-      "caution": 2,
-      "note": "7スルーで次回CZ成功濃厚。4スルー以降はG数関係なく即打ち可。"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 290,
+      "good": 410,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 290,
+        "good": 410,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 340,
+        "good": 460,
+        "excellent": 700
+       },
+       "rate50": {
+        "caution": 400,
+        "good": 520,
+        "excellent": 700
+       },
+       "rate45": {
+        "caution": 460,
+        "good": 580,
+        "excellent": 700
+       }
+      },
+      "note": "CZの失敗と、CZ成功後の決戦ボーナス当選を合わせて数えます。ゲーム数は液晶のCZ間です。"
      },
-     "rate55": {
-      "excellent": 7,
-      "good": 4,
-      "caution": 2,
-      "note": "4スルー以降を基準に。"
+     {
+      "count": 1,
+      "caution": 270,
+      "good": 390,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 270,
+        "good": 390,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 320,
+        "good": 440,
+        "excellent": 700
+       },
+       "rate50": {
+        "caution": 380,
+        "good": 500,
+        "excellent": 700
+       },
+       "rate45": {
+        "caution": 440,
+        "good": 560,
+        "excellent": 700
+       }
+      }
      },
-     "rate50": {
-      "excellent": 7,
-      "good": 5,
-      "caution": 3,
-      "note": "6.5枚は5スルー〜が基準。"
+     {
+      "count": 2,
+      "caution": 40,
+      "good": 160,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 40,
+        "good": 160,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 90,
+        "good": 210,
+        "excellent": 700
+       },
+       "rate50": {
+        "caution": 150,
+        "good": 270,
+        "excellent": 700
+       },
+       "rate45": {
+        "caution": 210,
+        "good": 330,
+        "excellent": 700
+       }
+      }
      },
-     "rate45": {
-      "excellent": 7,
-      "good": 5,
-      "caution": 4,
-      "note": "7.0枚は5スルー〜が基準。"
+     {
+      "count": 3,
+      "caution": 0,
+      "good": 100,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 100,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 30,
+        "good": 150,
+        "excellent": 700
+       },
+       "rate50": {
+        "caution": 90,
+        "good": 210,
+        "excellent": 700
+       },
+       "rate45": {
+        "caution": 150,
+        "good": 270,
+        "excellent": 700
+       }
+      }
+     },
+     {
+      "count": 4,
+      "caution": 0,
+      "good": 90,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 90,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 20,
+        "good": 140,
+        "excellent": 700
+       },
+       "rate50": {
+        "caution": 80,
+        "good": 200,
+        "excellent": 700
+       },
+       "rate45": {
+        "caution": 140,
+        "good": 260,
+        "excellent": 700
+       }
+      }
+     },
+     {
+      "count": 5,
+      "caution": 0,
+      "good": 90,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 90,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 20,
+        "good": 140,
+        "excellent": 700
+       },
+       "rate50": {
+        "caution": 80,
+        "good": 200,
+        "excellent": 700
+       },
+       "rate45": {
+        "caution": 140,
+        "good": 260,
+        "excellent": 700
+       }
+      }
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 90,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 90,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 20,
+        "good": 140,
+        "excellent": 700
+       },
+       "rate50": {
+        "caution": 80,
+        "good": 200,
+        "excellent": 700
+       },
+       "rate45": {
+        "caution": 140,
+        "good": 260,
+        "excellent": 700
+       }
+      }
+     },
+     {
+      "count": 7,
+      "caution": 0,
+      "good": 90,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 90,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 20,
+        "good": 140,
+        "excellent": 700
+       },
+       "rate50": {
+        "caution": 80,
+        "good": 200,
+        "excellent": 700
+       },
+       "rate45": {
+        "caution": 140,
+        "good": 260,
+        "excellent": 700
+       }
+      }
      }
-    },
-    "note": "CZ7スルーで次回CZ成功濃厚。4スルー以降はG数関係なく即打ち推奨。",
+    ],
     "suruMax": 7,
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    "ceiling": 1000
    }
   },
   "limit": 1600,
@@ -15585,10 +15787,10 @@
    "search": "革命機ヴァルヴレイヴ Blu-ray"
   },
   "strategyByRate": {
-   "eq56": "AT&ボーナス間850G〜 / CZ間（液晶）400G〜",
-   "rate55": "AT&ボーナス間920G〜 / CZ間（液晶）450G〜",
-   "rate50": "AT&ボーナス間1000G〜 / CZ間（液晶）510G〜",
-   "rate45": "AT&ボーナス間1070G〜 / CZ間（液晶）570G〜"
+   "eq56": "AT&ボーナス間850G〜 / CZ間（液晶）400G〜 / CZスルー 0スルー410G〜／4スルー90G〜",
+   "rate55": "AT&ボーナス間920G〜 / CZ間（液晶）450G〜 / CZスルー 0スルー460G〜／4スルー140G〜",
+   "rate50": "AT&ボーナス間1000G〜 / CZ間（液晶）510G〜 / CZスルー 0スルー520G〜／4スルー200G〜",
+   "rate45": "AT&ボーナス間1070G〜 / CZ間（液晶）570G〜 / CZスルー 0スルー580G〜／4スルー260G〜"
   },
   "series": "革命機ヴァルヴレイヴ"
  },
