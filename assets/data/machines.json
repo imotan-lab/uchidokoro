@@ -14761,12 +14761,12 @@
    "title": "沖ドキGOLD 狙い目・天井・期待値まとめ"
   },
   "info": "6.5号機 疑似ボーナス",
-  "strategy": "5.6枚 通常600G〜",
+  "strategy": "5.6枚 通常650G〜 / 天国スルー 0スルー730G〜／5スルー0G〜",
   "strategyByRate": {
-   "eq56": "通常600G〜",
-   "rate55": "通常620G〜",
-   "rate50": "通常650G〜",
-   "rate45": "通常700G〜"
+   "eq56": "通常650G〜 / 天国スルー 0スルー730G〜／5スルー0G〜",
+   "rate55": "通常670G〜 / 天国スルー 0スルー750G〜／6スルー0G〜",
+   "rate50": "通常700G〜 / 天国スルー 0スルー780G〜／6スルー0G〜",
+   "rate45": "通常750G〜 / 天国スルー 0スルー830G〜／6スルー0G〜"
   },
   "aliases": [
    "沖ドキゴールド",
@@ -14798,74 +14798,333 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "through",
+     "label": "天国スルー",
+     "hasSuru": true
     }
    ],
    "normal": {
     "excellent": 850,
-    "good": 550,
+    "good": 650,
     "caution": 400,
     "byRate": {
      "eq56": {
       "excellent": 850,
-      "good": 600,
+      "good": 650,
       "caution": 420,
-      "note": "5.6枚交換なら600Gから狙い目。天井999G。"
+      "note": "5.6枚交換なら650Gから狙い目。天井999G。"
      },
      "rate55": {
       "excellent": 850,
-      "good": 620,
+      "good": 670,
       "caution": 440,
-      "note": "6.0枚交換なら620Gから。"
+      "note": "6.0枚交換なら670Gから狙い目。天井999G。"
      },
      "rate50": {
       "excellent": 900,
-      "good": 650,
+      "good": 700,
       "caution": 470,
-      "note": "6.5枚交換なら650Gから。"
+      "note": "6.5枚交換なら700Gから狙い目。天井999G。"
      },
      "rate45": {
       "excellent": 900,
-      "good": 700,
+      "good": 750,
       "caution": 520,
-      "note": "7.0枚交換なら700Gから。"
+      "note": "7.0枚交換なら750Gから狙い目。天井999G。"
      }
     },
     "note": "G数天井999G。チャンス・引き戻し滞在時は天井200G。",
     "ceiling": 999,
-    "target": 550
+    "target": 650
    },
    "through": {
-    "excellent": 5,
-    "good": 4,
-    "caution": 3,
-    "byRate": {
-     "eq56": {
-      "excellent": 5,
-      "good": 4,
-      "caution": 3,
-      "note": "4スルーから天国移行率約50%。"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 550,
+      "good": 730,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 550,
+        "good": 730,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 570,
+        "good": 750,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 600,
+        "good": 780,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 650,
+        "good": 830,
+        "excellent": 850
+       }
+      },
+      "note": "天国スルーは、ボーナスが連チャンせずに終わった回数です。"
      },
-     "rate55": {
-      "excellent": 5,
-      "good": 4,
-      "caution": 3,
-      "note": "4スルーから天国移行率約50%。"
+     {
+      "count": 1,
+      "caution": 460,
+      "good": 640,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 460,
+        "good": 640,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 480,
+        "good": 660,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 510,
+        "good": 690,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 560,
+        "good": 740,
+        "excellent": 850
+       }
+      }
      },
-     "rate50": {
-      "excellent": 5,
-      "good": 4,
-      "caution": 3,
-      "note": "4スルーから天国移行率約50%。"
+     {
+      "count": 2,
+      "caution": 380,
+      "good": 560,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 380,
+        "good": 560,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 400,
+        "good": 580,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 430,
+        "good": 610,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 480,
+        "good": 660,
+        "excellent": 850
+       }
+      }
      },
-     "rate45": {
-      "excellent": 5,
-      "good": 4,
-      "caution": 3,
-      "note": "4スルーから天国移行率約50%。"
+     {
+      "count": 3,
+      "caution": 250,
+      "good": 430,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 250,
+        "good": 430,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 270,
+        "good": 450,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 300,
+        "good": 480,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 350,
+        "good": 530,
+        "excellent": 850
+       }
+      }
+     },
+     {
+      "count": 4,
+      "caution": 160,
+      "good": 340,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 160,
+        "good": 340,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 180,
+        "good": 360,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 210,
+        "good": 390,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 260,
+        "good": 440,
+        "excellent": 850
+       }
+      }
+     },
+     {
+      "count": 5,
+      "caution": 0,
+      "good": 0,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 20,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 50,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 100,
+        "excellent": 850
+       }
+      }
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       }
+      }
+     },
+     {
+      "count": 7,
+      "caution": 0,
+      "good": 0,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       }
+      }
+     },
+     {
+      "count": 8,
+      "caution": 0,
+      "good": 0,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       }
+      }
+     },
+     {
+      "count": 9,
+      "caution": 0,
+      "good": 0,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 0,
+        "good": 0,
+        "excellent": 850
+       }
+      }
      }
-    },
-    "note": "4スルーから天国移行率約50%。有利区間1700G以上も狙い目。",
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    ],
+    "suruMax": 9,
+    "ceiling": 999
    },
    "coinRate": 32
   },
