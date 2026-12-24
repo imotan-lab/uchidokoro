@@ -9787,7 +9787,7 @@
    "title": "スマスロ 緑ドン VIVA!情熱南米編 REVIVAL 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 通常750G〜 / リセット後250G〜",
+  "strategy": "チェッカー基準 通常950G〜 / リセット後450G〜",
   "aliases": [
    "緑ドン",
    "みどりどん",
@@ -9808,17 +9808,17 @@
    ],
    "normal": {
     "excellent": 1050,
-    "good": 750,
-    "caution": 550,
+    "good": 950,
+    "caution": 800,
     "ceiling": 1280,
-    "target": 750
+    "target": 950
    },
    "reset": {
     "excellent": 600,
-    "good": 250,
-    "caution": 150,
+    "good": 450,
+    "caution": 300,
     "ceiling": 800,
-    "target": 250
+    "target": 450
    },
    "limit": 1330,
    "coinRate": 33.2
