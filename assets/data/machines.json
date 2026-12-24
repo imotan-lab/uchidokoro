@@ -1152,12 +1152,12 @@
    "title": "スマスロ 甲鉄城のカバネリ 海門(うなと)決戦 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 ST間590G〜 / リセット100G〜",
+  "strategy": "5.6枚 ST間550G〜 / リセット150G〜",
   "strategyByRate": {
-   "eq56": "ST間590G〜 / リセット100G〜",
-   "rate55": "ST間630G〜 / リセット130G〜",
-   "rate50": "ST間670G〜 / リセット170G〜",
-   "rate45": "ST間720G〜 / リセット210G〜"
+   "eq56": "ST間550G〜 / リセット150G〜",
+   "rate55": "ST間630G〜 / リセット180G〜",
+   "rate50": "ST間670G〜 / リセット220G〜",
+   "rate45": "ST間720G〜 / リセット260G〜"
   },
   "checker": {
    "unit": "G",
@@ -1192,14 +1192,14 @@
    ],
    "normal": {
     "excellent": 700,
-    "good": 580,
-    "caution": 430,
+    "good": 550,
+    "caution": 450,
     "byRate": {
      "eq56": {
       "excellent": 700,
-      "good": 590,
-      "caution": 440,
-      "note": "5.6枚交換ならST間590Gから狙い目、440Gから候補です。"
+      "good": 550,
+      "caution": 450,
+      "note": "5.6枚交換ならST間550Gから狙い目、450Gから候補です。"
      },
      "rate55": {
       "excellent": 750,
@@ -1222,41 +1222,41 @@
     },
     "note": "ST間天井996G+α。ST間G数はメニュー画面で確認。",
     "ceiling": 996,
-    "target": 580
+    "target": 550
    },
    "reset": {
     "excellent": 300,
-    "good": 100,
-    "caution": 0,
+    "good": 150,
+    "caution": 50,
     "byRate": {
      "eq56": {
       "excellent": 300,
-      "good": 100,
-      "caution": 0,
-      "note": "5.6枚交換のリセット台は100Gからです。"
+      "good": 150,
+      "caution": 50,
+      "note": "5.6枚交換のリセット台は150Gから狙い目、50Gから候補です。"
      },
      "rate55": {
       "excellent": 350,
-      "good": 130,
-      "caution": 30,
-      "note": "6.0枚交換はリセット130G基準です。"
+      "good": 180,
+      "caution": 80,
+      "note": "6.0枚交換はリセット180G基準です。"
      },
      "rate50": {
       "excellent": 400,
-      "good": 170,
-      "caution": 70,
-      "note": "6.5枚交換ではリセット170Gからが本線です。"
+      "good": 220,
+      "caution": 120,
+      "note": "6.5枚交換ではリセット220Gからが本線です。"
      },
      "rate45": {
       "excellent": 450,
-      "good": 210,
-      "caution": 100,
-      "note": "7.0枚交換のリセット台は210G基準です。"
+      "good": 260,
+      "caution": 160,
+      "note": "7.0枚交換のリセット台は260G基準です。"
      }
     },
-    "note": "設定変更後は天井596G+αに短縮。0G〜100Gから狙える。",
+    "note": "設定変更後は天井596G+αに短縮。150Gから狙い目。",
     "ceiling": 596,
-    "target": 100
+    "target": 150
    },
    "coinRate": 31.4
   },
