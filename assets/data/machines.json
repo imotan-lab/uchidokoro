@@ -1006,7 +1006,8 @@
       "note": "6周期目の到達でAT当選。"
      }
     ]
-   }
+   },
+   "coinRate": 31
   },
   "limit": 999,
   "strategyByRate": {
