@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uchidokoro-v1617';
+const CACHE_NAME = 'uchidokoro-v1618';
 
 // ★先読みするのは「中身が機種に依存しない」ファイルだけ★
 //   （2026-07-28・Codex 11巡目 手順7）
