@@ -6,7 +6,7 @@
   "CNAME": "327a46d0a9fe00ef4a85721fec20aa84af66049b4a2e27029773bc1927b502fa",
   "about.html": "3b281e9be40d42b19e62878c45fd95dba261302cc9db81373a33aa5a7ef257e7",
   "ads.txt": "e652db9bd62edb46d3cb65ec2822cd510b7c1e76becce15c7e60575ddb693a52",
-  "assets/css/practical.css": "46f5922be8c031bffb75fc58408dbcc271be8f00c2467e816c8de09a1062e17d",
+  "assets/css/practical.css": "4aca6dd0089fe299d75dcab061f1264c12d45c7c4f8eb8f31d1a84e5272e4281",
   "assets/data/claim-allowlist.json": "a9aa01b940b4f61925d176072290772e76911ae43b1cb7f39b112bdda65a8a01",
   "assets/data/ledger.json": "1d496682cc43b0c44b98b4a314f9286d50093c425568cec21d1bbf8d7dc6b886",
   "assets/data/source-registry.json": "73b8a2e9187b2fba8c5c5b3a2f69e4e66bff47cdd2ba89da67aa459cf70230e0",
@@ -70,7 +70,7 @@
   "scripts/strip_model_code.py": "d33516022a49198a846df628298328a326b5c04a8f20d4ccc6e416daf6340c68",
   "scripts/tableize_spec.py": "199138ea598a073dc7b8b00da1615d3fd0c4a51b0e8f5d32b5725c66156c36d0",
   "scripts/target_display.py": "cccae49487d5e24081a33e1509e74e4fffd6241084cd9175a15870a6881c48b4",
-  "service-worker.js": "bfa5c0a932cbcc2067ca38ab44e47aa727f976d25934965b44c22e45aa092c42",
+  "service-worker.js": "bc6c756f8f4e3a087d24216ebcbdd66cbb5e0f28cef9ad9e4057c88b1164604e",
   "setting.html": "67d3aee6eabf332d164da73094d0b621899ac0441657a531555f1cddb0284e71",
   "terms.html": "c40acf3ac184319ca7931c407201391954880005d99cd9e67a3b585abff585a0"
  }
