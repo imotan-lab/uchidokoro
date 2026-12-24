@@ -348,6 +348,18 @@
    "at": "2026-12-24",
    "seq": 34,
    "had_checker": true
+  },
+  {
+   "slug": "sengoku_otome5",
+   "mode": "cycle",
+   "why": "周期天井の狙い目は2つの大手が5周期目以降で一致。1〜4周期目はゲーム数の線のまま、6周期目は到達でAT当選なので0Gから強めにした",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-25",
+   "seq": 35,
+   "had_checker": true
   }
  ]
 }

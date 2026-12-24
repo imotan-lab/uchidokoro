@@ -764,7 +764,7 @@
    "title": "L戦国乙女5 業火を穿つ宿焔の双刃 狙い目・天井・解析まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常時（実ゲーム数）580G〜 / リセット（実ゲーム数）300G〜",
+  "strategy": "5.6枚 通常時（実ゲーム数）650G〜 / リセット（実ゲーム数）350G〜 / 周期（現在の周期数） 1周期目650G〜／5周期目0G〜",
   "aliases": [
    "戦国乙女5",
    "乙女5",
@@ -803,87 +803,217 @@
     {
      "key": "reset",
      "label": "リセット（実ゲーム数）"
+    },
+    {
+     "key": "cycle",
+     "label": "周期（現在の周期数）",
+     "hasCycle": true
     }
    ],
    "normal": {
-    "excellent": 780,
-    "good": 580,
-    "caution": 400,
+    "excellent": 850,
+    "good": 650,
+    "caution": 450,
     "byRate": {
      "eq56": {
-      "excellent": 780,
-      "good": 580,
-      "caution": 400,
-      "note": "5.6枚交換なら580G〜が狙い目。G数天井999G+α。"
+      "excellent": 850,
+      "good": 650,
+      "caution": 450,
+      "note": "5.6枚交換なら650Gから狙い目。G数天井999G+α。"
      },
      "rate55": {
-      "excellent": 790,
-      "good": 600,
-      "caution": 420,
-      "note": "6.0枚なら600G〜。"
+      "excellent": 850,
+      "good": 650,
+      "caution": 450,
+      "note": "6.0枚交換なら650Gから狙い目。G数天井999G+α。"
      },
      "rate50": {
-      "excellent": 840,
+      "excellent": 850,
       "good": 650,
       "caution": 470,
-      "note": "6.5枚なら650G〜。"
+      "note": "6.5枚交換なら650Gから狙い目。G数天井999G+α。"
      },
      "rate45": {
       "excellent": 900,
       "good": 710,
       "caution": 530,
-      "note": "7.0枚なら710G〜。"
+      "note": "7.0枚交換なら710Gから狙い目。G数天井999G+α。"
      }
     },
     "note": "G数天井999G+α。周期天井は最大6周期（1周期最大500G+α）。1周期目引き戻し（200G+α・期待度約40%）を確認してヤメ。",
     "ceiling": 999,
-    "target": 580
+    "target": 650
    },
    "reset": {
     "excellent": 480,
-    "good": 300,
-    "caution": 200,
+    "good": 350,
+    "caution": 250,
     "byRate": {
      "eq56": {
       "excellent": 480,
-      "good": 300,
-      "caution": 200,
-      "note": "リセット時はG数天井650G+α・周期最大4周期に短縮。"
+      "good": 350,
+      "caution": 250,
+      "note": "5.6枚交換なら350Gから狙い目。G数天井は650G+αに短縮。"
      },
      "rate55": {
       "excellent": 490,
       "good": 360,
-      "caution": 210,
-      "note": "リセット時650G+α短縮。"
+      "caution": 260,
+      "note": "6.0枚交換なら360Gから狙い目。G数天井は650G+αに短縮。"
      },
      "rate50": {
       "excellent": 520,
       "good": 400,
-      "caution": 250,
-      "note": "リセット時650G+α短縮。"
+      "caution": 280,
+      "note": "6.5枚交換なら400Gから狙い目。G数天井は650G+αに短縮。"
      },
      "rate45": {
       "excellent": 560,
       "good": 440,
-      "caution": 290,
-      "note": "リセット時650G+α短縮。"
+      "caution": 300,
+      "note": "7.0枚交換なら440Gから狙い目。G数天井は650G+αに短縮。"
      }
     },
     "note": "設定変更時はG数天井650G+α・周期天井最大4周期に短縮。巫女ポイントもランダム加算で優遇。",
     "ceiling": 650,
-    "target": 300
+    "target": 350
    },
    "cycle": {
-    "note": "周期天井は最大6周期（リセット時は最大4周期）。1周期最大500G+α。CZ「乙女アタック」突入時の周期数を確認。",
-    "_disabled": "2026-07-27 軸契約: 判定材料（閾値も回数ごとの行）が無いのに周期タブが出ていたため非表示。周期天井の解析値が揃い次第 #96 で再設計する"
+    "cycle": [
+     {
+      "count": 1,
+      "caution": 450,
+      "good": 650,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 470,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 530,
+        "good": 710,
+        "excellent": 900
+       }
+      }
+     },
+     {
+      "count": 2,
+      "caution": 450,
+      "good": 650,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 470,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 530,
+        "good": 710,
+        "excellent": 900
+       }
+      }
+     },
+     {
+      "count": 3,
+      "caution": 450,
+      "good": 650,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 470,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 530,
+        "good": 710,
+        "excellent": 900
+       }
+      }
+     },
+     {
+      "count": 4,
+      "caution": 450,
+      "good": 650,
+      "excellent": 850,
+      "byRate": {
+       "eq56": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate55": {
+        "caution": 450,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate50": {
+        "caution": 470,
+        "good": 650,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 530,
+        "good": 710,
+        "excellent": 900
+       }
+      }
+     },
+     {
+      "count": 5,
+      "caution": 0,
+      "good": 0,
+      "excellent": 850
+     },
+     {
+      "count": 6,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "note": "6周期目の到達でAT当選。"
+     }
+    ]
    }
   },
   "limit": 999,
   "strategyByRate": {
-   "eq56": "通常時（実ゲーム数）580G〜 / リセット（実ゲーム数）300G〜",
-   "rate55": "通常時（実ゲーム数）600G〜 / リセット（実ゲーム数）360G〜",
-   "rate50": "通常時（実ゲーム数）650G〜 / リセット（実ゲーム数）400G〜",
-   "rate45": "通常時（実ゲーム数）710G〜 / リセット（実ゲーム数）440G〜"
+   "eq56": "通常時（実ゲーム数）650G〜 / リセット（実ゲーム数）350G〜 / 周期（現在の周期数） 1周期目650G〜／5周期目0G〜",
+   "rate55": "通常時（実ゲーム数）650G〜 / リセット（実ゲーム数）360G〜 / 周期（現在の周期数） 1周期目650G〜／5周期目0G〜",
+   "rate50": "通常時（実ゲーム数）650G〜 / リセット（実ゲーム数）400G〜 / 周期（現在の周期数） 1周期目650G〜／5周期目0G〜",
+   "rate45": "通常時（実ゲーム数）710G〜 / リセット（実ゲーム数）440G〜 / 周期（現在の周期数） 1周期目710G〜／5周期目0G〜"
   },
   "series": "戦国乙女",
   "tenjo_games": 999,
