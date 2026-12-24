@@ -6466,7 +6466,7 @@
    "coinRate": 31.0
   },
   "limit": 1500,
-  "tenjo_display": "鉄拳ポイント最大900pt+α（実G数約747G）",
+  "tenjo_display": "鉄拳ポイント最大900pt+α（実ゲーム数約747G）",
   "tenjo_games": null,
   "strategyByRate": {
    "eq56": "通常450G〜 / スルー天井 0スルー450G〜／3スルー0G〜 / リセット120G〜",
