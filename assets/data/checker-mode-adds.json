@@ -360,6 +360,18 @@
    "at": "2026-12-25",
    "seq": 35,
    "had_checker": true
+  },
+  {
+   "slug": "revengers",
+   "mode": "through",
+   "why": "東卍チャンスのスルー天井の狙い目は2つの大手が3スルーで一致。0〜2スルーはゲーム数の線のまま、4スルー後は次の初当たりがATなので0Gから強めにした",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-25",
+   "seq": 36,
+   "had_checker": true
   }
  ]
 }

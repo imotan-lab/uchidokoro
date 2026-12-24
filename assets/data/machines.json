@@ -8838,12 +8838,12 @@
    "title": "東京リベンジャーズ 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常600G〜 / リセット350G〜",
+  "strategy": "5.6枚 通常600G〜 / リセット350G〜 / 東卍チャンススルー 0スルー600G〜／3スルー0G〜",
   "strategyByRate": {
-   "eq56": "通常600G〜 / リセット350G〜",
-   "rate55": "通常650G〜 / リセット450G〜",
-   "rate50": "通常750G〜 / リセット500G〜",
-   "rate45": "通常800G〜 / リセット550G〜"
+   "eq56": "通常600G〜 / リセット350G〜 / 東卍チャンススルー 0スルー600G〜／3スルー0G〜",
+   "rate55": "通常650G〜 / リセット450G〜 / 東卍チャンススルー 0スルー650G〜／3スルー0G〜",
+   "rate50": "通常750G〜 / リセット500G〜 / 東卍チャンススルー 0スルー750G〜／3スルー0G〜",
+   "rate45": "通常800G〜 / リセット550G〜 / 東卍チャンススルー 0スルー800G〜／3スルー0G〜"
   },
   "aliases": [
    "リベンジャーズ",
@@ -8879,6 +8879,11 @@
     {
      "key": "reset",
      "label": "リセット"
+    },
+    {
+     "key": "through",
+     "label": "東卍チャンススルー",
+     "hasSuru": true
     }
    ],
    "normal": {
@@ -8950,37 +8955,106 @@
     "target": 350
    },
    "through": {
-    "excellent": 4,
-    "good": 3,
-    "caution": 2,
-    "byRate": {
-     "eq56": {
-      "excellent": 4,
-      "good": 3,
-      "caution": 2,
-      "note": "東卍チャンス4スルー（5回目）でAT当選。3スルーから狙い目。"
+    "suru": [
+     {
+      "count": 0,
+      "caution": 500,
+      "good": 600,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 500,
+        "good": 600,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 600,
+        "good": 650,
+        "excellent": 800
+       },
+       "rate50": {
+        "caution": 650,
+        "good": 750,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 700,
+        "good": 800,
+        "excellent": 900
+       }
+      }
      },
-     "rate55": {
-      "excellent": 4,
-      "good": 3,
-      "caution": 2,
-      "note": "3スルーから狙い目。"
+     {
+      "count": 1,
+      "caution": 500,
+      "good": 600,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 500,
+        "good": 600,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 600,
+        "good": 650,
+        "excellent": 800
+       },
+       "rate50": {
+        "caution": 650,
+        "good": 750,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 700,
+        "good": 800,
+        "excellent": 900
+       }
+      }
      },
-     "rate50": {
-      "excellent": 4,
-      "good": 3,
-      "caution": 2,
-      "note": "3スルーから狙い目。"
+     {
+      "count": 2,
+      "caution": 500,
+      "good": 600,
+      "excellent": 700,
+      "byRate": {
+       "eq56": {
+        "caution": 500,
+        "good": 600,
+        "excellent": 700
+       },
+       "rate55": {
+        "caution": 600,
+        "good": 650,
+        "excellent": 800
+       },
+       "rate50": {
+        "caution": 650,
+        "good": 750,
+        "excellent": 850
+       },
+       "rate45": {
+        "caution": 700,
+        "good": 800,
+        "excellent": 900
+       }
+      }
      },
-     "rate45": {
-      "excellent": 4,
-      "good": 3,
-      "caution": 2,
-      "note": "3スルーから狙い目。"
+     {
+      "count": 3,
+      "caution": 0,
+      "good": 0,
+      "excellent": 700
+     },
+     {
+      "count": 4,
+      "caution": 0,
+      "good": 0,
+      "excellent": 0,
+      "note": "4スルー後は次の初当たりでAT当選。"
      }
-    },
-    "note": "東卍チャンス4スルー（5回目）でAT当選確定。",
-    "_disabled": "2026-07-24 Phase0: 回数入力なのにG数判定だったため非表示。二軸化(#96)で再設計する"
+    ],
+    "suruMax": 4
    },
    "limit": 1190
   },
