@@ -57,7 +57,7 @@
   "scripts/grow_legacy.py": "e4d9bd2939367f92b5fd6167c19f53eb0baefd6d4ef87732250f21aba2c70094",
   "scripts/grow_machine.py": "9133ab02862e1b42512db9232154180c8f099696213a8639e1f79b48e9eefcbc",
   "scripts/hall_presence.py": "6c62f0b24ed9647a7126347c11dd36cac0948f93edd9cd24eb7f1dc3caf0c7ca",
-  "scripts/hub_prose.json": "aee577ed07dbdbc0fb382836aa6ae1ece88738a22bd3c986153901e25d03ff8d",
+  "scripts/hub_prose.json": "c333207ab9374db2bd852467c8e2b60c032911fe77ac886aaf71bc4033fc2c21",
   "scripts/machine_meta.py": "e33a65816df008bfd0215fbbceda1409f47b6470005f0235a0e5edf6dd8388a6",
   "scripts/note_text.py": "a2b48bed0a3c49514a100432dc759ea7700ce6c3559289583375a33977671ca6",
   "scripts/page_decision.py": "295022979c68ca3756963b44934600a41f35c004f12bcee453859ff0370e8f15",
@@ -70,7 +70,7 @@
   "scripts/strip_model_code.py": "d33516022a49198a846df628298328a326b5c04a8f20d4ccc6e416daf6340c68",
   "scripts/tableize_spec.py": "199138ea598a073dc7b8b00da1615d3fd0c4a51b0e8f5d32b5725c66156c36d0",
   "scripts/target_display.py": "cccae49487d5e24081a33e1509e74e4fffd6241084cd9175a15870a6881c48b4",
-  "service-worker.js": "fbbdb149a9e04b801205b3c78b591d23f5e6d48847d5e3589ac1d8f96c8e790d",
+  "service-worker.js": "bfa5c0a932cbcc2067ca38ab44e47aa727f976d25934965b44c22e45aa092c42",
   "setting.html": "67d3aee6eabf332d164da73094d0b621899ac0441657a531555f1cddb0284e71",
   "terms.html": "c40acf3ac184319ca7931c407201391954880005d99cd9e67a3b585abff585a0"
  }
