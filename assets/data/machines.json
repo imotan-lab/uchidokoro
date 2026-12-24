@@ -4309,8 +4309,9 @@
    "kind": "漫画",
    "search": "からくりサーカス 漫画"
   },
-  "tenjo_display": "液晶1200G/実890G",
-  "series": "からくりサーカス"
+  "tenjo_display": "1200G（液晶ゲーム数）／890G（実ゲーム数）",
+  "series": "からくりサーカス",
+  "tenjo_games": null
  },
  {
   "slug": "sengoku_collection6",
