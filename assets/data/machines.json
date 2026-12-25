@@ -2535,6 +2535,7 @@
    ],
    "reason_codes": [],
    "claims": [
+    "at_prob",
     "ceiling:GAME:CZ間",
     "ceiling:THROUGH:CZ",
     "cz:クラック警戒",
@@ -2543,8 +2544,8 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-25",
-   "input_digest": "sha256:d1bd7a7aa400ac24983e78d5245f936188905162c6d731edd2f0939e74bbedde"
+   "decided_at": "2026-12-26",
+   "input_digest": "sha256:ce403265aede48c87c3bffa5352e37ee80edd25afc171f6c21534e39c8917e11"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
