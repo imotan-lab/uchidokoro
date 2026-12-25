@@ -1125,6 +1125,18 @@ def _has_number(s) -> bool:
     return any(c.isnumeric() for c in str(s or ""))
 
 
+def same_number_forms(token) -> list:
+    """★同じ数の、小数点以下「.0」の有無だけが違う書き方★（32 → 32.0／32.0 → 32）。当てはまらなければ空。
+
+    数字だけ・小数は1けたの 0 だけを見る（32.5 や 32.00 は書き方を作らない＝別の値にしない・増やさない）。
+    """
+    t = unicodedata.normalize("NFKC", str(token or "")).strip()
+    m = _re.fullmatch(r"(\d+)(\.0)?", t)
+    if not m:
+        return []
+    return [m.group(1)] if m.group(2) else [m.group(1) + ".0"]
+
+
 def wording_problems(field: str, toks, sources) -> list:
     """★値が出典ごとに支えられているかを決める、唯一の場所★（台帳#691）
 
@@ -1207,6 +1219,13 @@ def wording_problems(field: str, toks, sources) -> list:
         # ★値が、この出典で支えられているか★
         for token in toks:
             if token_in_quote(token, q):
+                continue
+            # ★★50枚あたりG数だけ：同じ数の「.0」の有無（32 と 32.0）は同じ値として探す★★（2026-12-25）
+            #   ＝2社が同じ数を「32G」「32.0G」と書くと、どちらを値にしても片方が落ちて載せられなかった
+            #   （東京リベンジャーズ・朝の更新タスクが12/25に書き残した）。境目の判定は token_in_quote のまま
+            #   （32 は 32.05・132.0 に一致しない）。★ほかの項目には広げない★（天井・確率は書かれた字のまま比べる）
+            _forms = same_number_forms(token) if base_field(field) == "games_per_50" else []
+            if any(token_in_quote(f, q) for f in _forms):
                 continue
             if str(token) in _ok_wording:
                 continue                   # 確かめた控えが支えている
@@ -2933,6 +2952,22 @@ def selftest() -> int:
           lambda: check_spec_shape("games_per_50", {"games": "31.0"}))
     t("　★数なら今までどおり受け取る★",
       check_spec_shape("games_per_50", {"games": 31.0}) == ["31.0"])
+    # ★★50枚あたりG数：2社が同じ数を「32G」「32.0G」と書いても載せられる★★（2026-12-25・朝の更新タスクが書き残した）
+    _g2 = [{"quote": "50枚あたり約32G"}, {"quote": "コイン持ちは32.0Gです"}]
+    t("★★50枚あたりG数は、32 と 32.0 を同じ値として出典ごとに探す（どちらを値にしても通る）★★",
+      wording_problems("games_per_50", ["32"], _g2) == []
+      and wording_problems("games_per_50", ["32.0"], _g2) == [])
+    t("　違う数は今までどおり断る（32 は 32.05・132.0・33.0 に一致しない／32.5 は 32 にならない）",
+      bool(wording_problems("games_per_50", ["32"], [{"quote": "約32G"}, {"quote": "32.05Gです"}]))
+      and bool(wording_problems("games_per_50", ["32"], [{"quote": "約32G"}, {"quote": "132.0Gです"}]))
+      and bool(wording_problems("games_per_50", ["32"], [{"quote": "約32G"}, {"quote": "33.0Gです"}]))
+      and bool(wording_problems("games_per_50", ["32.5"], [{"quote": "約32.5G"}, {"quote": "32Gです"}])))
+    t("　★ほかの項目には広げない★（天井の 32 は 32.0 と書いた出典では支えない）",
+      bool(wording_problems("ceiling", ["32"], [{"quote": "天井は32Gです"}, {"quote": "天井は32.0Gです"}])))
+    t("　書き方を作るのは「数字だけ」と「.0」だけ（32.00・32.5・32G・文字は作らない）",
+      same_number_forms("32") == ["32.0"] and same_number_forms("32.0") == ["32"]
+      and same_number_forms("32.00") == [] and same_number_forms("32.5") == []
+      and same_number_forms("32G") == [] and same_number_forms("") == [])
 
     NAME = "L試験機"
     Q1 = "天井は1000G+α"

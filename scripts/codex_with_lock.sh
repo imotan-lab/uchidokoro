@@ -42,10 +42,17 @@ fi
 bash "$REVIEW" "$PROMPT" "$OUT" "$TMO" "$ATT" "$EFF" &
 CODEX_PID=$!
 
+# ★待ちは短く刻み、合図だけ5分ごとに打つ★（2026-12-25）
+#   直す前は `sleep 300` を丸ごと待っていたので、Codex が1分で答えても最大5分戻らなかった
+#   （朝の更新タスクが12/24に書き残した＝1回の相談ごとに数分ずつ、締切までの時間を捨てていた）。
+POLL_EVERY=5
+SINCE_BEAT=0
 while kill -0 "$CODEX_PID" 2>/dev/null; do
-  sleep "$HEARTBEAT_EVERY" &
-  wait $! 2>/dev/null || true
+  sleep "$POLL_EVERY"
+  SINCE_BEAT=$((SINCE_BEAT + POLL_EVERY))
   kill -0 "$CODEX_PID" 2>/dev/null || break
+  [ "$SINCE_BEAT" -ge "$HEARTBEAT_EVERY" ] || continue
+  SINCE_BEAT=0
   if ! python "$REPO/scripts/task_lock.py" heartbeat --ctx "$CTX" >/dev/null 2>&1; then
     echo "[codex_with_lock] ★ロックを失いました → Codexを止めます★" >&2
     kill "$CODEX_PID" 2>/dev/null || true

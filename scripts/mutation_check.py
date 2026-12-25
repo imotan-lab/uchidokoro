@@ -15987,6 +15987,64 @@ MUTATIONS = [
         "after": "                    if True:",
         "run": ["scripts/user_area.py"],
     },
+    # ─── 2026-12-25・総点検で見つけた表示の不具合（チェッカーの無い機種の undefined・早見表の見出しずれ）──
+    {
+        "why": "★狙い目チェッカーの判定の文に undefined・NaN が出ていても見ない"
+               "（★昔の機種5台で「目安はundefinedG〜」が何か月も出ていた＝R19 が素通りに戻る★）★",
+        "file": "scripts/audit_render.py",
+        "before": "            if BROKEN_TEXT_RE.search(t):",
+        "after": "            if False:",
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": "★描画が終わった印が出なくても「終わった」と答える"
+               "（★描画の途中・JSが途中で止まったページを、そのまま読んで合格にする★）★",
+        "file": "scripts/audit_render.py",
+        "before": "    except Exception:                     # noqa: BLE001\n        return False\n\n\nBROKEN_TEXT_RE = ",
+        "after": "    except Exception:                     # noqa: BLE001\n        return True\n\n\nBROKEN_TEXT_RE = ",
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": "★目次の期待値が、チェッカーのデータの有無を見ない"
+               "（★入力欄だけ出る箱を隠す直しをひな型から外しても、R14 が合格にする★）★",
+        "file": "scripts/audit_render.py",
+        "before": "        if _bmp_ps.has_checker_data(machine):",
+        "after": "        if True:",
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": "★チェッカーのデータが無い機種でも、チェッカーの箱を出すと答える"
+               "（★機種行に checker が無いのに入力欄が出て、数値を入れると undefined が表示される★）★",
+        "file": "scripts/build_machine_pages.py",
+        "before": "    return isinstance(ck, dict) and bool(ck)",
+        "after": "    return True",
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": "★要約の箱が無い機種で、狙い目の文を「天井」の見出しの箱として出す"
+               "（★見出しと中身が食い違う＝直す前の姿に戻る・昔の機種4台★）★",
+        "file": "scripts/build_machine_pages.py",
+        "before": "        return [{\"label\": \"狙い目\", \"role\": \"target\", \"value\": strategy}]",
+        "after": "        return [{\"label\": \"天井\", \"value\": strategy}, {\"label\": \"ヤメ時\", \"value\": \"-\"}]",
+        "run": ["scripts/audit_render.py"],
+    },
+    # ─── 2026-12-25・50枚あたりG数の「32 と 32.0」（朝の更新タスクが載せられなかった値）──
+    {
+        "why": "★50枚あたりG数で、同じ数の「.0」の有無の違いを探さない"
+               "（★2社が 32G・32.0G と書くと、2AIが一致しても載せられないままになる★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": "            _forms = same_number_forms(token) if base_field(field) == \"games_per_50\" else []",
+        "after": "            _forms = []",
+        "run": ["scripts/confirmed_values.py"],
+    },
+    {
+        "why": "★「.0」の有無の違いを、50枚あたりG数のほかの項目（天井など）にも許す"
+               "（★天井 32 を、32.0 としか書いていない出典で支えられる＝書かれた字のまま比べる決まりが緩む★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": "            _forms = same_number_forms(token) if base_field(field) == \"games_per_50\" else []",
+        "after": "            _forms = same_number_forms(token)",
+        "run": ["scripts/confirmed_values.py"],
+    },
 ]
 
 

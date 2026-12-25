@@ -111,7 +111,7 @@
 
     <div class="article-block" id="summaryBlock">
       <h2 class="block-label">▶ 狙い目早見表</h2>
-      <table id="summaryGrid" class="summary-grid"><tr><td><span class="s-label">天井</span><span class="s-value">-</span></td><td><span class="s-label">ヤメ時</span><span class="s-value">-</span></td></tr></table>
+      <table id="summaryGrid" class="summary-grid"></table>
     </div>
 
     <!-- ★目次表★（2026-08-31・運営者の要望・台帳#523）
@@ -150,7 +150,7 @@
 
     <!-- RELATED-BEGIN --><div class="article-block" id="relatedBlock">
       <h2 class="block-label">▶ 関連機種</h2>
-      <div id="relatedList" class="related-list"><a class="related-item" href="/machines/dmm_5160/">スマスロ 北斗の拳 激闘</a><a class="related-item" href="/machines/funky_juggler2/">ファンキージャグラー2</a><a class="related-item" href="/machines/my_juggler_v/">マイジャグラーV</a><a class="related-item" href="/machines/happy_juggler_v3/">ハッピージャグラーV III</a><a class="related-item" href="/machines/valvrave/">パチスロ 革命機ヴァルヴレイヴ</a><a class="related-item" href="/machines/baki/">Lバキ 強くなりたくば喰らえ!!!</a><a class="related-item" href="/machines/okidoki_gold/">沖ドキ！GOLD</a><a class="related-item" href="/machines/king_hanahana/">キングハナハナ-30</a></div>
+      <div id="relatedList" class="related-list"><a class="related-item" href="/machines/dmm_5160/">スマスロ 北斗の拳 激闘</a><a class="related-item" href="/machines/dmm_5146/">Lパチスロ もののがたり</a><a class="related-item" href="/machines/dmm_5108/">パチスロライザのアトリエ 常闇の女王と秘密の隠れ家</a><a class="related-item" href="/machines/dmm_5150/">Lガールズ＆パンツァー</a><a class="related-item" href="/machines/funky_juggler2/">ファンキージャグラー2</a><a class="related-item" href="/machines/my_juggler_v/">マイジャグラーV</a><a class="related-item" href="/machines/happy_juggler_v3/">ハッピージャグラーV III</a><a class="related-item" href="/machines/valvrave/">パチスロ 革命機ヴァルヴレイヴ</a></div>
     </div><!-- RELATED-END -->
 
     <div class="article-block" id="affiliateBlock">
@@ -491,6 +491,15 @@ function resolveMachineSlug() {
     (machine.limit === null || machine.limit === undefined) &&
     Number(checkerNormal.excellent) >= 99999
   );
+
+  // ★チェッカーのデータが無い機種は、狙い目チェッカーの箱ごと出さない★（2026-12-25）
+  //   直す前は入力欄だけが出て、数値を入れると判定の文に undefined が出ていた（昔の機種5台）。
+  //   ★audit_render.expected_toc と同じ決まり★＝機種行に checker が無い・空
+  const _noChecker = !machine.checker || !Object.keys(machine.checker).length;
+  if (_noChecker) {
+    const _cb = document.getElementById("checkerBlock");
+    if (_cb) _cb.classList.add("is-hidden");
+  }
 
   if (isSettingOnly) {
     checkerCard.classList.add("checker-card--guide");
@@ -869,10 +878,19 @@ function resolveMachineSlug() {
   }
 
   function renderSummaryGrid() {
-    const sourceBoxes = detail?.summaryBoxes || [
-      { label: "天井", value: machine.strategy || "-" },
-      { label: "ヤメ時", value: "-" }
-    ];
+    // ★要約の箱が無い機種は、一覧の狙い目の文を「狙い目」の箱として出す★（2026-12-25）
+    //   直す前は「天井」という見出しの下に狙い目の文を出し、「ヤメ時 -」の箱も並べていた
+    //   （見出しと中身が食い違う＝4機種）。出すものが無ければ早見表の枠ごと隠す。
+    //   ★build_machine_pages.summary_boxes_of と同じ決まり★
+    const _ownBoxes = (detail && Array.isArray(detail.summaryBoxes)) ? detail.summaryBoxes : [];
+    const sourceBoxes = _ownBoxes.length ? _ownBoxes
+      : (machine.strategy ? [{ label: "狙い目", role: "target", value: machine.strategy }] : []);
+    const summaryBlock = document.getElementById("summaryBlock");
+    if (!sourceBoxes.length) {
+      if (summaryBlock) summaryBlock.classList.add("is-hidden");
+      summaryGrid.innerHTML = "";
+      return;
+    }
     const boxes = sourceBoxes.map(box => ({ ...box }));
 
     if (getCurrentRateKey()) {
@@ -987,7 +1005,13 @@ function resolveMachineSlug() {
       //   東京喰種なら △ で「目安は200G〜」・× で「目安は300G〜」と食い違っていた。
       //   目安＝good に統一し、caution は「手前帯に入った」ことだけを表す。
       const meyasu = Number.isFinite(config.good) ? config.good : t;
-      if (Number.isFinite(t) && g >= t) {
+      if (!Number.isFinite(meyasu)) {
+        // ★目安の線が無い欄では、数値を当てはめた文を作らない★（2026-12-25）
+        //   作ると「目安は（値なし）G〜」という壊れた文になる（チェッカーの無い昔の機種5台で実際に出ていた）。
+        //   ◎◯は上で済んでいるので、ここへ来るのは「比べる線が無い」ときだけ。
+        checkerResult.className = "checker-result result-wait";
+        checkerResult.querySelector(".result-text").textContent = "この欄の目安は当サイトでは未確認です";
+      } else if (Number.isFinite(t) && g >= t) {
         checkerResult.className = "checker-result result-wait";
         checkerResult.querySelector(".result-text").textContent = `△ 目安の手前です（目安は${meyasu}${unit}〜）`;
       } else {
@@ -1328,6 +1352,10 @@ function resolveMachineSlug() {
     ).join("");
     relatedBlock.classList.remove("is-hidden");
   })();
+
+  // ★描画が最後まで終わった印★（2026-12-25）＝表示の検査（audit_render）がこれを待ってから読む。
+  //   直す前は検査が0.5秒の決め打ちで読み、混んだ朝に描画の途中を読んで見せかけの赤を出していた。
+  document.documentElement.setAttribute("data-rendered", "1");
 })();
 </script>
 <script>

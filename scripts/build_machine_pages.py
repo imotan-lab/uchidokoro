@@ -169,6 +169,33 @@ def legacy_about(machine: dict) -> str:
     return "天井・設定判別" if ceil else "設定判別・スペック"
 
 
+def summary_boxes_of(machine: dict, detail) -> list:
+    """★狙い目早見表に出す箱★（machine.html の renderSummaryGrid と同じ決まり・2026-12-25）
+
+    ・記事に要約の箱（summaryBoxes）があれば、それ
+    ・無ければ、一覧の狙い目の文（strategy）を「狙い目」の箱1つとして出す
+    ・どちらも無ければ空（ページは早見表の枠ごと隠す）
+    ★直す前★＝箱が無い機種で「天井」という見出しの下に狙い目の文を出し、「ヤメ時 -」の箱も並べていた
+    （見出しと中身が食い違う・昔の機種4台）。
+    """
+    own = (detail or {}).get("summaryBoxes")
+    if isinstance(own, list) and own:
+        return own
+    strategy = machine.get("strategy")
+    if isinstance(strategy, str) and strategy:
+        return [{"label": "狙い目", "role": "target", "value": strategy}]
+    return []
+
+
+def has_checker_data(machine: dict) -> bool:
+    """★狙い目チェッカーの箱を出す機種か★（machine.html の _noChecker と同じ決まり・2026-12-25）
+
+    機種行に checker が無い・空なら出さない（入力欄だけ出て、数値を入れると undefined が表示されていた・5機種）。
+    """
+    ck = machine.get("checker")
+    return isinstance(ck, dict) and bool(ck)
+
+
 def build_title_desc(machine: dict, pochipochi_available: bool = True,
                      detail: dict | None = None) -> tuple[str, str]:
     """meta-auto.js と同じ title / description を生成。
@@ -786,10 +813,7 @@ def render_page(template: str, machine: dict, detail: dict | None,
         '<tbody id="infoTableBody"></tbody>',
         f'<tbody id="infoTableBody">{rows_html}</tbody>')
     # summaryBoxes をプリレンダ（machine.html の renderSummaryGrid と同じ2列組み）
-    summary_boxes = detail.get("summaryBoxes") or [
-        {"label": "天井", "value": machine.get("strategy") or "-"},
-        {"label": "ヤメ時", "value": "-"},
-    ]
+    summary_boxes = summary_boxes_of(machine, detail)
     srows = ""
     for i in range(0, len(summary_boxes), 2):
         a = summary_boxes[i]

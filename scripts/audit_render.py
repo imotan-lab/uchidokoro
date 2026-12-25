@@ -32,11 +32,14 @@ audit_site.py（静的解析）では捕まえられないJS実行後の表示�
     R11. ヘッダー行型テーブルのth数と各行td数の一致（settei表2セル固定バグの再発検知）
     R12. チェッカーと早見表のmode選択が双方向で同期するか（食い違った画面の再発検知）
     R12b. 早見表に無いmode（スルー・周期）選択中に、前のmodeの表が残らないか
+    R0.  ページの描画が最後まで終わったか（machine.html が最後に付ける印を待つ）
+    R19. 狙い目チェッカーに数値を入れたとき、判定の文が壊れていないか（undefined・NaN）
 """
 
 from __future__ import annotations
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -472,6 +475,79 @@ TOC_JS = r"""() => {
     }"""
 
 
+RENDER_WAIT_MS = 8000
+
+
+def wait_rendered(page, timeout_ms: int = RENDER_WAIT_MS) -> bool:
+    """★ページの描画が最後まで終わるのを待つ★（終わった印＝<html data-rendered="1">）。終われば True。"""
+    try:
+        page.wait_for_function(
+            "() => document.documentElement.getAttribute('data-rendered') === '1'",
+            timeout=timeout_ms)
+        return True
+    except Exception:                     # noqa: BLE001
+        return False
+
+
+BROKEN_TEXT_RE = re.compile(r"undefined|NaN|\[object |null")
+# ↑★語の境目（\b）は使わない★＝日本語の字も「語の字」なので「目安はnullG〜」に当たらない（代役の指摘・2026-12-25）
+
+CHECKER_TEXTS_JS = r"""() => {
+  const vis = (el) => !!el && !el.closest('.is-hidden') && el.getClientRects().length > 0;
+  const gi = document.getElementById('gameInput');
+  const out = {visible: vis(document.getElementById('checkerBlock')) && vis(gi), texts: []};
+  if (!out.visible) return out;
+  const res = () => (document.querySelector('#checkerResult .result-text')?.textContent || '').trim();
+  const radios = Array.from(document.querySelectorAll('input[name="mode"]'));
+  const keep = radios.find(r => r.checked);
+  for (const r of (radios.length ? radios : [null])) {
+    if (r) { r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); }
+    for (const v of [1, 300]) {
+      const rt = document.querySelector('#checkerResult .result-text');
+      if (rt) rt.textContent = '';   // 判定が途中で落ちたら、前の欄の文が残らず「空」として見つかる
+      gi.value = String(v);
+      gi.dispatchEvent(new Event('input', {bubbles: true}));
+      out.texts.push({mode: r ? r.value : '', value: v, text: res(),
+                      note: (document.getElementById('checkerNote')?.textContent || '').trim()});
+    }
+  }
+  if (keep) { keep.checked = true; keep.dispatchEvent(new Event('change', {bubbles: true})); }
+  gi.value = '';
+  gi.dispatchEvent(new Event('input', {bubbles: true}));
+  return out;
+}"""
+
+
+def judge_checker_texts(got) -> list:
+    """★R19：狙い目チェッカーに数値を入れたとき、判定の文が壊れていないか★（2026-12-25・純関数）
+
+    ★なぜ★＝チェッカーのデータが無い機種で入力欄だけが出て、数値を入れると
+    「目安はundefinedG〜」と表示していた（昔の機種5台・運営者の総点検で見つけた）。
+    見るもの＝見えている入力欄に、全部の欄で数値を入れた結果の文と注記。
+    got = {"visible": 入力欄が見えているか, "texts": [{"mode","value","text","note"}]}
+    """
+    if not isinstance(got, dict):
+        return ["R19: 狙い目チェッカーの表示を読み取れません"]
+    if not got.get("visible"):
+        return []
+    rows = got.get("texts")
+    if not isinstance(rows, list) or not rows:
+        return ["R19: 入力欄が見えているのに、判定の文を1つも読み取れません"]
+    out = []
+    for r in rows:
+        if not isinstance(r, dict):
+            out.append("R19: 判定の文の読み取りが壊れています")
+            continue
+        for part in ("text", "note"):
+            t = str(r.get(part) or "")
+            if BROKEN_TEXT_RE.search(t):
+                out.append(f"R19: 狙い目チェッカー（{r.get('mode') or '欄なし'}・{r.get('value')}）の"
+                           f"{'判定' if part == 'text' else '注記'}が壊れています: 『{t[:60]}』")
+        if not str(r.get("text") or "").strip():
+            out.append(f"R19: 狙い目チェッカー（{r.get('mode') or '欄なし'}・{r.get('value')}）の判定が空です")
+    return out
+
+
 def expected_toc(machine: dict, detail, pochi_reasons: dict) -> list:
     """★目次に並ぶはずのラベル★（ページのDOMを一切見ずに決める）
 
@@ -496,7 +572,12 @@ def expected_toc(machine: dict, detail, pochi_reasons: dict) -> list:
     hide_pochi = not _bmp_ps.pochipochi_state(machine, pochi_reasons)[0]
     out = []
     if not hide_tools:
-        out += ["狙い目チェッカー", "狙い目早見表"]
+        # ★箱が出るかは build_machine_pages の決まりの1か所★（2026-12-25）＝
+        #   チェッカーのデータが無い機種はチェッカーの箱を、出す箱が無い機種は早見表の枠を出さない
+        if _bmp_ps.has_checker_data(machine):
+            out.append("狙い目チェッカー")
+        if _bmp_ps.summary_boxes_of(machine, detail):
+            out.append("狙い目早見表")
     out.append("基本情報")
     for sec in ((detail or {}).get("sections") or []):
         if not isinstance(sec, dict):
@@ -631,8 +712,16 @@ def check_one(page, machine: dict) -> list[str]:
         )
     except Exception:
         pass  # タイムアウトしてもチェックは継続（R2でNG出る）
-    # 残りのレンダリング安定化
-    page.wait_for_timeout(500)
+    # ★描画が最後まで終わった印を待つ★（2026-12-25）＝machine.html が最後に付ける data-rendered。
+    #   直す前は0.5秒の決め打ちで、混んだ朝に描画の途中を読んで R5・R14 が見せかけの赤になっていた
+    #   （12/23〜12/25 に3日続けて）。印が出なければ描画が途中で止まっている＝それ自体を赤にする。
+    rendered = wait_rendered(page)
+    if not rendered:
+        ngs.append("R0: ページの描画が最後まで終わりませんでした"
+                   f"（{RENDER_WAIT_MS // 1000}秒待っても描画完了の印が出ません）")
+        return ngs                        # 描画の途中の姿を読んだ赤を並べない（原因はこの1行）
+    # 残りのレンダリング安定化（最終更新の日付など、あとから届くもの）
+    page.wait_for_timeout(300)
 
     # R1: タイトル
     title = page.title()
@@ -891,6 +980,12 @@ def check_one(page, machine: dict) -> list[str]:
                 ngs.append(f"R12b: 戻したあとの早見表modeが {now3}（期待 {ev_modes[0]}）")
         except Exception as e:
             ngs.append(f"R12b: 検査に失敗: {type(e).__name__}")
+
+    # ★★R19：狙い目チェッカーに数値を入れたとき、判定の文が壊れていないか★★（2026-12-25）
+    try:
+        ngs += judge_checker_texts(page.evaluate(CHECKER_TEXTS_JS))
+    except Exception as e:                # noqa: BLE001
+        ngs.append(f"R19: 検査に失敗: {type(e).__name__}")
 
     # ★★R18：スマホの幅で横にはみ出していないか★★（2026-11-25・運営者＝東京喰種のページが390pxの画面で470pxに広がっていた）
     ngs += check_phone_width(page)
@@ -1248,7 +1343,9 @@ def selftest() -> int:
           [{**b, "pending": None} if b["pending"] else b for b in good], det)))
     # ---- R14: 目次表（2026-08-31・台帳#523）
     #   ★材料は手で組み立てる★（本番のデータに貼り付けない・罠㉙）
-    _legacy = {"slug": "zzz_legacy", "name": "試験機"}
+    #   ★旧形式の材料はチェッカーと狙い目の文を持つ★（2026-12-25＝無い機種は箱ごと出さない決まりにした）
+    _legacy = {"slug": "zzz_legacy", "name": "試験機", "strategy": "通常500G〜",
+               "checker": {"normal": {"good": 500}}}
     _dec14 = _pd.decide_from_claims([], "normal")
     _auto = {"slug": "zzz_auto", "name": "試験機2",
              # ★版は判定書が名乗るものに合わせる★（食い違いは別の検査の担当）
@@ -1504,6 +1601,64 @@ def selftest() -> int:
     t("　測れなければ OK にしない", judge_phone_width(360, None) != [] and judge_phone_width(360, {"W": 360}) != [])
     t("　R18 は check_one から必ず呼ばれる（呼び忘れると誰も見ない）",
       "ngs += check_phone_width(page)" in __import__("inspect").getsource(check_one))
+    # ★★R19：狙い目チェッカーの判定の文が壊れていないか★★（2026-12-25・総点検で見つけた「目安はundefinedG〜」）
+    _r19 = lambda text, note="": {"visible": True, "texts": [{"mode": "normal", "value": 300, "text": text, "note": note}]}
+    t("★★R19：判定の文に undefined が出ていれば NG（昔の機種5台で実際に出ていた文）★★",
+      judge_checker_texts(_r19("× 目安に達していません（目安はundefinedG〜）")) != [])
+    t("　NaN・[object Object]・null も NG／注記に出ていても NG",
+      judge_checker_texts(_r19("× 目安に達していません（目安はNaNG〜）")) != []
+      and judge_checker_texts(_r19("[object Object]")) != []
+      and judge_checker_texts(_r19("◯ 当サイトの目安に到達しています", "null")) != [])
+    t("★★日本語にはさまれた null・単位の前の null も NG（「目安はnullG〜」の形）★★",
+      judge_checker_texts(_r19("× 目安に達していません（目安はnullG〜）")) != []
+      and judge_checker_texts(_r19("△ 目安の手前です（目安はundefinedまいる〜）")) != [])
+    t("　数値を入れる前に判定の文を空にする（判定が落ちた欄で、前の欄の文を読んで合格にしない）",
+      "if (rt) rt.textContent = '';" in CHECKER_TEXTS_JS)
+    t("　ふつうの判定の文は OK（数値の入った文・未確認の案内）",
+      judge_checker_texts(_r19("× 目安に達していません（目安は600G〜）", "AT間999G+αでAT当選。")) == []
+      and judge_checker_texts(_r19("この欄の目安は当サイトでは未確認です")) == [])
+    t("　入力欄が見えていない機種（箱ごと隠した・設定狙い専用）は見ない",
+      judge_checker_texts({"visible": False, "texts": []}) == [])
+    t("　入力欄が見えているのに文が読めなければ OK にしない（空・読み取りなし・壊れた形）",
+      judge_checker_texts({"visible": True, "texts": []}) != []
+      and judge_checker_texts(_r19("")) != [] and judge_checker_texts(None) != [])
+    t("　R19 は check_one から必ず呼ばれる",
+      "judge_checker_texts(page.evaluate(CHECKER_TEXTS_JS))" in __import__("inspect").getsource(check_one))
+    # ★★描画が終わった印を待つ★★（2026-12-25・0.5秒の決め打ちで見せかけの赤が3日続いた）
+    class _PageDone:
+        def wait_for_function(self, _js, timeout=0):
+            return True
+    class _PageNever:
+        def wait_for_function(self, _js, timeout=0):
+            raise TimeoutError("timeout")
+    t("★★描画が終わった印が出れば True・出なければ False（黙って通さない）★★",
+      wait_rendered(_PageDone()) is True and wait_rendered(_PageNever()) is False)
+    _src1 = __import__("inspect").getsource(check_one)
+    t("　check_one は印を待ち、出なければ R0 の赤にする",
+      "rendered = wait_rendered(page)" in _src1 and "if not rendered:" in _src1 and "R0: " in _src1)
+    t("　印が出なければ、ほかの検査へ進まずに R0 だけを返す（描画の途中の姿を読んだ赤を並べない）",
+      "印が出ません）\")\n        return ngs" in _src1)
+    # ★★目次の期待値：出ない箱を目次に並べない★★（2026-12-25）
+    _m_none = {"slug": "zzz_x", "name": "x"}
+    _m_ck = {"slug": "zzz_x", "name": "x", "strategy": "通常500G〜", "checker": {"normal": {"good": 500}}}
+    t("★★チェッカーのデータが無い機種は「狙い目チェッカー」が目次に出ない・箱も狙い目の文も無ければ「狙い目早見表」も出ない★★",
+      expected_toc(_m_none, {"sections": []}, {})[:1] == ["基本情報"])
+    t("　チェッカーのデータと狙い目の文がある機種は、今までどおり両方出る",
+      expected_toc(_m_ck, {"sections": []}, {})[:3] == ["狙い目チェッカー", "狙い目早見表", "基本情報"])
+    import build_machine_pages as _bmp19
+    t("★★要約の箱が無い機種は、狙い目の文を「狙い目」の箱として出す（「天井」の見出しで出さない・「ヤメ時 -」を並べない）★★",
+      _bmp19.summary_boxes_of({"strategy": "通常500G〜"}, {})
+      == [{"label": "狙い目", "role": "target", "value": "通常500G〜"}])
+    t("　要約の箱があればそれを出す／箱も狙い目の文も無ければ空（早見表の枠ごと隠す）",
+      _bmp19.summary_boxes_of({"strategy": "通常500G〜"}, {"summaryBoxes": [{"label": "天井", "value": "999G"}]})
+      == [{"label": "天井", "value": "999G"}]
+      and _bmp19.summary_boxes_of({}, {}) == [] and _bmp19.summary_boxes_of({"strategy": ""}, {"summaryBoxes": []}) == [])
+    t("　チェッカーの箱を出すのは、機種行に checker がある機種だけ（無い・空・形が違うものは出さない）",
+      _bmp19.has_checker_data({"checker": {"normal": {"good": 500}}}) is True
+      and _bmp19.has_checker_data({}) is False and _bmp19.has_checker_data({"checker": {}}) is False
+      and _bmp19.has_checker_data({"checker": None}) is False)
+    t("　要約の箱があれば、狙い目の文が無くても「狙い目早見表」は出る",
+      "狙い目早見表" in expected_toc(_m_none, {"sections": [], "summaryBoxes": [{"label": "天井", "value": "999G"}]}, {}))
     print(f"{ran[0]}/{ran[0]} 合格" if ok_all else "不合格あり")
     return 0 if ok_all else 1
 
