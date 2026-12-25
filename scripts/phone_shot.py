@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import local_paths as _lp  # noqa: E402
+from audit_render import wait_rendered  # noqa: E402  ★描画完了の待ち方は1か所★
 
 OUT_DIR = os.path.join(_lp.OPS, "shots")
 _SLUG = re.compile(r"^[a-z0-9_]+$")
@@ -113,6 +114,10 @@ def shoot_one(page, slug: str, kind: str, url: str, out: str, width: int, mname:
         why = response_problem(getattr(resp, "status", None) if resp is not None else None, url, page.url)
         if why:
             raise RuntimeError(why)
+        # ★記事ページは、描画が最後まで終わった印を待つ★（2026-12-26・直す前は0.8秒の決め打ちで、PCが混むと描きかけを撮れた）
+        if kind == "article" and not wait_rendered(page):
+            raise RuntimeError("ページの描画が最後まで終わりません")
+        # ポチポチくんの画面には印が無い／記事ページも、あとから届くもの（最終更新の日付など）がある
         page.wait_for_timeout(800)
         # ★待ったあとに、いまいるページをもう一度確かめる★（Codexの2回目＝待つ間に別のページへ移ると通っていた）
         why = response_problem(200, url, page.url)
@@ -214,7 +219,8 @@ def _selftest() -> int:
             self.status = s
 
     class _Page:
-        def __init__(self, status=200, move_to=None, h1="L東京喰種", title="", sh=2000, move_late=None):
+        def __init__(self, status=200, move_to=None, h1="L東京喰種", title="", sh=2000, move_late=None, done=True):
+            self._done = done
             self.url, self._st, self._mv, self._h1, self._ti, self._sh = "", status, move_to, h1, title, sh
             self._late = move_late
             self.shots = []
@@ -222,6 +228,10 @@ def _selftest() -> int:
         def goto(self, url, **_k):
             self.url = url
             return _Resp(self._st) if self._st is not None else None
+
+        def wait_for_function(self, _js, timeout=0):
+            if not self._done:
+                raise TimeoutError("timeout")
 
         def wait_for_timeout(self, _ms):
             if self._mv:
@@ -247,6 +257,9 @@ def _selftest() -> int:
             return shoot_one(pg, "x", kind, u, o, 390, "L東京喰種"), len(pg.shots)
 
     t("　正しいページは撮れて 0（縦2000px＝2枚）", _run(_Page()) == (0, 2))
+    t("★★記事ページは、描画が終わった印が出なければ撮らず失敗（描きかけを撮らない）★★", _run(_Page(done=False)) == (1, 0))
+    t("　ポチポチくんの画面は印が無いので、印を求めない",
+      _run(_Page(h1="", title="L東京喰種 小役カウンター ポチポチくん | うちどころ。", done=False), "pochi") == (0, 2))
     t("★404 のページは1枚も撮らず失敗★", _run(_Page(status=404)) == (1, 0))
     t("★待つ間に別のページへ移ったら撮らず失敗★", _run(_Page(move_to="http://localhost:8000/machines/y/")) == (1, 0))
     t("★見出しが別の機種なら撮らず失敗★", _run(_Page(h1="L東京喰種2")) == (1, 0))

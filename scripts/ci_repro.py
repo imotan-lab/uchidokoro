@@ -29,6 +29,8 @@
     python scripts/ci_repro.py              # いまの作業ツリーで
     python scripts/ci_repro.py --clone      # 綺麗な写しを作って（CIに最も近い）
     python scripts/ci_repro.py --audits     # Repository audits も流す
+    python scripts/ci_repro.py --selftests-only [--jobs 4]
+        # ★自己試験の段だけ★を、写しを分けて同時に流す（壊し方の段は push の関所とCIに任せる）
 """
 from __future__ import annotations
 
@@ -39,6 +41,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 
 # ★★自分の出力は必ず utf-8★★（2026-08-24・自分で踏んだ）
 #   ★結果をファイルへ落とすと、Windowsの既定（cp932）で書かれる★。
@@ -290,7 +294,7 @@ def _run(cmds: list, root: str, no_net: bool, extra_env=None) -> list:
     # ★★控えの有無という食い違い★★（2026-08-24・実際にCIが2回赤くなった）
     #   ★手元には控えがあり、CIの機械には無い★。
     #   OSの違いは手元では再現できないが、**これは再現できる**。
-    if os.environ.get("UCHI_EMPTY_DOCS"):
+    if os.environ.get("UCHI_EMPTY_DOCS") and "UCHIDOKORO_DOCS" not in (extra_env or {}):
         import tempfile as _tf2
         env["UCHIDOKORO_DOCS"] = _tf2.mkdtemp(prefix="ci_empty_docs_")
     sc = None
@@ -333,6 +337,117 @@ def _run(cmds: list, root: str, no_net: bool, extra_env=None) -> list:
             import shutil as _sh2
             _rmtree_hard(os.path.dirname(sc))
     return bad
+
+
+# ★★自己試験の段だけを、写しを分けて同時に流す★★（2026-12-26）
+#   ★なぜ要るか★＝土台のファイルを触った日は、壊し方の段が空から回って2時間級になり、
+#   push の前に最後まで流し切れなかった（2026-12-25は41分で止めた）。
+#   自己試験の段だけなら、1本ずつ流しても約14分。写しを分ければさらに短い。
+#   ★同じフォルダの中で同時に流さない★＝試験どうしが同じ場所を奪い合って落ちる（罠㊷）。
+#   だから仕事をする係ごとに、作業ツリーの写し・記録の置き場を別にする。
+def split_setup(cmds: list) -> tuple:
+    """★純関数★ (どの写しでも先に要る準備, 手分けしてよい試験)
+
+    準備＝控えの初期化（--init）。CI では1台の機械で先に流れるので、写しを分けたら写しごとに要る。
+    """
+    setup = [c for c in cmds if "--init" in str(c).split()]
+    return setup, [c for c in cmds if c not in setup]
+
+
+def run_split(cmds: list, slots: list, runner, slow=()) -> tuple:
+    """試験を手の空いた係へ順に渡す → (落ちたもの, 1本ずつの秒数)
+
+    runner(コマンドの並び, 係) → 落ちたもの（_run と同じ形）
+    ★1本でも流し漏れたら赤にする★（係が途中で倒れても、緑で終わらせない）。
+    """
+    setup, rest = split_setup(cmds)
+    # ★時間のかかるものから渡す★（最後に残ると、それだけを待つことになる）
+    queue = sorted(range(len(rest)), key=lambda i: (not any(x in rest[i] for x in slow), i))
+    lock = threading.Lock()
+    bad, took, done = [], [], set()
+
+    def work(slot):
+        try:
+            b = runner(setup, slot) if setup else []
+            if b:
+                with lock:
+                    bad.extend(b)
+                return                    # 準備ができない写しの結果は、証拠にならない
+            while True:
+                with lock:
+                    if not queue:
+                        return
+                    i = queue.pop(0)
+                t0 = time.time()
+                b = runner([rest[i]], slot)
+                with lock:
+                    done.add(i)
+                    took.append((time.time() - t0, rest[i]))
+                    bad.extend(b)
+        except Exception as e:            # noqa: BLE001
+            with lock:
+                bad.append((f"係 {slot} が途中で止まりました", "", f"{type(e).__name__}: {e}"))
+
+    ths = [threading.Thread(target=work, args=(x,)) for x in slots]
+    for th in ths:
+        th.start()
+    for th in ths:
+        th.join()
+    missed = [rest[i] for i in range(len(rest)) if i not in done]
+    bad += [(c, "", "★この試験は流れていません★") for c in missed]
+    return bad, sorted(took, reverse=True)
+
+
+def _work_copy(src: str, root: str) -> None:
+    """作業ツリーの写しを作る（追跡ファイル＋まだ add していない新しいファイル＋.git）。
+
+    ★本物の GitHub へは送れない写しにする★（mutation_check.block_real_push・できなければ例外）。
+    """
+    import mutation_check as _mc
+    r = subprocess.run(["git", "-C", src, "ls-files", "-z", "-c", "-o", "--exclude-standard"],
+                       capture_output=True)
+    rels = sorted({x for x in r.stdout.decode("utf-8").split("\0") if x})
+    if r.returncode != 0 or len(rels) < 100:
+        raise RuntimeError(f"写しを作れません（git ls-files の結果が {len(rels)} 件）")
+    for rel in rels:
+        a, b = os.path.join(src, rel), os.path.join(root, rel)
+        if os.path.isfile(a):             # index にあるが手元に無い（消した直後など）は飛ばす
+            os.makedirs(os.path.dirname(b), exist_ok=True)
+            shutil.copy2(a, b)
+    shutil.copytree(os.path.join(src, ".git"), os.path.join(root, ".git"))
+    _mc.block_real_push(root)
+
+
+def selftests_only(cmds: list, src: str, no_net: bool, jobs: int) -> tuple:
+    """自己試験の段だけを jobs 個の写しで同時に流す → (落ちたもの, 1本ずつの秒数)"""
+    import mutation_check as _mc
+    tmp = tempfile.mkdtemp(prefix="ci_self_")
+    try:
+        envs = {}
+
+        def make(k):
+            root = os.path.join(tmp, str(k), "repo")
+            _work_copy(src, root)
+            env = {"PYTHONDONTWRITEBYTECODE": "1", **_mc.no_push_git_env(os.environ)}
+            for name, sub in (("UCHIDOKORO_LOGS", "logs"), ("UCHIDOKORO_RESEARCH", "research")):
+                env[name] = os.path.join(tmp, str(k), sub)
+                os.makedirs(env[name], exist_ok=True)
+            if os.environ.get("UCHI_EMPTY_DOCS"):
+                env["UCHIDOKORO_DOCS"] = os.path.join(tmp, str(k), "docs")
+                os.makedirs(env["UCHIDOKORO_DOCS"], exist_ok=True)
+            envs[k] = (root, env)
+
+        ths = [threading.Thread(target=make, args=(k,)) for k in range(jobs)]
+        for th in ths:
+            th.start()
+        for th in ths:
+            th.join()
+        if len(envs) != jobs:
+            raise RuntimeError(f"写しが {len(envs)}/{jobs} 個しかできませんでした")
+        return run_split(cmds, list(range(jobs)),
+                         lambda cs, k: _run(cs, envs[k][0], no_net, envs[k][1]), _mc.SLOW)
+    finally:
+        _rmtree_hard(tmp)
 
 
 def selftest() -> int:
@@ -432,6 +547,32 @@ def selftest() -> int:
     t("　コメントや入れ物の行は読み飛ばす",
       not any("set -euo" in x for x in _fb)
       and not any("コメント" in x for x in _fb))
+    # ★★自己試験の段だけを、写しを分けて流す★★（2026-12-26）
+    _sc = ["python a.py --selftest", "python c.py --init --if-missing", "python slow.py --selftest",
+           "python b.py --selftest"]
+    _calls = []
+
+    def _fake_run(cs, k):
+        _calls.extend((c, k) for c in cs)
+        if any("boom" in c for c in cs):
+            raise RuntimeError("係が倒れた")
+        return [(c, "", "赤") for c in cs if "red" in c]
+    _bad, _took = run_split(_sc, [0, 1, 2], _fake_run, ("slow.py",))
+    t("★★手分けしても、どの試験もちょうど1回ずつ流す★★",
+      _bad == [] and sorted(c for c, _k in _calls if "--init" not in c) == sorted(x for x in _sc if "--init" not in x)
+      and len(_took) == 3)
+    t("★控えの初期化は、写しごとに必ず先に流す★",
+      all([c for c, k in _calls if k == n][0].endswith("--init --if-missing") for n in (0, 1, 2)))
+    _calls.clear()
+    run_split(_sc, [0], _fake_run, ("slow.py",))
+    t("　時間のかかる試験から先に渡す", _calls[1][0] == "python slow.py --selftest")
+    t("★★落ちた試験は、手分けしても赤のまま返す★★",
+      [x[0] for x in run_split(["python red.py", "python ok.py"], [0, 1], _fake_run)[0]] == ["python red.py"])
+    _bm = run_split(["python boom.py", "python x.py", "python y.py"], [0], _fake_run)[0]
+    t("★★係が途中で倒れたら、流れなかった試験を全部赤にする（緑で終わらせない）★★",
+      {"python boom.py", "python x.py", "python y.py"} <= {x[0] for x in _bm})
+    t("★準備に失敗した写しでは試験を流さず、流れなかった試験として赤にする★",
+      "python x.py" in {x[0] for x in run_split(["python red.py --init", "python x.py"], [0], _fake_run)[0]})
     print(f"{ran[0]}/{ran[0]} 合格" if ok_all else "不合格あり")
     return 0 if ok_all else 1
 
@@ -448,9 +589,19 @@ def main() -> int:
                     help="通信を断たない（ふだんは断つ）")
     ap.add_argument("--selftest", action="store_true",
                     help="この道具自身の試験")
+    ap.add_argument("--selftests-only", action="store_true",
+                    help="★自己試験の段だけ★を流す（壊し方の段は流さない）")
+    ap.add_argument("--jobs", type=int, default=4,
+                    help="--selftests-only のとき、写しをいくつ作って同時に流すか（1〜8）")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if a.selftests_only and a.audits:
+        print("★--selftests-only と --audits は一緒に使えません★（監査は通しのほうで流してください）")
+        return 2
+    if not 1 <= a.jobs <= 8:
+        print("★--jobs は 1〜8 です★")
+        return 2
     if a.empty_docs:
         os.environ["UCHI_EMPTY_DOCS"] = "1"
 
@@ -477,8 +628,11 @@ def main() -> int:
         print("  （この形はこの道具では再現できません。"
               "ワークフローの書き方を戻すか、この道具を直してください）")
         return 2
+    if a.selftests_only:
+        groups = []
     print(f"CIが流す検査: {len(cmds)} 本"
-          + f"＋分担の工程 {len(mut_cmds)} 本×{len(groups)} 台"
+          + ("（★自己試験の段だけ★）" if a.selftests_only else "")
+          + (f"＋分担の工程 {len(mut_cmds)} 本×{len(groups)} 台" if groups else "")
           + ("（通信あり）" if a.with_net else "（★通信なし★）"))
 
     root, tmp = BASE, None
@@ -500,7 +654,13 @@ def main() -> int:
                            capture_output=True)
     print()
     try:
-        bad = _run(cmds, root, not a.with_net)
+        if a.selftests_only:
+            _t0 = time.time()
+            bad, took = selftests_only(cmds, root, not a.with_net, a.jobs)
+            print(f"\nかかった時間: {time.time() - _t0:.0f}秒（写し {a.jobs} 個）／長いもの: "
+                  + "・".join(f"{c.split()[1].split('/')[-1]} {n:.0f}秒" for n, c in took[:4]))
+        else:
+            bad = _run(cmds, root, not a.with_net)
         # ★CIと同じく、台ごとに別の機械として流す★（控えも台ごとに空から）
         for name, k in groups:
             print(f"--- {MUT_STEP}（{name}={k}）---")
@@ -511,7 +671,11 @@ def main() -> int:
 
     print()
     if not bad:
-        print("★全部通りました（CIと同じ条件）★")
+        if a.selftests_only:
+            # ★流していない段があることを必ず言う★（「全部通った」と読ませない）
+            print("★自己試験の段は全部通りました★（★壊し方の段と監査は流していません★）")
+        else:
+            print("★全部通りました（CIと同じ条件）★")
         # ★★同じ条件ではない部分を、毎回はっきり言う★★
         #   （2026-08-21・実際にこれで8コミットぶんCIが赤くなった）
         #   ★何が起きたか★＝「動いている処理の目印は奪えない」という試験を

@@ -1636,8 +1636,20 @@ def selftest() -> int:
     _src1 = __import__("inspect").getsource(check_one)
     t("　check_one は印を待ち、出なければ R0 の赤にする",
       "rendered = wait_rendered(page)" in _src1 and "if not rendered:" in _src1 and "R0: " in _src1)
-    t("　印が出なければ、ほかの検査へ進まずに R0 だけを返す（描画の途中の姿を読んだ赤を並べない）",
-      "印が出ません）\")\n        return ngs" in _src1)
+    # ★文字が在るかではなく、本物の check_one を動かして確かめる★（罠⑥・2026-12-26）
+    class _PageStuck(_PageNever):
+        def on(self, *_a, **_k):
+            pass
+        def goto(self, *_a, **_k):
+            pass
+        def __getattr__(self, name):          # 印が出ていないのに先の検査へ進んだら、ここで分かる
+            raise RuntimeError(f"描画の途中のページを読みに行きました: {name}")
+    try:
+        _stuck = check_one(_PageStuck(), {"slug": "zzz_x", "name": "x"})
+    except Exception as _e:                   # noqa: BLE001
+        _stuck = [f"例外: {_e}"]
+    t("★★印が出なければ、ほかの検査へ進まずに R0 だけを返す（描画の途中の姿を読んだ赤を並べない）★★",
+      len(_stuck) == 1 and _stuck[0].startswith("R0: "))
     # ★★目次の期待値：出ない箱を目次に並べない★★（2026-12-25）
     _m_none = {"slug": "zzz_x", "name": "x"}
     _m_ck = {"slug": "zzz_x", "name": "x", "strategy": "通常500G〜", "checker": {"normal": {"good": 500}}}

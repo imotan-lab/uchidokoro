@@ -16045,6 +16045,49 @@ MUTATIONS = [
         "after": "            _forms = same_number_forms(token)",
         "run": ["scripts/confirmed_values.py"],
     },
+    # ─── 2026-12-26・総点検の残り（表示の検査の守り3つ／自己試験だけを手分けして流す／画面写しの待ち方）──
+    {
+        "why": '★判定の文の null を、語の境目つきで探す（★「目安はnullG〜」が日本語にはさまれて素通りする★）★',
+        "file": "scripts/audit_render.py",
+        "before": 'BROKEN_TEXT_RE = re.compile(r"undefined|NaN|\\[object |null")',
+        "after": 'BROKEN_TEXT_RE = re.compile(r"undefined|NaN|\\[object |\\bnull\\b")',
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": '★数値を入れる前に判定の文を空にしない（★判定が途中で落ちた欄で、前の欄の文を読んで合格にする★）★',
+        "file": "scripts/audit_render.py",
+        "before": "      if (rt) rt.textContent = '';   //",
+        "after": '      //',
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": '★描画完了の印が出なくても先の検査へ進む（★描きかけのページを読んだ見せかけの赤が並ぶ★）★',
+        "file": "scripts/audit_render.py",
+        "before": '        return ngs                        # 描画の途中の姿',
+        "after": '        pass                        # 描画の途中の姿',
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": '★自己試験の手分けで、流れなかった試験を数えない（★係が途中で倒れても緑で終わる★）★',
+        "file": "scripts/ci_repro.py",
+        "before": '    missed = [rest[i] for i in range(len(rest)) if i not in done]',
+        "after": '    missed = []',
+        "run": ["scripts/ci_repro.py"],
+    },
+    {
+        "why": '★写しごとの準備（控えの初期化）を先に流さない（★控えの無い写しで試験が落ちる・見せかけの赤になる★）★',
+        "file": "scripts/ci_repro.py",
+        "before": '            b = runner(setup, slot) if setup else []',
+        "after": '            b = []',
+        "run": ["scripts/ci_repro.py"],
+    },
+    {
+        "why": '★画面写しが、記事ページの描画完了の印を待たない（★PCが混むと描きかけの姿を撮って「撮れた」にする★）★',
+        "file": "scripts/phone_shot.py",
+        "before": '        if kind == "article" and not wait_rendered(page):',
+        "after": '        if False:',
+        "run": ["scripts/phone_shot.py"],
+    },
 ]
 
 
