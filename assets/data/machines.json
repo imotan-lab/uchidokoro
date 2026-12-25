@@ -16700,25 +16700,28 @@
    "ceiling_state": "PRESENT",
    "confirmed_topics": [
     "ceiling",
+    "cz",
     "gameplay",
+    "setting",
     "spec"
    ],
    "pending_topics": [
-    "cz",
-    "setting",
     "strategy",
     "reset"
    ],
    "reason_codes": [],
    "claims": [
     "at:MAIN_AT",
+    "at_prob",
     "ceiling:GAME:",
+    "cz:時雨決戦",
     "games_per_50",
-    "payout_range"
+    "payout_range",
+    "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-24",
-   "input_digest": "sha256:14f37219d0dccf4a279a693c201c2d85e4a7d4cb81813c9b39d67097f82178a0"
+   "decided_at": "2026-12-26",
+   "input_digest": "sha256:06ba32a713343a6e183bcdd4e27a27e172cdc488843c88b6641cb2e7096d458d"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-01-25",
