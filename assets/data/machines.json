@@ -9067,7 +9067,8 @@
     ],
     "suruMax": 4
    },
-   "limit": 1190
+   "limit": 1190,
+   "coinRate": 32
   },
   "limit": 1190,
   "original": {
