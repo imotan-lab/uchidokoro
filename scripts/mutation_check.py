@@ -12950,6 +12950,13 @@ MUTATIONS = [
         "run": ["scripts/owner_questions.py"],
     },
     {
+        "why": "★運営者への質問：本文を変えて出し直しても、聞いた日時を古いまま出す（前の結論で閉じてしまう・Codex）★",
+        "file": "scripts/owner_questions.py",
+        "before": "            if it.get(\"detail\") != detail:\n",
+        "after": "            if False:\n",
+        "run": ["scripts/owner_questions.py"],
+    },
+    {
         "why": "★運営者への質問：題の違う質問まで閉じる★",
         "file": "scripts/owner_questions.py",
         "before": "    hits = [it for it in d[\"items\"] if it.get(\"title\") == title and not _closed(it)]\n",

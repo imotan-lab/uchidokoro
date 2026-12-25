@@ -75,6 +75,10 @@ def add(path: Path, title: str, detail: str) -> int:
             if it.get("detail") == detail and it.get("sent_at"):
                 print(f"#{it['id']} は同じ本文で送り済みです（届け直しません）")
                 return it["id"]
+            # ★本文が変わった日時を残す★（Codexの指摘＝控えた日時が古いままだと、出し直す前の2AIの結論で
+            #   新しい内容の質問まで閉じてしまう）
+            if it.get("detail") != detail:
+                it["asked_at"] = _now()
             it["detail"] = detail
             it.pop("sent_at", None)
             _save(path, d)
@@ -105,6 +109,11 @@ def open_items(path: Path) -> list:
     （沖ドキ!DUOアンコール＝12/24に2AIで片づいたのに、翌朝も「返事がありません」とメールした）。
     """
     return [it for it in _load(path)["items"] if not _closed(it)]
+
+
+def asked_at(it: dict) -> str:
+    """いまの本文で聞いた日時（出し直して本文が変わっていれば、変わった日時）"""
+    return str(it.get("asked_at") or it.get("created_at") or "不明")
 
 
 UNANSWERED_DAYS = 7
@@ -263,8 +272,17 @@ def selftest() -> int:
         mark(p, f, "sent_at")
         t("★★同じ題・同じ本文で出し直しても、送った印を消さない（届け直さない）★★（同じ質問が3回届いた）",
           add(p, "同じ本文", "本文はこのまま") == f and f not in [i["id"] for i in pending(p)])
+        _da = _load(p)
+        for _it in _da["items"]:
+            if _it["id"] == f:
+                _it["created_at"] = "2026-11-01 09:00:00"
+        _save(p, _da)
+        t("　（前提）本文が同じ間は、聞いた日時は最初のまま",
+          [asked_at(i) for i in open_items(p) if i["id"] == f] == ["2026-11-01 09:00:00"])
         t("　本文が変われば届け直す", add(p, "同じ本文", "本文が変わった") == f
           and f in [i["id"] for i in pending(p)])
+        t("★★本文を変えて出し直した質問は、聞いた日時も新しくなる★★（出し直す前の2AIの結論で閉じない・Codexの指摘）",
+          [asked_at(i) > "2026-11-01 09:00:00" for i in open_items(p) if i["id"] == f] == [True])
         g = add(p, "zzz: 再現できません", "詰まった")
         g2 = add(p, "zzz: 再現できませんX", "題が少し違う")   # ★閉じる前から開いている、題の一部が同じ質問★
         mark(p, g, "sent_at")
@@ -354,7 +372,7 @@ def main() -> int:
     if a.cmd == "open":
         items = open_items(STORE)
         for it in items:
-            print(f"#{it['id']} {it['title']}（控えた日時 {it.get('created_at') or '不明'}・送った日 {str(it.get('sent_at') or 'まだ')[:10]}）\n{it['detail']}\n")
+            print(f"#{it['id']} {it['title']}（いまの本文で聞いた日時 {asked_at(it)}・送った日 {str(it.get('sent_at') or 'まだ')[:10]}）\n{it['detail']}\n")
         print(f"閉じていない質問 {len(items)}件（★記事の質問で、全部の論点に2AIの結論が出て公開まで済んだものは retract で閉じる。"
               "運営者にしか決められないものは閉じない★）"
               if items else "閉じていない質問はありません")
