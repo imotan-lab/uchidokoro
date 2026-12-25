@@ -384,6 +384,18 @@
    "at": "2026-12-26",
    "seq": 38,
    "had_checker": true
+  },
+  {
+   "slug": "sengoku_otome4",
+   "mode": "suru",
+   "why": "5スルー以上は大手3社が0Gからで一致。1〜4スルーは5.6枚持ちメダルの回数別の表から割れた所を深い方にし、0スルーは通常の線と同じにした",
+   "judges": [
+    "claude",
+    "codex"
+   ],
+   "at": "2026-12-26",
+   "seq": 39,
+   "had_checker": true
   }
  ]
 }
