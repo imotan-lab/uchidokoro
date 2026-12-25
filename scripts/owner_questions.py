@@ -11,6 +11,10 @@
   python scripts/owner_questions.py add --title-file <題> --detail-file <本文>
       本文＝いまの記事の文／Claude＝値・根拠URL・その文／Codex＝同／3回で足した材料／返事の仕方
   python scripts/owner_questions.py pending        # まだ届いていない質問（無ければ「ありません」）
+  python scripts/owner_questions.py open           # まだ閉じていない質問を全部（送り済みも・日数を問わない）
+  python scripts/owner_questions.py retract --id 3 --by claude,codex --why-file <2AIの結論>
+      ★★2AIで結論が出たら、運営者の答えを待たずにこれで閉じる★★（2026-12-25・運営者の指示）。
+      ★閉じないもの★＝方針・お金・広告・規約・人が読むしかない外の事実（運営者にしか決められない）
   python scripts/owner_questions.py sent --id 3    # メールを送れたときだけ
   python scripts/owner_questions.py answered --id 3 --note-file <運営者の答え>   # 対話セッションが記録する
   python scripts/owner_questions.py --selftest
@@ -91,6 +95,16 @@ def _closed(it: dict) -> bool:
 
 def pending(path: Path) -> list:
     return [it for it in _load(path)["items"] if not it.get("sent_at") and not _closed(it)]
+
+
+def open_items(path: Path) -> list:
+    """★まだ閉じていない質問を全部★（送り済みも・送った日から何日かも問わない・2026-12-25）
+
+    なぜ＝pending は届いていないもの、unanswered は7日たったものしか出さず、送った直後の質問は
+    どちらにも出なかった。朝のタスクが2AIで片づけても開いていることに気づけず、質問が残った
+    （沖ドキ!DUOアンコール＝12/24に2AIで片づいたのに、翌朝も「返事がありません」とメールした）。
+    """
+    return [it for it in _load(path)["items"] if not _closed(it)]
 
 
 UNANSWERED_DAYS = 7
@@ -229,6 +243,8 @@ def selftest() -> int:
         t("　答えが出た質問と同じ題でも、新しい質問として控える", c != a)
         e = add(p, "別の天井", "Claude=1/2／Codex=3/4")
         mark(p, e, "sent_at")
+        t("★★送ったばかりの質問も、送っていない質問も、閉じるまで open に出る★★（答えが出た質問は出ない）",
+          [i["id"] for i in open_items(p)] == [c, e])
         _d = _load(p)
         for _it in _d["items"]:
             if _it["id"] == e:
@@ -242,6 +258,7 @@ def selftest() -> int:
         t("★★2AIで片づいた質問は取り下げられ、答えの無い一覧から外れる★★",
           retract(p, e, "2AIで落としてよいと決めて片づいたので聞く必要が無い", ["claude", "codex"]) == 0
           and unanswered(p, "2026-11-09T09:00:00") == [])
+        t("　2AIで閉じた質問は open にも出ない", [i["id"] for i in open_items(p)] == [c])
         f = add(p, "同じ本文", "本文はこのまま")
         mark(p, f, "sent_at")
         t("★★同じ題・同じ本文で出し直しても、送った印を消さない（届け直さない）★★（同じ質問が3回届いた）",
@@ -312,6 +329,7 @@ def main() -> int:
     p.add_argument("--detail-file", required=True)
     sub.add_parser("pending")
     sub.add_parser("unanswered")
+    sub.add_parser("open")
     p = sub.add_parser("retract")
     p.add_argument("--id", type=int, required=True)
     p.add_argument("--why-file", required=True)
@@ -332,6 +350,14 @@ def main() -> int:
             print("運営者への質問で、まだ届いていないものはありません")
         for it in items:
             print(f"#{it['id']} {it['title']}\n{it['detail']}\n")
+        return 0
+    if a.cmd == "open":
+        items = open_items(STORE)
+        for it in items:
+            print(f"#{it['id']} {it['title']}（控えた日時 {it.get('created_at') or '不明'}・送った日 {str(it.get('sent_at') or 'まだ')[:10]}）\n{it['detail']}\n")
+        print(f"閉じていない質問 {len(items)}件（★記事の質問で、全部の論点に2AIの結論が出て公開まで済んだものは retract で閉じる。"
+              "運営者にしか決められないものは閉じない★）"
+              if items else "閉じていない質問はありません")
         return 0
     if a.cmd == "unanswered":
         items = unanswered(STORE)

@@ -12943,6 +12943,13 @@ MUTATIONS = [
         "run": ["scripts/owner_questions.py"],
     },
     {
+        "why": "★運営者への質問：送り済みの質問を「閉じていない質問」に出さない（2AIで片づいても閉じ忘れる・12/25）★",
+        "file": "scripts/owner_questions.py",
+        "before": "    return [it for it in _load(path)[\"items\"] if not _closed(it)]\n",
+        "after": "    return [it for it in _load(path)[\"items\"] if not _closed(it) and not it.get(\"sent_at\")]\n",
+        "run": ["scripts/owner_questions.py"],
+    },
+    {
         "why": "★運営者への質問：題の違う質問まで閉じる★",
         "file": "scripts/owner_questions.py",
         "before": "    hits = [it for it in d[\"items\"] if it.get(\"title\") == title and not _closed(it)]\n",
