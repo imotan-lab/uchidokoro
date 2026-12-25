@@ -16428,23 +16428,26 @@
    "confirmed_topics": [
     "ceiling",
     "gameplay",
+    "setting",
     "spec"
    ],
    "pending_topics": [
     "cz",
-    "setting",
     "strategy",
     "reset"
    ],
    "reason_codes": [],
    "claims": [
     "at:MAIN_AT",
+    "at:UPPER_AT",
+    "at_prob",
     "ceiling:GAME:",
-    "payout_range"
+    "payout_range",
+    "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-24",
-   "input_digest": "sha256:1559d4a040ccb6c7b8147d0f995f9a9d09f1b9e26c83c8c933341c550ab61cec"
+   "decided_at": "2026-12-26",
+   "input_digest": "sha256:efcdeaf963905b8a6241a85798a95a5c2da6c0cec25ba33f0466ae909c4b76a6"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-01-12",
