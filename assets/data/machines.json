@@ -16767,31 +16767,29 @@
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
-   "indexable": false,
+   "indexable": true,
    "machine_profile": "BONUS",
    "ceiling_state": "UNKNOWN",
    "confirmed_topics": [
+    "setting",
     "spec"
    ],
    "pending_topics": [
     "gameplay",
     "cz",
     "ceiling",
-    "setting",
     "strategy",
     "reset"
    ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2",
-    "NO_BONUS_PROB"
-   ],
+   "reason_codes": [],
    "claims": [
+    "bonus_prob",
+    "games_per_50",
     "payout_range"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-24",
-   "input_digest": "sha256:66e8b01583163f80c5998d050baab629c628e0fdf2cd77f1b419b76b0bcd77ef"
+   "decided_at": "2026-12-26",
+   "input_digest": "sha256:4262b0eaf7db2cde0456f90e61fa5cc11114a20bdf98e1a61b5abd789a6216ef"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-02-08",
@@ -16803,6 +16801,17 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5151 型式=未掲載 メーカー=メーシー 導入=2027-02-08 確認日=2026-12-24",
    "market_release_date": "2027-02-08"
+  },
+  "checker": {
+   "coinRate": 35.5,
+   "unit": "G",
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常"
+    }
+   ],
+   "normal": {}
   },
   "series": ""
  },
