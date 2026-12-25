@@ -1533,6 +1533,25 @@ const MACHINE_CONFIGS = {
       at: {1:1/370,2:1/355,4:1/296,5:1/262,6:1/245},
     }
   },
+  thunder_v: {
+    settings: [1, 2, 5, 6],
+    note: "BIG・REGは初当たりのみ数えます。ベル・スイカ・チェリーは通常時だけ数えます（BIG中・REG中は数えません）。",
+    fields: [
+      {"id": "big", "label": "BIG", "sub": "初当たりのみ", "rateKey": "big"},
+      {"id": "reg", "label": "REG", "sub": "初当たりのみ", "rateKey": "reg"},
+      {"id": "bell", "label": "ベル", "sub": "通常時のみ", "rateKey": "bell"},
+      {"id": "suika", "label": "スイカ", "sub": "通常時のみ", "rateKey": "suika"},
+      {"id": "cherry", "label": "チェリー", "sub": "通常時のみ", "rateKey": "cherry"},
+    ],
+    resultNote: "※設定は1/2/5/6の4段階です。REGの設定差が最も大きい材料です。",
+    rates: {
+      bell: {1:1/12.5,2:1/12.6,5:1/11.9,6:1/11.2},
+      big: {1:1/277.7,2:1/275.4,5:1/270.8,6:1/264.3},
+      cherry: {1:1/11.7,2:1/10.8,5:1/11.1,6:1/10.9},
+      reg: {1:1/434.0,2:1/394.8,5:1/344.9,6:1/313.6},
+      suika: {1:1/81.1,2:1/82.2,5:1/74.6,6:1/76.3},
+    }
+  },
   toaru_index2: {
     settings: [1, 2, 3, 4, 5, 6],
     fields: [
@@ -1794,21 +1813,6 @@ const MACHINE_CONFIGS = {
     resultNote: '※弱チェリー確率で設定推測。',
     rates: {
       cherry: {1:1/60.0, 2:1/57.7, 4:1/53.5, 5:1/51.7, 6:1/50.0}
-    }
-  },
-  thunder_v: {
-    note: 'BB・RBは初当たりのみカウント。ベルは通常時のみカウント。設定は1/2/5/6の4段階。',
-    fields: [
-      { id: 'big', label: 'BB回数', sub: '初当たりのみ', rateKey: 'big' },
-      { id: 'reg', label: 'RB回数', sub: '初当たりのみ', rateKey: 'reg' },
-      { id: 'bell', label: 'ベル合算回数', sub: '通常時のみ', rateKey: 'bell', ref: true }
-    ],
-    settings: [1,2,5,6],
-    resultNote: '※設定3/4は存在しない4段階設定です。',
-    rates: {
-      big:  {1:1/277.7, 2:1/275.4, 5:1/270.8, 6:1/264.3},
-      reg:  {1:1/434.0, 2:1/394.8, 5:1/344.9, 6:1/313.6},
-      bell: {1:1/12.5,  2:1/12.6,  5:1/11.9,  6:1/11.2}
     }
   },
   kizumonogatari: {
