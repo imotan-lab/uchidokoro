@@ -354,10 +354,10 @@ def split_setup(cmds: list) -> tuple:
     return setup, [c for c in cmds if c not in setup]
 
 
-def run_split(cmds: list, slots: list, runner, slow=()) -> tuple:
+def run_split(cmds: list, slots: list, run_cmds, slow=()) -> tuple:
     """試験を手の空いた係へ順に渡す → (落ちたもの, 1本ずつの秒数)
 
-    runner(コマンドの並び, 係) → 落ちたもの（_run と同じ形）
+    run_cmds(コマンドの並び, 係) → 落ちたもの（_run と同じ形）
     ★1本でも流し漏れたら赤にする★（係が途中で倒れても、緑で終わらせない）。
     """
     setup, rest = split_setup(cmds)
@@ -368,7 +368,7 @@ def run_split(cmds: list, slots: list, runner, slow=()) -> tuple:
 
     def work(slot):
         try:
-            b = runner(setup, slot) if setup else []
+            b = run_cmds(setup, slot) if setup else []
             if b:
                 with lock:
                     bad.extend(b)
@@ -379,7 +379,7 @@ def run_split(cmds: list, slots: list, runner, slow=()) -> tuple:
                         return
                     i = queue.pop(0)
                 t0 = time.time()
-                b = runner([rest[i]], slot)
+                b = run_cmds([rest[i]], slot)
                 with lock:
                     done.add(i)
                     took.append((time.time() - t0, rest[i]))

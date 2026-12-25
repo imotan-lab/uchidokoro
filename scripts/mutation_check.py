@@ -16077,7 +16077,7 @@ MUTATIONS = [
     {
         "why": '★写しごとの準備（控えの初期化）を先に流さない（★控えの無い写しで試験が落ちる・見せかけの赤になる★）★',
         "file": "scripts/ci_repro.py",
-        "before": '            b = runner(setup, slot) if setup else []',
+        "before": '            b = run_cmds(setup, slot) if setup else []',
         "after": '            b = []',
         "run": ["scripts/ci_repro.py"],
     },
