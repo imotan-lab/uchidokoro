@@ -2606,33 +2606,34 @@
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
-   "indexable": false,
+   "indexable": true,
    "machine_profile": "AT_CZ",
    "ceiling_state": "PRESENT",
    "confirmed_topics": [
     "ceiling",
+    "cz",
     "setting",
     "spec"
    ],
    "pending_topics": [
     "gameplay",
-    "cz",
     "strategy",
     "reset"
    ],
-   "reason_codes": [
-    "NO_UNIQUE_GAMEPLAY"
-   ],
+   "reason_codes": [],
    "claims": [
     "at_prob",
     "ceiling:GAME:CZ間",
     "ceiling:GAME:ST間",
+    "cz:resonancechance",
+    "cz:永遠なる魔女",
+    "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-21",
-   "input_digest": "sha256:5be0cef27b2c31daf26d913190807644257883390dd5345ebb4eb4cf28ee19bb"
+   "decided_at": "2026-12-26",
+   "input_digest": "sha256:bfe052c6367cdd1cab58d18fab3f0112775de6097f311c6b2c2f71d416dfc7b0"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
@@ -2651,6 +2652,7 @@
    "regulatory_model_code": "L魔女と野獣RV"
   },
   "checker": {
+   "coinRate": 29.9,
    "unit": "G",
    "modes": [
     {
