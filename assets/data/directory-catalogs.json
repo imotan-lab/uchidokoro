@@ -812,6 +812,56 @@
         "_checked_by": "claude,codex",
         "_recheck_by": "2027-06-20"
       }
+    },
+    "pachimaga": {
+      "name": "パチマガスロマガFREE",
+      "publisher_id": "pachimaga",
+      "surfaces": [
+        {
+          "url": "https://pachimaga.com/free/mach/maker-s/",
+          "kind": "機種ページの置き場（★巡回しない★・投稿欄の記録の結び付けだけ）"
+        }
+      ],
+      "status": "SOURCE_ONLY",
+      "_why": "★名鑑としては巡回しない★。2AIがその機種のページだと決めたURL（machine_sources に記録したもの、または claim_collect fetch に渡したもの）だけを材料として読む。ここに置くのは、投稿欄の見張り（監査53）が見る記録のため（2026-12-26）。",
+      "user_area": {
+        "hosts": [
+          "pachimaga.com"
+        ],
+        "drop": [
+          {
+            "id": "fan-voice"
+          },
+          {
+            "class": "fan-voice-section"
+          },
+          {
+            "class": "wip-hidden"
+          },
+          {
+            "class": "searchBox"
+          }
+        ],
+        "require_before": [
+          {
+            "class": "searchBox"
+          }
+        ],
+        "require_after": [
+          {
+            "class": "content-primary"
+          }
+        ],
+        "page_pattern": "^https://pachimaga\\.com/free/mach/maker-s/[^/]+/[^/]+\\.php$",
+        "markers": [
+          "ユーザー＆AI評価まとめ",
+          "ユーザーの声をAIで集計"
+        ],
+        "_why": "★FAN VOICE（X上の読者の声をAIで集計した評価と点数）を箱ごと落とす★。AIのまとめを出典に数えないため。★読者に見えない書きかけの箱（wip-hidden＝仮の点数・差し込み前の実戦データの枠）も落とす★。どちらも無いページがある（古い機種・情報の少ない新台）ので「必ずある箱」にはせず、落とし損ねは印（markers）で見張る。必ずある箱は全ページ共通の検索欄（searchBox）＝これが無ければページの作りが変わったと分かる。コメント欄・投稿フォーム・会員限定の部分は無い（検索の入力欄だけ）。実ページ7枚で確かめた（2026-12-26）。",
+        "_checked_at": "2026-12-26",
+        "_checked_by": "claude",
+        "_recheck_by": "2027-06-26"
+      }
     }
   }
 }

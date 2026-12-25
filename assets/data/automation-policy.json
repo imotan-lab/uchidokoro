@@ -310,6 +310,22 @@
    "recheck_by": "2027-06-20",
    "why": "flick7.net の別名（www つきでも同じページが出る）。理由は flick7.net と同じ。（2026-12-20・運営者「DMMにこだわる必要はない・大手サイトであればいい」）",
    "status": "APPROVED"
+  },
+  "pachimaga.com": {
+   "purpose": [
+    "claim_material"
+   ],
+   "path_prefixes": [
+    "/free/mach/maker-s"
+   ],
+   "method": "http_get",
+   "terms_url": "https://pachimaga.com/free/about/post.php",
+   "checked_at": "2026-12-26",
+   "checked_by": "claude",
+   "evidence_ref": "docs/tos_review_2026-12-26.md",
+   "recheck_by": "2027-06-26",
+   "why": "パチマガスロマガFREE（株式会社プラントピア）。利用規約にプログラムでの取得を禁じる条項は無い。第1条は著作権の一般条項（私的使用等の範囲を超えた無断の複製・転用・改変・公衆送信・販売の禁止）＝なな徹・パチ7と同じ扱いで、短い逐語引用と数値の照合だけに使う。robots.txt は /upload/ だけ不可。道筋はパチスロの機種ページだけ（maker-p はパチンコ）。★規約が改定されたら読み直す★（2026-12-26・運営者「パチマガだけ足して」）",
+   "status": "APPROVED"
   }
  }
 }
