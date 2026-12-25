@@ -14598,13 +14598,13 @@
    "title": "スロット ソードアート・オンライン 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "等価 CZ間210G〜 / スルー 1スルー450G〜／6スルー50G〜 / ボーナス間550G〜 / リセット後50G〜",
+  "strategy": "等価 CZ間320G〜 / スルー 1スルー320G〜／5スルー0G〜 / ボーナス間550G〜",
   "strategyByRate": {
-   "equal": "CZ間210G〜 / スルー 1スルー450G〜／6スルー50G〜 / ボーナス間550G〜 / リセット後50G〜",
-   "eq56": "CZ間210G〜 / スルー 1スルー450G〜／6スルー50G〜 / ボーナス間650G〜 / リセット後50G〜",
-   "rate55": "CZ間230G〜 / スルー 1スルー450G〜／6スルー50G〜 / ボーナス間650G〜 / リセット後50G〜",
-   "rate50": "CZ間260G〜 / スルー 1スルー450G〜／6スルー50G〜 / ボーナス間650G〜 / リセット後50G〜",
-   "rate45": "CZ間300G〜 / スルー 1スルー450G〜／6スルー50G〜 / ボーナス間720G〜 / リセット後50G〜"
+   "equal": "CZ間320G〜 / スルー 1スルー320G〜／5スルー0G〜 / ボーナス間550G〜",
+   "eq56": "CZ間340G〜 / スルー 1スルー320G〜／5スルー0G〜 / ボーナス間650G〜",
+   "rate55": "CZ間350G〜 / スルー 1スルー320G〜／5スルー0G〜 / ボーナス間650G〜",
+   "rate50": "CZ間360G〜 / スルー 1スルー320G〜／5スルー0G〜 / ボーナス間650G〜",
+   "rate45": "CZ間370G〜 / スルー 1スルー320G〜／5スルー0G〜 / ボーナス間720G〜"
   },
   "aliases": [
    "SAO",
@@ -14628,10 +14628,6 @@
     {
      "key": "bonus_gap",
      "label": "ボーナス間"
-    },
-    {
-     "key": "reset",
-     "label": "リセット後"
     }
    ],
    "hasSuru": true,
@@ -14660,74 +14656,77 @@
     }
    ],
    "cz": {
-    "excellent": 300,
-    "good": 210,
-    "caution": 150,
+    "excellent": 340,
+    "good": 320,
+    "caution": 220,
     "note": "CZ間400G消化でCZ当選。天井400G。",
     "byRate": {
      "eq56": {
-      "excellent": 300,
-      "good": 210,
-      "caution": 150
+      "excellent": 340,
+      "good": 340,
+      "caution": 290
      },
      "rate55": {
-      "excellent": 360,
-      "good": 230,
-      "caution": 160
+      "excellent": 350,
+      "good": 350,
+      "caution": 290
      },
      "rate50": {
-      "excellent": 400,
-      "good": 260,
-      "caution": 180
+      "excellent": 360,
+      "good": 360,
+      "caution": 300
      },
      "rate45": {
-      "excellent": 400,
-      "good": 300,
-      "caution": 210
+      "excellent": 370,
+      "good": 370,
+      "caution": 300
      }
-    }
+    },
+    "ceiling": 400,
+    "target": 320
    },
    "suru": {
     "suru": [
      {
       "count": 1,
-      "excellent": 600,
-      "good": 450,
-      "caution": 300
+      "excellent": 340,
+      "good": 320,
+      "caution": 220
      },
      {
       "count": 2,
-      "excellent": 500,
-      "good": 350,
+      "excellent": 340,
+      "good": 320,
       "caution": 220
      },
      {
       "count": 3,
-      "excellent": 400,
-      "good": 280,
-      "caution": 170
+      "excellent": 340,
+      "good": 320,
+      "caution": 220
      },
      {
       "count": 4,
-      "excellent": 300,
-      "good": 200,
-      "caution": 100
+      "excellent": 340,
+      "good": 320,
+      "caution": 220
      },
      {
       "count": 5,
-      "excellent": 200,
-      "good": 130,
-      "caution": 50
+      "excellent": 320,
+      "good": 0,
+      "caution": 0
      },
      {
       "count": 6,
-      "excellent": 100,
-      "good": 50,
+      "excellent": 0,
+      "good": 0,
       "caution": 0
      }
     ],
-    "note": "CZのスルー回数。ボーナス後の初回ボスバトル敗北後はCZ3スルーまでにボーナスに当選するため、この目安は当てはまりません。",
-    "suruMax": 6
+    "note": "CZのスルー回数ごとの、CZ間ゲーム数の目安（等価交換）です。ボーナス後の初回ボスバトル敗北後はCZ3スルーまでにボーナスに当選するため、この目安は当てはまりません。",
+    "suruMax": 6,
+    "ceiling": 400
    },
    "bonus_gap": {
     "excellent": 700,
@@ -14758,34 +14757,6 @@
     },
     "ceiling": 999,
     "target": 550
-   },
-   "reset": {
-    "excellent": 150,
-    "good": 50,
-    "caution": 20,
-    "note": "設定変更後はCZ間天井がランダムで短縮（一度CZに当選すると400G固定）。",
-    "byRate": {
-     "eq56": {
-      "excellent": 150,
-      "good": 50,
-      "caution": 20
-     },
-     "rate55": {
-      "excellent": 150,
-      "good": 50,
-      "caution": 20
-     },
-     "rate50": {
-      "excellent": 150,
-      "good": 50,
-      "caution": 20
-     },
-     "rate45": {
-      "excellent": 150,
-      "good": 50,
-      "caution": 20
-     }
-    }
    },
    "baseRateKey": "equal"
   },
