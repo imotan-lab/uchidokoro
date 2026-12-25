@@ -16838,23 +16838,24 @@
    "confirmed_topics": [
     "cz",
     "gameplay",
+    "setting",
     "spec"
    ],
    "pending_topics": [
     "ceiling",
-    "setting",
     "strategy",
     "reset"
    ],
    "reason_codes": [],
    "claims": [
     "at:MAIN_AT",
+    "at_prob",
     "cz:妖星の赤き牙",
     "payout_range"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-24",
-   "input_digest": "sha256:cecaab39c98ff974c33e416f92b8a103a7436b96058111759eb66c134764bdc3"
+   "decided_at": "2026-12-26",
+   "input_digest": "sha256:c8a85c70c208edd8dd56fb5f6a4cae66bdff71bc88f4c4df7c26f83ae930f206"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-03-01",
