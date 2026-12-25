@@ -13678,7 +13678,7 @@
    "title": "バジリスク絆2 天膳 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT（BT機）",
-  "strategy": "チェッカー基準 BC間230G〜 / BCスルー回数 0スルー230G〜／3スルー0G〜",
+  "strategy": "チェッカー基準 BC間250G〜 / BCスルー回数 0スルー250G〜／3スルー0G〜",
   "aliases": [
    "バジリスク天膳",
    "絆2天膳",
@@ -13703,28 +13703,30 @@
    ],
    "normal": {
     "excellent": 333,
-    "good": 230,
+    "good": 250,
     "caution": 150,
-    "note": "BC間333G+αで天井（BC当選）。BC7スルー後8回目でBT確定。"
+    "note": "BC間333G+αで天井（BC当選）。BC7スルー後8回目でBT確定。",
+    "ceiling": 333,
+    "target": 250
    },
    "through": {
     "suru": [
      {
       "count": 0,
       "caution": 150,
-      "good": 230,
+      "good": 250,
       "excellent": 333
      },
      {
       "count": 1,
       "caution": 150,
-      "good": 190,
+      "good": 250,
       "excellent": 333
      },
      {
       "count": 2,
-      "caution": 0,
-      "good": 150,
+      "caution": 150,
+      "good": 230,
       "excellent": 333
      },
      {
