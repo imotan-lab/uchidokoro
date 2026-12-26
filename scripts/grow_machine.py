@@ -742,6 +742,31 @@ def release_refined(old: str, new: str) -> bool:
     return len(o) == 7 and n.startswith(o + "-") and len(n) == 10
 
 
+def month_of_confirmed_day(day: str, page: str, url: str, verdict=None, lookup=None) -> bool:
+    """★機種ページが年月まで（page）で、登録の日付（day）を2AIが確かめ済みか★（2026-12-27・朝の更新タスク）
+
+    DMMの機種ページが「2027年01月下旬予定」のように日を書かない新台は、2AIが確かめたカレンダーの日付（1月25日）で
+    公開する。育成は機種ページの「2027-01」と比べて「登場年月が変わっています」と止まり、日が載るまで何も育たなかった（dmm_5172）。
+    ★通すのは次が全部そろうときだけ★＝page が年月・day がその月の日付・その機種の番号と日付への判断が CONFIRM
+    （判断の読み方は夜の新台と同じ release_verdict.month_verdict の1か所。UNDECIDED・判断なし・読めないときは通さない）。
+    ★そのうえで、いまの導入カレンダーも同じ日付を出していること★（Codexの指摘）＝判断の CONFIRM は切れないので、
+    カレンダーだけが別の日に変わったとき（延期）に、前の日付のまま育て続けないように。読めない・見つからないときも通さない。
+    """
+    d, p = str(day or ""), str(page or "")
+    if not re.fullmatch(r"20\d\d-\d\d", p) or not re.fullmatch(r"20\d\d-\d\d-\d\d", d) or not d.startswith(p + "-"):
+        return False
+    import add_machine_run as _amr_md
+    mid = _amr_md._dmm_machine_id(url)
+    if not mid:
+        return False
+    if verdict is None:
+        import release_verdict as _rv_md
+        verdict = _rv_md.month_verdict
+    if verdict(mid, d, p) != "CONFIRM":
+        return False
+    return (lookup or _amr_md.calendar_lookup)(mid, d) == d
+
+
 # ★★本人性の段の強さ★★（2026-10-29）＝型式名が独立2出典で採れると BOUND → CODE_MATCHED に上がる。
 #   ★上がるのは確認が強くなっただけ★なので止めない（落ちるのは今までどおり止める）。
 #   ゴジラ対エヴァ2（dmm_5119）が段が上がっただけで育成が止まっていた（10/29）
@@ -3480,6 +3505,10 @@ def plan_one(slug: str, gather=None, verify=None, probe=None,
         #   ★育成レーンで毎朝止まる機種の問いが、どこにも出なかった★。
         _deliver_read(out, vo)
         return out
+    # ★機種ページが年月までで、登録の日付を2AIが確かめ済みなら、その日付のまま進む★（2026-12-27）
+    #   ★登録の日付を変えない時だけ★（受け取り済みの別の日付への変更は、今までどおりの道に任せる＝Codexの指摘）
+    if _chk_release == old_release and month_of_confirmed_day(_chk_release, vo.get("release"), url):
+        vo = dict(vo, release=_chk_release)
     if old_release and vo.get("release") and vo["release"] != old_release:
         # ★★「月だけ」→「日まで」は食い違いではない★★（2026-08-21・台帳#383）
         #   2026-08-16 に公開済み機種の身元を DMM へ移した（台帳#377）。
@@ -4995,6 +5024,74 @@ def selftest() -> int:
                            verify=lambda *a, **k: {"problems": [],
                                                    "release": ""},
                            find=lambda *a, **k: [])
+    # ★★機種ページが年月までの新台を、確かめ済みの日付のまま育てる★★（2026-12-27・朝の更新タスク）
+    #   ★入口から通す★＝判断の控え（本物の release_verdict）を一時の置き場に書き、確かめ直しが「年月」を返す形で plan_one を呼ぶ
+    import release_verdict as _rv_mt
+    import contextlib as _cl_mt
+    import tempfile as _tf_mt
+    _mt_day = str(_st_row().get("release_date") or "")
+    _mt_day = _mt_day if len(_mt_day) == 10 else _mt_day[:7] + "-25"
+    _mt_mid = "9999999"
+    _mt_row = _st_row()
+    _mt_row["release_date"] = _mt_day
+    _mt_row["identity"] = dict(_mt_row["identity"], market_release_date=_mt_day,
+                               official_product_url="https://p-town.dmm.com/machines/" + _mt_mid)
+
+    _mt_seen = []
+
+    def _mt_gather(*a, **k):
+        _mt_seen.append(str(k.get("release_date") or ""))
+        return {"material": None, "problems": []}
+
+    def _mt_run(decision, page, day=None, cal=None, near=None):
+        import add_machine_run as _amr_mt
+        _mt_seen.clear()
+        _cl0, _amr_mt.calendar_lookup = _amr_mt.calendar_lookup, (
+            lambda mid, day_: (_mt_day if cal is None else cal) if (mid, day_) == (_mt_mid, near or _mt_day) else "")
+        with _tf_mt.TemporaryDirectory() as _td_mt:
+            _st0, _rv_mt.STORE = _rv_mt.STORE, os.path.join(_td_mt, "release_verdicts.json")
+            try:
+                if decision:
+                    _pm = {"page_month": page} if len(page) == 7 else {}
+                    _rec = {"machine_id": _mt_mid, "day": day or _mt_day, "decision": decision, "by": ["claude", "codex"],
+                            "why": "試験のために書いた、導入日を確かめた理由です"}
+                    _rec.update(_pm)
+                    with _cl_mt.redirect_stdout(io.StringIO()):
+                        assert _rv_mt.apply(_rec) == 0, "試験の判断が控えに書けない"
+                with _st_env(_mt_row):
+                    return plan_one(_ST_SLUG, gather=_mt_gather,
+                                    verify=lambda *a, **k: {"problems": [], "release": page}, find=lambda *a, **k: [])
+            finally:
+                _rv_mt.STORE = _st0
+                _amr_mt.calendar_lookup = _cl0
+
+    def _mt_stop(o):
+        return any("登場年月が変わっています" in p for p in o["problems"])
+
+    _mt_y, _mt_m = int(_mt_day[:4]), int(_mt_day[5:7])
+    _mt_next = f"{_mt_y + (_mt_m == 12):04d}-{_mt_m % 12 + 1:02d}"
+    _mt_ok = _mt_run("CONFIRM", _mt_day[:7])
+    _mt_got = list(_mt_seen)
+    _mt_none = _mt_run("", _mt_day[:7])
+    t("★★機種ページが年月まででも、2AIが確かめた日付なら「導入日が変わった」と止めない★★", not _mt_stop(_mt_ok))
+    t("　材料集めまで進み、登録の日付（日まで）を渡している", _mt_got == [_mt_day])
+    _mt_other = _mt_day[:8] + ("11" if _mt_day[8:] != "11" else "12")
+    t("★★カレンダーだけが別の日に変わったら、前の日付の判断が残っていても止める★★",
+      _mt_stop(_mt_run("CONFIRM", _mt_day[:7], cal=_mt_other)) and not _mt_seen)
+    _ar0 = globals()["accepted_release"]
+    try:
+        globals()["accepted_release"] = lambda *a, **k: _mt_other
+        _mt_acc = _mt_run("CONFIRM", _mt_day[:7], day=_mt_other, cal=_mt_other, near=_mt_other)
+        _mt_acc_seen = list(_mt_seen)
+    finally:
+        globals()["accepted_release"] = _ar0
+    t("　受け取り済みの別の日付には使わない（登録の日付を変えるときは今までどおり止める）", _mt_stop(_mt_acc) and not _mt_acc_seen)
+    t("　カレンダーで見つからない・読めないときも止める", _mt_stop(_mt_run("CONFIRM", _mt_day[:7], cal="")))
+    t("　（対照）2AIの判断が無ければ、今までどおり止めて問う", _mt_stop(_mt_none) and bool(_mt_none["questions"]))
+    t("　（対照）「未定（延期など）」と判断した日付では止める", _mt_stop(_mt_run("UNDECIDED", _mt_day[:7])))
+    t("　（対照）機種ページが別の月に変わったら、確かめ済みでも止める（延期を見逃さない）", _mt_stop(_mt_run("CONFIRM", _mt_next)))
+    t("　（対照）別の日付への判断では通さない",
+      _mt_stop(_mt_run("CONFIRM", _mt_day[:7], _mt_day[:8] + ("11" if _mt_day[8:] != "11" else "12"))))
     # ★★本人性を確かめ直せないときも、型のついた問いが出る★★
     #   （2026-09-10・CodexのP0）★直す前はここで即座に戻っていた★ので、
     #   ★育成レーンで毎朝止まる機種の問いが、どこにも出なかった★。
