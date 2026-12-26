@@ -7452,12 +7452,12 @@
    "title": "化物語 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常640G〜 / リセット250G〜",
+  "strategy": "5.6枚 通常700G〜 / リセット350G〜",
   "strategyByRate": {
-   "eq56": "通常640G〜 / リセット250G〜",
-   "rate55": "通常650G〜 / リセット350G〜",
-   "rate50": "通常680G〜 / リセット380G〜",
-   "rate45": "通常700G〜 / リセット400G〜"
+   "eq56": "通常700G〜 / リセット350G〜",
+   "rate55": "通常710G〜 / リセット360G〜",
+   "rate50": "通常740G〜 / リセット380G〜",
+   "rate45": "通常760G〜 / リセット400G〜"
   },
   "aliases": [
    "化物語",
@@ -7496,74 +7496,75 @@
     }
    ],
    "normal": {
-    "excellent": 1000,
-    "good": 640,
-    "caution": 500,
+    "excellent": 900,
+    "good": 700,
+    "caution": 600,
     "byRate": {
      "eq56": {
       "excellent": 900,
-      "good": 640,
-      "caution": 500,
-      "note": "5.6枚交換なら640Gから狙い目。天井1000G+倍倍チャンス濃厚。"
+      "good": 700,
+      "caution": 600,
+      "note": "5.6枚交換なら700Gから狙い目です。天井は1000Gです。"
      },
      "rate55": {
       "excellent": 900,
-      "good": 650,
-      "caution": 510,
-      "note": "6.0枚交換なら650Gから。"
+      "good": 710,
+      "caution": 610,
+      "note": "6.0枚交換なら710Gから狙い目です。"
      },
      "rate50": {
       "excellent": 900,
-      "good": 680,
-      "caution": 540,
-      "note": "6.5枚交換なら680Gから。"
+      "good": 740,
+      "caution": 640,
+      "note": "6.5枚交換なら740Gから狙い目です。"
      },
      "rate45": {
       "excellent": 900,
-      "good": 700,
-      "caution": 560,
-      "note": "7.0枚交換なら700Gから。"
+      "good": 760,
+      "caution": 660,
+      "note": "7.0枚交換なら760Gから狙い目です。"
      }
     },
     "note": "G数天井1000G。AT倖時間+倍倍チャンス濃厚。",
     "ceiling": 1000,
-    "target": 640
+    "target": 700
    },
    "reset": {
     "excellent": 500,
-    "good": 250,
-    "caution": 150,
+    "good": 350,
+    "caution": 250,
     "byRate": {
      "eq56": {
       "excellent": 500,
-      "good": 250,
-      "caution": 150,
-      "note": "リセット時は天井600G+αに短縮。250Gから狙い目。"
+      "good": 350,
+      "caution": 250,
+      "note": "リセット時は天井が600Gに短縮されます。5.6枚交換なら350Gから狙い目です。"
      },
      "rate55": {
       "excellent": 500,
-      "good": 350,
-      "caution": 200,
-      "note": "リセット時は600G+α。"
+      "good": 360,
+      "caution": 260,
+      "note": "6.0枚交換なら360Gから狙い目です。"
      },
      "rate50": {
       "excellent": 500,
       "good": 380,
-      "caution": 230,
-      "note": "リセット時は600G+α。"
+      "caution": 280,
+      "note": "6.5枚交換なら380Gから狙い目です。"
      },
      "rate45": {
       "excellent": 500,
       "good": 400,
-      "caution": 250,
-      "note": "リセット時は600G+α。"
+      "caution": 300,
+      "note": "7.0枚交換なら400Gから狙い目です。"
      }
     },
     "note": "リセット時は天井600G+αに短縮。",
     "ceiling": 600,
-    "target": 250
+    "target": 350
    },
-   "limit": 1000
+   "limit": 1000,
+   "coinRate": 31.1
   },
   "limit": 1000,
   "original": {
