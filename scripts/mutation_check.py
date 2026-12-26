@@ -13814,7 +13814,7 @@ MUTATIONS = [
     {
         "why": "★モードの材料集め：取得を止めた名鑑（相手に拒否された等）の控えまで起点にする（Codexの指摘2）★",
         "file": "scripts/mode_ask.py",
-        "before": "    return str(catalog_of(url).get(\"status\") or \"\") == \"ACTIVE\"\n",
+        "before": "    return str(catalog_of(url).get(\"status\") or \"\") in (\"ACTIVE\", \"SOURCE_ONLY\")\n",
         "after": "    return bool(catalog_of(url))\n",
         "run": ["scripts/mode_ask.py"],
     },
@@ -16087,6 +16087,42 @@ MUTATIONS = [
         "before": '        if kind == "article" and not wait_rendered(page):',
         "after": '        if False:',
         "run": ["scripts/phone_shot.py"],
+    },
+    # ─── 2026-12-26 モードの材料に、巡回しない出典の控えを入れる ───
+    {
+        "why": "★モードの材料集め：一覧で決まった機種に、巡回しない出典（パチマガなど）の控えを足さない★",
+        "file": "scripts/mode_ask.py",
+        "before": "        if source_id(u) not in have:\n            have.add(source_id(u))\n            roots.append(u)\n",
+        "after": "        pass\n",
+        "run": ["scripts/mode_ask.py"],
+    },
+    {
+        "why": "★モードの材料集め：同じ発行者の2つ目の控えまで足す（前作のページで集合が割れる）★",
+        "file": "scripts/mode_ask.py",
+        "before": "        if source_id(u) not in have:\n",
+        "after": "        if True:\n",
+        "run": ["scripts/mode_ask.py"],
+    },
+    {
+        "why": "★モードの材料集め：控えた出典がいま読めなくても、外して続ける（読み落としたまま『ありません』と書ける）★",
+        "file": "scripts/mode_ask.py",
+        "before": "        if unread_state and got.get(\"state\") == unread_state:\n",
+        "after": "        if False:\n",
+        "run": ["scripts/mode_ask.py"],
+    },
+    {
+        "why": "★モードの材料集め：巡回しない出典をホストで結び付けない（控えても捨てられる）★",
+        "file": "scripts/mode_ask.py",
+        "before": "        if cat.get(\"status\") == \"SOURCE_ONLY\" and host \\\n",
+        "after": "        if False and host \\\n",
+        "run": ["scripts/mode_ask.py"],
+    },
+    {
+        "why": "★モードの材料集め：もう材料に入っている発行者の控えまで確かめに行く★",
+        "file": "scripts/mode_ask.py",
+        "before": "or source_id(u) in have:\n",
+        "after": "or False:\n",
+        "run": ["scripts/mode_ask.py"],
     },
 ]
 

@@ -117,7 +117,26 @@ def catalog_of(url: str) -> dict:
         pat = str(cat.get("machine_page_pattern") or "")
         if pat and re.match(pat, str(url or "")):
             return cat
+    # ★★巡回しない出典（SOURCE_ONLY＝パチマガ・アミュタメ・フリック7）はホストで結び付ける★★（2026-12-26）
+    #   ★直す前は「どの名鑑でもない」と読んで捨てていた★＝緋弾のアリアのモード7種が、
+    #   2AIで一致していたのに材料に無くて載せられなかった。
+    #   どのURLがその機種のページかは2AIが決めて控える（ここは決めない）。
+    host = _host(url)
+    for _id, cat in dirs.items():
+        if cat.get("status") == "SOURCE_ONLY" and host \
+                and host in ((cat.get("user_area") or {}).get("hosts") or []):
+            return cat
     return {}
+
+
+def _host(url: str) -> str:
+    from urllib.parse import urlsplit
+    p = urlsplit(str(url or ""))
+    return (p.hostname or "").lower() if p.scheme == "https" else ""
+
+
+class SourceUnread(Exception):
+    """★2AIが控えた出典が、いま読めない★＝欠けた材料で判断させない（その機種は読めていない）。"""
 
 
 def find_roots(directory_urls, control_recs) -> list:
@@ -151,25 +170,32 @@ def find_roots(directory_urls, control_recs) -> list:
 
 
 def active_catalog(url: str) -> bool:
-    """★取りに行ってよい名鑑の機種ページか★（status が ACTIVE のものだけ）。"""
-    return str(catalog_of(url).get("status") or "") == "ACTIVE"
+    """★取りに行ってよい出典のページか★（巡回する名鑑 ACTIVE か、控えたURLだけ読む出典 SOURCE_ONLY）。"""
+    return str(catalog_of(url).get("status") or "") in ("ACTIVE", "SOURCE_ONLY")
 
 
-def control_pick(slug: str, recs, recheck, ok_state: str):
+def control_pick(slug: str, recs, recheck, ok_state: str, unread_state: str = "", have=()):
     """★控えの出典を、使う直前に確かめる★（2026-11-14・Codexの指摘1）
 
     返り: (使ってよい控えの行, {URL: (確かめたときの本文, 到達先)})
     ★確かめたときに取った本文を、そのまま材料に使う★（取り直して別の本文を使わない）。
-    ★同じページのままと確かめられなかった控えは使わない★（読めない・変わった疑い）。
+    ★別のページに変わった疑いの控えは使わない★。
+    ★★いま読めないだけ（unread_state）なら SourceUnread で止める★★（2026-12-26）＝
+      外して続けると、その出典にモードがあっても「ありません」と書ける。
+    have … もう材料に入っている発行者（確かめにも行かない）
     """
     keep, bodies = [], {}
     for r in recs or []:
         if not isinstance(r, dict):
             continue
         u = str(r.get("url") or "")
-        if not u or not active_catalog(u):
+        if not u or not active_catalog(u) or source_id(u) in have:
             continue
         got = recheck(slug, r) or {}
+        if unread_state and got.get("state") == unread_state:
+            raise SourceUnread(
+                f"控えた出典がいま読めません（{u} … {str(got.get('why') or '')[:80]}）"
+                "／★ずっと読めないなら machine_sources.py --forget で外す★")
         if got.get("state") == ok_state and got.get("html"):
             keep.append(r)
             bodies[u] = (got.get("html"), str(got.get("final_url") or u))
@@ -179,8 +205,36 @@ def control_pick(slug: str, recs, recheck, ok_state: str):
 
 
 def roots_for(slug: str, name: str, directory_urls, controls) -> list:
-    """★run が起点を決める道（配線）★＝一覧の結果 → 決まらなければ控え。試験もこの関数を通す。"""
-    return find_roots(directory_urls(name), controls)
+    """★run が起点を決める道（配線）★。試験もこの関数を通す。
+
+    ①一覧の結果 → 決まらなければ控え（find_roots）
+    ②★一覧で決まったときも、まだ入っていない発行者の控えを足す★（2026-12-26）＝
+      巡回しない出典（パチマガなど）は一覧に出ないので、足さないと2AIが読めない。
+      ★同じ発行者の2つ目は足さない★（前作のページなどで集合を割らない）。
+      ★控えそのものが壊れているときは、足さずに続ける★（一覧で決まった分は今までどおり）。
+    """
+    urls = list(directory_urls(name) or [])
+    roots = find_roots(urls, controls)
+    if not any(catalog_of(u) for u in urls):
+        return roots
+    have = {source_id(u) for u in roots}
+    try:
+        recs = controls(have)
+    except SourceUnread:
+        raise
+    except Exception as e:                                   # noqa: BLE001
+        print(f"  ★控えた出典を読めないので、一覧の分だけで集めます★（{type(e).__name__}: {str(e)[:80]}）")
+        return roots
+    for u in find_roots([], recs):
+        if source_id(u) not in have:
+            have.add(source_id(u))
+            roots.append(u)
+    return roots
+
+
+def source_id(url: str) -> str:
+    """そのURLの発行者（名鑑・出典の登録名）。同じサイトを2度入れないため。"""
+    return str(catalog_of(url).get("publisher_id") or "")
 
 
 def gather(slug: str, fetch, text_of, find_urls) -> dict:
@@ -295,9 +349,10 @@ def run(slug: str) -> int:
 
     bodies = {}
 
-    def _controls():
-        # ★一覧で決まらなかったときだけ呼ばれる★＝控えを読み、使う直前に同じページか確かめる
-        keep, got_bodies = control_pick(slug, _ms.urls_for(slug), _ms.recheck, _ms.CHECK_OK)
+    def _controls(have=()):
+        # ★控えを読み、使う直前に同じページか確かめる★（have＝もう材料に入っている発行者は見に行かない）
+        keep, got_bodies = control_pick(slug, _ms.urls_for(slug), _ms.recheck, _ms.CHECK_OK,
+                                        _ms.CHECK_UNUSABLE, have)
         bodies.update(got_bodies)
         return keep
 
@@ -313,9 +368,13 @@ def run(slug: str) -> int:
         return roots_for(slug, name, lambda n: _di.found_urls(_di.find(n)), _controls)
 
     os.makedirs(WORK, exist_ok=True)
-    with _nmw.fetching("claim_material"):
-        got = gather(slug, lambda u: _fp.fetch(u, "claim_material", get=_get),
-                     lambda pg: _hc.visible_text(pg.cleaned_html), _find)
+    try:
+        with _nmw.fetching("claim_material"):
+            got = gather(slug, lambda u: _fp.fetch(u, "claim_material", get=_get),
+                         lambda pg: _hc.visible_text(pg.cleaned_html), _find)
+    except SourceUnread as e:
+        print("★集められませんでした★ " + str(e))
+        return 1
     if got["why"]:
         print("★集められませんでした★ " + got["why"])
         return 1
@@ -467,7 +526,7 @@ def selftest() -> int:
     _fake_ms = _types.SimpleNamespace(
         urls_for=lambda s: [{"url": _C1}],
         recheck=lambda s, r: {"state": "OK", "html": "<p>x</p>", "final_url": _C1},
-        CHECK_OK="OK", quarantined=lambda r: False)
+        CHECK_OK="OK", CHECK_UNUSABLE="UNUSABLE", quarantined=lambda r: False)
     _saved = {k: _sys.modules.get(k) for k in ("directory_index", "machine_sources")}
     _real_gather = globals()["gather"]
 
@@ -492,6 +551,73 @@ def selftest() -> int:
                 _sys.modules[_k] = _v
     t("★run は一覧で決まらないとき、確かめた控えを起点にする（配線）★",
       _seen.get("roots") == [_C1])
+
+    # ★★巡回しない出典（パチマガなど）の控えも材料に入れる★★（2026-12-26）
+    _PM = "https://pachimaga.com/free/mach/maker-s/fuji/l_x.php"
+    _PM2 = "https://pachimaga.com/free/mach/maker-s/fuji/l_y.php"
+    _N = "https://nana-press.com/kaiseki/machine/644/"
+    _N2 = "https://nana-press.com/kaiseki/machine/526/"
+    _CH = "https://chonborista.com/slot/sankyo-slot/252081/"
+
+    def _wire(recs, found, state=None):
+        """run を本番の道で通し、gather に渡った起点と、確かめに行ったURL・戻り値を返す。"""
+        seen, went = {}, []
+
+        def _rk(s, r):
+            went.append(r["url"])
+            st = (state or {}).get(r["url"], "OK")
+            return {"state": st, "html": "<p>x</p>" if st == "OK" else None,
+                    "final_url": r["url"], "why": "試験"}
+
+        def _urls_for(s):
+            if isinstance(recs, Exception):
+                raise recs
+            return [{"url": u} for u in recs]
+
+        def _g(slug, fetch, text_of, find_urls):
+            seen["roots"] = find_urls("x")
+            return {"pages": {}, "manifest": {}, "roots": [], "why": "試験で止める"}
+        mods = {"directory_index": _types.SimpleNamespace(find=lambda n: {}, found_urls=lambda r: list(found)),
+                "machine_sources": _types.SimpleNamespace(
+                    urls_for=_urls_for, recheck=_rk, CHECK_OK="OK", CHECK_UNUSABLE="UNUSABLE",
+                    quarantined=lambda r: False)}
+        keep = {k: _sys.modules.get(k) for k in mods}
+        out = _io.StringIO()
+        try:
+            _sys.modules.update(mods)
+            globals()["gather"] = _g
+            with _cl.redirect_stdout(out):
+                seen["rc"] = run("zzz_wiring")
+        finally:
+            globals()["gather"] = _real_gather
+            for k, v in keep.items():
+                if v is None:
+                    _sys.modules.pop(k, None)
+                else:
+                    _sys.modules[k] = v
+        return seen.get("roots"), went, seen.get("rc"), out.getvalue()
+
+    t("★★一覧で決まっても、巡回しない出典の控えを材料に足す★★（直す前は捨てていた）",
+      _wire([_PM], [_N])[0] == [_N, _PM])
+    t("　一覧で決まらないときも、巡回しない出典の控えを起点にできる",
+      _wire([_PM], [])[0] == [_PM])
+    _w1 = _wire([_N2, _PM, _PM2, _CH], [_N])
+    t("★同じ発行者の2つ目は足さない・取得を止めたサイトは足さない★",
+      _w1[0] == [_N, _PM])
+    t("　もう材料に入っている発行者と、取得を止めたサイトは確かめにも行かない",
+      _N2 not in _w1[1] and _CH not in _w1[1])
+    _w2 = _wire([_PM], [_N], {_PM: "UNUSABLE"})
+    t("★★控えた出典がいま読めなければ、その機種は読めていない（外して続けない）★★",
+      _w2[0] is None and _w2[2] == 1 and "いま読めません" in _w2[3] and "--forget" in _w2[3])
+    t("　別のページに変わった疑いの控えは外して続ける",
+      _wire([_PM], [_N], {_PM: "CHANGED"})[0] == [_N])
+    _w3 = _wire(RuntimeError("控えが壊れている"), [_N])
+    t("　控えそのものが壊れていても、一覧で決まった分は集める（黙らずに知らせる）",
+      _w3[0] == [_N] and "一覧の分だけ" in _w3[3])
+    t("　巡回しない出典は https の同じホストだけ（似た名前は結び付けない）",
+      catalog_of(_PM).get("publisher_id") == "pachimaga"
+      and catalog_of(_PM.replace("https:", "http:")) == {}
+      and catalog_of(_PM.replace("pachimaga.com", "pachimaga.com.example.com")) == {})
 
     # ★★1サイトでも読めなければ、その機種は読めていない★★
     #   （2026-09-02・Codexのレビュー36の重大①）
