@@ -17224,9 +17224,13 @@
   "seo": {
    "title": "スマート沖スロ デカハナ スペック・基本情報"
   },
-  "info": "",
+  "info": "スマスロBT",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "デカハナ",
+   "でかはな",
+   "スマスロデカハナ"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -17263,6 +17267,7 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5180 型式=未掲載 メーカー=パイオニア 導入=2027-02-08 確認日=2026-12-27",
    "market_release_date": "2027-02-08"
-  }
+  },
+  "series": ""
  }
 ]
