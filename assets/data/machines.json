@@ -16938,5 +16938,52 @@
    "identity_evidence_ref": "dmm:5143 型式=未掲載 メーカー=北電子 導入=2027-02-08 確認日=2026-12-27",
    "market_release_date": "2027-02-08"
   }
+ },
+ {
+  "slug": "dmm_5144",
+  "name": "LB海スロ",
+  "seo": {
+   "title": "LB海スロ スペック・基本情報"
+  },
+  "info": "",
+  "strategy": "",
+  "aliases": [],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "BONUS",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [],
+   "pending_topics": [
+    "gameplay",
+    "cz",
+    "ceiling",
+    "spec",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "CLAIMS_LT_3",
+    "CATEGORIES_LT_2",
+    "NO_BONUS_PROB"
+   ],
+   "claims": [],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-27",
+   "input_digest": "sha256:0074bf6ffb4a4428602684eab044a5ff5ac9cb78acfbe352821fd92eb179acc1"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2027-02-08",
+  "identity": {
+   "manufacturer_id": "sanslay",
+   "official_product_url": "https://p-town.dmm.com/machines/5144",
+   "announced_name": "LB海スロ",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5144 型式=未掲載 メーカー=サンスリー 導入=2027-02-08 確認日=2026-12-27",
+   "market_release_date": "2027-02-08"
+  }
  }
 ]
