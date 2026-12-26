@@ -9884,7 +9884,7 @@
    "title": "スマスロ ようこそ実力至上主義の教室へ 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 AT間（通常）650G〜 / スルー天井 0スルー650G〜／6スルー0G〜 / リセット後350G〜",
+  "strategy": "チェッカー基準 AT間（通常）650G〜 / スルー天井 0スルー650G〜／5スルー0G〜 / リセット後350G〜 / CZ間400G〜",
   "aliases": [
    "よう実",
    "実力至上主義",
@@ -9905,6 +9905,10 @@
     {
      "key": "reset",
      "label": "リセット後"
+    },
+    {
+     "key": "cz",
+     "label": "CZ間"
     }
    ],
    "normal": {
@@ -9927,42 +9931,42 @@
      },
      {
       "count": 1,
-      "excellent": 700,
-      "good": 450,
-      "caution": 300,
-      "note": "1スルー：450G〜が目安。"
+      "excellent": 800,
+      "good": 650,
+      "caution": 550,
+      "note": "1スルー：AT間650G〜が目安。"
      },
      {
       "count": 2,
-      "excellent": 600,
-      "good": 400,
-      "caution": 250,
-      "note": "2スルー：400G〜が目安。"
+      "excellent": 800,
+      "good": 650,
+      "caution": 550,
+      "note": "2スルー：AT間650G〜が目安。"
      },
      {
       "count": 3,
-      "excellent": 500,
-      "good": 350,
-      "caution": 200,
-      "note": "3スルー：350G〜が目安。"
+      "excellent": 800,
+      "good": 650,
+      "caution": 550,
+      "note": "3スルー：AT間650G〜が目安。"
      },
      {
       "count": 4,
-      "excellent": 400,
-      "good": 250,
-      "caution": 100,
-      "note": "4スルー：250G〜が目安。"
+      "excellent": 800,
+      "good": 650,
+      "caution": 550,
+      "note": "4スルー：AT間650G〜が目安。"
      },
      {
       "count": 5,
-      "excellent": 300,
-      "good": 150,
+      "excellent": 800,
+      "good": 0,
       "caution": 0,
-      "note": "5スルー以降：浅めから狙い目。"
+      "note": "5スルー：ゲーム数を問わず狙い目。"
      },
      {
       "count": 6,
-      "excellent": 150,
+      "excellent": 800,
       "good": 0,
       "caution": 0,
       "note": "6スルー：あと1回CZでATに当選しなければ7スルーとなり、その次のCZでAT当選です。"
@@ -9986,7 +9990,14 @@
     "target": 350
    },
    "limit": 1030,
-   "coinRate": 33.9
+   "coinRate": 33.9,
+   "cz": {
+    "caution": 250,
+    "good": 400,
+    "excellent": 450,
+    "ceiling": 500,
+    "target": 400
+   }
   },
   "original": {
    "title": "ようこそ実力至上主義の教室へ",
