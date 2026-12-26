@@ -68,8 +68,14 @@ WEIGHT = {"publish-pages": "🔴 読者にページが届いていない可能�
 
 
 def _fetch(url: str) -> dict:
+    # ★証明書の確かめ方は new_machine_watch と同じものを使う★（2026-12-26）
+    #   GitHub が証明書を新しい系列へ替えた日から、Windowsの置き場に残る
+    #   期限切れの中継証明書を拾って『期限切れ』で読めなくなった。
+    #   ★検証は省かない★（Mozilla の束を足すだけ）。
+    import new_machine_watch as _nmw
     req = urllib.request.Request(url, headers={"User-Agent": "uchidokoro"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=30,
+                                context=_nmw.TLS_CONTEXT) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -202,6 +208,31 @@ def _cancel_tests(t) -> None:
            _run("pages-rehearsal", "aaaaaaaaa", "in_progress", None)]) == [])
 
 
+def _tls_tests(t) -> None:
+    """★GitHub へ行く口が、証明書の束を足した確かめ方を使うか★（通信しない）"""
+    import io
+    import ssl
+    import new_machine_watch as _nmw
+    seen, keep = [], urllib.request.urlopen
+
+    def _fake(_req, **kw):
+        seen.append(kw.get("context"))
+        return io.BytesIO(b'{"workflow_runs": []}')
+    urllib.request.urlopen = _fake
+    try:
+        got = _fetch("https://example.invalid/x")
+    finally:
+        urllib.request.urlopen = keep
+    t("★★証明書の束を足した確かめ方で取りに行く★★"
+      "（★既定のままだと、期限切れの中継証明書を拾って毎回読めない★）",
+      got == {"workflow_runs": []} and len(seen) == 1
+      and seen[0] is _nmw.TLS_CONTEXT)
+    t("　証明書とホスト名の確かめは省いていない",
+      len(seen) == 1 and seen[0] is not None
+      and seen[0].verify_mode == ssl.CERT_REQUIRED
+      and seen[0].check_hostname is True)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="GitHub の検査が赤くないか")
     ap.add_argument("--json", action="store_true")
@@ -250,6 +281,7 @@ def selftest() -> int:
             ng.append(name)
 
     _cancel_tests(t)
+    _tls_tests(t)
 
     def fake(runs):
         return lambda _u: {"workflow_runs": runs}

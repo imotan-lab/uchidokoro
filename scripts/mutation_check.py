@@ -7353,6 +7353,14 @@ MUTATIONS = [
         "run": ["scripts/confirmed_values.py"],
     },
     {
+        "why": "★GitHubの検査を見に行く口が、証明書の束を足さない既定へ戻る★"
+               "（★期限切れの中継証明書を拾い、赤でも毎回読めない★）",
+        "file": "scripts/ci_status.py",
+        "before": "                                context=_nmw.TLS_CONTEXT) as r:",
+        "after": "                                context=None) as r:",
+        "run": ["scripts/ci_status.py"],
+    },
+    {
         "why": "★追い越されて取り消された検査を、赤として知らせる★"
                "（★続けてpushすると必ず起きるので、本物の赤が埋もれる★）",
         "file": "scripts/ci_status.py",
