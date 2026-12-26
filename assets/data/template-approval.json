@@ -20,7 +20,7 @@
   "contact.html": "fbcdf45635fa4dace8a6899735bc4366be0a2f5348a0e389d10079e81a26945b",
   "favicon.ico": "f11291f4464eebccdc0242598acffe2aba30fa52ffcf9949482324a096efcdb9",
   "googleafe441235e57f84f.html": "56acd7472d367db67d5d9ec2aae04db0a1d67718b381cd82d77cf4009522bc34",
-  "guide-haena.html": "2b0b68a5644e63977cd126e10b23442e62c52d53ff6de709bf8c5eb7d948463d",
+  "guide-haena.html": "aa2b3333866f87f88f2c1032d9802232a9057c713d037a9f9c17b56ade3663cd",
   "guide-pochipochi.html": "2f38ad03e8078a942bb3b0f243562666f1d7b6d4bca302ffd352a8f703dc4898",
   "guide-rate.html": "004034c33f954a3c707093f9e705bb7c9bb1468e11cb260ebd78a0385d99fb48",
   "guide-reset.html": "8de8713eae2c5e82c2450362c81e40f42474d0666d1b66467efb85f5ecf71773",
@@ -70,7 +70,7 @@
   "scripts/strip_model_code.py": "d33516022a49198a846df628298328a326b5c04a8f20d4ccc6e416daf6340c68",
   "scripts/tableize_spec.py": "199138ea598a073dc7b8b00da1615d3fd0c4a51b0e8f5d32b5725c66156c36d0",
   "scripts/target_display.py": "cccae49487d5e24081a33e1509e74e4fffd6241084cd9175a15870a6881c48b4",
-  "service-worker.js": "896c8a5dde87d1e3e21b85b1a68afd7cebe8d2b675c2438b90c11beddf329bc8",
+  "service-worker.js": "b973e012e1afa921e921adb0fb71dd1227ff7bf534e157570dbf2bb4e4758827",
   "setting.html": "c192f7c5ff7e4bbb96404f78fe527ecad0f39bfc39bbef098b0857b990c256a7",
   "terms.html": "c40acf3ac184319ca7931c407201391954880005d99cd9e67a3b585abff585a0"
  }
