@@ -183,21 +183,29 @@ def control_pick(slug: str, recs, recheck, ok_state: str, unread_state: str = ""
     ★★いま読めないだけ（unread_state）なら SourceUnread で止める★★（2026-12-26）＝
       外して続けると、その出典にモードがあっても「ありません」と書ける。
     have … もう材料に入っている発行者（確かめにも行かない）
+    ★使わないと決まっている控えは確かめに行かない★（2026-12-26・Codex review455）＝
+      隔離中の控えと、同じ発行者で既に1件使えた控え。行くと、使わないページが読めないだけで機種ごと止まった。
     """
-    keep, bodies = [], {}
+    import machine_sources as _ms
+    keep, bodies, taken = [], {}, set(have)
     for r in recs or []:
         if not isinstance(r, dict):
             continue
         u = str(r.get("url") or "")
-        if not u or not active_catalog(u) or source_id(u) in have:
+        if _ms.quarantined(r) or not u or not active_catalog(u) or source_id(u) in taken:
             continue
-        got = recheck(slug, r) or {}
+        try:
+            got = recheck(slug, r) or {}
+        except Exception as e:                               # noqa: BLE001
+            # ★確かめている途中で倒れたのも「いま読めない」★（黙って外すと、欠けた材料を全部読めたことにする）
+            raise SourceUnread(f"控えた出典を確かめられません（{u} … {type(e).__name__}: {str(e)[:80]}）") from e
         if unread_state and got.get("state") == unread_state:
             raise SourceUnread(
                 f"控えた出典がいま読めません（{u} … {str(got.get('why') or '')[:80]}）"
                 "／★ずっと読めないなら machine_sources.py --forget で外す★")
         if got.get("state") == ok_state and got.get("html"):
             keep.append(r)
+            taken.add(source_id(u))
             bodies[u] = (got.get("html"), str(got.get("final_url") or u))
         else:
             print(f"  控えの出典を使いません（{u}）: {got.get('state')} {str(got.get('why') or '')[:80]}")
@@ -566,13 +574,15 @@ def selftest() -> int:
         def _rk(s, r):
             went.append(r["url"])
             st = (state or {}).get(r["url"], "OK")
+            if st == "BOOM":
+                raise ValueError("確かめる途中で倒れた")
             return {"state": st, "html": "<p>x</p>" if st == "OK" else None,
                     "final_url": r["url"], "why": "試験"}
 
         def _urls_for(s):
             if isinstance(recs, Exception):
                 raise recs
-            return [{"url": u} for u in recs]
+            return [{"url": u, "q": (state or {}).get(u) == "QUARANTINED"} for u in recs]
 
         def _g(slug, fetch, text_of, find_urls):
             seen["roots"] = find_urls("x")
@@ -580,7 +590,7 @@ def selftest() -> int:
         mods = {"directory_index": _types.SimpleNamespace(find=lambda n: {}, found_urls=lambda r: list(found)),
                 "machine_sources": _types.SimpleNamespace(
                     urls_for=_urls_for, recheck=_rk, CHECK_OK="OK", CHECK_UNUSABLE="UNUSABLE",
-                    quarantined=lambda r: False)}
+                    quarantined=lambda r: bool(r.get("q")))}
         keep = {k: _sys.modules.get(k) for k in mods}
         out = _io.StringIO()
         try:
@@ -604,6 +614,9 @@ def selftest() -> int:
     _w1 = _wire([_N2, _PM, _PM2, _CH], [_N])
     t("★同じ発行者の2つ目は足さない・取得を止めたサイトは足さない★",
       _w1[0] == [_N, _PM])
+    # ★奥の守りは直接試す★（手前の control_pick が先に2件目を外すので、run を通すと一度も試されない・罠⑫）
+    t("　控えを2件受け取っても、起点に足すのは同じ発行者につき1件だけ",
+      roots_for("zzz_x", "x", lambda n: [_N], lambda have: [{"url": _PM}, {"url": _PM2}]) == [_N, _PM])
     t("　もう材料に入っている発行者と、取得を止めたサイトは確かめにも行かない",
       _N2 not in _w1[1] and _CH not in _w1[1])
     _w2 = _wire([_PM], [_N], {_PM: "UNUSABLE"})
@@ -611,6 +624,17 @@ def selftest() -> int:
       _w2[0] is None and _w2[2] == 1 and "いま読めません" in _w2[3] and "--forget" in _w2[3])
     t("　別のページに変わった疑いの控えは外して続ける",
       _wire([_PM], [_N], {_PM: "CHANGED"})[0] == [_N])
+    _w4 = _wire([_PM], [_N], {_PM: "QUARANTINED"})
+    t("★隔離中の控えは確かめにも行かない（読めないだけで機種ごと止まらない）★",
+      _w4[0] == [_N] and _w4[1] == [])
+    _w5 = _wire([_PM, _PM2], [_N], {_PM2: "UNUSABLE"})
+    t("★同じ発行者で1件使えたら、2件目が読めなくても止まらない★",
+      _w5[0] == [_N, _PM] and _w5[1] == [_PM])
+    t("　1件目が別のページに変わっていたら、同じ発行者の2件目を使う",
+      _wire([_PM, _PM2], [_N], {_PM: "CHANGED"})[0] == [_N, _PM2])
+    _w6 = _wire([_PM], [_N], {_PM: "BOOM"})
+    t("★★確かめる途中で倒れたら、読めていないとして止める（一覧の分だけで「全部読めた」にしない）★★",
+      _w6[0] is None and _w6[2] == 1 and "確かめられません" in _w6[3])
     _w3 = _wire(RuntimeError("控えが壊れている"), [_N])
     t("　控えそのものが壊れていても、一覧で決まった分は集める（黙らずに知らせる）",
       _w3[0] == [_N] and "一覧の分だけ" in _w3[3])

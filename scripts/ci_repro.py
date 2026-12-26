@@ -315,6 +315,12 @@ def _run(cmds: list, root: str, no_net: bool, extra_env=None) -> list:
     bad = []
     try:
         for c in cmds:
+            if "--init" in str(c).split() and "UCHIDOKORO_DOCS" not in env:
+                # ★本物の控えの置き場では、空の控えを作らせない★（2026-12-26・Codex review455）
+                #   控えが消えているときに流すと、空の控えができて「消えた」ことが隠れる。
+                #   在るときは何もしない命令なので、飛ばしても結果は同じ。
+                print(f"  飛ばす {str(c)[:60]}  （本物の控えの置き場なので作りません）")
+                continue
             args = argv_of(c)
             why = argv_problem(c, args)
             if why:
@@ -547,6 +553,29 @@ def selftest() -> int:
     t("　コメントや入れ物の行は読み飛ばす",
       not any("set -euo" in x for x in _fb)
       and not any("コメント" in x for x in _fb))
+    # ★★本物の控えの置き場では、控えの初期化を流さない★★（2026-12-26・Codex review455）
+    _ran = []
+    _keep_run, _keep_docs = subprocess.run, os.environ.pop("UCHIDOKORO_DOCS", None)
+    _keep_empty = os.environ.pop("UCHI_EMPTY_DOCS", None)
+    try:
+        def _rec_run(args, **kw):
+            _ran.append((args[1:], (kw.get("env") or {}).get("UCHIDOKORO_DOCS")))
+            return subprocess.CompletedProcess(args, 0, "", "")
+        subprocess.run = _rec_run
+        _ini = ["python scripts/x.py --init --if-missing", "python scripts/x.py --selftest"]
+        _run(_ini, BASE, False)
+        _real = [a for a, _d in _ran]
+        _ran.clear()
+        _run(_ini, BASE, False, {"UCHIDOKORO_DOCS": "Z:/tmp_docs"})
+        _tmpd = [a for a, _d in _ran]
+    finally:
+        subprocess.run = _keep_run
+        for _k, _v in (("UCHIDOKORO_DOCS", _keep_docs), ("UCHI_EMPTY_DOCS", _keep_empty)):
+            if _v is not None:
+                os.environ[_k] = _v
+    t("★★本物の控えの置き場では、空の控えを作る命令を流さない★★",
+      _real == [["scripts/x.py", "--selftest"]])
+    t("　一時の置き場では、今までどおり流す", len(_tmpd) == 2)
     # ★★自己試験の段だけを、写しを分けて流す★★（2026-12-26）
     _sc = ["python a.py --selftest", "python c.py --init --if-missing", "python slow.py --selftest",
            "python b.py --selftest"]

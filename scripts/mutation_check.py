@@ -16171,9 +16171,66 @@ MUTATIONS = [
     {
         "why": "★モードの材料集め：もう材料に入っている発行者の控えまで確かめに行く★",
         "file": "scripts/mode_ask.py",
-        "before": "or source_id(u) in have:\n",
+        "before": "or source_id(u) in taken:\n",
         "after": "or False:\n",
         "run": ["scripts/mode_ask.py"],
+    },
+    # ─── 2026-12-26・Codex review455 ───
+    {
+        "why": "★モードの材料集め：隔離中の控えまで確かめに行く（使わないページが読めないだけで機種ごと止まる）★",
+        "file": "scripts/mode_ask.py",
+        "before": "        if _ms.quarantined(r) or not u or",
+        "after": "        if not u or",
+        "run": ["scripts/mode_ask.py"],
+    },
+    {
+        "why": "★モードの材料集め：1件使えた発行者を覚えない（同じ発行者の2件目が読めないだけで止まる）★",
+        "file": "scripts/mode_ask.py",
+        "before": "            taken.add(source_id(u))\n",
+        "after": "",
+        "run": ["scripts/mode_ask.py"],
+    },
+    {
+        "why": "★モードの材料集め：確かめる途中で倒れた控えを黙って外す（欠けた材料を全部読めたことにする）★",
+        "file": "scripts/mode_ask.py",
+        "before": "            raise SourceUnread(f\"控えた出典を確かめられません",
+        "after": "            raise RuntimeError(f\"控えた出典を確かめられません",
+        "run": ["scripts/mode_ask.py"],
+    },
+    {
+        "why": "★一覧の文とチェッカーの照合：周期の表しか無い機種を飛ばす★",
+        "file": "scripts/recheck.py",
+        "before": "    if not slots and not any(_al._rate_value(r, dflt) is not None for r in rows):\n",
+        "after": "    if not slots:\n",
+        "run": ["scripts/recheck.py"],
+    },
+    {
+        "why": "★一覧の文とチェッカーの照合：天井の説明の次の文にある狙い目まで、天井として消す★",
+        "file": "scripts/recheck.py",
+        "before": "r\"天井は[^）)/／。]*?(?<!",
+        "after": "r\"天井は[^）)/／]*?(?<!",
+        "run": ["scripts/recheck.py"],
+    },
+    {
+        "why": "★一覧の文とチェッカーの照合：大きい数の途中から天井を拾う（11000G を 1000G と読む）★",
+        "file": "scripts/recheck.py",
+        "before": "／。]*?(?<!\\d)(\\d{2,4})",
+        "after": "／。]*?(\\d{2,4})",
+        "run": ["scripts/recheck.py"],
+    },
+    {
+        "why": "★手元の再現：本物の控えの置き場で、空の控えを作る命令を流す（控えが消えたことが隠れる）★",
+        "file": "scripts/ci_repro.py",
+        "before": "            if \"--init\" in str(c).split() and \"UCHIDOKORO_DOCS\" not in env:\n",
+        "after": "            if False:\n",
+        "run": ["scripts/ci_repro.py"],
+    },
+    {
+        "why": "★写しの送り先を無効にするとき、外から指定された本物の repo を書き換える★",
+        "file": "scripts/mutation_check.py",
+        "before": "    forget_outer" + "_git()\n    # ★明示した",
+        "after": "    # ★明示した",
+        "run": ["scripts/mutation_check.py"],
     },
 ]
 
@@ -16415,6 +16472,19 @@ def no_push_git_env(base_env) -> dict:
     return out
 
 
+_OUTER_GIT = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY", "GIT_PREFIX")
+
+
+def forget_outer_git() -> None:
+    """★外から渡された「どの repo を触るか」の指定を忘れる★（2026-12-26・Codex review455）
+
+    GIT_DIR が残っていると、`git -C 写し` でも★本物の .git★ を触る＝写しの送り先を無効にするつもりで
+    本物の送り先を書き換える。写しを作ったあとの試験にも引き継がせない。
+    """
+    for k in _OUTER_GIT:
+        os.environ.pop(k, None)
+
+
 def block_real_push(root: str) -> None:
     """★★試験の写しから、本物のGitHubへは決して送らない★★（2026-10-29）
 
@@ -16425,6 +16495,7 @@ def block_real_push(root: str) -> None:
     試験が自分で作る仮の置き場（file://）への送信には効かない。
     ★向け直せなければ例外★（守れないまま試験を動かさない）
     """
+    forget_outer_git()
     # ★明示した pushurl には pushInsteadOf が効かない★（Codex review c299 の2）＝先に全部消す
     for rem in subprocess.run(["git", "-C", root, "remote"], capture_output=True, text=True).stdout.split():
         subprocess.run(["git", "-C", root, "config", "--unset-all", f"remote.{rem}.pushurl"],
@@ -16693,7 +16764,24 @@ def main() -> int:
                         "https://example.invalid/b.git"], capture_output=True)
         subprocess.run(["git", "-C", _pt, "remote", "add", "scp", "git@example.invalid:x/y.git"],
                        capture_output=True)
-        block_real_push(_pt)
+        # ★外から GIT_DIR を渡されていても、触るのは写しだけ★（本物に見立てた repo を指しておく）
+        _po = tempfile.mkdtemp(prefix="mut_outer_")
+        subprocess.run(["git", "init", "-q", _po], capture_output=True)
+        subprocess.run(["git", "-C", _po, "remote", "add", "origin", "https://example.invalid/real.git"],
+                       capture_output=True)
+        with open(os.path.join(_po, ".git", "config"), encoding="utf-8") as _fh:
+            _outer_before = _fh.read()
+        os.environ["GIT_DIR"] = os.path.join(_po, ".git")
+        try:
+            block_real_push(_pt)
+        finally:
+            _left = os.environ.pop("GIT_DIR", None)
+        with open(os.path.join(_po, ".git", "config"), encoding="utf-8") as _fh:
+            _outer_after = _fh.read()
+        shutil.rmtree(_po, ignore_errors=True)
+        if _outer_after != _outer_before or _left is not None:
+            print("❌ ★写しの送り先を無効にするつもりで、外から指定された本物の repo を書き換えます★")
+            return 1
         _pu = subprocess.run(["git", "-C", _pt, "remote", "get-url", "--push", "--all", "scp"],
                              capture_output=True, text=True).stdout.split()
         if not _pu or not all(u.startswith("file:///uchidokoro-test-copy-no-push/") for u in _pu):

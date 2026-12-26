@@ -592,7 +592,8 @@ _STRAT_G = __import__("re").compile(r"(\d{2,4})\s*G")
 
 
 # 一覧の文に添えた天井の説明（「（天井は通常時1000G+α）」）
-_STRAT_CEIL = __import__("re").compile(r"天井は[^）)/／]*?(\d{2,4})\s*G")
+#   ★次の文（。の先）まで読まない・大きい数の途中から拾わない★（2026-12-26・Codex review455）
+_STRAT_CEIL = __import__("re").compile(r"天井は[^）)/／。]*?(?<!\d)(\d{2,4})\s*G")
 
 
 def _strategy_line_numbers(strategy: str, ceilings: set) -> set:
@@ -652,7 +653,12 @@ def check_strategy_vs_checker(args: dict) -> dict:
     #   選べないなら、チェッカーが出すのは基準の値そのものなので比べられる。
     dflt = _al.default_rate(checker)
     slots = _al.slots(checker)
-    if not slots:
+    # ★周期の表しか無い機種も見る★（2026-12-26・Codex review455）＝slots は周期の表を読まないので、
+    #   枠が無いだけで「読めません」と返すと、周期だけの機種を丸ごと飛ばす。
+    rows = [r for c in confs for k in ("cycle", "suru")
+            for r in (c.get(k) if isinstance(c.get(k), list) else [])
+            if isinstance(r, dict)]
+    if not slots and not any(_al._rate_value(r, dflt) is not None for r in rows):
         return _result(NOT_APPLICABLE, "狙い目の枠が読めません", args)
 
     # 既定の交換率で読者が見る値／どの交換率でも出しうる値
@@ -671,9 +677,7 @@ def check_strategy_vs_checker(args: dict) -> dict:
     # ★★回数ごとの表（周期・スルー）の線も、読者が見る値★★（2026-12-26＝
     #   周期の表を見ておらず、monkeyv の「1周期目550G〜」を食い違いと言っていた）
     rate_all = [(r or {}).get("key") for r in (checker.get("exchangeRates") or [])]
-    for row in (r for c in confs for k in ("cycle", "suru")
-                for r in (c.get(k) if isinstance(c.get(k), list) else [])
-                if isinstance(r, dict)):
+    for row in rows:
         shown_default.add(_al._rate_value(row, dflt))
         shown_any |= {_al._base_value(row)} | {_al._rate_value(row, rk) for rk in rate_all if rk}
     shown_default.discard(None)
@@ -2262,6 +2266,12 @@ def _selftest():
       and _sv_fake("6.0枚 CZ間350G〜 / 周期 1周期目620G〜", _ck_cyc) == PASS)
     t("　（対照）周期の表のどこにも無い数字は、今までどおり知らせる",
       _sv_fake("5.6枚 CZ間300G〜 / 周期 1周期目570G〜", _ck_cyc) == FAIL)
+    _ck_only = {**_ck_cyc, "modes": [{"key": "cycle", "label": "周期", "hasCycle": True}]}
+    t("★★周期の表しか無い機種も見る（枠が無いだけで飛ばさない）★★",
+      _sv_fake("周期 1周期目999G〜", _ck_only) == FAIL
+      and _sv_fake("周期 1周期目550G〜", _ck_only) == PASS)
+    t("　線がどこにも無い機種は、今までどおり判定しない",
+      _sv_fake("周期 1周期目550G〜", {**_ck_only, "cycle": {"cycle": []}}) == NOT_APPLICABLE)
     _ck_ceil = {"modes": [{"key": "normal", "label": "通常"}],
                 "normal": {"good": 650, "ceiling": 1000}}
     t("★★添え書きの天井は、狙い目の数字として比べない★★",
@@ -2270,6 +2280,10 @@ def _selftest():
       _sv_fake("通常650G〜（天井は通常時900G+α）", _ck_ceil) == FAIL)
     t("★★天井と同じ数でも、狙い目として書いてあれば知らせる★★",
       _sv_fake("通常1000G〜（天井は通常時1000G+α）", _ck_ceil) == FAIL)
+    t("★★天井の説明の次の文にある数字は、天井の添え書きとして消さない★★",
+      _strategy_line_numbers("通常650G〜。天井は設定で変動。リセット狙い1000G〜", {1000}) == {650, 1000})
+    t("　大きい数の途中から、天井と同じ数を拾わない（11000G の 1000G）",
+      _STRAT_CEIL.search("天井は通常時11000G") is None)
     t("　機種が無ければ判定しない",
       _sv({"slug": "zzz_test"})["result"] == NOT_APPLICABLE)
     t("★★どちらが正しいかは決めない（観測どまり）★★",
