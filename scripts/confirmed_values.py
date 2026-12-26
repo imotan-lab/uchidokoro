@@ -1227,6 +1227,10 @@ def wording_problems(field: str, toks, sources) -> list:
             _forms = same_number_forms(token) if base_field(field) == "games_per_50" else []
             if any(token_in_quote(f, q) for f in _forms):
                 continue
+            # ★★機械割の範囲も同じ★★（2026-12-27・デカハナ＝DMM「109.0%」・パチマガ「109%」で、2AIが一致しても断られた）
+            _pct = same_number_forms(token) if base_field(field) == "payout_range" else []
+            if any(token_in_quote(f + "%", q) for f in _pct):   # ★「%」まで見る★（109枚・1/109 に当てない）
+                continue
             if str(token) in _ok_wording:
                 continue                   # 確かめた控えが支えている
             if str(token) in wmap:
@@ -2962,6 +2966,18 @@ def selftest() -> int:
       and bool(wording_problems("games_per_50", ["32"], [{"quote": "約32G"}, {"quote": "132.0Gです"}]))
       and bool(wording_problems("games_per_50", ["32"], [{"quote": "約32G"}, {"quote": "33.0Gです"}]))
       and bool(wording_problems("games_per_50", ["32.5"], [{"quote": "約32.5G"}, {"quote": "32Gです"}])))
+    _pr = [{"quote": "機械割 97.9% 〜 109.0%"}, {"quote": "1 97.9% 6 109%"}]
+    t("★★機械割の範囲も、109 と 109.0 を同じ値として出典ごとに探す（どちらを値にしても通る）★★",
+      wording_problems("payout_range", ["97.9", "109.0"], _pr) == []
+      and wording_problems("payout_range", ["97.9", "109"], _pr) == [])
+    t("　機械割の範囲でも、違う数は今までどおり断る（109 は 109.05・109.5・110 に一致しない）",
+      all(bool(wording_problems("payout_range", ["109.0"], [{"quote": "上限は109.0%です"}, {"quote": x}]))
+          for x in ("上限は109.05%です", "上限は109.5%です", "上限は110%です")))
+    t("　「.0」の有無を許すのは % の付いた数だけ（109枚・1/109 では支えない）",
+      all(bool(wording_problems("payout_range", ["109.0"], [{"quote": "上限は109.0%です"}, {"quote": x}]))
+          for x in ("獲得は109枚です", "確率は1/109です")))
+    t("　★設定別の出玉率（payout_rate）には広げない★",
+      bool(wording_problems("payout_rate", ["109.0"], [{"quote": "上限は109.0%です"}, {"quote": "上限は109%です"}])))
     t("　★ほかの項目には広げない★（天井の 32 は 32.0 と書いた出典では支えない）",
       bool(wording_problems("ceiling", ["32"], [{"quote": "天井は32Gです"}, {"quote": "天井は32.0Gです"}])))
     t("　書き方を作るのは「数字だけ」と「.0」だけ（32.00・32.5・32G・文字は作らない）",

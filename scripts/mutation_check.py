@@ -16096,6 +16096,31 @@ MUTATIONS = [
         "after": "            _forms = same_number_forms(token)",
         "run": ["scripts/confirmed_values.py"],
     },
+    # ─── 2026-12-27・機械割の範囲の「109 と 109.0」（夜の新台タスクが載せられなかった値）──
+    {
+        "why": "★機械割の範囲で、同じ数の「.0」の有無の違いを探さない"
+               "（★2社が 109%・109.0% と書くと、2AIが一致しても載せられないままになる★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": "            _pct = same_number_forms(token) if base_field(field) == \"payout_range\" else []",
+        "after": "            _pct = []",
+        "run": ["scripts/confirmed_values.py"],
+    },
+    {
+        "why": "★機械割の範囲の「.0」の扱いを、設定別の出玉率やほかの項目にも許す"
+               "（★書かれた字のまま比べる決まりが緩む★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": "            _pct = same_number_forms(token) if base_field(field) == \"payout_range\" else []",
+        "after": "            _pct = same_number_forms(token)",
+        "run": ["scripts/confirmed_values.py"],
+    },
+    {
+        "why": "★機械割の範囲の「.0」の扱いで「%」まで見ない"
+               "（★「109枚」と書いた引用で機械割109.0%を支えられる★）★",
+        "file": "scripts/confirmed_values.py",
+        "before": "            if any(token_in_quote(f + \"%\", q) for f in _pct):",
+        "after": "            if any(token_in_quote(f, q) for f in _pct):",
+        "run": ["scripts/confirmed_values.py"],
+    },
     # ─── 2026-12-26・総点検の残り（表示の検査の守り3つ／自己試験だけを手分けして流す／画面写しの待ち方）──
     {
         "why": '★判定の文の null を、語の境目つきで探す（★「目安はnullG〜」が日本語にはさまれて素通りする★）★',
