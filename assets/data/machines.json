@@ -9625,12 +9625,12 @@
    "title": "いざ！番長 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常480G〜 / リセット180G〜",
+  "strategy": "5.6枚 通常700G〜 / リセット350G〜",
   "strategyByRate": {
-   "eq56": "通常480G〜 / リセット180G〜",
-   "rate55": "通常500G〜 / リセット220G〜",
-   "rate50": "通常530G〜 / リセット250G〜",
-   "rate45": "通常560G〜 / リセット280G〜"
+   "eq56": "通常700G〜 / リセット350G〜",
+   "rate55": "通常720G〜 / リセット370G〜",
+   "rate50": "通常750G〜 / リセット400G〜",
+   "rate45": "通常780G〜 / リセット430G〜"
   },
   "aliases": [
    "いざ番長",
@@ -9671,72 +9671,73 @@
    ],
    "normal": {
     "excellent": 850,
-    "good": 470,
-    "caution": 350,
+    "good": 700,
+    "caution": 550,
     "byRate": {
      "eq56": {
       "excellent": 850,
-      "good": 480,
-      "caution": 360,
-      "note": "5.6枚交換なら480Gから狙い目。天井999G+α。"
+      "good": 700,
+      "caution": 550,
+      "note": "5.6枚交換なら700Gから狙い目です。天井は999G+αです。"
      },
      "rate55": {
       "excellent": 850,
-      "good": 500,
-      "caution": 380,
-      "note": "6.0枚交換なら500Gから。"
+      "good": 720,
+      "caution": 570,
+      "note": "6.0枚交換なら720Gから狙い目です。天井は999G+αです。"
      },
      "rate50": {
-      "excellent": 900,
-      "good": 530,
-      "caution": 400,
-      "note": "6.5枚交換なら530Gから。"
+      "excellent": 850,
+      "good": 750,
+      "caution": 600,
+      "note": "6.5枚交換なら750Gから狙い目です。天井は999G+αです。"
      },
      "rate45": {
-      "excellent": 900,
-      "good": 560,
-      "caution": 430,
-      "note": "7.0枚交換なら560Gから。"
+      "excellent": 850,
+      "good": 780,
+      "caution": 630,
+      "note": "7.0枚交換なら780Gから狙い目です。天井は999G+αです。"
      }
     },
     "note": "天井999G+α。AT終了後アイキャッチ確認でヤメ。",
     "ceiling": 999,
-    "target": 470
+    "target": 700
    },
    "reset": {
     "excellent": 500,
-    "good": 180,
-    "caution": 100,
+    "good": 350,
+    "caution": 250,
     "byRate": {
      "eq56": {
       "excellent": 500,
-      "good": 180,
-      "caution": 100,
-      "note": "リセット後は天井600G+αに短縮。チャンスA以上濃厚・25%で天国移行。"
+      "good": 350,
+      "caution": 250,
+      "note": "5.6枚交換なら350Gから狙い目です。天井は600G+αに短縮されます。"
      },
      "rate55": {
       "excellent": 500,
-      "good": 220,
-      "caution": 120,
-      "note": "リセット後は天井600G+αに短縮。"
+      "good": 370,
+      "caution": 270,
+      "note": "6.0枚交換なら370Gから狙い目です。天井は600G+αに短縮されます。"
      },
      "rate50": {
-      "excellent": 530,
-      "good": 250,
-      "caution": 150,
-      "note": "リセット後は天井600G+αに短縮。"
+      "excellent": 500,
+      "good": 400,
+      "caution": 300,
+      "note": "6.5枚交換なら400Gから狙い目です。天井は600G+αに短縮されます。"
      },
      "rate45": {
-      "excellent": 550,
-      "good": 280,
-      "caution": 180,
-      "note": "リセット後は天井600G+αに短縮。"
+      "excellent": 500,
+      "good": 430,
+      "caution": 330,
+      "note": "7.0枚交換なら430Gから狙い目です。天井は600G+αに短縮されます。"
      }
     },
     "note": "設定変更後は天井600G+αに短縮。チャンスA以上濃厚で25%天国移行。",
     "ceiling": 600,
-    "target": 180
-   }
+    "target": 350
+   },
+   "coinRate": 32
   },
   "limit": 999,
   "series": "番長",
