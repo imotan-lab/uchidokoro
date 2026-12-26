@@ -24,8 +24,8 @@
    "url": "https://p-town.dmm.com/machines/4853"
   },
   "bakemonogatari": {
-   "stores": 3900,
-   "checked": "2026-12-23",
+   "stores": 3884,
+   "checked": "2026-12-27",
    "url": "https://p-town.dmm.com/machines/4898"
   },
   "baki": {
@@ -194,8 +194,8 @@
    "url": "https://p-town.dmm.com/machines/4926"
   },
   "garei_zero_re": {
-   "stores": 1944,
-   "checked": "2026-12-25",
+   "stores": 1946,
+   "checked": "2026-12-27",
    "url": "https://p-town.dmm.com/machines/5028"
   },
   "gineiden_dnt": {
@@ -244,8 +244,8 @@
    "url": "https://p-town.dmm.com/machines/4301"
   },
   "iza_bancho": {
-   "stores": 3966,
-   "checked": "2026-12-24",
+   "stores": 3970,
+   "checked": "2026-12-27",
    "url": "https://p-town.dmm.com/machines/4805"
   },
   "kabaneri": {
@@ -438,6 +438,11 @@
    "checked": "2026-12-22",
    "url": "https://p-town.dmm.com/machines/5009"
   },
+  "sf6": {
+   "stores": 2449,
+   "checked": "2026-12-27",
+   "url": "https://p-town.dmm.com/machines/5068"
+  },
   "shaman_king": {
    "stores": 1016,
    "checked": "2026-12-26",
@@ -529,8 +534,8 @@
    "url": "https://p-town.dmm.com/machines/5055"
   },
   "yabachiba": {
-   "stores": 634,
-   "checked": "2026-12-26",
+   "stores": 633,
+   "checked": "2026-12-27",
    "url": "https://p-town.dmm.com/machines/5047"
   },
   "yorumungando": {
@@ -569,7 +574,7 @@
   "animal_dotch": "2026-12-25",
   "azurlane": "2026-12-24",
   "babel": "2026-12-23",
-  "bakemonogatari": "2026-12-23",
+  "bakemonogatari": "2026-12-27",
   "baki": "2026-12-24",
   "banchou4": "2026-12-26",
   "bandori": "2026-12-25",
@@ -603,7 +608,7 @@
   "dumbbell": "2026-12-25",
   "enen": "2026-12-23",
   "enen2": "2026-12-22",
-  "garei_zero_re": "2026-12-25",
+  "garei_zero_re": "2026-12-27",
   "gineiden_dnt": "2026-12-22",
   "goblin": "2026-12-26",
   "godeater": "2026-12-23",
@@ -613,7 +618,7 @@
   "hanma_baki": "2026-12-24",
   "hihou": "2026-12-23",
   "hokuto": "2026-12-24",
-  "iza_bancho": "2026-12-24",
+  "iza_bancho": "2026-12-27",
   "kabaneri": "2026-12-22",
   "kaguya": "2026-12-24",
   "kengan_ashura": "2026-12-26",
@@ -652,6 +657,7 @@
   "sengoku_collection6": "2026-12-23",
   "sengoku_otome4": "2026-12-25",
   "sengoku_otome5": "2026-12-22",
+  "sf6": "2026-12-27",
   "shaman_king": "2026-12-26",
   "shinuchi_yoshimune": "2026-12-23",
   "ssb1": "2026-12-23",
@@ -670,7 +676,7 @@
   "umineko2": "2026-12-26",
   "valvrave2": "2026-12-23",
   "world_dai_star": "2026-12-26",
-  "yabachiba": "2026-12-26",
+  "yabachiba": "2026-12-27",
   "yorumungando": "2026-12-26",
   "yoshimune": "2026-12-24",
   "youjitsu": "2026-12-26",
