@@ -4090,7 +4090,7 @@
    "title": "スマスロ ストリートファイター6 狙い目・天井・解析まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "算定中（天井は通常時1000G+α）",
+  "strategy": "液晶ゲーム数 通常700G〜 / リセット後600G〜",
   "aliases": [
    "ストリートファイター6",
    "スト6",
@@ -4106,7 +4106,34 @@
    "kind": "ゲーム",
    "search": "ストリートファイター6"
   },
-  "series": "ストリートファイター"
+  "series": "ストリートファイター",
+  "checker": {
+   "unit": "G",
+   "normal": {
+    "caution": 600,
+    "good": 700,
+    "excellent": 800,
+    "ceiling": 1000,
+    "target": 700
+   },
+   "reset": {
+    "caution": 500,
+    "good": 600,
+    "excellent": 700,
+    "ceiling": 900,
+    "target": 600
+   },
+   "modes": [
+    {
+     "key": "normal",
+     "label": "通常時（液晶ゲーム数）"
+    },
+    {
+     "key": "reset",
+     "label": "リセット後（液晶ゲーム数）"
+    }
+   ]
+  }
  },
  {
   "slug": "tonsuki",
