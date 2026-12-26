@@ -591,6 +591,22 @@ _NOTE_NORMAL = re.compile(r"通常(\d{3,4})G")
 _STRAT_G = __import__("re").compile(r"(\d{2,4})\s*G")
 
 
+# 一覧の文に添えた天井の説明（「（天井は通常時1000G+α）」）
+_STRAT_CEIL = __import__("re").compile(r"天井は[^）)/／]*?(\d{2,4})\s*G")
+
+
+def _strategy_line_numbers(strategy: str, ceilings: set) -> set:
+    """一覧の文から、狙い目として書いてあるG数だけを取り出す
+
+    ★添え書きの天井は外す★（2026-12-26・2機種で「チェッカーに無い数字」と毎回言っていた）。
+      外すのは「天井は〜G」と書いてあり、かつチェッカーに入っている天井と同じ数だけ
+      （違う数なら、天井の食い違いかもしれないので残す）。
+    """
+    def drop(m):
+        return "" if int(m.group(1)) in ceilings else m.group(0)
+    return {int(n) for n in _STRAT_G.findall(_STRAT_CEIL.sub(drop, strategy))}
+
+
 def check_strategy_vs_checker(args: dict) -> dict:
     """一覧の「狙い目」と、チェッカーが既定で出す値がそろっているか
 
@@ -619,7 +635,11 @@ def check_strategy_vs_checker(args: dict) -> dict:
     strategy = str(machine.get("strategy") or "")
     if not strategy:
         return _result(NOT_APPLICABLE, "一覧の狙い目がありません", args)
-    nums = {int(n) for n in _STRAT_G.findall(strategy)}
+    import align_strategy as _al
+    confs = [c for c in (_al.mode_conf(checker, m.get("key"))
+                         for m in (checker.get("modes") or []) if isinstance(m, dict))
+             if isinstance(c, dict)]
+    nums = _strategy_line_numbers(strategy, {c.get("ceiling") for c in confs})
     if not nums:
         return _result(NOT_APPLICABLE, "一覧の狙い目にG数がありません", args)
 
@@ -627,7 +647,6 @@ def check_strategy_vs_checker(args: dict) -> dict:
     #   ★直す前は「通常時」のモードしか見ていなかった★ので、
     #   CZ間・AT間・ST間だけの機種を丸ごと飛ばしていた（133機種中94機種）。
     #   ＝トップページと記事で数字が違っても、誰も気づかなかった（実測45機種）。
-    import align_strategy as _al
     # ★交換率を選べない機種も見る★（2026-08-30）＝
     #   ★直す前は「既定の交換率が無い」で39機種を飛ばしていた★。
     #   選べないなら、チェッカーが出すのは基準の値そのものなので比べられる。
@@ -648,6 +667,17 @@ def check_strategy_vs_checker(args: dict) -> dict:
                        for m in (checker.get("modes") or [])
                        if isinstance(m, dict))
                       if v is not None}
+
+    # ★★回数ごとの表（周期・スルー）の線も、読者が見る値★★（2026-12-26＝
+    #   周期の表を見ておらず、monkeyv の「1周期目550G〜」を食い違いと言っていた）
+    rate_all = [(r or {}).get("key") for r in (checker.get("exchangeRates") or [])]
+    for row in (r for c in confs for k in ("cycle", "suru")
+                for r in (c.get(k) if isinstance(c.get(k), list) else [])
+                if isinstance(r, dict)):
+        shown_default.add(_al._rate_value(row, dflt))
+        shown_any |= {_al._base_value(row)} | {_al._rate_value(row, rk) for rk in rate_all if rk}
+    shown_default.discard(None)
+    shown_any = (shown_any | shown_default) - {None}
 
     named = _al.rate_words(checker, strategy)
     observed = {"strategy": strategy[:70], "strategy_numbers": sorted(nums),
@@ -2223,6 +2253,23 @@ def _selftest():
     t("★★交換率ごとに書き分けた一覧は、どの交換率にも無い数字だけを言う★★",
       _sv_fake("5.6枚300G〜 / 6.0枚350G〜") == PASS
       and _sv_fake("5.6枚300G〜 / 6.0枚999G〜") == FAIL)
+    _ck_cyc = {**_ck_fake, "modes": [{"key": "cz", "label": "CZ間"},
+                                     {"key": "cycle", "label": "周期", "hasCycle": True}],
+               "cycle": {"cycle": [{"count": 1, "good": 600,
+                                    "byRate": {"eq56": {"good": 550}, "rate55": {"good": 620}}}]}}
+    t("★★周期の表の線も、読者が見る値に数える（交換率ごとの値も）★★",
+      _sv_fake("5.6枚 CZ間300G〜 / 周期 1周期目550G〜", _ck_cyc) == PASS
+      and _sv_fake("6.0枚 CZ間350G〜 / 周期 1周期目620G〜", _ck_cyc) == PASS)
+    t("　（対照）周期の表のどこにも無い数字は、今までどおり知らせる",
+      _sv_fake("5.6枚 CZ間300G〜 / 周期 1周期目570G〜", _ck_cyc) == FAIL)
+    _ck_ceil = {"modes": [{"key": "normal", "label": "通常"}],
+                "normal": {"good": 650, "ceiling": 1000}}
+    t("★★添え書きの天井は、狙い目の数字として比べない★★",
+      _sv_fake("通常650G〜（天井は通常時1000G+α）", _ck_ceil) == PASS)
+    t("★★添え書きの天井がチェッカーの天井と違えば、知らせる★★",
+      _sv_fake("通常650G〜（天井は通常時900G+α）", _ck_ceil) == FAIL)
+    t("★★天井と同じ数でも、狙い目として書いてあれば知らせる★★",
+      _sv_fake("通常1000G〜（天井は通常時1000G+α）", _ck_ceil) == FAIL)
     t("　機種が無ければ判定しない",
       _sv({"slug": "zzz_test"})["result"] == NOT_APPLICABLE)
     t("★★どちらが正しいかは決めない（観測どまり）★★",

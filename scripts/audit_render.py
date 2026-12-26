@@ -25,7 +25,7 @@ audit_site.py（静的解析）では捕まえられないJS実行後の表示�
     R4. canonical タグが本番URLの /machines/{slug}/ を指しているか
     R5. 設定狙い専用機種で「ゲーム数狙いには向きません」が表示されているか
     R6. fetchエラー（machines.json / machine-details）が発生していないか
-    R7. JSコンソールエラーが発生していないか
+    R7. JSコンソールエラー・途中で止まったプログラムの例外が無いか（検査で操作したあとも含む）
     R8. 機種名 h1 と machines.json のnameが一致するか
     R9. body内に '**' 記号が見える形で残っていないか（Markdown未解釈バグの検知）
     R10. セクションtitleが統一形と一致しているか（titleの揺れ検知）
@@ -318,7 +318,7 @@ def r16_wiring_problems(src: str | None = None) -> list:
     if src is None:
         import inspect as _i
         try:
-            src = _i.getsource(check_one)
+            src = _i.getsource(_check_page)
         except Exception as e:                        # noqa: BLE001
             return ["R16の配線を読めません: %s" % type(e).__name__]
     return [why for needle, why in R16_WIRING if needle not in src]
@@ -676,24 +676,50 @@ def judge_toc(toc: dict, want: list) -> list[str]:
     return ngs
 
 
+# よそのプログラム（計測・広告）の既知の騒ぎ
+_NOISE_JS = ("adsbygoogle", "googletagmanager")
+
+
+def judge_page_errors(errors: list) -> list[str]:
+    """★R7★ ページで起きたエラーを報告の形にする（同じ文は1回・最大3件）"""
+    return [f"R7: {e[:160]}" for e in list(dict.fromkeys(errors))[:3]]
+
+
 def check_one(page, machine: dict) -> list[str]:
-    """1機種のレンダリング検査。NGメッセージのリストを返す。"""
+    """1機種の検査。★検査の最初から最後まで、ページで起きたエラーを集める★
+
+    （2026-12-26）直す前は console.error だけを、しかも途中で1回だけ読んでいた＝
+      捕まえられていない例外（pageerror）と、交換率・モードを切り替えたあとのエラーを見落とし、
+      描画が止まった（R0）ときも原因の例外を言わなかった。
+    """
+    errors: list[str] = []
+
+    def on_console(msg):
+        if msg.type == "error" and not any(
+                k in msg.text for k in _NOISE_JS + ("Failed to load resource",)):
+            errors.append(f"console.error: {msg.text}")
+
+    def on_pageerror(exc):
+        where = f"{exc} {getattr(exc, 'stack', '') or ''}"
+        if not any(k in where for k in _NOISE_JS):
+            errors.append(f"プログラムの例外: {exc}")
+
+    page.on("console", on_console)
+    page.on("pageerror", on_pageerror)
+    try:
+        ngs = _check_page(page, machine)
+    finally:                              # ページは全機種で使い回す＝前の機種の聞き手を残さない
+        page.remove_listener("console", on_console)
+        page.remove_listener("pageerror", on_pageerror)
+    return ngs + judge_page_errors(errors)
+
+
+def _check_page(page, machine: dict) -> list[str]:
+    """1機種のレンダリング検査の中身。NGメッセージのリストを返す。"""
     slug = machine["slug"]
     detail = _load_detail(slug)
     url = f"{SITE_URL}/machines/{slug}/"
     ngs: list[str] = []
-    console_errors: list[str] = []
-
-    # コンソールエラー収集
-    def on_console(msg):
-        if msg.type in ("error",):
-            text = msg.text
-            # サードパーティスクリプトの既知ノイズは除外
-            if any(k in text for k in ["adsbygoogle", "googletagmanager", "Failed to load resource"]):
-                return
-            console_errors.append(text)
-
-    page.on("console", on_console)
 
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=15000)
@@ -761,11 +787,6 @@ def check_one(page, machine: dict) -> list[str]:
     # R6: fetch関連のエラー（machines.json/machine-details）
     # → ネットワークエラーは page.goto 時の networkidle で大体検出されるが念のため
     # 既に R2/R8 で h1 が機種名になっているか確認しているので、fetch失敗時はそこで検出される
-
-    # R7: コンソールエラー
-    if console_errors:
-        for err in console_errors[:3]:  # 最大3件
-            ngs.append(f"R7: console.error: {err[:120]}")
 
     # R9: body内に '**' 記号がレンダリング後に残っていないか
     # （Markdown解釈で <strong> 化されているはず）
@@ -1599,8 +1620,8 @@ def selftest() -> int:
     t("　画面の幅に収まっていれば OK（欄の中だけで横に送れる表は数えない）",
       judge_phone_width(390, {"W": 390, "sw": 390, "bad": ["TABLE.data-table「項目」"]}) == [])
     t("　測れなければ OK にしない", judge_phone_width(360, None) != [] and judge_phone_width(360, {"W": 360}) != [])
-    t("　R18 は check_one から必ず呼ばれる（呼び忘れると誰も見ない）",
-      "ngs += check_phone_width(page)" in __import__("inspect").getsource(check_one))
+    t("　R18 は検査の本体から必ず呼ばれる（呼び忘れると誰も見ない）",
+      "ngs += check_phone_width(page)" in __import__("inspect").getsource(_check_page))
     # ★★R19：狙い目チェッカーの判定の文が壊れていないか★★（2026-12-25・総点検で見つけた「目安はundefinedG〜」）
     _r19 = lambda text, note="": {"visible": True, "texts": [{"mode": "normal", "value": 300, "text": text, "note": note}]}
     t("★★R19：判定の文に undefined が出ていれば NG（昔の機種5台で実際に出ていた文）★★",
@@ -1622,8 +1643,8 @@ def selftest() -> int:
     t("　入力欄が見えているのに文が読めなければ OK にしない（空・読み取りなし・壊れた形）",
       judge_checker_texts({"visible": True, "texts": []}) != []
       and judge_checker_texts(_r19("")) != [] and judge_checker_texts(None) != [])
-    t("　R19 は check_one から必ず呼ばれる",
-      "judge_checker_texts(page.evaluate(CHECKER_TEXTS_JS))" in __import__("inspect").getsource(check_one))
+    t("　R19 は検査の本体から必ず呼ばれる",
+      "judge_checker_texts(page.evaluate(CHECKER_TEXTS_JS))" in __import__("inspect").getsource(_check_page))
     # ★★描画が終わった印を待つ★★（2026-12-25・0.5秒の決め打ちで見せかけの赤が3日続いた）
     class _PageDone:
         def wait_for_function(self, _js, timeout=0):
@@ -1633,12 +1654,14 @@ def selftest() -> int:
             raise TimeoutError("timeout")
     t("★★描画が終わった印が出れば True・出なければ False（黙って通さない）★★",
       wait_rendered(_PageDone()) is True and wait_rendered(_PageNever()) is False)
-    _src1 = __import__("inspect").getsource(check_one)
-    t("　check_one は印を待ち、出なければ R0 の赤にする",
+    _src1 = __import__("inspect").getsource(_check_page)
+    t("　検査の本体は印を待ち、出なければ R0 の赤にする",
       "rendered = wait_rendered(page)" in _src1 and "if not rendered:" in _src1 and "R0: " in _src1)
     # ★文字が在るかではなく、本物の check_one を動かして確かめる★（罠⑥・2026-12-26）
     class _PageStuck(_PageNever):
         def on(self, *_a, **_k):
+            pass
+        def remove_listener(self, *_a, **_k):
             pass
         def goto(self, *_a, **_k):
             pass
@@ -1650,6 +1673,46 @@ def selftest() -> int:
         _stuck = [f"例外: {_e}"]
     t("★★印が出なければ、ほかの検査へ進まずに R0 だけを返す（描画の途中の姿を読んだ赤を並べない）★★",
       len(_stuck) == 1 and _stuck[0].startswith("R0: "))
+    # ★★R7：途中で止まったプログラムの例外★★（2026-12-26）
+    class _PageThrow(_PageStuck):
+        fire = ()
+        def __init__(self):
+            self.h = {}
+        def on(self, name, fn):
+            self.h[name] = fn
+        def remove_listener(self, name, fn):
+            if self.h.get(name) is fn:
+                del self.h[name]
+        def goto(self, *_a, **_k):
+            for name, ev in self.fire:
+                if name in self.h:
+                    self.h[name](ev)
+
+    class _Msg:
+        def __init__(self, type_, text):
+            self.type, self.text = type_, text
+
+    class _Exc(Exception):
+        stack = ""
+
+    def _run7(*fire):
+        p7 = _PageThrow()
+        p7.fire = fire
+        return check_one(p7, {"slug": "zzz_x", "name": "x"}), p7.h
+
+    _tag = _Exc("x is not a function")
+    _tag.stack = "at https://www.googletagmanager.com/gtag/js"
+    _r7, _left = _run7(("pageerror", _Exc("a is undefined")))
+    t("★★捕まえられていない例外を見落とさない（描画が止まったときも、R0 と一緒に原因を言う）★★",
+      [x[:3] for x in _r7] == ["R0:", "R7:"] and "a is undefined" in _r7[1])
+    t("　聞き手は1機種ごとに外す（次の機種のエラーと混ざらない）", _left == {})
+    t("　console.error も今までどおり知らせる・ふつうの表示は知らせない",
+      len(_run7(("console", _Msg("error", "boom")))[0]) == 2
+      and len(_run7(("console", _Msg("log", "boom")))[0]) == 1)
+    t("　よそのプログラム（計測・広告）の例外は知らせない", len(_run7(("pageerror", _tag))[0]) == 1)
+    t("　同じ文は1回・最大3件",
+      judge_page_errors(["a", "a", "b", "c", "d"]) == ["R7: a", "R7: b", "R7: c"]
+      and judge_page_errors([]) == [])
     # ★★目次の期待値：出ない箱を目次に並べない★★（2026-12-25）
     _m_none = {"slug": "zzz_x", "name": "x"}
     _m_ck = {"slug": "zzz_x", "name": "x", "strategy": "通常500G〜", "checker": {"normal": {"good": 500}}}

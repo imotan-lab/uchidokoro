@@ -8773,6 +8773,49 @@ MUTATIONS = [
         "after": "    hide_tools = False",
         "run": ["scripts/audit_render.py"],
     },
+    # ─── 2026-12-26・表示点検の見逃し（捕まえられていない例外） ───
+    {
+        "why": "★表示点検：捕まえられていない例外（途中で止まったプログラム）を聞かない★",
+        "file": "scripts/audit_render.py",
+        "before": '    page.on("pageerror", on_pageerror)\n',
+        "after": "",
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": "★表示点検：集めたエラーを報告に足さない★",
+        "file": "scripts/audit_render.py",
+        "before": "    return ngs + judge_page_errors(errors)\n",
+        "after": "    return ngs\n",
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": "★表示点検：前の機種の聞き手を外さない★",
+        "file": "scripts/audit_render.py",
+        "before": '        page.remove_listener("pageerror", on_pageerror)\n',
+        "after": "",
+        "run": ["scripts/audit_render.py"],
+    },
+    {
+        "why": "★一覧とチェッカーの照合：回数ごとの表の、交換率ごとの線を見ない★",
+        "file": "scripts/recheck.py",
+        "before": "        shown_any |= {_al._base_value(row)} | {_al._rate_value(row, rk) for rk in rate_all if rk}\n",
+        "after": "        shown_any |= {_al._base_value(row)}\n",
+        "run": ["scripts/recheck.py"],
+    },
+    {
+        "why": "★一覧とチェッカーの照合：添え書きの天井が違う数でも黙って外す★",
+        "file": "scripts/recheck.py",
+        "before": '        return "" if int(m.group(1)) in ceilings else m.group(0)\n',
+        "after": '        return ""\n',
+        "run": ["scripts/recheck.py"],
+    },
+    {
+        "why": "★一覧とチェッカーの照合：添え書きの天井を狙い目の数字として比べる★",
+        "file": "scripts/recheck.py",
+        "before": '        return "" if int(m.group(1)) in ceilings else m.group(0)\n',
+        "after": "        return m.group(0)\n",
+        "run": ["scripts/recheck.py"],
+    },
     {
         "why": "★目次の並びを見ない"
                "（節が落ちても、目次と本文が同じように壊れれば通る）★",
