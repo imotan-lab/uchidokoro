@@ -16770,6 +16770,62 @@
   "series": ""
  },
  {
+  "slug": "dmm_5172",
+  "name": "Ｌ SYNDUALITY Noir",
+  "seo": {
+   "title": "Ｌ SYNDUALITY Noir スペック・基本情報"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "シンデュアリティ",
+   "シンデュアリティノワール",
+   "しんでゅありてぃ",
+   "シンデュア"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": false,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [
+    "spec"
+   ],
+   "pending_topics": [
+    "gameplay",
+    "cz",
+    "ceiling",
+    "setting",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [
+    "CLAIMS_LT_3",
+    "CATEGORIES_LT_2",
+    "NO_UNIQUE_GAMEPLAY"
+   ],
+   "claims": [
+    "payout_range"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-27",
+   "input_digest": "sha256:b57c69a79a963e0d796881fe7f4f06f23049ac94aeb77e09defbad93dcd76930"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2027-01-25",
+  "identity": {
+   "manufacturer_id": "dmm:スパイキー",
+   "official_product_url": "https://p-town.dmm.com/machines/5172",
+   "announced_name": "Ｌ SYNDUALITY Noir",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5172 型式=未掲載 メーカー=スパイキー 導入=2027-01-25 確認日=2026-12-27",
+   "market_release_date": "2027-01-25"
+  },
+  "series": ""
+ },
+ {
   "slug": "dmm_5151",
   "name": "スマスロ ゲッターマウス ブラザーズ",
   "seo": {
@@ -16833,61 +16889,6 @@
    "normal": {}
   },
   "series": ""
- },
- {
-  "slug": "dmm_5160",
-  "name": "スマスロ 北斗の拳 激闘",
-  "seo": {
-   "title": "スマスロ 北斗の拳 激闘 スペック・基本情報"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "北斗激闘",
-   "スマスロ北斗激闘",
-   "激闘",
-   "ほくとげきとう"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": true,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
-   "confirmed_topics": [
-    "cz",
-    "gameplay",
-    "setting",
-    "spec"
-   ],
-   "pending_topics": [
-    "ceiling",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [],
-   "claims": [
-    "at:MAIN_AT",
-    "at_prob",
-    "cz:妖星の赤き牙",
-    "payout_range"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-26",
-   "input_digest": "sha256:c8a85c70c208edd8dd56fb5f6a4cae66bdff71bc88f4c4df7c26f83ae930f206"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2027-03-01",
-  "identity": {
-   "manufacturer_id": "sammy",
-   "official_product_url": "https://p-town.dmm.com/machines/5160",
-   "announced_name": "スマスロ 北斗の拳 激闘",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5160 型式=未掲載 メーカー=サミー 導入=2027-03-01 確認日=2026-12-24",
-   "market_release_date": "2027-03-01"
-  },
-  "series": "北斗の拳"
  },
  {
   "slug": "dmm_5143",
@@ -17163,62 +17164,6 @@
   "series": ""
  },
  {
-  "slug": "dmm_5172",
-  "name": "Ｌ SYNDUALITY Noir",
-  "seo": {
-   "title": "Ｌ SYNDUALITY Noir スペック・基本情報"
-  },
-  "info": "スマスロAT",
-  "strategy": "",
-  "aliases": [
-   "シンデュアリティ",
-   "シンデュアリティノワール",
-   "しんでゅありてぃ",
-   "シンデュア"
-  ],
-  "publication_policy": "page-decision/v2",
-  "page_decision": {
-   "schema_version": "page-decision/v2",
-   "indexable": false,
-   "machine_profile": "AT_CZ",
-   "ceiling_state": "UNKNOWN",
-   "confirmed_topics": [
-    "spec"
-   ],
-   "pending_topics": [
-    "gameplay",
-    "cz",
-    "ceiling",
-    "setting",
-    "strategy",
-    "reset"
-   ],
-   "reason_codes": [
-    "CLAIMS_LT_3",
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
-   ],
-   "claims": [
-    "payout_range"
-   ],
-   "policy_mode": "normal",
-   "decided_at": "2026-12-27",
-   "input_digest": "sha256:b57c69a79a963e0d796881fe7f4f06f23049ac94aeb77e09defbad93dcd76930"
-  },
-  "publish_state": "PREVIEW_VERIFIED_SUBSET",
-  "release_date": "2027-01-25",
-  "identity": {
-   "manufacturer_id": "dmm:スパイキー",
-   "official_product_url": "https://p-town.dmm.com/machines/5172",
-   "announced_name": "Ｌ SYNDUALITY Noir",
-   "identity_tier": "CATALOG_BOUND",
-   "identity_binding": "DMM_MACHINE_PAGE",
-   "identity_evidence_ref": "dmm:5172 型式=未掲載 メーカー=スパイキー 導入=2027-01-25 確認日=2026-12-27",
-   "market_release_date": "2027-01-25"
-  },
-  "series": ""
- },
- {
   "slug": "dmm_5180",
   "name": "スマート沖スロ デカハナ",
   "seo": {
@@ -17272,5 +17217,60 @@
    "market_release_date": "2027-02-08"
   },
   "series": ""
+ },
+ {
+  "slug": "dmm_5160",
+  "name": "スマスロ 北斗の拳 激闘",
+  "seo": {
+   "title": "スマスロ 北斗の拳 激闘 スペック・基本情報"
+  },
+  "info": "スマスロAT",
+  "strategy": "",
+  "aliases": [
+   "北斗激闘",
+   "スマスロ北斗激闘",
+   "激闘",
+   "ほくとげきとう"
+  ],
+  "publication_policy": "page-decision/v2",
+  "page_decision": {
+   "schema_version": "page-decision/v2",
+   "indexable": true,
+   "machine_profile": "AT_CZ",
+   "ceiling_state": "UNKNOWN",
+   "confirmed_topics": [
+    "cz",
+    "gameplay",
+    "setting",
+    "spec"
+   ],
+   "pending_topics": [
+    "ceiling",
+    "strategy",
+    "reset"
+   ],
+   "reason_codes": [],
+   "claims": [
+    "at:MAIN_AT",
+    "at_prob",
+    "cz:妖星の赤き牙",
+    "payout_range"
+   ],
+   "policy_mode": "normal",
+   "decided_at": "2026-12-26",
+   "input_digest": "sha256:c8a85c70c208edd8dd56fb5f6a4cae66bdff71bc88f4c4df7c26f83ae930f206"
+  },
+  "publish_state": "PREVIEW_VERIFIED_SUBSET",
+  "release_date": "2027-03-01",
+  "identity": {
+   "manufacturer_id": "sammy",
+   "official_product_url": "https://p-town.dmm.com/machines/5160",
+   "announced_name": "スマスロ 北斗の拳 激闘",
+   "identity_tier": "CATALOG_BOUND",
+   "identity_binding": "DMM_MACHINE_PAGE",
+   "identity_evidence_ref": "dmm:5160 型式=未掲載 メーカー=サミー 導入=2027-03-01 確認日=2026-12-24",
+   "market_release_date": "2027-03-01"
+  },
+  "series": "北斗の拳"
  }
 ]
