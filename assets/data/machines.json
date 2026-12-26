@@ -17168,9 +17168,14 @@
   "seo": {
    "title": "Ｌ SYNDUALITY Noir スペック・基本情報"
   },
-  "info": "",
+  "info": "スマスロAT",
   "strategy": "",
-  "aliases": [],
+  "aliases": [
+   "シンデュアリティ",
+   "シンデュアリティノワール",
+   "しんでゅありてぃ",
+   "シンデュア"
+  ],
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
@@ -17210,7 +17215,8 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5172 型式=未掲載 メーカー=スパイキー 導入=2027-01-25 確認日=2026-12-27",
    "market_release_date": "2027-01-25"
-  }
+  },
+  "series": ""
  },
  {
   "slug": "dmm_5180",
