@@ -6051,7 +6051,7 @@
    "title": "スマスロ ゴブリンスレイヤーII 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常690G〜 / リセット230G〜",
+  "strategy": "5.6枚 通常800G〜 / リセット400G〜",
   "checker": {
    "unit": "G",
    "defaultRate": "eq56",
@@ -6084,70 +6084,72 @@
     }
    ],
    "normal": {
-    "excellent": 1500,
-    "good": 680,
-    "caution": 500,
+    "excellent": 900,
+    "good": 800,
+    "caution": 700,
     "byRate": {
      "eq56": {
-      "excellent": 1200,
-      "good": 690,
-      "caution": 540,
-      "note": "5.6枚持ちメダルなら690G〜から狙い目に入ります。"
+      "excellent": 900,
+      "good": 800,
+      "caution": 700,
+      "note": "5.6枚交換なら通常800Gから狙い目、700Gから候補です。"
      },
      "rate55": {
-      "excellent": 1280,
-      "good": 740,
-      "caution": 580,
-      "note": "6.0枚では740G〜が目安です。"
+      "excellent": 950,
+      "good": 850,
+      "caution": 750,
+      "note": "6.0枚交換は通常850G基準です。"
      },
      "rate50": {
-      "excellent": 1350,
-      "good": 800,
-      "caution": 640,
-      "note": "6.5枚では800G〜から見ます。"
+      "excellent": 1000,
+      "good": 900,
+      "caution": 800,
+      "note": "6.5枚交換は通常900G基準です。"
      },
      "rate45": {
-      "excellent": 1400,
-      "good": 900,
-      "caution": 720,
-      "note": "7.0枚では900G〜が狙い目ラインです。"
+      "excellent": 1050,
+      "good": 950,
+      "caution": 850,
+      "note": "7.0枚交換は通常950G基準です。"
      }
     },
-    "note": "天井は600G/1000G/1500Gから抽選（高設定ほど短い天井が選ばれやすい）。680G〜が狙い目ライン。",
+    "note": "天井は600G/1000G/1500Gから抽選（高設定ほど短い天井が選ばれやすい）。5.6枚交換では800G〜が狙い目ライン。",
     "ceiling": 1500,
-    "target": 680
+    "target": 800
    },
    "reset": {
-    "excellent": 350,
-    "good": 230,
-    "caution": 100,
+    "excellent": 500,
+    "good": 400,
+    "caution": 300,
     "byRate": {
      "eq56": {
-      "excellent": 350,
-      "good": 230,
-      "caution": 100,
-      "note": "5.6枚持ちメダルならリセット後230G〜から狙い目に入ります。"
+      "excellent": 500,
+      "good": 400,
+      "caution": 300,
+      "note": "5.6枚交換のリセット台は400Gから狙い目、300Gから候補です。"
      },
      "rate55": {
-      "excellent": 380,
-      "good": 260,
-      "caution": 120,
-      "note": "6.0枚ではリセット後260G〜が目安です。"
+      "excellent": 550,
+      "good": 450,
+      "caution": 350,
+      "note": "6.0枚交換のリセット台は450G基準です。"
      },
      "rate50": {
-      "excellent": 420,
-      "good": 300,
-      "caution": 150,
-      "note": "6.5枚ではリセット後300G〜から見ます。"
+      "excellent": 600,
+      "good": 500,
+      "caution": 400,
+      "note": "6.5枚交換のリセット台は500G基準です。"
      },
      "rate45": {
-      "excellent": 460,
-      "good": 350,
-      "caution": 180,
-      "note": "7.0枚ではリセット後350G〜が狙い目ラインです。"
+      "excellent": 650,
+      "good": 550,
+      "caution": 450,
+      "note": "7.0枚交換のリセット台は550G基準です。"
      }
     },
-    "note": "設定変更後は天井が最大1000Gに短縮（600G/1000Gから抽選）。"
+    "note": "設定変更後は天井が最大1000Gに短縮（600G/1000Gから抽選）。",
+    "ceiling": 1000,
+    "target": 400
    }
   },
   "limit": 1500,
@@ -6162,10 +6164,10 @@
    "search": "ゴブリンスレイヤー 小説"
   },
   "strategyByRate": {
-   "eq56": "通常690G〜 / リセット230G〜",
-   "rate55": "通常740G〜 / リセット260G〜",
-   "rate50": "通常800G〜 / リセット300G〜",
-   "rate45": "通常900G〜 / リセット350G〜"
+   "eq56": "通常800G〜 / リセット400G〜",
+   "rate55": "通常850G〜 / リセット450G〜",
+   "rate50": "通常900G〜 / リセット500G〜",
+   "rate45": "通常950G〜 / リセット550G〜"
   },
   "release_date": "2026-02-02",
   "series": "ゴブリンスレイヤー",
