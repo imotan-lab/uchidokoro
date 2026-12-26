@@ -3160,14 +3160,15 @@
     "at_prob",
     "ceiling:GAME:AT間",
     "ceiling:GAME:設定変更後のAT間",
-    "cz:まほあこチャレンジ",
+    "cz:トランスマジア",
+    "cz:パネルアタック",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-25",
-   "input_digest": "sha256:c025cb593e35f1d5a7c0762206716288f9271f355fa47cce3bbcf3accbcc57ec"
+   "decided_at": "2026-12-27",
+   "input_digest": "sha256:ec8bf37e413f1c7f05ac43f52e229e321f528386a4e4c382b1bd3cfe3f443a26"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-10-19",
