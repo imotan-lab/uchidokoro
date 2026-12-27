@@ -900,7 +900,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-15",
+   "decided_at": "2026-12-28",
    "input_digest": "sha256:8faf0285ad421aa1efdd17be6336b7994288bcccc43e37c51998bc8fea603dcc"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -925,17 +925,29 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
     }
    ],
    "normal": {
     "ceiling": 850,
     "caution": 500,
     "good": 600,
+    "excellent": 700,
     "target": 600
+   },
+   "reset": {
+    "caution": 150,
+    "good": 250,
+    "excellent": 300,
+    "ceiling": 400,
+    "target": 250
    }
   },
   "series": "ゴジラ",
-  "targetProjection": "deb3b0bf03305c8f"
+  "targetProjection": "8df1291c1a3481a2"
  },
  {
   "slug": "pw_10503",
