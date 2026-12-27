@@ -11870,7 +11870,7 @@
    "title": "パチスロ かぐや様は告らせたい 狙い目"
   },
   "info": "スマスロ疑似ボーナス",
-  "strategy": "5.6枚 BIG後600G〜 / REG後400G〜 / スルー天井 0スルー600G〜／6スルー0G〜 / リセット150G〜",
+  "strategy": "5.6枚 BIG後700G〜 / REG後500G〜 / スルー天井 0スルー700G〜／5スルー0G〜 / リセット400G〜",
   "checker": {
    "unit": "G",
    "modes": [
@@ -11893,377 +11893,377 @@
     }
    ],
    "normal": {
-    "excellent": 1100,
-    "good": 620,
-    "caution": 520,
-    "note": "BIG後の天井1100G+α。620G〜が狙い目。液晶右下のG数カウンタで確認。",
+    "excellent": 900,
+    "good": 700,
+    "caution": 550,
+    "note": "BIG後の天井は1100G+αです。液晶右下のG数カウンタで確認できます。",
     "byRate": {
      "eq56": {
-      "caution": 450,
-      "excellent": 950,
-      "target": 600,
-      "good": 600,
-      "note": "5.6枚交換ならBIG後600Gから狙い目です。"
+      "caution": 550,
+      "excellent": 900,
+      "target": 700,
+      "good": 700,
+      "note": "5.6枚交換のBIG後は700Gから狙い目、550Gから候補です。"
      },
      "rate55": {
-      "caution": 500,
-      "excellent": 1000,
-      "target": 650,
-      "good": 650,
-      "note": "6.0枚交換ではBIG後650Gが基準です。"
+      "caution": 600,
+      "excellent": 950,
+      "target": 750,
+      "good": 750,
+      "note": "6.0枚交換のBIG後は750Gから狙い目、600Gから候補です。"
      },
      "rate50": {
-      "caution": 560,
-      "excellent": 1100,
-      "target": 720,
-      "good": 720,
-      "note": "6.5枚交換ではBIG後720Gから見てください。"
-     },
-     "rate45": {
       "caution": 650,
-      "excellent": 1100,
+      "excellent": 1000,
       "target": 800,
       "good": 800,
-      "note": "7.0枚交換ではBIG後800Gまで待つ方が安全です。"
+      "note": "6.5枚交換のBIG後は800Gから狙い目、650Gから候補です。"
+     },
+     "rate45": {
+      "caution": 700,
+      "excellent": 1050,
+      "target": 850,
+      "good": 850,
+      "note": "7.0枚交換のBIG後は850Gから狙い目、700Gから候補です。"
      }
     },
     "ceiling": 1100,
-    "target": 620
+    "target": 700
    },
    "reg": {
-    "excellent": 800,
-    "good": 450,
-    "caution": 350,
+    "excellent": 700,
+    "good": 500,
+    "caution": 400,
     "note": "REG後は天井900G+αに短縮。",
     "byRate": {
      "eq56": {
-      "caution": 300,
+      "caution": 400,
       "excellent": 700,
-      "target": 400,
-      "good": 400,
-      "note": "5.6枚交換ならREG後400G前後から候補です。"
+      "target": 500,
+      "good": 500,
+      "note": "5.6枚交換のREG後は500Gから狙い目、400Gから候補です。"
      },
      "rate55": {
-      "caution": 350,
-      "excellent": 800,
-      "target": 450,
-      "good": 450,
-      "note": "6.0枚交換ではREG後450Gが基準です。"
+      "caution": 450,
+      "excellent": 750,
+      "target": 550,
+      "good": 550,
+      "note": "6.0枚交換のREG後は550Gから狙い目、450Gから候補です。"
      },
      "rate50": {
-      "caution": 400,
-      "excellent": 900,
-      "target": 520,
-      "good": 520,
-      "note": "6.5枚交換ではREG後520Gからを目安にします。"
-     },
-     "rate45": {
-      "caution": 450,
-      "excellent": 900,
+      "caution": 500,
+      "excellent": 800,
       "target": 600,
       "good": 600,
-      "note": "7.0枚交換ではREG後600G前後まで待つ方が安全です。"
+      "note": "6.5枚交換のREG後は600Gから狙い目、500Gから候補です。"
+     },
+     "rate45": {
+      "caution": 550,
+      "excellent": 850,
+      "target": 650,
+      "good": 650,
+      "note": "7.0枚交換のREG後は650Gから狙い目、550Gから候補です。"
      }
     },
     "ceiling": 900,
-    "target": 450
+    "target": 500
    },
    "suru": {
     "suruMax": 7,
     "suru": [
      {
       "count": 0,
-      "excellent": 1000,
-      "good": 620,
-      "caution": 500,
-      "note": "0スルー。BIG後と同じ620G〜が目安です。REG後の浅いラインと混ぜず、BIG後台として見てください。",
+      "excellent": 900,
+      "good": 700,
+      "caution": 550,
+      "note": "0スルー：BIG後と同じ700G〜が目安です。",
       "byRate": {
        "eq56": {
-        "caution": 450,
-        "excellent": 950,
-        "target": 600,
-        "good": 600,
-        "note": "5.6枚交換の0スルーはBIG後と同じ600G基準です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "5.6枚交換の0スルーは、BIG後と同じ700Gが目安です。"
        },
        "rate55": {
-        "caution": 500,
-        "excellent": 1000,
-        "target": 650,
-        "good": 650,
-        "note": "6.0枚交換の0スルーはBIG後650Gが基準です。"
+        "caution": 600,
+        "excellent": 950,
+        "target": 750,
+        "good": 750,
+        "note": "6.0枚交換の0スルーは、BIG後と同じ750Gが目安です。"
        },
        "rate50": {
-        "caution": 560,
-        "excellent": 1100,
-        "target": 720,
-        "good": 720,
-        "note": "6.5枚交換の0スルーは720Gから見てください。"
-       },
-       "rate45": {
         "caution": 650,
-        "excellent": 1100,
+        "excellent": 1000,
         "target": 800,
         "good": 800,
-        "note": "7.0枚交換の0スルーは800Gまで待つ方が安全です。"
+        "note": "6.5枚交換の0スルーは、BIG後と同じ800Gが目安です。"
+       },
+       "rate45": {
+        "caution": 700,
+        "excellent": 1050,
+        "target": 850,
+        "good": 850,
+        "note": "7.0枚交換の0スルーは、BIG後と同じ850Gが目安です。"
        }
       }
      },
      {
       "count": 1,
       "excellent": 900,
-      "good": 600,
-      "caution": 450,
-      "note": "1スルー。",
+      "good": 700,
+      "caution": 550,
+      "note": "1スルー：BIG後と同じ700G〜が目安です。",
       "byRate": {
        "eq56": {
-        "caution": 400,
-        "excellent": 850,
-        "target": 550,
-        "good": 550,
-        "note": "5.6枚交換の1スルーは550Gから候補です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "5.6枚交換の1スルーは、BIG後と同じ700Gが目安です。"
        },
        "rate55": {
-        "caution": 450,
-        "excellent": 900,
-        "target": 600,
-        "good": 600,
-        "note": "6.0枚交換の1スルーは600G基準です。"
-       },
-       "rate50": {
-        "caution": 510,
-        "excellent": 1000,
-        "target": 670,
-        "good": 670,
-        "note": "6.5枚交換の1スルーは670G前後からを目安にしてください。"
-       },
-       "rate45": {
         "caution": 600,
-        "excellent": 1100,
+        "excellent": 950,
         "target": 750,
         "good": 750,
-        "note": "7.0枚交換の1スルーは750G近辺まで待つ方が安全です。"
+        "note": "6.0枚交換の1スルーは、BIG後と同じ750Gが目安です。"
+       },
+       "rate50": {
+        "caution": 650,
+        "excellent": 1000,
+        "target": 800,
+        "good": 800,
+        "note": "6.5枚交換の1スルーは、BIG後と同じ800Gが目安です。"
+       },
+       "rate45": {
+        "caution": 700,
+        "excellent": 1050,
+        "target": 850,
+        "good": 850,
+        "note": "7.0枚交換の1スルーは、BIG後と同じ850Gが目安です。"
        }
       }
      },
      {
       "count": 2,
-      "excellent": 800,
-      "good": 550,
-      "caution": 400,
-      "note": "2スルー。",
+      "excellent": 900,
+      "good": 700,
+      "caution": 550,
+      "note": "2スルー：BIG後と同じ700G〜が目安です。",
       "byRate": {
        "eq56": {
-        "caution": 350,
-        "excellent": 750,
-        "target": 500,
-        "good": 500,
-        "note": "5.6枚交換の2スルーは500Gから見られます。"
-       },
-       "rate55": {
-        "caution": 400,
-        "excellent": 800,
-        "target": 550,
-        "good": 550,
-        "note": "6.0枚交換の2スルーは550Gが基準です。"
-       },
-       "rate50": {
-        "caution": 460,
-        "excellent": 900,
-        "target": 620,
-        "good": 620,
-        "note": "6.5枚交換の2スルーは620G前後からを目安にしてください。"
-       },
-       "rate45": {
         "caution": 550,
-        "excellent": 1000,
+        "excellent": 900,
         "target": 700,
         "good": 700,
-        "note": "7.0枚交換の2スルーは700G近辺まで待つ方が安全です。"
+        "note": "5.6枚交換の2スルーは、BIG後と同じ700Gが目安です。"
+       },
+       "rate55": {
+        "caution": 600,
+        "excellent": 950,
+        "target": 750,
+        "good": 750,
+        "note": "6.0枚交換の2スルーは、BIG後と同じ750Gが目安です。"
+       },
+       "rate50": {
+        "caution": 650,
+        "excellent": 1000,
+        "target": 800,
+        "good": 800,
+        "note": "6.5枚交換の2スルーは、BIG後と同じ800Gが目安です。"
+       },
+       "rate45": {
+        "caution": 700,
+        "excellent": 1050,
+        "target": 850,
+        "good": 850,
+        "note": "7.0枚交換の2スルーは、BIG後と同じ850Gが目安です。"
        }
       }
      },
      {
       "count": 3,
-      "excellent": 700,
-      "good": 500,
-      "caution": 350,
-      "note": "3スルー。",
+      "excellent": 900,
+      "good": 700,
+      "caution": 550,
+      "note": "3スルー：BIG後と同じ700G〜が目安です。",
       "byRate": {
        "eq56": {
-        "caution": 300,
-        "excellent": 650,
-        "target": 450,
-        "good": 450,
-        "note": "5.6枚交換の3スルーは450Gから候補です。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "5.6枚交換の3スルーは、BIG後と同じ700Gが目安です。"
        },
        "rate55": {
-        "caution": 350,
-        "excellent": 700,
-        "target": 500,
-        "good": 500,
-        "note": "6.0枚交換の3スルーは500G基準です。"
+        "caution": 600,
+        "excellent": 950,
+        "target": 750,
+        "good": 750,
+        "note": "6.0枚交換の3スルーは、BIG後と同じ750Gが目安です。"
        },
        "rate50": {
-        "caution": 410,
-        "excellent": 800,
-        "target": 570,
-        "good": 570,
-        "note": "6.5枚交換の3スルーは570G前後からを目安にしてください。"
+        "caution": 650,
+        "excellent": 1000,
+        "target": 800,
+        "good": 800,
+        "note": "6.5枚交換の3スルーは、BIG後と同じ800Gが目安です。"
        },
        "rate45": {
-        "caution": 500,
-        "excellent": 900,
-        "target": 650,
-        "good": 650,
-        "note": "7.0枚交換の3スルーは650G近辺まで待つ方が安全です。"
+        "caution": 700,
+        "excellent": 1050,
+        "target": 850,
+        "good": 850,
+        "note": "7.0枚交換の3スルーは、BIG後と同じ850Gが目安です。"
        }
       }
      },
      {
       "count": 4,
-      "excellent": 600,
-      "good": 400,
-      "caution": 250,
-      "note": "4スルー。",
+      "excellent": 900,
+      "good": 700,
+      "caution": 550,
+      "note": "4スルー：BIG後と同じ700G〜が目安です。",
       "byRate": {
        "eq56": {
-        "caution": 200,
-        "excellent": 550,
-        "target": 350,
-        "good": 350,
-        "note": "5.6枚交換の4スルーは350Gから見られます。"
+        "caution": 550,
+        "excellent": 900,
+        "target": 700,
+        "good": 700,
+        "note": "5.6枚交換の4スルーは、BIG後と同じ700Gが目安です。"
        },
        "rate55": {
-        "caution": 250,
-        "excellent": 600,
-        "target": 400,
-        "good": 400,
-        "note": "6.0枚交換の4スルーは400G基準です。"
+        "caution": 600,
+        "excellent": 950,
+        "target": 750,
+        "good": 750,
+        "note": "6.0枚交換の4スルーは、BIG後と同じ750Gが目安です。"
        },
        "rate50": {
-        "caution": 310,
-        "excellent": 700,
-        "target": 470,
-        "good": 470,
-        "note": "6.5枚交換の4スルーは470G前後からを目安にしてください。"
+        "caution": 650,
+        "excellent": 1000,
+        "target": 800,
+        "good": 800,
+        "note": "6.5枚交換の4スルーは、BIG後と同じ800Gが目安です。"
        },
        "rate45": {
-        "caution": 400,
-        "excellent": 800,
-        "target": 550,
-        "good": 550,
-        "note": "7.0枚交換の4スルーは550G近辺まで待つ方が安全です。"
+        "caution": 700,
+        "excellent": 1050,
+        "target": 850,
+        "good": 850,
+        "note": "7.0枚交換の4スルーは、BIG後と同じ850Gが目安です。"
        }
       }
      },
      {
       "count": 5,
-      "excellent": 400,
-      "good": 200,
-      "caution": 100,
-      "note": "5スルー。200G〜で積極的に狙えます。履歴から5回分見えている台を優先するとブレにくいです。",
+      "excellent": 700,
+      "good": 0,
+      "caution": 0,
+      "note": "5スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。",
       "byRate": {
        "eq56": {
-        "caution": 50,
-        "excellent": 300,
-        "target": 150,
-        "good": 150,
-        "note": "5.6枚交換の5スルーは150Gから積極的に見られます。"
+        "caution": 0,
+        "excellent": 700,
+        "target": 0,
+        "good": 0,
+        "note": "5スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。"
        },
        "rate55": {
-        "caution": 100,
-        "excellent": 400,
-        "target": 200,
-        "good": 200,
-        "note": "6.0枚交換の5スルーは200G基準です。"
+        "caution": 0,
+        "excellent": 750,
+        "target": 0,
+        "good": 0,
+        "note": "5スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。"
        },
        "rate50": {
-        "caution": 170,
-        "excellent": 500,
-        "target": 270,
-        "good": 270,
-        "note": "6.5枚交換の5スルーは270G前後からを目安にしてください。"
+        "caution": 0,
+        "excellent": 800,
+        "target": 0,
+        "good": 0,
+        "note": "5スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。"
        },
        "rate45": {
-        "caution": 250,
-        "excellent": 600,
-        "target": 350,
-        "good": 350,
-        "note": "7.0枚交換の5スルーは350G近辺からが実戦ラインです。"
+        "caution": 0,
+        "excellent": 850,
+        "target": 0,
+        "good": 0,
+        "note": "5スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。"
        }
       }
      },
      {
       "count": 6,
-      "excellent": 200,
-      "good": 50,
+      "excellent": 700,
+      "good": 0,
       "caution": 0,
-      "note": "6スルー。かなり浅いG数から狙えます。BIG後かREG後かより、回数が見えていることを優先してください。",
+      "note": "6スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。",
       "byRate": {
        "eq56": {
         "caution": 0,
-        "excellent": 200,
+        "excellent": 700,
         "target": 0,
         "good": 0,
-        "note": "5.6枚交換の6スルーは0Gから候補です。"
+        "note": "6スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。"
        },
        "rate55": {
         "caution": 0,
-        "excellent": 200,
-        "target": 50,
-        "good": 50,
-        "note": "6.0枚交換の6スルーは50G前後から見られます。"
+        "excellent": 750,
+        "target": 0,
+        "good": 0,
+        "note": "6スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。"
        },
        "rate50": {
-        "caution": 40,
-        "excellent": 300,
-        "target": 120,
-        "good": 120,
-        "note": "6.5枚交換の6スルーは120G前後からを目安にしてください。"
+        "caution": 0,
+        "excellent": 800,
+        "target": 0,
+        "good": 0,
+        "note": "6スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。"
        },
        "rate45": {
-        "caution": 100,
-        "excellent": 400,
-        "target": 200,
-        "good": 200,
-        "note": "7.0枚交換の6スルーは200G前後からが実戦ラインです。"
+        "caution": 0,
+        "excellent": 850,
+        "target": 0,
+        "good": 0,
+        "note": "6スルー：浅いゲーム数からでも当サイトの狙い目です。ハマりゲーム数などの状況で変わります。"
        }
       }
      },
      {
       "count": 7,
-      "excellent": 50,
+      "excellent": 0,
       "good": 0,
       "caution": 0,
-      "note": "7スルー。次回CZでBIG以上確定です。交換率不問の最優先候補として見て問題ありません。",
+      "note": "7スルー：次回CZでBIG以上に当選します。",
       "byRate": {
        "eq56": {
         "caution": 0,
-        "excellent": 50,
+        "excellent": 0,
         "target": 0,
         "good": 0,
-        "note": "7スルーは交換率不問で0Gから着席OKです。"
+        "note": "7スルー：次回CZでBIG以上に当選します。"
        },
        "rate55": {
         "caution": 0,
-        "excellent": 50,
+        "excellent": 0,
         "target": 0,
         "good": 0,
-        "note": "7スルーは交換率不問で0Gから着席OKです。"
+        "note": "7スルー：次回CZでBIG以上に当選します。"
        },
        "rate50": {
         "caution": 0,
-        "excellent": 50,
+        "excellent": 0,
         "target": 0,
         "good": 0,
-        "note": "7スルーは交換率不問で0Gから着席OKです。"
+        "note": "7スルー：次回CZでBIG以上に当選します。"
        },
        "rate45": {
         "caution": 0,
-        "excellent": 50,
+        "excellent": 0,
         "target": 0,
         "good": 0,
-        "note": "7スルーは交換率不問で0Gから着席OKです。"
+        "note": "7スルー：次回CZでBIG以上に当選します。"
        }
       }
      }
@@ -12271,42 +12271,42 @@
     "ceiling": 1100
    },
    "reset": {
-    "excellent": 500,
-    "good": 200,
-    "caution": 100,
+    "excellent": 600,
+    "good": 400,
+    "caution": 350,
     "note": "設定変更後は天井800G+αに短縮。リセット判別が難しい点に注意。",
     "byRate": {
      "eq56": {
-      "caution": 80,
-      "excellent": 400,
-      "target": 150,
-      "good": 150,
-      "note": "5.6枚交換ならリセット150Gから候補です。"
+      "caution": 350,
+      "excellent": 600,
+      "target": 400,
+      "good": 400,
+      "note": "5.6枚交換のリセット後は400Gから狙い目、350Gから候補です。"
      },
      "rate55": {
-      "caution": 100,
-      "excellent": 500,
-      "target": 200,
-      "good": 200,
-      "note": "6.0枚交換ではリセット200Gが基準です。"
+      "caution": 400,
+      "excellent": 650,
+      "target": 450,
+      "good": 450,
+      "note": "6.0枚交換のリセット後は450Gから狙い目、400Gから候補です。"
      },
      "rate50": {
-      "caution": 140,
-      "excellent": 600,
-      "target": 260,
-      "good": 260,
-      "note": "6.5枚交換はリセット260G前後を目安にしてください。"
+      "caution": 450,
+      "excellent": 700,
+      "target": 500,
+      "good": 500,
+      "note": "6.5枚交換のリセット後は500Gから狙い目、450Gから候補です。"
      },
      "rate45": {
-      "caution": 180,
-      "excellent": 700,
-      "target": 320,
-      "good": 320,
-      "note": "7.0枚交換ではリセット320Gからが実戦ラインです。"
+      "caution": 500,
+      "excellent": 750,
+      "target": 550,
+      "good": 550,
+      "note": "7.0枚交換のリセット後は550Gから狙い目、500Gから候補です。"
      }
     },
     "ceiling": 800,
-    "target": 200
+    "target": 400
    },
    "defaultRate": "eq56",
    "exchangeRates": [
@@ -12336,10 +12336,10 @@
   "tenjo_display": "BIG後1100G+α／REG後900G+α",
   "tenjo_games": 1100,
   "strategyByRate": {
-   "eq56": "BIG後600G〜 / REG後400G〜 / スルー天井 0スルー600G〜／6スルー0G〜 / リセット150G〜",
-   "rate55": "BIG後650G〜 / REG後450G〜 / スルー天井 0スルー650G〜／7スルー0G〜 / リセット200G〜",
-   "rate50": "BIG後720G〜 / REG後520G〜 / スルー天井 0スルー720G〜／7スルー0G〜 / リセット260G〜",
-   "rate45": "BIG後800G〜 / REG後600G〜 / スルー天井 0スルー800G〜／7スルー0G〜 / リセット320G〜"
+   "eq56": "BIG後700G〜 / REG後500G〜 / スルー天井 0スルー700G〜／5スルー0G〜 / リセット400G〜",
+   "rate55": "BIG後750G〜 / REG後550G〜 / スルー天井 0スルー750G〜／5スルー0G〜 / リセット450G〜",
+   "rate50": "BIG後800G〜 / REG後600G〜 / スルー天井 0スルー800G〜／5スルー0G〜 / リセット500G〜",
+   "rate45": "BIG後850G〜 / REG後650G〜 / スルー天井 0スルー850G〜／5スルー0G〜 / リセット550G〜"
   },
   "aliases": [
    "かぐや様",
