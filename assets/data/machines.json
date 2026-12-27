@@ -2612,16 +2612,17 @@
    "confirmed_topics": [
     "ceiling",
     "cz",
+    "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
-    "gameplay",
     "strategy",
     "reset"
    ],
    "reason_codes": [],
    "claims": [
+    "at:MAIN_AT",
     "at_prob",
     "ceiling:GAME:CZ間",
     "ceiling:GAME:ST間",
@@ -2632,8 +2633,8 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-26",
-   "input_digest": "sha256:bfe052c6367cdd1cab58d18fab3f0112775de6097f311c6b2c2f71d416dfc7b0"
+   "decided_at": "2026-12-28",
+   "input_digest": "sha256:4ec191c1ab166a33fbd88e7b2bb61dd1a5c5cc25a5ae33fcd87ef813d42362ff"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
@@ -2657,19 +2658,19 @@
    "modes": [
     {
      "key": "normal",
-     "label": "通常時（ST間）"
+     "label": "ST間（液晶ゲーム数）"
     },
     {
      "key": "cz",
-     "label": "CZ間"
+     "label": "CZ間（液晶ゲーム数）"
     },
     {
      "key": "reset",
-     "label": "設定変更後（ST間）"
+     "label": "設定変更後（ST間・液晶ゲーム数）"
     },
     {
      "key": "reset_cz",
-     "label": "設定変更後（CZ間）"
+     "label": "設定変更後（CZ間・液晶ゲーム数）"
     }
    ],
    "normal": {
@@ -2702,7 +2703,7 @@
    }
   },
   "series": "",
-  "targetProjection": "e1ffadf6f57ca3b5"
+  "targetProjection": "b139ba8e78d9e46a"
  },
  {
   "slug": "dmm_5096",
