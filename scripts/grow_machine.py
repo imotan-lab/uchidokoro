@@ -3249,7 +3249,11 @@ def find_sources(machine: dict) -> list:
         name = ident.get("announced_name") or machine.get("name") or ""
         if not name:
             return []
-        return [str(u) for u in _di.found_urls(_di.find(name)) if u]
+        import add_machine_run as _amr_fs
+        fr = _di.find(name)
+        # ★材料集めと同じ決め方★（顔ぶれが食い違うと、毎朝の見送り判定が狂う）
+        _amr_fs.settle_own_dmm_page(fr.get("results"), str(machine.get("slug") or ""))
+        return [str(u) for u in _di.found_urls(fr) if u]
     except Exception:                     # noqa: BLE001
         return []
 
@@ -4393,6 +4397,22 @@ def selftest() -> int:
     #   ★出どころの `find_sources` 自体を試験の間だけ差し替える★。
     #   ★本番の姿は変えていない★（この関数を抜けたら必ず元へ戻す）。
     _keep_find = globals()["find_sources"]
+    # ★★見送りを決める前の「出典の顔ぶれ」も、自分のDMMのページを数える★★
+    #   （2026-12-28・Codexの指摘）材料集めだけを直すと、顔ぶれが毎朝食い違うか、
+    #   「前回と同じ」で見送って、直した材料集めまで届かない。
+    import directory_index as _di_fs
+    _fs_own = "https://p-town.dmm.com/machines/9999"
+    _fs_real = _di_fs.find
+    try:
+        _di_fs.find = lambda n, c=None: {"results": {
+            "nana-press": {"state": "FOUND", "url": "https://nana-press.com/kaiseki/machine/1/",
+                           "candidates": []},
+            "dmm-ptown": {"state": "AMBIGUOUS_CANDIDATES", "url": None, "why": "候補が 2 件あります",
+                          "candidates": [_fs_own, "https://p-town.dmm.com/machines/312"]}}}
+        _fs_got = find_sources({"slug": "dmm_9999", "name": "L試験機"})
+        _fs_other = find_sources({"slug": "dmm_8888", "name": "L試験機"})
+    finally:
+        _di_fs.find = _fs_real
     globals()["find_sources"] = lambda machine: []
 
     def _ceil_box(lines):
@@ -4404,6 +4424,11 @@ def selftest() -> int:
         ran[0] += 1
         print(("✅ " if cond else "❌ ") + name)
         ok = ok and bool(cond)
+
+    t("★★見送り判定の「出典の顔ぶれ」に、自分のDMMのページが入る（同じ名前の昔の機種がいても）★★",
+      sorted(_fs_got) == ["https://nana-press.com/kaiseki/machine/1/", _fs_own])
+    t("　候補に自分の番号が無ければ、今までどおり入れない",
+      _fs_other == ["https://nana-press.com/kaiseki/machine/1/"])
 
     # ★右は「今夜の材料」★（2026-08-23・台帳#461で引数の意味を変えた）
     _RNG = {"value": {"low": 97, "high": 110}}

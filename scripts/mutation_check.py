@@ -7580,6 +7580,34 @@ MUTATIONS = [
         "run": ["scripts/add_machine_run.py"],
     },
     {
+        "why": "★同じ名前の昔の機種が一覧にあると、自分のDMMのページまで読まない★",
+        "file": "scripts/add_machine_run.py",
+        "before": '    settle_own_dmm_page(fr["results"], slug, _log)',
+        "after": '    pass',
+        "run": ["scripts/add_machine_run.py"],
+    },
+    {
+        "why": "★一覧の候補が複数のとき、番号が違うDMMのページでも自分のページにする★",
+        "file": "scripts/add_machine_run.py",
+        "before": '           if _dmm_machine_id(u) and f"dmm_{_dmm_machine_id(u)}" == slug}',
+        "after": '           if _dmm_machine_id(u) and _dmm_machine_id(u) != "312"}',
+        "run": ["scripts/add_machine_run.py"],
+    },
+    {
+        "why": "★ほかの名鑑の候補に自分のDMMのページが混じると、その名鑑を読めたことにする★",
+        "file": "scripts/add_machine_run.py",
+        "before": '    v = (results or {}).get("dmm-ptown") or {}',
+        "after": '    v = next((x for x in (results or {}).values() if x.get("state") == "AMBIGUOUS_CANDIDATES"), {})',
+        "run": ["scripts/add_machine_run.py"],
+    },
+    {
+        "why": "★育成の見送り判定の「出典の顔ぶれ」に、同じ名前の昔の機種がいると自分のDMMのページを数えない★",
+        "file": "scripts/grow_machine.py",
+        "before": '        _amr_fs.settle_own_dmm_page(fr.get("results"), str(machine.get("slug") or ""))',
+        "after": '        pass',
+        "run": ["scripts/grow_machine.py"],
+    },
+    {
         "why": "★取れなかったページの記録を、早く終わる道より後ろに置く★"
                "（★2件を下回った機種では、判定も2AIへの問いも作られない★）",
         "file": "scripts/add_machine_run.py",

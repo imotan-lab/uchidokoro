@@ -6,7 +6,7 @@
   "assets/data/directory-catalogs.json": "5b20dc26db2463f211a845bc60d840ef8c99a5e1462b82f802df6f1fb4395eb6",
   "assets/data/maker-catalogs.json": "c1bfaa9377e999f95bcefc5d1958a88e07356d2dbb40f2e1f6ef2a68e2952308",
   "assets/data/source-registry.json": "4553c4ffaa903bab5bc2685120094e8f0ed48e47042e23c522c81cab1870eb1b",
-  "scripts/add_machine_run.py": "d63b8852e2e1f2021da92b9b11115d774c40a480abdcf30c1f8e7563965457a3",
+  "scripts/add_machine_run.py": "5c5b6efff84ec42aff9f7fc8cef35ee696a1d5bebeed505eb3224ee0971167c7",
   "scripts/adoption_basis.py": "b816e9cabae59738572420fbf6d77b888ad70fc5d6585aacf6e783ac9188c2d0",
   "scripts/at_spec_lookup.py": "74f11d27f804891ec42eba1568d500405469457ed95502396fff9f3627e084f2",
   "scripts/automation_policy.py": "0ce44160a5693a4e995f74940d981222bfc0855a2e149df8185cdde62c512956",

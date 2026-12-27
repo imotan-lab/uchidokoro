@@ -1055,6 +1055,28 @@ def gather(*a, **k):
         return _gather(*a, **k)
 
 
+def settle_own_dmm_page(results: dict, slug: str, log=None) -> None:
+    """★一覧の候補が複数でも、その中に自分のDMMの機種ページがあればそれに決める★
+
+    （2026-12-28・更新タスクの自己修正）DMMの一覧には同じ名前の昔の機種も残っている
+    （2026年と2008年の「快盗天使ツインエンジェル2」）。番号まで確かめて登録した
+    自分のページが候補にあるのに、毎朝「決められない」で外していた。
+    ★名前の近さや新しさでは選ばない★＝slug の番号（dmm_＜機種ID＞）と、
+    DMMの機種ページの番号が同じものだけ。ほかの名鑑の候補には触らない。
+    本人性の検査（題・メーカー・導入日）は、このあと今までどおり通る。
+    """
+    v = (results or {}).get("dmm-ptown") or {}
+    if v.get("state") != "AMBIGUOUS_CANDIDATES":
+        return
+    own = {u for u in v.get("candidates") or []
+           if _dmm_machine_id(u) and f"dmm_{_dmm_machine_id(u)}" == slug}
+    if len(own) != 1:
+        return
+    v.update(state="FOUND", url=own.pop(), why="")
+    if log:
+        log(f"  同じ名前の候補が複数ありましたが、自分の機種ページに決めました: {v['url']}")
+
+
 def _gather(name: str, maker: str = "", slug: str = "",
             machine_name: str = "", release_date: str = "") -> dict:
     """1機種ぶんの材料を集める。★止まった理由も返す★
@@ -1072,6 +1094,7 @@ def _gather(name: str, maker: str = "", slug: str = "",
            #   早く終わる道が何本もあるので、★書き忘れたら安全側★になる形にする。
            "unread": set(), "all_urls_complete": False}
     fr = _di.find(name)
+    settle_own_dmm_page(fr["results"], slug, _log)
     got["urls"] = _di.found_urls(fr)
     # ★★一覧そのものを読めなかった名鑑は「読めていない」★★
     #   （2026-09-08・Codexの指摘）
@@ -5219,6 +5242,48 @@ def _selftest_body() -> int:
         _di.find = _find_with("HEALTHY_NO_MATCH")
         t("　（対照）一覧は読めて『載っていない』と確かめられたなら「全部」",
           gather("L試験機").get("all_urls_complete") is True)
+
+        # ★★同じ名前の昔の機種があっても、自分のDMMのページは読む★★（2026-12-28）
+        #   ★実例★＝dmm_5101（ツインエンジェル2・2026年）と、DMMの一覧に残る
+        #   2008年の同名機種（番号312）。候補が2件になり、確かめ済みの自分の
+        #   ページまで毎朝「候補を決められない」で外れていた。
+        _own = "https://p-town.dmm.com/machines/9999"
+        _old = "https://p-town.dmm.com/machines/312"
+
+        def _find_same_name(cands, where):
+            def _f(n, c=None):
+                r = _find_with("AMBIGUOUS_CANDIDATES")(n)
+                v = r["results"].pop("c9")
+                v.update(candidates=list(cands), surfaces="1/1", index_size=9)
+                r["results"][where] = v
+                return r
+            return _f
+
+        def _urls_for(cands, slug, where="dmm-ptown"):
+            _di.find = _find_same_name(cands, where)
+            g = gather("L試験機", slug=slug)
+            return list(g.get("urls") or []), set(g.get("unread") or ())
+
+        _ow, _on = _urls_for([_own, _old], "dmm_9999")
+        t("★★同じ名前の昔の機種が一覧にあっても、自分のDMMのページを読む★★",
+          _own in _ow and _old not in _ow and "dmm-ptown" not in _on)
+        _ow2, _on2 = _urls_for([_own, _old], "dmm_8888")
+        t("★候補に自分の番号が無ければ、今までどおり選ばない★",
+          _own not in _ow2 and _old not in _ow2 and "dmm-ptown" in _on2)
+        _ow3, _on3 = _urls_for([_own, _old], "")
+        t("　機種を名乗らなければ選ばない",
+          _own not in _ow3 and _old not in _ow3 and "dmm-ptown" in _on3)
+        _na = ["https://nana-press.com/kaiseki/machine/9999999/",
+               "https://nana-press.com/kaiseki/machine/312/"]
+        _ow4, _on4 = _urls_for(_na, "dmm_9999999", "nana-press")
+        t("★ほかの名鑑の番号がたまたま同じでも選ばない★",
+          not set(_na) & set(_ow4) and "nana-press" in _on4)
+        # ★Codexの指摘★＝ほかの名鑑の一覧に自分のDMMのリンクが混じっていても、
+        #   その名鑑を「読めた」ことにしない（読めていないのに「全部」と言わない）
+        _ow5, _on5 = _urls_for(["https://pachiseven.jp/machines/99", _own],
+                               "dmm_9999", "pachiseven")
+        t("★ほかの名鑑の候補に自分のDMMのページが混じっていても、その名鑑は読めたことにしない★",
+          _own not in _ow5 and "pachiseven" in _on5)
 
         # ★★メーカー欄を確かめられない除外は「読めていない」★★
         #   （2026-09-08・Codexの指摘）★MISMATCH だけが確定した除外★
