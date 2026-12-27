@@ -2525,27 +2525,30 @@
    "confirmed_topics": [
     "ceiling",
     "cz",
+    "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
-    "gameplay",
     "strategy",
     "reset"
    ],
    "reason_codes": [],
    "claims": [
+    "at:MAIN_AT",
+    "at:UPPER_AT",
     "at_prob",
     "ceiling:GAME:CZ間",
     "ceiling:THROUGH:CZ",
     "cz:クラック警戒",
+    "cz:ラスボス撃破チャレンジ",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-26",
-   "input_digest": "sha256:ce403265aede48c87c3bffa5352e37ee80edd25afc171f6c21534e39c8917e11"
+   "decided_at": "2026-12-28",
+   "input_digest": "sha256:9bf5ec0e1994953be57a72ee782901b897813624424fbb7f6e342417f958aaae"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-21",
