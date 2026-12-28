@@ -3664,13 +3664,14 @@
     "at:MAIN_AT",
     "ceiling:GAME:通常時",
     "cz:牙狼mode",
+    "cz:魔界",
     "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-11-18",
-   "input_digest": "sha256:07294ae1b9fe175b3932b10dcbe52a032cb93b4865fa3147903f26d4f2c93a5b"
+   "decided_at": "2026-12-29",
+   "input_digest": "sha256:f9ec47a623b29253864fc93da78a2243c6c70476f8ac11e30ac644ae32fba820"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-11-02",
@@ -3694,16 +3695,29 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後"
     }
    ],
    "normal": {
     "ceiling": 999,
-    "good": 660,
-    "target": 660
+    "caution": 660,
+    "good": 700,
+    "excellent": 720,
+    "target": 700
+   },
+   "reset": {
+    "caution": 440,
+    "good": 480,
+    "excellent": 500,
+    "ceiling": 777,
+    "target": 480
    }
   },
   "series": "",
-  "targetProjection": "1c082c0cdc071eef"
+  "targetProjection": "122d4c11de5d2808"
  },
  {
   "slug": "dmm_5113",
