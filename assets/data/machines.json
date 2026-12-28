@@ -993,7 +993,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-21",
+   "decided_at": "2026-12-29",
    "input_digest": "sha256:7d346fd3de8710a1a4b2f0b372d2e7aa82734f4a1bf9f06724bfb56f699f8b0b"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -1021,6 +1021,10 @@
     {
      "key": "normal",
      "label": "通常"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後（AT間）"
     }
    ],
    "normal": {
@@ -1029,10 +1033,15 @@
     "good": 300,
     "excellent": 400,
     "target": 300
+   },
+   "reset": {
+    "good": 0,
+    "ceiling": 600,
+    "target": 0
    }
   },
   "series": "",
-  "targetProjection": "a39769cb5ba2151d"
+  "targetProjection": "8a7ec3b265548c8e"
  },
  {
   "slug": "kabaneri",
