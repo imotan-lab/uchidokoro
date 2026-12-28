@@ -1362,12 +1362,13 @@
     "ceiling:GAME:ボーナス間",
     "ceiling:THROUGH:ボーナス",
     "cz:リリィチャレンジ",
+    "games_per_50",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-15",
-   "input_digest": "sha256:565adaa14d5850d39cd8df297725ee48c83f2451df083ae365fd1ac6375abd43"
+   "decided_at": "2026-12-29",
+   "input_digest": "sha256:2c853ff56c9ddcb4a343b7210f3caa100f59c0422d981f150cc7d6bd49d963f9"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2026-12-07",
@@ -1386,6 +1387,7 @@
    "regulatory_model_code": "LアサルトリリィNA"
   },
   "checker": {
+   "coinRate": 31,
    "unit": "G",
    "modes": [
     {
@@ -1395,21 +1397,36 @@
     {
      "key": "at",
      "label": "AT間"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後（ボーナス間）"
     }
    ],
    "normal": {
     "ceiling": 800,
-    "good": 590,
-    "target": 590
+    "caution": 400,
+    "good": 550,
+    "excellent": 600,
+    "target": 550
    },
    "at": {
-    "good": 830,
+    "good": 900,
     "ceiling": 1400,
-    "target": 830
+    "target": 900,
+    "caution": 800,
+    "excellent": 1000
+   },
+   "reset": {
+    "caution": 100,
+    "good": 150,
+    "excellent": 200,
+    "ceiling": 300,
+    "target": 150
    }
   },
   "series": "",
-  "targetProjection": "a53deea70dd94f2e"
+  "targetProjection": "0827ed367e10a4c1"
  },
  {
   "slug": "dmm_5095",
