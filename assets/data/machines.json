@@ -4012,7 +4012,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-16",
+   "decided_at": "2026-12-29",
    "input_digest": "sha256:dab1aa78d16ec57f7e1e428655c16a05d4404bddbf66124a8633c2796bb3cd7e"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -4036,18 +4036,29 @@
     {
      "key": "normal",
      "label": "ボーナス間"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後（ボーナス間）"
     }
    ],
    "normal": {
     "ceiling": 510,
-    "caution": 360,
+    "caution": 300,
     "good": 360,
-    "excellent": 360,
+    "excellent": 410,
     "target": 360
+   },
+   "reset": {
+    "caution": 260,
+    "good": 310,
+    "excellent": 360,
+    "ceiling": 410,
+    "target": 310
    }
   },
   "series": "",
-  "targetProjection": "d9d9151696935cf2"
+  "targetProjection": "720d1810331aa566"
  },
  {
   "slug": "pw_10513",
