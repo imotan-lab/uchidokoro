@@ -16509,12 +16509,12 @@
    "ceiling_state": "PRESENT",
    "confirmed_topics": [
     "ceiling",
+    "cz",
     "gameplay",
     "setting",
     "spec"
    ],
    "pending_topics": [
-    "cz",
     "strategy",
     "reset"
    ],
@@ -16524,12 +16524,15 @@
     "at:UPPER_AT",
     "at_prob",
     "ceiling:GAME:",
+    "cz:あんこう祭り",
+    "cz:ガルパンアタック",
+    "cz:ガルパンチャレンジ",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-26",
-   "input_digest": "sha256:efcdeaf963905b8a6241a85798a95a5c2da6c0cec25ba33f0466ae909c4b76a6"
+   "decided_at": "2026-12-29",
+   "input_digest": "sha256:ef8dbe6cb907227427c56ddaeebdf7c0dbc90457baa697fc211eb8bc7682c401"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-01-12",
