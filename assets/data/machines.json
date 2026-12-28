@@ -1474,7 +1474,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-23",
+   "decided_at": "2026-12-29",
    "input_digest": "sha256:c23a056948b4fb05959b43b65041de34772e4a33c1b43775db4c1f2473a9e503"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -1512,15 +1512,15 @@
     "target": 650
    },
    "cz": {
-    "caution": 210,
-    "good": 210,
-    "excellent": 210,
+    "caution": 200,
+    "good": 200,
+    "excellent": 200,
     "ceiling": 333,
-    "target": 210
+    "target": 200
    }
   },
   "series": "モンスターハンター",
-  "targetProjection": "e8e79d7bf3fa5bdd"
+  "targetProjection": "5b959d02d51988fb"
  },
  {
   "slug": "dmm_5109",
