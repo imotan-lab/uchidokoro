@@ -114,8 +114,8 @@
    "url": "https://p-town.dmm.com/machines/5090"
   },
   "dmm_5095": {
-   "stores": 4359,
-   "checked": "2026-12-28",
+   "stores": 4361,
+   "checked": "2026-12-29",
    "url": "https://p-town.dmm.com/machines/5095"
   },
   "dmm_5096": {
@@ -174,8 +174,8 @@
    "url": "https://p-town.dmm.com/machines/5131"
   },
   "dmm_5147": {
-   "stores": 2555,
-   "checked": "2026-12-27",
+   "stores": 2560,
+   "checked": "2026-12-29",
    "url": "https://p-town.dmm.com/machines/5147"
   },
   "dumbbell": {
@@ -189,8 +189,8 @@
    "url": "https://p-town.dmm.com/machines/4555"
   },
   "enen2": {
-   "stores": 4400,
-   "checked": "2026-12-27",
+   "stores": 4403,
+   "checked": "2026-12-29",
    "url": "https://p-town.dmm.com/machines/4926"
   },
   "garei_zero_re": {
@@ -249,8 +249,8 @@
    "url": "https://p-town.dmm.com/machines/4805"
   },
   "kabaneri": {
-   "stores": 4817,
-   "checked": "2026-12-27",
+   "stores": 4818,
+   "checked": "2026-12-29",
    "url": "https://p-town.dmm.com/machines/4930"
   },
   "kaguya": {
@@ -374,13 +374,13 @@
    "url": "https://p-town.dmm.com/machines/5042"
   },
   "pw_10503": {
-   "stores": 4726,
-   "checked": "2026-12-25",
+   "stores": 4737,
+   "checked": "2026-12-29",
    "url": "https://p-town.dmm.com/machines/5033"
   },
   "pw_10521": {
-   "stores": 3961,
-   "checked": "2026-12-27",
+   "stores": 3965,
+   "checked": "2026-12-29",
    "url": "https://p-town.dmm.com/machines/5061"
   },
   "pw_10523": {
@@ -592,7 +592,7 @@
   "dmm_5079": "2026-12-26",
   "dmm_5086": "2026-12-24",
   "dmm_5090": "2026-12-27",
-  "dmm_5095": "2026-12-28",
+  "dmm_5095": "2026-12-29",
   "dmm_5096": "2026-12-25",
   "dmm_5100": "2026-12-28",
   "dmm_5104": "2026-12-23",
@@ -604,10 +604,10 @@
   "dmm_5127": "2026-12-28",
   "dmm_5129": "2026-12-26",
   "dmm_5131": "2026-12-25",
-  "dmm_5147": "2026-12-27",
+  "dmm_5147": "2026-12-29",
   "dumbbell": "2026-12-25",
   "enen": "2026-12-28",
-  "enen2": "2026-12-27",
+  "enen2": "2026-12-29",
   "garei_zero_re": "2026-12-27",
   "gineiden_dnt": "2026-12-27",
   "goblin": "2026-12-26",
@@ -619,7 +619,7 @@
   "hihou": "2026-12-28",
   "hokuto": "2026-12-24",
   "iza_bancho": "2026-12-27",
-  "kabaneri": "2026-12-27",
+  "kabaneri": "2026-12-29",
   "kaguya": "2026-12-24",
   "kengan_ashura": "2026-12-26",
   "kizumonogatari": "2026-12-24",
@@ -644,8 +644,8 @@
   "prismnana": "2026-12-24",
   "prskkm": "2026-12-23",
   "pw_10501": "2026-12-27",
-  "pw_10503": "2026-12-25",
-  "pw_10521": "2026-12-27",
+  "pw_10503": "2026-12-29",
+  "pw_10521": "2026-12-29",
   "pw_10523": "2026-12-24",
   "pw_10543": "2026-12-26",
   "railgun2": "2026-12-25",
