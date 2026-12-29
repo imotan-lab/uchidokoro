@@ -1792,7 +1792,7 @@
    "title": "真打 吉宗 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 CZ間650G〜 / AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜",
+  "strategy": "5.6枚 AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜",
   "aliases": [
    "真打吉宗",
    "しんうちよしむね",
@@ -1802,10 +1802,6 @@
   "checker": {
    "unit": "G",
    "modes": [
-    {
-     "key": "normal",
-     "label": "CZ間"
-    },
     {
      "key": "at",
      "label": "AT間"
@@ -1819,46 +1815,8 @@
      "label": "真BIG後（AT間）"
     }
    ],
-   "normal": {
-    "excellent": 700,
-    "good": 650,
-    "caution": 550,
-    "note": "CZ間天井1000G+αでCZ当選（周期天井は別で最大6周期）。液晶のゲーム数カウンターで確認。",
-    "byRate": {
-     "eq56": {
-      "caution": 550,
-      "good": 650,
-      "target": 650,
-      "excellent": 700,
-      "note": "5.6枚ならCZ間650G〜が目安です。"
-     },
-     "rate55": {
-      "caution": 550,
-      "good": 650,
-      "target": 650,
-      "excellent": 700,
-      "note": "6.0枚でもCZ間650G〜を目安にしています。"
-     },
-     "rate50": {
-      "caution": 550,
-      "good": 650,
-      "target": 650,
-      "excellent": 700,
-      "note": "6.5枚でもCZ間650G〜を目安にしています。"
-     },
-     "rate45": {
-      "caution": 550,
-      "good": 650,
-      "target": 650,
-      "excellent": 700,
-      "note": "7.0枚でもCZ間650G〜を目安にしています。"
-     }
-    },
-    "target": 650,
-    "ceiling": 1000
-   },
    "at": {
-    "excellent": 1050,
+    "excellent": 950,
     "good": 850,
     "caution": 750,
     "note": "AT間天井1500G+αでAT当選。CZ間とAT間、どちらの前提で見るかを明確にしてから狙い目を判断してください。",
@@ -1867,28 +1825,28 @@
       "caution": 750,
       "good": 850,
       "target": 850,
-      "excellent": 1050,
+      "excellent": 950,
       "note": "5.6枚ならAT間850G〜が目安です。"
      },
      "rate55": {
       "caution": 750,
       "good": 850,
       "target": 850,
-      "excellent": 1050,
+      "excellent": 950,
       "note": "6.0枚でもAT間850G〜を目安にしています。"
      },
      "rate50": {
       "caution": 750,
       "good": 850,
       "target": 850,
-      "excellent": 1050,
+      "excellent": 950,
       "note": "6.5枚でもAT間850G〜を目安にしています。"
      },
      "rate45": {
       "caution": 750,
       "good": 850,
       "target": 850,
-      "excellent": 1050,
+      "excellent": 950,
       "note": "7.0枚でもAT間850G〜を目安にしています。"
      }
     },
@@ -1918,14 +1876,14 @@
    "reset": {
     "caution": 400,
     "good": 500,
-    "excellent": 1000,
+    "excellent": 550,
     "ceiling": 1000,
     "target": 500
    },
    "after_big": {
     "caution": 250,
     "good": 300,
-    "excellent": 700,
+    "excellent": 400,
     "ceiling": 700,
     "target": 300
    }
@@ -1934,10 +1892,10 @@
   "tenjo_display": "CZ間1000G+α／AT間1500G+α",
   "tenjo_games": 1000,
   "strategyByRate": {
-   "eq56": "CZ間650G〜 / AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜",
-   "rate55": "CZ間650G〜 / AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜",
-   "rate50": "CZ間650G〜 / AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜",
-   "rate45": "CZ間650G〜 / AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜"
+   "eq56": "AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜",
+   "rate55": "AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜",
+   "rate50": "AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜",
+   "rate45": "AT間850G〜 / 設定変更後（AT間）500G〜 / 真BIG後（AT間）300G〜"
   },
   "release_date": "2026-04-06",
   "series": "吉宗"
