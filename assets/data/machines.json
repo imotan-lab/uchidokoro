@@ -7888,7 +7888,7 @@
    "title": "スマスロ まじかるすいーとプリズム・ナナ 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常500G〜 / リセット後90G〜",
+  "strategy": "5.6枚 通常550G〜 / リセット後300G〜",
   "aliases": [
    "プリズムナナ",
    "ぷりずむなな",
@@ -7929,77 +7929,77 @@
     }
    ],
    "normal": {
-    "excellent": 700,
-    "good": 500,
-    "caution": 350,
-    "target": 500,
+    "excellent": 600,
+    "good": 550,
+    "caution": 500,
+    "target": 550,
     "note": "天井899G+αで初当たり当選（プロローグを経てST【バーニングゾーン】へ）。最大7周期。",
     "byRate": {
      "eq56": {
-      "excellent": 700,
-      "good": 500,
-      "caution": 350,
-      "target": 500,
-      "note": "500G〜が狙い目ライン。天井は899G+αです。"
+      "excellent": 600,
+      "good": 550,
+      "caution": 500,
+      "target": 550,
+      "note": "5.6枚なら550G〜が狙い目、500Gから様子見です。天井は899G+αです。"
      },
      "rate55": {
-      "excellent": 720,
-      "good": 510,
-      "caution": 360,
-      "target": 510,
-      "note": "6.0枚なら510G〜。"
+      "excellent": 650,
+      "good": 600,
+      "caution": 550,
+      "target": 600,
+      "note": "6.0枚交換の通常時は600G〜、5.6枚なら550G〜が狙い目です。"
      },
      "rate50": {
-      "excellent": 780,
-      "good": 570,
-      "caution": 420,
-      "target": 570,
-      "note": "6.5枚なら570G〜。"
+      "excellent": 650,
+      "good": 600,
+      "caution": 550,
+      "target": 600,
+      "note": "6.5枚なら600G〜。"
      },
      "rate45": {
-      "excellent": 850,
-      "good": 640,
-      "caution": 490,
-      "target": 640,
-      "note": "7.0枚なら640G〜。"
+      "excellent": 700,
+      "good": 650,
+      "caution": 600,
+      "target": 650,
+      "note": "7.0枚なら650G〜。"
      }
     },
     "ceiling": 899
    },
    "reset": {
-    "excellent": 140,
-    "good": 90,
-    "caution": 50,
-    "target": 90,
+    "excellent": 350,
+    "good": 300,
+    "caution": 250,
+    "target": 300,
     "note": "リセット後（設定変更・ST駆け抜け後）は天井555G+αに短縮。モード通常B以上濃厚。",
     "byRate": {
      "eq56": {
-      "excellent": 140,
-      "good": 90,
-      "caution": 50,
-      "target": 90,
-      "note": "リセット後90G〜。天井555G+α・モード通常B以上濃厚。"
+      "excellent": 350,
+      "good": 300,
+      "caution": 250,
+      "target": 300,
+      "note": "5.6枚交換のリセット後は300G〜が狙い目、250Gから様子見です。天井555G+α・モード通常B以上濃厚。"
      },
      "rate55": {
-      "excellent": 140,
-      "good": 90,
-      "caution": 50,
-      "target": 90,
-      "note": "6.0枚リセット後90G〜。"
+      "excellent": 400,
+      "good": 350,
+      "caution": 300,
+      "target": 350,
+      "note": "6.0枚リセット後350G〜。"
      },
      "rate50": {
-      "excellent": 150,
-      "good": 90,
-      "caution": 50,
-      "target": 90,
-      "note": "6.5枚リセット後90G〜。"
+      "excellent": 400,
+      "good": 350,
+      "caution": 300,
+      "target": 350,
+      "note": "6.5枚リセット後350G〜。"
      },
      "rate45": {
-      "excellent": 150,
-      "good": 90,
-      "caution": 50,
-      "target": 90,
-      "note": "7.0枚リセット後90G〜。"
+      "excellent": 450,
+      "good": 400,
+      "caution": 350,
+      "target": 400,
+      "note": "7.0枚リセット後400G〜。"
      }
     },
     "ceiling": 555
@@ -8015,10 +8015,10 @@
    "search": "まじかるすいーと プリズム ナナ Blu-ray"
   },
   "strategyByRate": {
-   "eq56": "通常500G〜 / リセット後90G〜",
-   "rate55": "通常510G〜 / リセット後90G〜",
-   "rate50": "通常570G〜 / リセット後90G〜",
-   "rate45": "通常640G〜 / リセット後90G〜"
+   "eq56": "通常550G〜 / リセット後300G〜",
+   "rate55": "通常600G〜 / リセット後350G〜",
+   "rate50": "通常600G〜 / リセット後350G〜",
+   "rate45": "通常650G〜 / リセット後400G〜"
   },
   "release_date": "2025-12-08",
   "series": "",
