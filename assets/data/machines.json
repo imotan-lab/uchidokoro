@@ -1987,7 +1987,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-23",
+   "decided_at": "2026-12-30",
    "input_digest": "sha256:b2d91d628e98c8405b08ad5dd2bccb966b852861e038241618d4ab918ae5250e"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -2024,18 +2024,19 @@
     "ceiling": 899,
     "caution": 450,
     "good": 550,
-    "excellent": 700,
+    "excellent": 650,
     "target": 550
    },
    "reset": {
     "caution": 300,
     "good": 400,
     "ceiling": 699,
-    "target": 400
+    "target": 400,
+    "excellent": 450
    }
   },
   "series": "",
-  "targetProjection": "975851e1338cb720"
+  "targetProjection": "43ecae47d475e5e4"
  },
  {
   "slug": "toaru_index2",

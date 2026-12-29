@@ -1492,12 +1492,14 @@ const MACHINE_CONFIGS = {
   },
   ssb1: {
     settings: [2, 3, 4, 5, 6],
-    note: "通常時のみカウント",
+    note: "通常時のみカウントします。青春ボーナスは初当たりだけを数え、ST中のボーナスは数えません。",
     fields: [
       {"id": "aoharu", "label": "アオハルチャンス", "sub": "通常時の突入回数", "rateKey": "aoharu"},
+      {"id": "bonus", "label": "青春ボーナス", "sub": "初当たり", "rateKey": "bonus"},
     ],
     rates: {
       aoharu: {2:1/63.7,3:1/62.4,4:1/59.4,5:1/58.6,6:1/57.2},
+      bonus: {2:1/350.8,3:1/336.5,4:1/295.1,5:1/274.6,6:1/207.8},
     }
   },
   super_binmusume: {
