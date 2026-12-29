@@ -2058,16 +2058,16 @@
   "checker": {
    "unit": "G",
    "normal": {
-    "caution": 700,
+    "caution": 550,
     "good": 700,
-    "excellent": 700,
+    "excellent": 800,
     "target": 700,
     "ceiling": 1200
    },
    "reset": {
-    "caution": 350,
+    "caution": 250,
     "good": 350,
-    "excellent": 350,
+    "excellent": 400,
     "target": 350,
     "ceiling": 777
    },
