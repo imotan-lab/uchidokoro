@@ -1754,7 +1754,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-29",
+   "decided_at": "2026-12-30",
    "input_digest": "sha256:ff6875a4aedcd074b651e1045f96b18e6224dae2cbf3cbb3b9091987b72b3d84"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -1767,10 +1767,10 @@
    "identity_binding": "DMM_MACHINE_PAGE",
    "identity_evidence_ref": "dmm:5101 型式=未掲載 メーカー=サミー 導入=2026-12-07 確認日=2026-09-24",
    "market_release_date": "2026-12-07",
-   "regulatory_model_code": "L 快盗天使ツインエンジェル2 FX",
    "_model_code_sources": [
     "vote:dmm-ptown"
-   ]
+   ],
+   "regulatory_model_code": "L 快盗天使ツインエンジェル2 FX"
   },
   "checker": {
    "coinRate": 35,
