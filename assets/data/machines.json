@@ -1666,7 +1666,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-23",
+   "decided_at": "2026-12-30",
    "input_digest": "sha256:4bf3f470689215d5a05c28be561c27f2a5e2bfdd4f87c7ee04022139466cff6d"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -1699,13 +1699,13 @@
    ],
    "normal": {
     "ceiling": 975,
-    "caution": 700,
+    "caution": 650,
     "good": 800,
-    "excellent": 900,
+    "excellent": 850,
     "target": 800
    },
    "reset": {
-    "caution": 150,
+    "caution": 100,
     "good": 200,
     "excellent": 250,
     "target": 200,
@@ -1713,7 +1713,7 @@
    }
   },
   "series": "ソードアート・オンライン",
-  "targetProjection": "262a30cec9f5b8f6"
+  "targetProjection": "6918b96ca9567e42"
  },
  {
   "slug": "dmm_5101",
