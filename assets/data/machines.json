@@ -1566,7 +1566,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-20",
+   "decided_at": "2026-12-30",
    "input_digest": "sha256:a3b30e84589b714af2f8a14c4f08a5f9acd394e36a009f9e59eff612d54611a5"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -1595,22 +1595,34 @@
     {
      "key": "cz",
      "label": "CZ間（液晶ゲーム数）"
+    },
+    {
+     "key": "reset",
+     "label": "設定変更後（ボーナス・AT間）"
     }
    ],
    "normal": {
     "ceiling": 831,
     "caution": 450,
-    "good": 560,
-    "target": 560
+    "good": 550,
+    "excellent": 600,
+    "target": 550
    },
    "cz": {
     "good": 190,
     "ceiling": 400,
     "target": 190
+   },
+   "reset": {
+    "caution": 300,
+    "good": 350,
+    "excellent": 400,
+    "ceiling": 599,
+    "target": 350
    }
   },
   "series": "",
-  "targetProjection": "85cebfcc7967065e"
+  "targetProjection": "cbd04e00e97afee9"
  },
  {
   "slug": "dmm_5073",
