@@ -6061,6 +6061,10 @@
       "checked": "2026-12-31",
       "result": "HAS"
     },
+    "godeater": {
+      "checked": "2026-12-31",
+      "result": "NONE"
+    },
     "godzilla": {
       "checked": "2026-12-18",
       "result": "NONE"

@@ -12770,12 +12770,12 @@
    "title": "スマスロ ゴッドイーター リザレクション 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常550G〜 / リセット150G〜",
+  "strategy": "5.6枚 通常600G〜 / リセット250G〜",
   "strategyByRate": {
-   "eq56": "通常550G〜 / リセット150G〜",
-   "rate55": "通常590G〜 / リセット180G〜",
-   "rate50": "通常650G〜 / リセット220G〜",
-   "rate45": "通常700G〜 / リセット250G〜"
+   "eq56": "通常600G〜 / リセット250G〜",
+   "rate55": "通常640G〜 / リセット280G〜",
+   "rate50": "通常700G〜 / リセット320G〜",
+   "rate45": "通常750G〜 / リセット350G〜"
   },
   "checker": {
    "unit": "G",
@@ -12809,72 +12809,72 @@
     }
    ],
    "normal": {
-    "excellent": 1000,
-    "good": 520,
-    "caution": 450,
+    "excellent": 700,
+    "good": 600,
+    "caution": 500,
     "byRate": {
      "eq56": {
-      "excellent": 1000,
-      "good": 550,
-      "caution": 400,
-      "note": "5.6枚交換なら通常550Gから狙い目、400Gから候補です。"
+      "excellent": 700,
+      "good": 600,
+      "caution": 500,
+      "note": "5.6枚交換の通常時は600Gから狙い目、500Gから様子見です。"
      },
      "rate55": {
-      "excellent": 1000,
-      "good": 590,
-      "caution": 450,
-      "note": "6.0枚交換は通常590G基準です。"
+      "excellent": 740,
+      "good": 640,
+      "caution": 540,
+      "note": "6.0枚交換の通常時は640Gから狙い目、540Gから様子見です。"
      },
      "rate50": {
-      "excellent": 1000,
-      "good": 650,
-      "caution": 500,
-      "note": "6.5枚交換なら通常650Gから狙い目です。"
+      "excellent": 800,
+      "good": 700,
+      "caution": 600,
+      "note": "6.5枚交換の通常時は700Gから狙い目、600Gから様子見です。"
      },
      "rate45": {
-      "excellent": 1000,
-      "good": 700,
-      "caution": 550,
-      "note": "7.0枚交換なら通常700Gから狙い目です。"
+      "excellent": 850,
+      "good": 750,
+      "caution": 650,
+      "note": "7.0枚交換の通常時は750Gから狙い目、650Gから様子見です。"
      }
     },
     "note": "天井1000G+α。液晶右下のG数で確認。",
     "ceiling": 1000,
-    "target": 520
+    "target": 600
    },
    "reset": {
-    "excellent": 300,
-    "good": 180,
-    "caution": 100,
+    "excellent": 350,
+    "good": 250,
+    "caution": 200,
     "byRate": {
      "eq56": {
-      "excellent": 260,
-      "good": 150,
-      "caution": 80,
-      "note": "5.6枚交換のリセット台は150Gから狙い目です。"
+      "excellent": 350,
+      "good": 250,
+      "caution": 200,
+      "note": "5.6枚交換のリセット台は250Gから狙い目、200Gから様子見です。"
      },
      "rate55": {
-      "excellent": 300,
-      "good": 180,
-      "caution": 100,
-      "note": "6.0枚交換のリセット台は180Gから狙い目です。"
+      "excellent": 380,
+      "good": 280,
+      "caution": 230,
+      "note": "6.0枚交換のリセット台は280Gから狙い目、230Gから様子見です。"
      },
      "rate50": {
-      "excellent": 340,
-      "good": 220,
-      "caution": 130,
-      "note": "6.5枚交換のリセット台は220Gから狙い目です。"
+      "excellent": 420,
+      "good": 320,
+      "caution": 270,
+      "note": "6.5枚交換のリセット台は320Gから狙い目、270Gから様子見です。"
      },
      "rate45": {
-      "excellent": 380,
-      "good": 250,
-      "caution": 150,
-      "note": "7.0枚交換のリセット台は250Gから狙い目です。"
+      "excellent": 450,
+      "good": 350,
+      "caution": 300,
+      "note": "7.0枚交換のリセット台は350Gから狙い目、300Gから様子見です。"
      }
     },
     "note": "設定変更後は天井600G+αに短縮。",
     "ceiling": 600,
-    "target": 180
+    "target": 250
    },
    "limit": 1000,
    "coinRate": 31
