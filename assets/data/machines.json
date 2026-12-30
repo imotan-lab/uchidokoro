@@ -2404,7 +2404,7 @@
    "title": "Lパチスロ 革命機ヴァルヴレイヴ2 狙い目"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 CZ間550G〜 / ボーナス間950G〜 / 決戦スルー 0スルー550G〜／3スルー0G〜 / 周期 1周期目550G〜／5周期目0G〜 / リセット550G〜",
+  "strategy": "5.6枚 CZ間750G〜 / ボーナス間950G〜 / 決戦スルー 0スルー750G〜／3スルー0G〜 / 周期 1周期目750G〜／5周期目0G〜 / リセット550G〜",
   "checker": {
    "unit": "G",
    "modes": [
@@ -2432,397 +2432,399 @@
     }
    ],
    "cz": {
-    "excellent": 800,
-    "good": 600,
-    "caution": 400,
+    "excellent": 850,
+    "good": 750,
+    "caution": 650,
     "note": "CZ間天井999G+α。液晶のG数カウンタで確認。",
     "byRate": {
      "eq56": {
-      "caution": 380,
-      "excellent": 750,
-      "target": 550,
-      "good": 550,
-      "note": "5.6枚交換ならCZ間550Gから狙い目です。"
+      "caution": 650,
+      "excellent": 850,
+      "target": 750,
+      "good": 750,
+      "note": "5.6枚交換のCZ間は750Gから狙い目、650Gから様子見です。"
      },
      "rate55": {
-      "caution": 400,
-      "excellent": 800,
-      "target": 600,
-      "good": 600,
-      "note": "6.0枚交換ではCZ間600Gが基準です。"
-     },
-     "rate50": {
-      "caution": 500,
+      "caution": 700,
       "excellent": 900,
-      "target": 700,
-      "good": 700,
-      "note": "6.5枚交換ではCZ間700Gから見ます。"
-     },
-     "rate45": {
-      "caution": 600,
-      "excellent": 999,
       "target": 800,
       "good": 800,
-      "note": "7.0枚交換ではCZ間800Gからが実戦ラインです。"
+      "note": "6.0枚交換のCZ間は800Gから狙い目、700Gから様子見です。"
+     },
+     "rate50": {
+      "caution": 750,
+      "excellent": 950,
+      "target": 850,
+      "good": 850,
+      "note": "6.5枚交換のCZ間は850Gから狙い目、750Gから様子見です。"
+     },
+     "rate45": {
+      "caution": 800,
+      "excellent": 999,
+      "target": 900,
+      "good": 900,
+      "note": "7.0枚交換のCZ間は900Gから狙い目、800Gから様子見です。"
      }
     },
-    "ceiling": 999
+    "ceiling": 999,
+    "target": 750
    },
    "bonus": {
-    "excellent": 1200,
-    "good": 1000,
-    "caution": 700,
+    "excellent": 1000,
+    "good": 950,
+    "caution": 800,
     "note": "ボーナス間天井1500G+α。長期ハマり台を宵越しで狙う形が基本。",
     "byRate": {
      "eq56": {
-      "caution": 700,
-      "excellent": 1150,
+      "caution": 800,
+      "excellent": 1000,
       "target": 950,
       "good": 950,
-      "note": "5.6枚交換ならボーナス間950Gが目安です。"
+      "note": "5.6枚交換のボーナス間は950Gから狙い目、800Gから様子見です。"
      },
      "rate55": {
-      "caution": 700,
-      "excellent": 1200,
+      "caution": 850,
+      "excellent": 1050,
       "target": 1000,
       "good": 1000,
-      "note": "6.0枚交換ではボーナス間1000Gが基準です。"
+      "note": "6.0枚交換のボーナス間は1000Gから狙い目、850Gから様子見です。"
      },
      "rate50": {
-      "caution": 800,
-      "excellent": 1300,
+      "caution": 950,
+      "excellent": 1150,
       "target": 1100,
       "good": 1100,
-      "note": "6.5枚交換ではボーナス間1100Gから。"
+      "note": "6.5枚交換のボーナス間は1100Gから狙い目、950Gから様子見です。"
      },
      "rate45": {
-      "caution": 900,
-      "excellent": 1400,
+      "caution": 1050,
+      "excellent": 1250,
       "target": 1200,
       "good": 1200,
-      "note": "7.0枚交換ではボーナス間1200G基準で見ます。"
+      "note": "7.0枚交換のボーナス間は1200Gから狙い目、1050Gから様子見です。"
      }
     },
     "ceiling": 1500,
-    "target": 1000
+    "target": 950
    },
    "suru": {
     "suruMax": 3,
     "suru": [
      {
       "count": 0,
-      "excellent": 800,
-      "good": 600,
-      "caution": 400,
-      "note": "0スルー。CZ間ボーダーと同じ600G〜が目安です。ボーナス間やリセットの台とは前提を分けてください。",
+      "excellent": 850,
+      "good": 750,
+      "caution": 650,
+      "note": "0スルー。CZ間と同じ線です。",
       "byRate": {
        "eq56": {
-        "caution": 380,
-        "excellent": 750,
-        "target": 550,
-        "good": 550,
-        "note": "5.6枚交換の0スルーはCZ間と同じ550G基準です。"
+        "caution": 650,
+        "excellent": 850,
+        "target": 750,
+        "good": 750,
+        "note": "5.6枚交換の0スルーは750Gからが目安です。"
        },
        "rate55": {
-        "caution": 400,
-        "excellent": 800,
-        "target": 600,
-        "good": 600,
-        "note": "6.0枚交換の0スルーは600Gが基準です。"
-       },
-       "rate50": {
-        "caution": 500,
+        "caution": 700,
         "excellent": 900,
-        "target": 700,
-        "good": 700,
-        "note": "6.5枚交換の0スルーは700Gから見ます。"
-       },
-       "rate45": {
-        "caution": 600,
-        "excellent": 1000,
         "target": 800,
         "good": 800,
-        "note": "7.0枚交換の0スルーは800Gからが実戦ラインです。"
+        "note": "6.0枚交換の0スルーは800Gからが目安です。"
+       },
+       "rate50": {
+        "caution": 750,
+        "excellent": 950,
+        "target": 850,
+        "good": 850,
+        "note": "6.5枚交換の0スルーは850Gからが目安です。"
+       },
+       "rate45": {
+        "caution": 800,
+        "excellent": 999,
+        "target": 900,
+        "good": 900,
+        "note": "7.0枚交換の0スルーは900Gからが目安です。"
        }
       }
      },
      {
       "count": 1,
-      "excellent": 600,
-      "good": 400,
-      "caution": 200,
-      "note": "1スルー。0スルーよりひと回り浅くなるので、決戦回数が見える台を優先してください。",
+      "excellent": 850,
+      "good": 750,
+      "caution": 650,
+      "note": "1スルー。CZ間と同じ線です。",
       "byRate": {
        "eq56": {
-        "caution": 180,
-        "excellent": 550,
-        "target": 350,
-        "good": 350,
-        "note": "5.6枚交換の1スルーは350Gから候補です。"
+        "caution": 650,
+        "excellent": 850,
+        "target": 750,
+        "good": 750,
+        "note": "5.6枚交換の1スルーは750Gからが目安です。"
        },
        "rate55": {
-        "caution": 200,
-        "excellent": 600,
-        "target": 400,
-        "good": 400,
-        "note": "6.0枚交換の1スルーは400G基準です。"
+        "caution": 700,
+        "excellent": 900,
+        "target": 800,
+        "good": 800,
+        "note": "6.0枚交換の1スルーは800Gからが目安です。"
        },
        "rate50": {
-        "caution": 280,
-        "excellent": 700,
-        "target": 500,
-        "good": 500,
-        "note": "6.5枚交換の1スルーは500G前後から。"
+        "caution": 750,
+        "excellent": 950,
+        "target": 850,
+        "good": 850,
+        "note": "6.5枚交換の1スルーは850Gからが目安です。"
        },
        "rate45": {
-        "caution": 380,
-        "excellent": 800,
-        "target": 600,
-        "good": 600,
-        "note": "7.0枚交換の1スルーは600G近辺からが実戦ラインです。"
+        "caution": 800,
+        "excellent": 999,
+        "target": 900,
+        "good": 900,
+        "note": "7.0枚交換の1スルーは900Gからが目安です。"
        }
       }
      },
      {
       "count": 2,
-      "excellent": 300,
-      "good": 100,
-      "caution": 0,
-      "note": "2スルー。かなり浅いG数から積極的に狙えます。CZ間やボーナス間より、決戦回数の方を優先して判断してください。",
+      "excellent": 850,
+      "good": 750,
+      "caution": 650,
+      "note": "2スルー。CZ間と同じ線です。",
       "byRate": {
        "eq56": {
-        "caution": 0,
-        "excellent": 300,
-        "target": 50,
-        "good": 50,
-        "note": "5.6枚交換の2スルーは50G前後から見られます。"
+        "caution": 650,
+        "excellent": 850,
+        "target": 750,
+        "good": 750,
+        "note": "5.6枚交換の2スルーは750Gからが目安です。"
        },
        "rate55": {
-        "caution": 0,
-        "excellent": 300,
-        "target": 100,
-        "good": 100,
-        "note": "6.0枚交換の2スルーは100G基準です。"
+        "caution": 700,
+        "excellent": 900,
+        "target": 800,
+        "good": 800,
+        "note": "6.0枚交換の2スルーは800Gからが目安です。"
        },
        "rate50": {
-        "caution": 40,
-        "excellent": 380,
-        "target": 150,
-        "good": 150,
-        "note": "6.5枚交換の2スルーは150G前後から。"
+        "caution": 750,
+        "excellent": 950,
+        "target": 850,
+        "good": 850,
+        "note": "6.5枚交換の2スルーは850Gからが目安です。"
        },
        "rate45": {
-        "caution": 100,
-        "excellent": 460,
-        "target": 200,
-        "good": 200,
-        "note": "7.0枚交換の2スルーは200G前後からが実戦ラインです。"
+        "caution": 800,
+        "excellent": 999,
+        "target": 900,
+        "good": 900,
+        "note": "7.0枚交換の2スルーは900Gからが目安です。"
        }
       }
      },
      {
       "count": 3,
-      "excellent": 50,
+      "excellent": 0,
       "good": 0,
       "caution": 0,
-      "note": "3スルー。次回ボーナスが革命ボーナス濃厚。0G〜で着席OK。",
+      "note": "3スルー。次回ボーナスが革命ボーナス濃厚のため、ゲーム数は問いません。",
       "byRate": {
        "eq56": {
         "caution": 0,
-        "excellent": 50,
+        "excellent": 0,
         "target": 0,
         "good": 0,
-        "note": "3スルーは交換率不問で0Gからです。"
+        "note": "3スルー。次回ボーナスが革命ボーナス濃厚のため、ゲーム数は問いません。"
        },
        "rate55": {
         "caution": 0,
-        "excellent": 50,
+        "excellent": 0,
         "target": 0,
         "good": 0,
-        "note": "3スルーは交換率不問で0Gからです。"
+        "note": "3スルー。次回ボーナスが革命ボーナス濃厚のため、ゲーム数は問いません。"
        },
        "rate50": {
         "caution": 0,
-        "excellent": 50,
+        "excellent": 0,
         "target": 0,
         "good": 0,
-        "note": "3スルーは交換率不問で0Gからです。"
+        "note": "3スルー。次回ボーナスが革命ボーナス濃厚のため、ゲーム数は問いません。"
        },
        "rate45": {
         "caution": 0,
-        "excellent": 50,
+        "excellent": 0,
         "target": 0,
         "good": 0,
-        "note": "3スルーは交換率不問で0Gからです。"
+        "note": "3スルー。次回ボーナスが革命ボーナス濃厚のため、ゲーム数は問いません。"
        }
       }
      }
-    ]
+    ],
+    "ceiling": 999
    },
    "cycle": {
     "cycle": [
      {
       "count": 1,
-      "excellent": 800,
-      "good": 600,
-      "caution": 400,
-      "note": "1周期目。CZ間天井狙いと同じ基準です。周期が浅いのでG数重視で見てください。",
+      "excellent": 850,
+      "good": 750,
+      "caution": 650,
+      "note": "1周期目。CZ間と同じ線です。",
       "byRate": {
        "eq56": {
-        "excellent": 750,
-        "good": 550,
-        "caution": 380,
-        "note": "5.6枚交換の1周期目はCZ間と同じ550G基準です。"
+        "excellent": 850,
+        "good": 750,
+        "caution": 650,
+        "note": "5.6枚交換の1周期目は750Gからが目安です。"
        },
        "rate55": {
-        "excellent": 800,
-        "good": 600,
-        "caution": 400,
-        "note": "6.0枚交換の1周期目は600G基準です。"
+        "excellent": 900,
+        "good": 800,
+        "caution": 700,
+        "note": "6.0枚交換の1周期目は800Gからが目安です。"
        },
        "rate50": {
-        "excellent": 900,
-        "good": 700,
-        "caution": 500,
-        "note": "6.5枚交換の1周期目は700Gから見ます。"
+        "excellent": 950,
+        "good": 850,
+        "caution": 750,
+        "note": "6.5枚交換の1周期目は850Gからが目安です。"
        },
        "rate45": {
-        "excellent": 1000,
-        "good": 800,
-        "caution": 600,
-        "note": "7.0枚交換の1周期目は800Gからが実戦ラインです。"
+        "excellent": 999,
+        "good": 900,
+        "caution": 800,
+        "note": "7.0枚交換の1周期目は900Gからが目安です。"
        }
       }
      },
      {
       "count": 2,
-      "excellent": 700,
-      "good": 500,
-      "caution": 300,
-      "note": "2周期目。通常Aなら約30%でCZ当選のゾーンですが、まだG数も必要です。",
+      "excellent": 850,
+      "good": 750,
+      "caution": 650,
+      "note": "2周期目。CZ間と同じ線です。",
       "byRate": {
        "eq56": {
-        "excellent": 600,
-        "good": 400,
-        "caution": 250,
-        "note": "5.6枚交換の2周期目は400Gから候補です。"
+        "excellent": 850,
+        "good": 750,
+        "caution": 650,
+        "note": "5.6枚交換の2周期目は750Gからが目安です。"
        },
        "rate55": {
-        "excellent": 700,
-        "good": 500,
-        "caution": 300,
-        "note": "6.0枚交換の2周期目は500G基準です。"
+        "excellent": 900,
+        "good": 800,
+        "caution": 700,
+        "note": "6.0枚交換の2周期目は800Gからが目安です。"
        },
        "rate50": {
-        "excellent": 800,
-        "good": 600,
-        "caution": 400,
-        "note": "6.5枚交換の2周期目は600Gから見ます。"
+        "excellent": 950,
+        "good": 850,
+        "caution": 750,
+        "note": "6.5枚交換の2周期目は850Gからが目安です。"
        },
        "rate45": {
-        "excellent": 900,
-        "good": 700,
-        "caution": 500,
-        "note": "7.0枚交換の2周期目は700Gからが実戦ラインです。"
+        "excellent": 999,
+        "good": 900,
+        "caution": 800,
+        "note": "7.0枚交換の2周期目は900Gからが目安です。"
        }
       }
      },
      {
       "count": 3,
-      "excellent": 500,
-      "good": 300,
-      "caution": 150,
-      "note": "3周期目。通常Bなら天井ですがモード判別は困難。G数300G〜なら候補に入ります。",
+      "excellent": 850,
+      "good": 750,
+      "caution": 650,
+      "note": "3周期目。CZ間と同じ線です。",
       "byRate": {
        "eq56": {
-        "excellent": 400,
-        "good": 250,
-        "caution": 100,
-        "note": "5.6枚交換の3周期目は250Gから候補です。"
+        "excellent": 850,
+        "good": 750,
+        "caution": 650,
+        "note": "5.6枚交換の3周期目は750Gからが目安です。"
        },
        "rate55": {
-        "excellent": 500,
-        "good": 300,
-        "caution": 150,
-        "note": "6.0枚交換の3周期目は300G基準です。"
+        "excellent": 900,
+        "good": 800,
+        "caution": 700,
+        "note": "6.0枚交換の3周期目は800Gからが目安です。"
        },
        "rate50": {
-        "excellent": 600,
-        "good": 400,
-        "caution": 200,
-        "note": "6.5枚交換の3周期目は400Gから見ます。"
+        "excellent": 950,
+        "good": 850,
+        "caution": 750,
+        "note": "6.5枚交換の3周期目は850Gからが目安です。"
        },
        "rate45": {
-        "excellent": 700,
-        "good": 500,
-        "caution": 300,
-        "note": "7.0枚交換の3周期目は500Gからが実戦ラインです。"
+        "excellent": 999,
+        "good": 900,
+        "caution": 800,
+        "note": "7.0枚交換の3周期目は900Gからが目安です。"
        }
       }
      },
      {
       "count": 4,
-      "excellent": 300,
-      "good": 150,
-      "caution": 0,
-      "note": "4周期目。狙い目に入り始めます。",
+      "excellent": 850,
+      "good": 750,
+      "caution": 650,
+      "note": "4周期目。CZ間と同じ線です。",
       "byRate": {
        "eq56": {
-        "excellent": 200,
-        "good": 100,
-        "caution": 0,
-        "note": "5.6枚交換の4周期目は100Gから候補です。"
+        "excellent": 850,
+        "good": 750,
+        "caution": 650,
+        "note": "5.6枚交換の4周期目は750Gからが目安です。"
        },
        "rate55": {
-        "excellent": 300,
-        "good": 150,
-        "caution": 0,
-        "note": "6.0枚交換の4周期目は150G基準です。"
+        "excellent": 900,
+        "good": 800,
+        "caution": 700,
+        "note": "6.0枚交換の4周期目は800Gからが目安です。"
        },
        "rate50": {
-        "excellent": 400,
-        "good": 200,
-        "caution": 50,
-        "note": "6.5枚交換の4周期目は200Gから見ます。"
+        "excellent": 950,
+        "good": 850,
+        "caution": 750,
+        "note": "6.5枚交換の4周期目は850Gからが目安です。"
        },
        "rate45": {
-        "excellent": 500,
-        "good": 300,
-        "caution": 100,
-        "note": "7.0枚交換の4周期目は300Gからが実戦ラインです。"
+        "excellent": 999,
+        "good": 900,
+        "caution": 800,
+        "note": "7.0枚交換の4周期目は900Gからが目安です。"
        }
       }
      },
      {
       "count": 5,
-      "excellent": 100,
+      "excellent": 0,
       "good": 0,
       "caution": 0,
-      "note": "5周期目。通常Cなら天井。0G近辺から積極的に狙えます。",
+      "note": "5周期目。周期ポイントがある程度たまった所からが目安です。",
       "byRate": {
        "eq56": {
-        "excellent": 50,
+        "excellent": 0,
         "good": 0,
         "caution": 0,
-        "note": "5.6枚交換の5周期目は0Gから見られます。"
+        "note": "5周期目。周期ポイントがある程度たまった所からが目安です。"
        },
        "rate55": {
-        "excellent": 100,
+        "excellent": 0,
         "good": 0,
         "caution": 0,
-        "note": "6.0枚交換の5周期目は0Gから候補です。"
+        "note": "5周期目。周期ポイントがある程度たまった所からが目安です。"
        },
        "rate50": {
-        "excellent": 150,
-        "good": 50,
+        "excellent": 0,
+        "good": 0,
         "caution": 0,
-        "note": "6.5枚交換の5周期目は50G前後から。"
+        "note": "5周期目。周期ポイントがある程度たまった所からが目安です。"
        },
        "rate45": {
-        "excellent": 200,
-        "good": 100,
+        "excellent": 0,
+        "good": 0,
         "caution": 0,
-        "note": "7.0枚交換の5周期目は100Gからが目安です。"
+        "note": "5周期目。周期ポイントがある程度たまった所からが目安です。"
        }
       }
      },
@@ -2831,35 +2833,36 @@
       "excellent": 0,
       "good": 0,
       "caution": 0,
-      "note": "6周期目。CZ天井確定。G数不問で着席OK。",
+      "note": "6周期目。到達でCZに当選するため、ゲーム数は問いません。",
       "byRate": {
        "eq56": {
         "excellent": 0,
         "good": 0,
         "caution": 0,
-        "note": "6周期目は交換率不問で0Gからです。"
+        "note": "6周期目。到達でCZに当選するため、ゲーム数は問いません。"
        },
        "rate55": {
         "excellent": 0,
         "good": 0,
         "caution": 0,
-        "note": "6周期目は交換率不問で0Gからです。"
+        "note": "6周期目。到達でCZに当選するため、ゲーム数は問いません。"
        },
        "rate50": {
         "excellent": 0,
         "good": 0,
         "caution": 0,
-        "note": "6周期目は交換率不問で0Gからです。"
+        "note": "6周期目。到達でCZに当選するため、ゲーム数は問いません。"
        },
        "rate45": {
         "excellent": 0,
         "good": 0,
         "caution": 0,
-        "note": "6周期目は交換率不問で0Gからです。"
+        "note": "6周期目。到達でCZに当選するため、ゲーム数は問いません。"
        }
       }
      }
-    ]
+    ],
+    "ceiling": 999
    },
    "reset": {
     "excellent": 650,
@@ -2925,10 +2928,10 @@
   "tenjo_display": "CZ間999G+α／ボーナス&AT間1500G+α",
   "tenjo_games": 999,
   "strategyByRate": {
-   "eq56": "CZ間550G〜 / ボーナス間950G〜 / 決戦スルー 0スルー550G〜／3スルー0G〜 / 周期 1周期目550G〜／5周期目0G〜 / リセット550G〜",
-   "rate55": "CZ間600G〜 / ボーナス間1000G〜 / 決戦スルー 0スルー600G〜／3スルー0G〜 / 周期 1周期目600G〜／5周期目0G〜 / リセット600G〜",
-   "rate50": "CZ間700G〜 / ボーナス間1100G〜 / 決戦スルー 0スルー700G〜／3スルー0G〜 / 周期 1周期目700G〜／6周期目0G〜 / リセット650G〜",
-   "rate45": "CZ間800G〜 / ボーナス間1200G〜 / 決戦スルー 0スルー800G〜／3スルー0G〜 / 周期 1周期目800G〜／6周期目0G〜 / リセット700G〜"
+   "eq56": "CZ間750G〜 / ボーナス間950G〜 / 決戦スルー 0スルー750G〜／3スルー0G〜 / 周期 1周期目750G〜／5周期目0G〜 / リセット550G〜",
+   "rate55": "CZ間800G〜 / ボーナス間1000G〜 / 決戦スルー 0スルー800G〜／3スルー0G〜 / 周期 1周期目800G〜／5周期目0G〜 / リセット600G〜",
+   "rate50": "CZ間850G〜 / ボーナス間1100G〜 / 決戦スルー 0スルー850G〜／3スルー0G〜 / 周期 1周期目850G〜／5周期目0G〜 / リセット650G〜",
+   "rate45": "CZ間900G〜 / ボーナス間1200G〜 / 決戦スルー 0スルー900G〜／3スルー0G〜 / 周期 1周期目900G〜／5周期目0G〜 / リセット700G〜"
   },
   "aliases": [
    "ヴァルヴレイヴ",
