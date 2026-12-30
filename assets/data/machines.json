@@ -7253,12 +7253,12 @@
    "title": "秘宝伝 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常(BIG後)480G〜 / REG後330G〜 / リセット180G〜",
+  "strategy": "5.6枚 通常(BIG後)500G〜 / REG後400G〜 / リセット300G〜",
   "strategyByRate": {
-   "eq56": "通常(BIG後)480G〜 / REG後330G〜 / リセット180G〜",
-   "rate55": "通常(BIG後)490G〜 / REG後340G〜 / リセット200G〜",
-   "rate50": "通常(BIG後)520G〜 / REG後370G〜 / リセット230G〜",
-   "rate45": "通常(BIG後)550G〜 / REG後400G〜 / リセット260G〜"
+   "eq56": "通常(BIG後)500G〜 / REG後400G〜 / リセット300G〜",
+   "rate55": "通常(BIG後)510G〜 / REG後410G〜 / リセット320G〜",
+   "rate50": "通常(BIG後)540G〜 / REG後440G〜 / リセット350G〜",
+   "rate45": "通常(BIG後)570G〜 / REG後470G〜 / リセット380G〜"
   },
   "aliases": [
    "秘宝伝",
@@ -7300,104 +7300,106 @@
     }
    ],
    "normal": {
-    "excellent": 750,
-    "good": 480,
-    "caution": 380,
+    "excellent": 600,
+    "good": 500,
+    "caution": 450,
     "byRate": {
      "eq56": {
-      "excellent": 750,
-      "good": 480,
-      "caution": 380,
-      "note": "5.6枚交換ならBIG後480Gから狙い目。天井799G+α。"
+      "excellent": 600,
+      "good": 500,
+      "caution": 450,
+      "note": "5.6枚交換のBIG後は500Gから狙い目、450Gから様子見です。"
      },
      "rate55": {
-      "excellent": 750,
-      "good": 490,
-      "caution": 390,
-      "note": "6.0枚交換ならBIG後490Gから。"
+      "excellent": 610,
+      "good": 510,
+      "caution": 460,
+      "note": "6.0枚交換のBIG後は510Gから狙い目、460Gから様子見です。"
      },
      "rate50": {
-      "excellent": 750,
-      "good": 520,
-      "caution": 420,
-      "note": "6.5枚交換ならBIG後520Gから。"
+      "excellent": 640,
+      "good": 540,
+      "caution": 490,
+      "note": "6.5枚交換のBIG後は540Gから狙い目、490Gから様子見です。"
      },
      "rate45": {
-      "excellent": 750,
-      "good": 550,
-      "caution": 450,
-      "note": "7.0枚交換ならBIG後550Gから。"
+      "excellent": 670,
+      "good": 570,
+      "caution": 520,
+      "note": "7.0枚交換のBIG後は570Gから狙い目、520Gから様子見です。"
      }
     },
     "note": "BIG後天井799G+α。",
     "ceiling": 799,
-    "target": 480
+    "target": 500
    },
    "reg": {
-    "excellent": 600,
-    "good": 330,
-    "caution": 250,
+    "excellent": 450,
+    "good": 400,
+    "caution": 300,
     "byRate": {
      "eq56": {
-      "excellent": 600,
-      "good": 330,
-      "caution": 250,
-      "note": "5.6枚交換ならREG後330Gから狙い目。REG後天井649G+α。"
+      "excellent": 450,
+      "good": 400,
+      "caution": 300,
+      "note": "5.6枚交換のREG後は400Gから狙い目、300Gから様子見です。"
      },
      "rate55": {
-      "excellent": 600,
-      "good": 340,
-      "caution": 260,
-      "note": "6.0枚交換ならREG後340Gから。"
+      "excellent": 460,
+      "good": 410,
+      "caution": 310,
+      "note": "6.0枚交換のREG後は410Gから狙い目、310Gから様子見です。"
      },
      "rate50": {
-      "excellent": 600,
-      "good": 370,
-      "caution": 290,
-      "note": "6.5枚交換ならREG後370Gから。"
+      "excellent": 490,
+      "good": 440,
+      "caution": 340,
+      "note": "6.5枚交換のREG後は440Gから狙い目、340Gから様子見です。"
      },
      "rate45": {
-      "excellent": 600,
-      "good": 400,
-      "caution": 310,
-      "note": "7.0枚交換ならREG後400Gから。"
+      "excellent": 520,
+      "good": 470,
+      "caution": 370,
+      "note": "7.0枚交換のREG後は470Gから狙い目、370Gから様子見です。"
      }
     },
     "note": "REG後天井649G+α。BIG後より150G短縮。",
     "ceiling": 649,
-    "target": 330
+    "target": 400
    },
    "reset": {
-    "excellent": 450,
-    "good": 180,
-    "caution": 100,
+    "excellent": 350,
+    "good": 300,
+    "caution": 200,
     "byRate": {
      "eq56": {
-      "excellent": 450,
-      "good": 180,
-      "caution": 100,
-      "note": "リセット時は天井499G+αに短縮。180Gから狙い目。"
+      "excellent": 350,
+      "good": 300,
+      "caution": 200,
+      "note": "5.6枚交換のリセット台は300Gから狙い目、200Gから様子見です。"
      },
      "rate55": {
-      "excellent": 450,
-      "good": 200,
-      "caution": 120,
-      "note": "リセット時は499G+α。"
+      "excellent": 370,
+      "good": 320,
+      "caution": 220,
+      "note": "6.0枚交換のリセット台は320Gから狙い目、220Gから様子見です。"
      },
      "rate50": {
-      "excellent": 450,
-      "good": 230,
-      "caution": 150,
-      "note": "リセット時は499G+α。"
+      "excellent": 400,
+      "good": 350,
+      "caution": 250,
+      "note": "6.5枚交換のリセット台は350Gから狙い目、250Gから様子見です。"
      },
      "rate45": {
-      "excellent": 450,
-      "good": 260,
-      "caution": 170,
-      "note": "リセット時は499G+α。"
+      "excellent": 430,
+      "good": 380,
+      "caution": 280,
+      "note": "7.0枚交換のリセット台は380Gから狙い目、280Gから様子見です。"
      }
     },
-    "note": "リセット時は天井499G+αに短縮。"
+    "note": "リセット時は天井499G+αに短縮。",
+    "ceiling": 499,
+    "target": 300
    },
    "coinRate": 32
   },
