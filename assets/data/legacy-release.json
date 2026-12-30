@@ -154,12 +154,12 @@
   "goblin": {
    "release": "2026-02-02",
    "url": "https://p-town.dmm.com/machines/4950",
-   "checked": "2026-11-28"
+   "checked": "2026-12-31"
   },
   "godeater": {
    "release": "2024-07-22",
    "url": "https://p-town.dmm.com/machines/4602",
-   "checked": "2026-11-28"
+   "checked": "2026-12-31"
   },
   "godzilla": {
    "release": "2025-04-07",
@@ -204,7 +204,7 @@
   "hihou": {
    "release": "2025-12-22",
    "url": "https://p-town.dmm.com/machines/4929",
-   "checked": "2026-11-28"
+   "checked": "2026-12-31"
   },
   "hokuto": {
    "release": "2023-04-03",
@@ -319,7 +319,7 @@
   "monkeyv": {
    "release": "2023-12-04",
    "url": "https://p-town.dmm.com/machines/4450",
-   "checked": "2026-12-23"
+   "checked": "2026-12-31"
   },
   "mr_juggler": {
    "release": "2024-07-22",
@@ -389,7 +389,7 @@
   "onimusha3": {
    "release": "2025-10-06",
    "url": "https://p-town.dmm.com/machines/4880",
-   "checked": "2026-11-29"
+   "checked": "2026-12-31"
   },
   "prismnana": {
    "release": "2025-12-08",
@@ -554,7 +554,7 @@
   "valvrave2": {
    "release": "2025-11-04",
    "url": "https://p-town.dmm.com/machines/4885",
-   "checked": "2026-12-09"
+   "checked": "2026-12-31"
   },
   "world_dai_star": {
    "release": "2026-08-03",
@@ -633,8 +633,8 @@
   "funky_juggler2": "2026-12-02",
   "galfy": "2026-12-20",
   "gineiden_dnt": "2026-12-17",
-  "goblin": "2026-11-28",
-  "godeater": "2026-11-28",
+  "goblin": "2026-12-31",
+  "godeater": "2026-12-31",
   "godzilla": "2026-12-18",
   "gogo_juggler3": "2026-12-22",
   "goji_eva": "2026-12-19",
@@ -643,7 +643,7 @@
   "hanabi": "2026-12-23",
   "hanma_baki": "2026-12-04",
   "happy_juggler_v3": "2026-12-04",
-  "hihou": "2026-11-28",
+  "hihou": "2026-12-31",
   "hokuto": "2026-11-29",
   "hokuto_tensei2": "2026-12-19",
   "isekai_quattro_bt": "2026-12-22",
@@ -666,7 +666,7 @@
   "mhrise": "2026-12-06",
   "midoridon_viva": "2026-12-18",
   "milliongod_kiseki": "2026-12-01",
-  "monkeyv": "2026-12-23",
+  "monkeyv": "2026-12-31",
   "mr_juggler": "2026-12-13",
   "mushoku": "2026-12-06",
   "my_juggler_v": "2026-12-22",
@@ -680,7 +680,7 @@
   "okidoki_gold": "2026-12-03",
   "okidoki_gorgeous": "2026-12-22",
   "onepunchman": "2026-12-21",
-  "onimusha3": "2026-11-29",
+  "onimusha3": "2026-12-31",
   "prismnana": "2026-12-06",
   "railgun2": "2026-12-10",
   "revengers": "2026-11-29",
@@ -713,7 +713,7 @@
   "ultraman_final": "2026-12-20",
   "umineko2": "2026-12-26",
   "valvrave": "2026-12-12",
-  "valvrave2": "2026-12-09",
+  "valvrave2": "2026-12-31",
   "world_dai_star": "2026-12-02",
   "yabachiba": "2026-12-27",
   "yajikita_mairu": "2026-12-26",
