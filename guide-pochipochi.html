@@ -12,9 +12,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ポチポチくんの使い方 | うちどころ。</title>
-<meta name="description" content="小役カウンター「ポチポチくん」の使い方ガイド。ベル・チェリー・スイカなどの小役をカウントして設定期待度をリアルタイム表示。使い方のコツと注意点も解説。">
+<meta name="description" content="小役カウンター「ポチポチくん」の使い方ガイド。総ゲーム数と、小役・ボーナス・初当たりなどの回数を入力すると、設定期待度をリアルタイムで表示します。使い方のコツと注意点も解説。">
 <meta property="og:title" content="ポチポチくんの使い方 | うちどころ。">
-<meta property="og:description" content="小役カウンター「ポチポチくん」の使い方ガイド。小役をカウントして設定期待度をリアルタイム表示。">
+<meta property="og:description" content="小役カウンター「ポチポチくん」の使い方ガイド。総ゲーム数と、小役・ボーナス・初当たりなどの回数を入力すると、設定期待度をリアルタイムで表示します。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://uchidokoro.com/guide-pochipochi.html">
 <meta property="og:image" content="https://uchidokoro.com/assets/img/ogp.png">
@@ -33,7 +33,7 @@
 <meta name="apple-mobile-web-app-title" content="うちどころ。">
 <!-- AdSenseローダーは2026-07-24に全停止（Phase 0）。承認ゲート実装後に再開 -->
 <link rel="canonical" href="https://uchidokoro.com/guide-pochipochi.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"小役カウンター ポチポチくんの使い方｜設定判別で見るべきポイント","description":"小役カウンターの使い方・カウントする役の考え方・サンプル数と精度の関係・注意点を解説。","image":"https://uchidokoro.com/assets/img/ogp.png","author":{"@type":"Organization","name":"うちどころ。","url":"https://uchidokoro.com"},"publisher":{"@type":"Organization","name":"うちどころ。","url":"https://uchidokoro.com","logo":{"@type":"ImageObject","url":"https://uchidokoro.com/assets/img/ogp.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://uchidokoro.com/guide-pochipochi.html"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"小役カウンター ポチポチくんの使い方｜設定判別で見るべきポイント","description":"小役カウンターの使い方・カウントする項目の考え方・サンプル数と精度の関係・注意点を解説。","image":"https://uchidokoro.com/assets/img/ogp.png","author":{"@type":"Organization","name":"うちどころ。","url":"https://uchidokoro.com"},"publisher":{"@type":"Organization","name":"うちどころ。","url":"https://uchidokoro.com","logo":{"@type":"ImageObject","url":"https://uchidokoro.com/assets/img/ogp.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://uchidokoro.com/guide-pochipochi.html"}}</script>
 </head>
 <body>
 <header class="site-header">
@@ -57,15 +57,15 @@
   <section class="article-section-wrap">
     <article class="article-block">
       <h2 class="block-label">▶ ポチポチくんとは？</h2>
-      <p class="hint-text">ポチポチくんは、パチスロの実戦中に小役（ベル・チェリー・スイカなど）をタップでカウントするだけで、いま打っている台がどの設定っぽいかをリアルタイムで表示する無料ツールです。</p>
-      <p class="hint-text spacing-sm">内部ではベイズ推定という統計手法を使っており、カウント数が増えるほど判定の精度が上がります。ゲーム数が少ないうちは判定が大きくぶれます。機種によっては数千ゲームでも絞り込めないことがあります。</p>
+      <p class="hint-text">ポチポチくんは、総ゲーム数と、小役（ベル・チェリー・スイカなど）やボーナス・初当たりなどの回数を入力すると、設定ごとの期待度をリアルタイムで表示する無料ツールです。入力する項目は機種によって異なります。</p>
+      <p class="hint-text spacing-sm">内部ではベイズ推定という統計手法を使っており、計測したゲーム数が多いほど、実測値のぶれは小さくなります。ゲーム数が少ないうちは判定が大きくぶれることがあります。機種によっては数千ゲームでも絞り込めないことがあります。</p>
     </article>
     <article class="article-block">
       <h2 class="block-label">▶ 基本的な使い方</h2>
       <p class="hint-text"><strong>1. 機種ページからポチポチくんを開く</strong><br><a href="index.html">トップページ</a>で機種を検索し、「小役カウンター ポチポチくん →」のボタンをタップします。</p>
       <p class="hint-text spacing-sm"><strong>2. 総ゲーム数を入力</strong><br>通常時に消化したゲーム数を入力します。AT中やボーナス中のゲーム数は含めないのが基本です。機種ごとの数え方は、各機種のポチポチくんの画面に表示されます。</p>
-      <p class="hint-text spacing-sm"><strong>3. 小役をカウント</strong><br>各小役の出現回数を入力します。「＋」ボタンをタップするか、直接数値を入力できます。計測していない項目は空欄のままにしてください。計測した項目は、一度も出なかった場合も空欄にせず回数を入力してください（空欄の項目は計算に入りません）。</p>
-      <p class="hint-text spacing-sm"><strong>4. 結果を確認</strong><br>設定ごとの期待度がグラフで表示されます。</p>
+      <p class="hint-text spacing-sm"><strong>3. 画面の項目をカウント</strong><br>画面に出ている項目（小役・ボーナス・初当たりなど）の回数を入力します。「＋」「－」ボタンで増減するか、直接数値を入力できます。計測していない項目は空欄のままにしてください。計測した項目は、一度も出なかった場合も空欄にせず回数を入力してください（空欄の項目は計算に入りません）。</p>
+      <p class="hint-text spacing-sm"><strong>4. 結果を確認</strong><br>設定ごとの期待度がグラフで表示されます。総ゲーム数が空欄のあいだは表示されません。</p>
     </article>
     <article class="article-block">
       <h2 class="block-label">▶ カウントする小役の見分け方</h2>
@@ -93,7 +93,7 @@
       <table class="info-table spacing-sm">
         <tbody>
           <tr><th>設定1・2</th><td>灰色と灰青色で表示されます。</td></tr>
-          <tr><th>設定4・5</th><td>金色と橙色で表示されます。青色は、その間の設定です。表示する設定の段階や名称、色の組み合わせは機種によって異なります。</td></tr>
+          <tr><th>設定4・5</th><td>金色と橙色で表示されます。青色は、灰青色と金色の間の段階です。表示する設定の段階や名称は機種によって異なります。</td></tr>
           <tr><th>設定6</th><td>緑色で表示されます。</td></tr>
         </tbody>
       </table>
@@ -105,15 +105,15 @@
       <table class="info-table spacing-sm">
         <tbody>
           <tr><th>数えても設定差が分からない機種</th><td>小役・ボーナス・初当たり回数など、数えられる要素のどれにも設定差が無い機種では、カウントしても設定は判別できません。</td></tr>
-          <tr><th>数える要素が無い機種</th><td>数えて設定差が分かる要素（小役・初当たり回数など）が確認できていない機種は対応していません。</td></tr>
-          <tr><th>小役確率が未解析の機種</th><td>新しい機種で解析データがまだ出ていない場合、対応を見送っています。解析が出次第、順次対応します。</td></tr>
+          <tr><th>数える要素が確認できていない機種</th><td>数えて設定差が分かる要素（小役・初当たり回数など）が確認できていない機種は対応していません。</td></tr>
+          <tr><th>設定差が未解析の機種</th><td>新しい機種などで設定差のデータがまだ出ていない場合、対応を見送っています。解析が出次第、順次対応します。</td></tr>
         </tbody>
       </table>
       <p class="hint-text spacing-sm">各機種の対応状況は、<a href="index.html">トップページ</a>から開く各機種のページで確認できます。</p>
     </article>
     <article class="article-block">
       <h2 class="block-label">▶ データの保存について</h2>
-      <p class="hint-text">ポチポチくんのカウントデータは、ブラウザのlocalStorageに自動保存されます。ページを閉じてもデータは残りますが、ブラウザのサイトデータ（Cookieとサイトデータ）を削除すると消えてしまうので注意してください。</p>
+      <p class="hint-text">ポチポチくんのカウントデータは、ブラウザのlocalStorageに自動保存されます。ページを閉じてもデータは残りますが、ブラウザのサイトデータ（Cookieとサイトデータ）を削除すると消えてしまうので注意してください。別の台を数え直すときは「データをリセット」ボタンで、その機種の入力を消せます。</p>
       <p class="hint-text spacing-sm">サーバーにデータが送信されることはありません。すべて端末内で完結しています。</p>
     </article>
     <article class="article-block">
