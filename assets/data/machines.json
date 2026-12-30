@@ -8667,33 +8667,33 @@
     }
    ],
    "normal": {
-    "excellent": 900,
+    "excellent": 700,
     "good": 600,
-    "caution": 400,
+    "caution": 500,
     "byRate": {
      "eq56": {
-      "excellent": 900,
+      "excellent": 700,
       "good": 600,
-      "caution": 400,
-      "note": "5.6枚交換なら600Gから狙い目。G数天井1000G+α。"
+      "caution": 500,
+      "note": "5.6枚交換なら600Gから狙い目、500Gから様子見です。"
      },
      "rate55": {
-      "excellent": 900,
+      "excellent": 700,
       "good": 600,
-      "caution": 410,
-      "note": "6.0枚交換なら600Gから。"
+      "caution": 510,
+      "note": "6.0枚交換なら600Gから狙い目、510Gから様子見です。"
      },
      "rate50": {
-      "excellent": 900,
+      "excellent": 750,
       "good": 600,
-      "caution": 450,
-      "note": "6.5枚交換なら600Gから。"
+      "caution": 550,
+      "note": "6.5枚交換なら600Gから狙い目、550Gから様子見です。"
      },
      "rate45": {
-      "excellent": 900,
+      "excellent": 780,
       "good": 630,
-      "caution": 480,
-      "note": "7.0枚交換なら630Gから。"
+      "caution": 580,
+      "note": "7.0枚交換なら630Gから狙い目、580Gから様子見です。"
      }
     },
     "note": "G数天井1000G+α。周期天井は最大6周期。",
@@ -8736,113 +8736,113 @@
     "cycle": [
      {
       "count": 1,
-      "caution": 400,
+      "caution": 500,
       "good": 600,
-      "excellent": 900,
+      "excellent": 700,
       "byRate": {
        "eq56": {
-        "caution": 400,
+        "caution": 500,
         "good": 600,
-        "excellent": 900
+        "excellent": 700
        },
        "rate55": {
-        "caution": 410,
+        "caution": 510,
         "good": 600,
-        "excellent": 900
+        "excellent": 700
        },
        "rate50": {
-        "caution": 450,
+        "caution": 550,
         "good": 600,
-        "excellent": 900
+        "excellent": 750
        },
        "rate45": {
-        "caution": 480,
+        "caution": 580,
         "good": 630,
-        "excellent": 900
+        "excellent": 780
        }
       }
      },
      {
       "count": 2,
-      "caution": 400,
+      "caution": 500,
       "good": 600,
-      "excellent": 900,
+      "excellent": 700,
       "byRate": {
        "eq56": {
-        "caution": 400,
+        "caution": 500,
         "good": 600,
-        "excellent": 900
+        "excellent": 700
        },
        "rate55": {
-        "caution": 410,
+        "caution": 510,
         "good": 600,
-        "excellent": 900
+        "excellent": 700
        },
        "rate50": {
-        "caution": 450,
+        "caution": 550,
         "good": 600,
-        "excellent": 900
+        "excellent": 750
        },
        "rate45": {
-        "caution": 480,
+        "caution": 580,
         "good": 630,
-        "excellent": 900
+        "excellent": 780
        }
       }
      },
      {
       "count": 3,
-      "caution": 400,
+      "caution": 500,
       "good": 600,
-      "excellent": 900,
+      "excellent": 700,
       "byRate": {
        "eq56": {
-        "caution": 400,
+        "caution": 500,
         "good": 600,
-        "excellent": 900
+        "excellent": 700
        },
        "rate55": {
-        "caution": 410,
+        "caution": 510,
         "good": 600,
-        "excellent": 900
+        "excellent": 700
        },
        "rate50": {
-        "caution": 450,
+        "caution": 550,
         "good": 600,
-        "excellent": 900
+        "excellent": 750
        },
        "rate45": {
-        "caution": 480,
+        "caution": 580,
         "good": 630,
-        "excellent": 900
+        "excellent": 780
        }
       }
      },
      {
       "count": 4,
-      "caution": 400,
+      "caution": 500,
       "good": 600,
-      "excellent": 900,
+      "excellent": 700,
       "byRate": {
        "eq56": {
-        "caution": 400,
+        "caution": 500,
         "good": 600,
-        "excellent": 900
+        "excellent": 700
        },
        "rate55": {
-        "caution": 410,
+        "caution": 510,
         "good": 600,
-        "excellent": 900
+        "excellent": 700
        },
        "rate50": {
-        "caution": 450,
+        "caution": 550,
         "good": 600,
-        "excellent": 900
+        "excellent": 750
        },
        "rate45": {
-        "caution": 480,
+        "caution": 580,
         "good": 630,
-        "excellent": 900
+        "excellent": 780
        }
       }
      },
