@@ -15,7 +15,7 @@
   },
   "azurlane": {
    "stores": 3085,
-   "checked": "2026-12-29",
+   "checked": "2027-01-01",
    "url": "https://p-town.dmm.com/machines/4847"
   },
   "babel": {
@@ -75,7 +75,7 @@
   },
   "chibaryo2": {
    "stores": 934,
-   "checked": "2026-12-29",
+   "checked": "2027-01-01",
    "url": "https://p-town.dmm.com/machines/4530"
   },
   "dark_haibi": {
@@ -139,8 +139,8 @@
    "url": "https://p-town.dmm.com/machines/5109"
   },
   "dmm_5113": {
-   "stores": 2308,
-   "checked": "2026-12-28",
+   "stores": 2313,
+   "checked": "2027-01-01",
    "url": "https://p-town.dmm.com/machines/5113"
   },
   "dmm_5119": {
@@ -240,7 +240,7 @@
   },
   "hokuto": {
    "stores": 4924,
-   "checked": "2026-12-30",
+   "checked": "2027-01-01",
    "url": "https://p-town.dmm.com/machines/4301"
   },
   "iza_bancho": {
@@ -255,7 +255,7 @@
   },
   "kaguya": {
    "stores": 3847,
-   "checked": "2026-12-30",
+   "checked": "2027-01-01",
    "url": "https://p-town.dmm.com/machines/4618"
   },
   "kengan_ashura": {
@@ -399,8 +399,8 @@
    "url": "https://p-town.dmm.com/machines/4892"
   },
   "revengers": {
-   "stores": 2859,
-   "checked": "2026-12-30",
+   "stores": 2858,
+   "checked": "2027-01-01",
    "url": "https://p-town.dmm.com/machines/4849"
   },
   "revue_starlight": {
@@ -572,7 +572,7 @@
  "tries": {
   "akudama": "2026-12-28",
   "animal_dotch": "2026-12-30",
-  "azurlane": "2026-12-29",
+  "azurlane": "2027-01-01",
   "babel": "2026-12-29",
   "bakemonogatari": "2026-12-27",
   "baki": "2026-12-29",
@@ -584,7 +584,7 @@
   "biohazard_re3": "2026-12-30",
   "bofuri": "2026-12-28",
   "burning_express": "2026-12-29",
-  "chibaryo2": "2026-12-29",
+  "chibaryo2": "2027-01-01",
   "dark_haibi": "2026-12-29",
   "darlifra": "2026-12-28",
   "dmc5_st": "2026-12-30",
@@ -597,7 +597,7 @@
   "dmm_5100": "2026-12-28",
   "dmm_5104": "2026-12-29",
   "dmm_5109": "2026-12-30",
-  "dmm_5113": "2026-12-28",
+  "dmm_5113": "2027-01-01",
   "dmm_5119": "2026-12-28",
   "dmm_5120": "2026-12-27",
   "dmm_5121": "2026-12-29",
@@ -617,10 +617,10 @@
   "gundam_uc2": "2026-12-28",
   "hanma_baki": "2026-12-29",
   "hihou": "2026-12-31",
-  "hokuto": "2026-12-30",
+  "hokuto": "2027-01-01",
   "iza_bancho": "2026-12-27",
   "kabaneri": "2026-12-29",
-  "kaguya": "2026-12-30",
+  "kaguya": "2027-01-01",
   "kengan_ashura": "2026-12-31",
   "kizumonogatari": "2026-12-29",
   "koukaku": "2026-12-28",
@@ -649,7 +649,7 @@
   "pw_10523": "2026-12-29",
   "pw_10543": "2026-12-31",
   "railgun2": "2026-12-30",
-  "revengers": "2026-12-30",
+  "revengers": "2027-01-01",
   "revue_starlight": "2026-12-28",
   "rotis": "2026-12-27",
   "sao": "2026-12-31",

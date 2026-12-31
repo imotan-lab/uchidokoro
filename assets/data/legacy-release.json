@@ -14,7 +14,7 @@
   "azurlane": {
    "release": "2025-08-04",
    "url": "https://p-town.dmm.com/machines/4847",
-   "checked": "2026-11-29"
+   "checked": "2027-01-01"
   },
   "babel": {
    "release": "2025-10-06",
@@ -79,7 +79,7 @@
   "chibaryo2": {
    "release": "2024-03-04",
    "url": "https://p-town.dmm.com/machines/4530",
-   "checked": "2026-11-29"
+   "checked": "2027-01-01"
   },
   "code_geass": {
    "release": "2024-02-05",
@@ -209,7 +209,7 @@
   "hokuto": {
    "release": "2023-04-03",
    "url": "https://p-town.dmm.com/machines/4301",
-   "checked": "2026-11-29"
+   "checked": "2027-01-01"
   },
   "hokuto_tensei2": {
    "release": "2026-01-05",
@@ -239,7 +239,7 @@
   "kaguya": {
    "release": "2024-09-02",
    "url": "https://p-town.dmm.com/machines/4618",
-   "checked": "2026-11-29"
+   "checked": "2027-01-01"
   },
   "karakuri": {
    "release": "2023-07-03",
@@ -404,7 +404,7 @@
   "revengers": {
    "release": "2025-09-08",
    "url": "https://p-town.dmm.com/machines/4849",
-   "checked": "2026-11-29"
+   "checked": "2027-01-01"
   },
   "revue_starlight": {
    "release": "2025-03-03",
@@ -605,7 +605,7 @@
  "tries": {
   "akudama": "2026-12-05",
   "animal_dotch": "2026-12-05",
-  "azurlane": "2026-11-29",
+  "azurlane": "2027-01-01",
   "babel": "2026-12-23",
   "bakemonogatari": "2026-12-27",
   "baki": "2026-12-04",
@@ -618,7 +618,7 @@
   "birdie_wing": "2026-12-19",
   "bofuri": "2026-12-05",
   "burning_express": "2026-12-18",
-  "chibaryo2": "2026-11-29",
+  "chibaryo2": "2027-01-01",
   "code_geass": "2026-12-17",
   "dark_haibi": "2026-12-19",
   "darlifra": "2026-12-23",
@@ -644,13 +644,13 @@
   "hanma_baki": "2026-12-04",
   "happy_juggler_v3": "2026-12-04",
   "hihou": "2026-12-31",
-  "hokuto": "2026-11-29",
+  "hokuto": "2027-01-01",
   "hokuto_tensei2": "2026-12-19",
   "isekai_quattro_bt": "2026-12-22",
   "iza_bancho": "2026-12-27",
   "jashinchan": "2026-12-20",
   "kabaneri": "2026-12-29",
-  "kaguya": "2026-11-29",
+  "kaguya": "2027-01-01",
   "karakuri": "2026-12-06",
   "karakuri2": "2026-12-13",
   "kengan_ashura": "2026-12-18",
@@ -683,7 +683,7 @@
   "onimusha3": "2026-12-31",
   "prismnana": "2026-12-06",
   "railgun2": "2026-12-10",
-  "revengers": "2026-11-29",
+  "revengers": "2027-01-01",
   "revue_starlight": "2026-12-13",
   "rezero2": "2026-12-10",
   "rotis": "2026-11-25",
