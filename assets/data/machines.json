@@ -3738,7 +3738,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-27",
+   "decided_at": "2027-01-01",
    "input_digest": "sha256:ec8bf37e413f1c7f05ac43f52e229e321f528386a4e4c382b1bd3cfe3f443a26"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
@@ -3771,21 +3771,21 @@
    ],
    "normal": {
     "ceiling": 999,
-    "caution": 400,
-    "good": 450,
-    "excellent": 600,
-    "target": 450
+    "caution": 500,
+    "good": 550,
+    "excellent": 650,
+    "target": 550
    },
    "reset": {
-    "caution": 200,
-    "good": 250,
-    "excellent": 400,
-    "target": 250,
+    "caution": 300,
+    "good": 400,
+    "excellent": 450,
+    "target": 400,
     "ceiling": 799
    }
   },
   "series": "",
-  "targetProjection": "32d5628c83968aa8"
+  "targetProjection": "cb598c5d900f927d"
  },
  {
   "slug": "dmm_5111",
