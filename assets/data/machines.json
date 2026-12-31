@@ -13626,7 +13626,7 @@
     }
    ],
    "normal": {
-    "excellent": 800,
+    "excellent": 700,
     "good": 600,
     "caution": 500,
     "note": "天井は通常時最大999G+α。チェリー最大45回でもボーナス当選。",
@@ -13636,25 +13636,25 @@
      "eq56": {
       "caution": 500,
       "good": 600,
-      "excellent": 800,
+      "excellent": 700,
       "note": "5.6枚交換なら通常600Gからが狙い目です。"
      },
      "rate55": {
       "caution": 550,
       "good": 650,
-      "excellent": 850,
+      "excellent": 750,
       "note": "6.0枚交換なら通常650Gからが狙い目です。"
      },
      "rate50": {
       "caution": 600,
       "good": 700,
-      "excellent": 900,
+      "excellent": 800,
       "note": "6.5枚交換なら通常700Gからが狙い目です。"
      },
      "rate45": {
       "caution": 650,
       "good": 750,
-      "excellent": 950,
+      "excellent": 850,
       "note": "7.0枚交換なら通常750Gからが狙い目です。"
      }
     }
@@ -13693,7 +13693,9 @@
       "good": 200,
       "note": "7.0枚交換ではリセット200Gからを目安にしてください。通常時の線とは分けて、朝一台として別で見る方が使いやすいです。"
      }
-    }
+    },
+    "ceiling": 600,
+    "target": 100
    },
    "defaultRate": "eq56",
    "exchangeRates": [
