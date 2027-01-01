@@ -12525,11 +12525,11 @@ MUTATIONS = [
         "run": ["scripts/grow_machine.py"],
     },
     {
-        "why": "★育成：導入日が同じでもXの訂正告知を入れる★",
-        "file": "scripts/grow_machine.py",
-        "before": "    if not o or not n or o == n:\n",
-        "after": "    if not o or not n:\n",
-        "run": ["scripts/grow_machine.py"],
+        "why": "★Xの投稿待ち：訂正の告知を受け付ける（運営者が不要と決めた）★",
+        "file": "scripts/x_post_queue.py",
+        "before": "MODES = (\"promotion\", \"new\")",
+        "after": "MODES = (\"promotion\", \"correction\", \"new\")",
+        "run": ["scripts/x_post_queue.py"],
     },
     {
         "why": "★根拠3欄：旧形式の記事（人が書いた欄）も未確認へ戻す★",

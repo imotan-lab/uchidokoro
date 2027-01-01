@@ -2,23 +2,18 @@
 """
 うちどころ。のX更新告知投稿スクリプト（@uchidokoro）
 
-新台追加以外の更新通知用。以下の2モードをサポート：
-- promotion : 先行記事 → 完全記事 への昇格告知
-- correction: データ修正告知（天井値変更・設定段階変更など重大修正時）
+新台追加以外の更新通知用。モードは1つだけ：
+- promotion : 新しい情報を記事に追加した告知
+★訂正・目安の見直しは告知しない★（2027-01-01・運営者の決定）
 
 新台追加時の投稿は別スクリプト `post_to_x.py` が担当。こちらは「既存記事の更新」用。
 
 使い方:
-  # 先行記事→完全記事の昇格告知
+  # 新しい情報を追加した告知
   python post_update_to_x.py promotion \\
     --slug sample_slug \\
     --ceiling "1200G" \\
     --strategy "等価700G〜"
-
-  # データ修正告知
-  python post_update_to_x.py correction \\
-    --slug sample_slug \\
-    --change "天井を1000pt→1200ptに訂正"
 
   # dry-run（投稿せず本文だけ表示）
   python post_update_to_x.py promotion --slug xxx --ceiling 1200G --strategy "700G〜" --dry-run
@@ -89,7 +84,7 @@ def _notify_completion(mode: str, slug: str, machine_name: str, text: str, ok: b
         return
 
     now = datetime.now().strftime("%Y年%m月%d日 %H:%M")
-    mode_label = "解析判明" if mode == "promotion" else "データ修正"
+    mode_label = "情報追加"
     subject = f"【うちどころ。X】❌ {mode_label}投稿 失敗（{machine_name}）"
 
     status = "❌ 失敗"
@@ -155,7 +150,7 @@ def build_hashtags(machine: dict) -> str:
 
 
 def build_promotion_text(machine: dict, ceiling: str = "", strategy: str = "") -> str:
-    """先行記事 → 完全記事 昇格の告知文。
+    """新しい情報を記事に追加した告知文（前からある機種にも新台にも合う書き方）。
     方針：具体的な数値（天井G数・狙い目G数等）は載せない（誤情報が残るリスク回避）。
     引数 ceiling/strategy は後方互換のため受け取るだけで文面には使わない。"""
     name = machine.get("name", "")
@@ -165,39 +160,10 @@ def build_promotion_text(machine: dict, ceiling: str = "", strategy: str = "") -
 
     def build(nm: str) -> str:
         lines = [
-            "🔔 解析データ判明",
+            "🔔 新しい情報を追加",
             nm,
             "",
-            "先行公開していた記事を本記事に更新しました",
-            "天井・狙い目・小役カウンターはこちら",
-            "",
-            # ★ハッシュタグの直後で文を終えない・改行しない★（2026-12-22）＝最後のタグを打った直後に
-            # Xの候補の一覧が開いて投稿ボタンにかぶさり、押せずに失敗していた（改行は候補を選んでしまう）。
-            # タグの後ろに空白とURLを続けて、候補を閉じてから投稿する
-            f"{hashtags} {url}",
-        ]
-        return "\n".join(lines)
-
-    while count_x_weight(build(name)) > MAX_TWEET_WEIGHT and len(name) > 10:
-        name = name[:-1]
-    return build(name)
-
-
-def build_correction_text(machine: dict, change: str = "") -> str:
-    """データ修正告知文。
-    方針：具体的な変更内容（どの数値をどう変えたか）は載せない（誤情報が残るリスク回避）。
-    引数 change は後方互換のため受け取るだけで文面には使わない。"""
-    name = machine.get("name", "")
-    slug = machine.get("slug", "")
-    url = f"{MACHINE_URL_BASE}{slug}/"
-    hashtags = build_hashtags(machine)
-
-    def build(nm: str) -> str:
-        lines = [
-            "⚙️ データ更新",
-            nm,
-            "",
-            "最新情報に訂正しました",
+            "新しく分かった情報を記事に追加しました",
             "",
             # ★ハッシュタグの直後で文を終えない・改行しない★（2026-12-22）＝最後のタグを打った直後に
             # Xの候補の一覧が開いて投稿ボタンにかぶさり、押せずに失敗していた（改行は候補を選んでしまう）。
@@ -324,11 +290,10 @@ def _relaunch_detached(argv: list):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["promotion", "correction"], help="投稿モード")
+    parser.add_argument("mode", choices=["promotion"], help="投稿モード")
     parser.add_argument("--slug", required=True, help="対象機種slug")
     parser.add_argument("--ceiling", default="", help="[promotion] 天井値（例: 1200G, 1400pt）")
     parser.add_argument("--strategy", default="", help="[promotion] 狙い目（例: 等価700G〜）")
-    parser.add_argument("--change", default="", help="[correction] 変更内容（例: 天井を1000pt→1200ptに訂正）")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--detach", action="store_true",
                         help="実投稿処理をバックグラウンドプロセスで実行し親は即終了")
@@ -349,13 +314,9 @@ def main():
         print(f"ERR: slug '{args.slug}' が machines.json に見つかりません")
         return 1
 
-    if args.mode == "promotion":
-        # --ceiling/--strategy は現行の本文方針では未使用（誤情報リスク回避のため数値を載せない）
-        # 互換のため引数は受け取るがbuild側で無視される
-        text = build_promotion_text(machine)
-    else:  # correction
-        # --change も現行の本文方針では未使用
-        text = build_correction_text(machine)
+    # --ceiling/--strategy は現行の本文方針では未使用（誤情報リスク回避のため数値を載せない）
+    # 互換のため引数は受け取るがbuild側で無視される
+    text = build_promotion_text(machine)
 
     return do_post(text, args.slug, machine.get("name", args.slug), args.mode, args.dry_run, args.skip_jitter)
 

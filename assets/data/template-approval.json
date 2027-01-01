@@ -55,7 +55,7 @@
   "scripts/fix_plain_style.py": "b8af9b83920fa38aea0210f9bcaa5ddadbc742dca902b39eb0762746743c6d56",
   "scripts/gates.py": "5d80cc57207daae80a2dedb6d3a50f7aa1e10db9e7c6bcc66143232ca9f05a2f",
   "scripts/grow_legacy.py": "e4d9bd2939367f92b5fd6167c19f53eb0baefd6d4ef87732250f21aba2c70094",
-  "scripts/grow_machine.py": "c6f1e9035c32e83d628dd9dbc976e8b029a0fde018b0add9746b4c209e85dbb2",
+  "scripts/grow_machine.py": "572512f2b6786a44c391db0e47cb76b18cfe2e725bf5163e1b62a07a8b6c92ca",
   "scripts/hall_presence.py": "6c62f0b24ed9647a7126347c11dd36cac0948f93edd9cd24eb7f1dc3caf0c7ca",
   "scripts/hub_prose.json": "81c77386d8ceaccf5021523032c535c3aa8be657b75211d2380d948fa16a47c7",
   "scripts/machine_meta.py": "e33a65816df008bfd0215fbbceda1409f47b6470005f0235a0e5edf6dd8388a6",
