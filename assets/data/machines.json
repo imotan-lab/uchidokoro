@@ -10232,12 +10232,12 @@
    "title": "吉宗 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常590G〜",
+  "strategy": "5.6枚 通常時（液晶ゲーム数）600G〜",
   "strategyByRate": {
-   "eq56": "通常590G〜",
-   "rate55": "通常610G〜",
-   "rate50": "通常640G〜",
-   "rate45": "通常670G〜"
+   "eq56": "通常時（液晶ゲーム数）600G〜",
+   "rate55": "通常時（液晶ゲーム数）650G〜",
+   "rate50": "通常時（液晶ゲーム数）700G〜",
+   "rate45": "通常時（液晶ゲーム数）730G〜"
   },
   "aliases": [
    "吉宗",
@@ -10268,48 +10268,49 @@
    "modes": [
     {
      "key": "normal",
-     "label": "通常"
+     "label": "通常時（液晶ゲーム数）"
     }
    ],
    "normal": {
-    "excellent": 850,
-    "good": 580,
-    "caution": 400,
+    "excellent": 700,
+    "good": 600,
+    "caution": 500,
     "byRate": {
      "eq56": {
-      "excellent": 850,
-      "good": 590,
-      "caution": 420,
-      "note": "5.6枚交換なら590Gから狙い目。天井999G+α。天国フォローの目安はボーナス後193Gまで。"
+      "excellent": 700,
+      "good": 600,
+      "caution": 500,
+      "note": "5.6枚交換なら600Gから狙い目。天井999G+α。天国フォローの目安はボーナス後193Gまで。"
      },
      "rate55": {
-      "excellent": 850,
-      "good": 610,
-      "caution": 440,
-      "note": "6.0枚交換なら610Gから。"
+      "excellent": 720,
+      "good": 650,
+      "caution": 560,
+      "note": "6.0枚交換なら650Gから。"
      },
      "rate50": {
-      "excellent": 900,
-      "good": 640,
-      "caution": 470,
-      "note": "6.5枚交換なら640Gから。"
+      "excellent": 760,
+      "good": 700,
+      "caution": 620,
+      "note": "6.5枚交換なら700Gから。"
      },
      "rate45": {
-      "excellent": 900,
-      "good": 670,
-      "caution": 500,
-      "note": "7.0枚交換なら670Gから。"
+      "excellent": 790,
+      "good": 730,
+      "caution": 660,
+      "note": "7.0枚交換なら730Gから。"
      }
     },
     "note": "天井999G+α。天国フォローの目安はボーナス後193Gまで。",
     "ceiling": 999,
-    "target": 580
-   }
+    "target": 600
+   },
+   "coinRate": 33
   },
   "limit": 999,
   "series": "吉宗",
   "tenjo_games": 999,
-  "tenjo_display": "999G+α"
+  "tenjo_display": "通常時999G+α（液晶ゲーム数）"
  },
  {
   "slug": "godzilla",
