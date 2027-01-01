@@ -134,7 +134,7 @@
   "fujiko_bt": {
    "release": "2025-12-22",
    "url": "https://p-town.dmm.com/machines/4921",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "funky_juggler2": {
    "release": "2021-10-04",
@@ -299,7 +299,7 @@
   "magireco": {
    "release": "2025-04-07",
    "url": "https://p-town.dmm.com/machines/4745",
-   "checked": "2026-12-02"
+   "checked": "2027-01-02"
   },
   "mhrise": {
    "release": "2024-11-18",
@@ -314,7 +314,7 @@
   "milliongod_kiseki": {
    "release": "2026-04-20",
    "url": "https://p-town.dmm.com/machines/4961",
-   "checked": "2026-12-01"
+   "checked": "2027-01-02"
   },
   "monkeyv": {
    "release": "2023-12-04",
@@ -524,7 +524,7 @@
   "tolove_darkness": {
    "release": "2024-06-03",
    "url": "https://p-town.dmm.com/machines/4571",
-   "checked": "2026-12-01"
+   "checked": "2027-01-02"
   },
   "tonsuki": {
    "release": "2026-08-03",
@@ -559,7 +559,7 @@
   "world_dai_star": {
    "release": "2026-08-03",
    "url": "https://p-town.dmm.com/machines/5055",
-   "checked": "2026-12-02"
+   "checked": "2027-01-02"
   },
   "yabachiba": {
    "release": "2026-07-06",
@@ -579,7 +579,7 @@
   "yoshimune": {
    "release": "2025-04-21",
    "url": "https://p-town.dmm.com/machines/4778",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "youjitsu": {
    "release": "2025-05-07",
@@ -629,7 +629,7 @@
   "enen": "2026-12-18",
   "enen2": "2026-12-29",
   "eva_yakusoku": "2026-12-26",
-  "fujiko_bt": "2027-01-01",
+  "fujiko_bt": "2027-01-02",
   "funky_juggler2": "2027-01-01",
   "galfy": "2026-12-20",
   "gineiden_dnt": "2026-12-17",
@@ -662,10 +662,10 @@
   "kyokousuiri": "2026-12-06",
   "lupin_daikokaisha": "2026-12-20",
   "madomagi_forte": "2026-12-06",
-  "magireco": "2026-12-02",
+  "magireco": "2027-01-02",
   "mhrise": "2026-12-06",
   "midoridon_viva": "2026-12-18",
-  "milliongod_kiseki": "2026-12-01",
+  "milliongod_kiseki": "2027-01-02",
   "monkeyv": "2026-12-31",
   "mr_juggler": "2026-12-13",
   "mushoku": "2026-12-06",
@@ -707,18 +707,18 @@
   "thunder_v": "2026-12-26",
   "toaru_index2": "2026-12-30",
   "tokyo_ghoul": "2026-12-28",
-  "tolove_darkness": "2026-12-01",
+  "tolove_darkness": "2027-01-02",
   "tonsuki": "2026-12-11",
   "triple_crown_7": "2026-12-17",
   "ultraman_final": "2026-12-20",
   "umineko2": "2026-12-26",
   "valvrave": "2026-12-12",
   "valvrave2": "2026-12-31",
-  "world_dai_star": "2026-12-02",
+  "world_dai_star": "2027-01-02",
   "yabachiba": "2026-12-27",
   "yajikita_mairu": "2026-12-26",
   "yorumungando": "2026-12-11",
-  "yoshimune": "2027-01-01",
+  "yoshimune": "2027-01-02",
   "youjitsu": "2026-12-18",
   "zenigata5": "2026-12-17",
   "zettai_shougeki4": "2026-12-20",
