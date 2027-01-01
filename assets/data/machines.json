@@ -16723,7 +16723,7 @@
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-26",
+   "decided_at": "2027-01-02",
    "input_digest": "sha256:f4dff2110fe18bb0538f78b1c57c0ea2d853da314bbd667c7475a49784a8e239"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
