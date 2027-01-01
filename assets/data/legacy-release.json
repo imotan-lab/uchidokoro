@@ -54,7 +54,7 @@
   "biohazard": {
    "release": "2025-03-03",
    "url": "https://p-town.dmm.com/machines/4754",
-   "checked": "2026-12-02"
+   "checked": "2027-01-01"
   },
   "biohazard_re3": {
    "release": "2026-05-11",
@@ -134,12 +134,12 @@
   "fujiko_bt": {
    "release": "2025-12-22",
    "url": "https://p-town.dmm.com/machines/4921",
-   "checked": "2026-12-02"
+   "checked": "2027-01-01"
   },
   "funky_juggler2": {
    "release": "2021-10-04",
    "url": "https://p-town.dmm.com/machines/3961",
-   "checked": "2026-12-02"
+   "checked": "2027-01-01"
   },
   "galfy": {
    "release": "2026-05-25",
@@ -579,7 +579,7 @@
   "yoshimune": {
    "release": "2025-04-21",
    "url": "https://p-town.dmm.com/machines/4778",
-   "checked": "2026-12-02"
+   "checked": "2027-01-01"
   },
   "youjitsu": {
    "release": "2025-05-07",
@@ -613,7 +613,7 @@
   "bandori": "2026-12-04",
   "basilisk_tenzen": "2026-12-05",
   "bigdream_pusher": "2026-12-04",
-  "biohazard": "2026-12-02",
+  "biohazard": "2027-01-01",
   "biohazard_re3": "2026-12-20",
   "birdie_wing": "2026-12-19",
   "bofuri": "2026-12-05",
@@ -629,8 +629,8 @@
   "enen": "2026-12-18",
   "enen2": "2026-12-29",
   "eva_yakusoku": "2026-12-26",
-  "fujiko_bt": "2026-12-02",
-  "funky_juggler2": "2026-12-02",
+  "fujiko_bt": "2027-01-01",
+  "funky_juggler2": "2027-01-01",
   "galfy": "2026-12-20",
   "gineiden_dnt": "2026-12-17",
   "goblin": "2026-12-31",
@@ -718,7 +718,7 @@
   "yabachiba": "2026-12-27",
   "yajikita_mairu": "2026-12-26",
   "yorumungando": "2026-12-11",
-  "yoshimune": "2026-12-02",
+  "yoshimune": "2027-01-01",
   "youjitsu": "2026-12-18",
   "zenigata5": "2026-12-17",
   "zettai_shougeki4": "2026-12-20",
