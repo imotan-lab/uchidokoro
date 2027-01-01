@@ -10367,12 +10367,12 @@
    "title": "マギアレコード 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "5.6枚 通常360G〜 / リセット150G〜",
+  "strategy": "5.6枚 通常400G〜 / リセット250G〜",
   "strategyByRate": {
-   "eq56": "通常360G〜 / リセット150G〜",
-   "rate55": "通常370G〜 / リセット200G〜",
-   "rate50": "通常400G〜 / リセット230G〜",
-   "rate45": "通常450G〜 / リセット260G〜"
+   "eq56": "通常400G〜 / リセット250G〜",
+   "rate55": "通常420G〜 / リセット260G〜",
+   "rate50": "通常440G〜 / リセット280G〜",
+   "rate45": "通常460G〜 / リセット290G〜"
   },
   "aliases": [
    "マギレコ",
@@ -10411,70 +10411,73 @@
     }
    ],
    "normal": {
-    "excellent": 580,
-    "good": 360,
-    "caution": 280,
+    "excellent": 500,
+    "good": 400,
+    "caution": 350,
     "byRate": {
      "eq56": {
-      "excellent": 580,
-      "good": 360,
-      "caution": 280,
-      "note": "5.6枚交換なら360G(540pt)から狙い目。天井950pt+α(約633G)。"
+      "excellent": 500,
+      "good": 400,
+      "caution": 350,
+      "note": "5.6枚交換なら400Gから狙い目。天井950pt+α(約633G)。"
      },
      "rate55": {
-      "excellent": 580,
-      "good": 370,
-      "caution": 290,
-      "note": "6.0枚交換なら370Gから。"
+      "excellent": 500,
+      "good": 420,
+      "caution": 350,
+      "note": "6.0枚交換なら420Gから。"
      },
      "rate50": {
-      "excellent": 600,
-      "good": 400,
-      "caution": 320,
-      "note": "6.5枚交換なら400Gから。"
+      "excellent": 500,
+      "good": 440,
+      "caution": 380,
+      "note": "6.5枚交換なら440Gから。"
      },
      "rate45": {
-      "excellent": 600,
-      "good": 450,
-      "caution": 360,
-      "note": "7.0枚交換なら450Gから。"
+      "excellent": 510,
+      "good": 460,
+      "caution": 400,
+      "note": "7.0枚交換なら460Gから。"
      }
     },
-    "note": "pt管理天井950pt+α（約633G相当）。"
+    "note": "pt管理天井950pt+α（約633G相当）。",
+    "target": 400
    },
    "reset": {
-    "excellent": 400,
-    "good": 150,
-    "caution": 80,
+    "excellent": 300,
+    "good": 250,
+    "caution": 200,
     "byRate": {
      "eq56": {
-      "excellent": 400,
-      "good": 150,
-      "caution": 80,
-      "note": "リセット時は天井600〜699pt+αに短縮。150Gから狙い目。"
+      "excellent": 300,
+      "good": 250,
+      "caution": 200,
+      "note": "5.6枚交換なら250Gから。リセット時は天井600〜699pt+αに短縮。"
      },
      "rate55": {
-      "excellent": 400,
-      "good": 200,
-      "caution": 100,
-      "note": "リセット時は600pt台に短縮。"
+      "excellent": 310,
+      "good": 260,
+      "caution": 200,
+      "note": "6.0枚交換なら260Gから。リセット時は600pt台に短縮。"
      },
      "rate50": {
-      "excellent": 400,
-      "good": 230,
-      "caution": 120,
-      "note": "リセット時は600pt台に短縮。"
+      "excellent": 330,
+      "good": 280,
+      "caution": 220,
+      "note": "6.5枚交換なら280Gから。リセット時は600pt台に短縮。"
      },
      "rate45": {
-      "excellent": 400,
-      "good": 260,
-      "caution": 150,
-      "note": "リセット時は600pt台に短縮。"
+      "excellent": 340,
+      "good": 290,
+      "caution": 240,
+      "note": "7.0枚交換なら290Gから。リセット時は600pt台に短縮。"
      }
     },
-    "note": "リセット時は天井600〜699pt+αに短縮。"
+    "note": "リセット時は天井600〜699pt+αに短縮。",
+    "target": 250
    },
-   "limit": 700
+   "limit": 700,
+   "coinRate": 32.6
   },
   "limit": 633,
   "tenjo_display": "950pt+α（約633G相当）",
