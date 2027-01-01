@@ -16491,32 +16491,31 @@
   "publication_policy": "page-decision/v2",
   "page_decision": {
    "schema_version": "page-decision/v2",
-   "indexable": false,
+   "indexable": true,
    "machine_profile": "AT_CZ",
    "ceiling_state": "UNKNOWN",
    "confirmed_topics": [
+    "cz",
     "setting",
     "spec"
    ],
    "pending_topics": [
     "gameplay",
-    "cz",
     "ceiling",
     "strategy",
     "reset"
    ],
-   "reason_codes": [
-    "CATEGORIES_LT_2",
-    "NO_UNIQUE_GAMEPLAY"
-   ],
+   "reason_codes": [],
    "claims": [
     "at_prob",
+    "cz:sgチャレンジ",
+    "cz:超抜チャレンジred",
     "payout_range",
     "payout_rate"
    ],
    "policy_mode": "normal",
-   "decided_at": "2026-12-14",
-   "input_digest": "sha256:a452075fd5cd7a3d1aa00a10de27a6ddeb71b45f2b348c6450442f04cc4605ca"
+   "decided_at": "2027-01-02",
+   "input_digest": "sha256:7963f5b0b496cfb3cdf632b9b79606cbf4b9f8394cc51f38ade9970bdbf82c44"
   },
   "publish_state": "PREVIEW_VERIFIED_SUBSET",
   "release_date": "2027-01-12",
