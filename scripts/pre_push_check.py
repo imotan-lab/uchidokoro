@@ -1664,11 +1664,13 @@ def main() -> int:
              # ★時間のかかるものは飛ばす★（2026-08-28・push が10分で切れた）
              #   ★飛ばした件数は必ず出る★ので「全部OK」には見えない。
              #   飛ばした分は CI と、手元で全部回したときに見る。
-             "--fast", "--files", ",".join(_touched)],
+             #   ★4組に分けて同時に流す★（2027-01-01・件数は同じ。1件ずつだと90分かかった日がある）
+             "--fast", "--jobs", "4", "--files", ",".join(_touched)],
             cwd=BASE, capture_output=True, text=True, encoding="utf-8",
             errors="replace", env=env)
         for _l in (_mf.stdout or "").splitlines():
             if _l.startswith("  ★ND") or _l.startswith("  ★NG") \
+                    or _l.startswith("❌") or "組に分けて" in _l \
                     or "守られていません" in _l or "試したものは" in _l \
                     or "飛ばしました" in _l \
                     or "試験はありません" in _l:

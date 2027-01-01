@@ -24,6 +24,7 @@
 使い方:
     python scripts/mutation_check.py            # 全部試す
     python scripts/mutation_check.py --list     # 何を壊すかだけ見る
+    python scripts/mutation_check.py --fast --files scripts/x.py --jobs 4   # 4組に分けて同時に
 """
 from __future__ import annotations
 
@@ -16313,6 +16314,27 @@ MUTATIONS = [
         "after": "    # ★明示した",
         "run": ["scripts/mutation_check.py"],
     },
+    {
+        "why": "★手分けした壊し方：1組が赤でも、全体を緑にする★",
+        "file": "scripts/mutation_check.py",
+        "before": "        if code !" + "= 0:\n            bad.append(f\"{k}組目が赤",
+        "after": "        if Fal" + "se:\n            bad.append(f\"{k}組目が赤",
+        "run": ["scripts/mutation_check.py"],
+    },
+    {
+        "why": "★手分けした壊し方：流れなかったものがあっても気づかない★",
+        "file": "scripts/mutation_check.py",
+        "before": "        if ran != sort" + "ed(ids):\n",
+        "after": "        if Fal" + "se:\n",
+        "run": ["scripts/mutation_check.py"],
+    },
+    {
+        "why": "★手分けした壊し方：組に分けるときに一部を落とす★",
+        "file": "scripts/mutation_check.py",
+        "before": "    return [got[k::n] for k in ran" + "ge(n)]\n",
+        "after": "    return [got[k::n] for k in ran" + "ge(1)]\n",
+        "run": ["scripts/mutation_check.py"],
+    },
 ]
 
 
@@ -16757,6 +16779,82 @@ def check(only: str = "", fast: bool = False, only_index=None,
     return 0
 
 
+# ★★手元で何組に分けて同時に流すか★★（2027-01-01）
+#   ★なぜ★＝grow_machine.py を触った日は壊し方が200件を超え、1件ずつ順に流すと
+#   公開前の関所だけで90分かかった（運営者「長いね」）。
+#   ★組ごとに別のプロセス・別の写し★＝同じ写しの中で同時に流すと奪い合って落ちる（罠㊷）。
+#   ★件数は減らさない★＝受け持った番号が全部報告されたかを、合わせるときに数え直す。
+_RAN_LINE = re.compile(r"^  (?:OK  |--  |★NG|★ND) +([0-9]+)[.] ", re.M)
+
+
+def split_ids(ids, jobs: int) -> list:
+    """★純関数★ 壊し方の番号を、順に配って組に分ける（空の組は作らない）"""
+    got = sorted(set(ids))
+    n = max(1, min(int(jobs), len(got)))
+    return [got[k::n] for k in range(n)]
+
+
+def parallel_problems(parts: list, results: list) -> list:
+    """★純関数★ 組の結果を合わせて、赤にする理由を返す
+
+    parts＝組ごとの番号／results＝組ごとの (終了コード, 出力)
+    """
+    bad = []
+    if len(parts) != len(results):
+        bad.append(f"組の数が合いません（{len(parts)} 組のうち {len(results)} 組）")
+    for k, (ids, (code, out)) in enumerate(zip(parts, results), 1):
+        if code != 0:
+            bad.append(f"{k}組目が赤です（終了コード {code}）")
+        ran = sorted(int(x) for x in _RAN_LINE.findall(str(out or "")))
+        if ran != sorted(ids):
+            lost = sorted(set(ids) - set(ran))
+            bad.append(f"{k}組目の報告が受け持ちと合いません"
+                       f"（受け持ち {len(ids)} 件・報告 {len(ran)} 件・無い番号 {lost[:5]}）")
+    return bad
+
+
+def _part_cmd(ids: list, fast: bool) -> list:
+    return ([sys.executable, os.path.abspath(__file__), "--ids", ",".join(str(i) for i in ids)]
+            + (["--fast"] if fast else []))
+
+
+def _run_part(ids: list, fast: bool) -> tuple:
+    """1組を別のプロセスで流す → (終了コード, 出力)"""
+    r = subprocess.run(_part_cmd(ids, fast), cwd=BASE, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace",
+                       env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def check_parallel(ids, fast: bool, jobs: int, run=None) -> int:
+    """壊し方を組に分けて同時に流す（件数は減らさない）"""
+    from concurrent.futures import ThreadPoolExecutor
+    parts = split_ids(ids, jobs)
+    run = run or _run_part
+    with ThreadPoolExecutor(len(parts)) as ex:
+        results = list(ex.map(lambda p: run(p, fast), parts))
+    for _code, out in results:
+        print(out.rstrip())
+    bad = parallel_problems(parts, results)
+    for x in bad:
+        print("❌ ★手分けした壊し方★: " + x)
+    if bad:
+        return 1
+    print(f"★{len(parts)}組に分けて、合わせて {sum(len(p) for p in parts)} 件を流しました★")
+    return 0
+
+
+def ids_from_text(text: str) -> tuple:
+    """「3,7,9」→ (番号の集合, 断る理由)。★読めない・範囲の外・重なりは断る★（黙って飛ばさない）"""
+    got = [x.strip() for x in str(text or "").split(",")]
+    if not all(x.isascii() and x.isdigit() for x in got):
+        return set(), "番号の並びを読めません"
+    nums = [int(x) for x in got]
+    if len(set(nums)) != len(nums) or not all(1 <= n <= len(MUTATIONS) for n in nums):
+        return set(), "番号が範囲の外か、重なっています"
+    return set(nums), ""
+
+
 def check_one(why_text: str) -> tuple:
     """★名前で1件だけ壊して試す★ → (合格したか, 実際に動かした名前)
 
@@ -16791,8 +16889,15 @@ def main() -> int:
                     help="時間のかかる試験を飛ばす（CI用）")
     ap.add_argument("--shard-env", default="",
                     help="受け持つ台の番号（1〜SHARDS）を入れた環境変数の名前（CI用）")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="--files・--only を何組に分けて同時に流すか（1〜8・組ごとに写しを分ける）")
+    ap.add_argument("--ids", default="",
+                    help="この番号の壊し方だけ流す（--jobs が組ごとに呼ぶときに使う）")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    if not 1 <= a.jobs <= 8:
+        print("❌ ★--jobs は 1〜8 です★")
+        return 2
     if a.list:
         for i, m in enumerate(MUTATIONS, 1):
             print(f"{i:2}. {m['why']}  → {m['file']}")
@@ -16957,6 +17062,48 @@ def main() -> int:
         print(f"★CIの分担はそろっています（{SHARDS}台・"
               + "／".join(f"{k}台目 {len(v)}件" for k, v in sorted(_by.items())) + "）★")
 
+        # ★★手元で組に分けて同時に流す★★（2027-01-01）＝合わせると全部・1件でも欠けたら赤
+        _pj = []
+        for _n, _j in ((203, 4), (1, 4), (3, 4), (8, 1)):
+            _ps = split_ids(range(1, _n + 1), _j)
+            if sorted(x for p in _ps for x in p) != list(range(1, _n + 1)) \
+                    or not all(_ps) or len(_ps) != min(_n, _j):
+                _pj.append(f"{_n}件を{_j}組に分けると、合わせて全部になりません")
+
+        def _fake(lose=(), code=0):
+            def _r(ids, fast):
+                _hit = [i for i in ids if i not in lose]
+                return (code if 2 in ids else 0), "".join(f"  OK   {i}. あ（7. い）\n" for i in _hit)
+            return _r
+
+        import contextlib as _ctx
+        import io as _io
+        with _ctx.redirect_stdout(_io.StringIO()):
+            _r_ok = check_parallel(range(1, 11), True, 4, run=_fake())
+            _r_red = check_parallel(range(1, 11), True, 4, run=_fake(code=1))
+            _r_lost = check_parallel(range(1, 11), True, 4, run=_fake(lose=(7,)))
+        if _r_ok != 0:
+            _pj.append("全部の組が緑なのに赤にします")
+        if _r_red != 1:
+            _pj.append("1組が赤なのに、全体を緑にします")
+        if _r_lost != 1:
+            _pj.append("流れなかった壊し方が1件あるのに、全体を緑にします")
+        # 本物の出力の4つの形を、どれも1件として数える
+        if _RAN_LINE.findall("  OK   1. あ\n  --   2. い\n  ★NG 3. う\n  ★ND 4. え\n        5. お\n") \
+                != ["1", "2", "3", "4"]:
+            _pj.append("報告の行を数え間違えます")
+        if "--ids" not in _part_cmd([3, 7], True) or "3,7" not in _part_cmd([3, 7], True) \
+                or "--fast" not in _part_cmd([3, 7], True):
+            _pj.append("組ごとの呼び出しに、番号か --fast が入っていません")
+        if ids_from_text("3,7") != ({3, 7}, "") or not all(
+                ids_from_text(x)[1] for x in ("", "0", "a", "3,3", "3,", str(len(MUTATIONS) + 1))):
+            _pj.append("番号の並びの読み方が違います")
+        for _b in _pj:
+            print("❌ ★手分けが壊れています★: " + _b)
+        if _pj:
+            return 1
+        print("★組に分けても、1件も落としません★")
+
         # ★この道具自身の試験★＝壊し方の目印が実在するか
         bad = []
         for m in MUTATIONS:
@@ -16976,7 +17123,22 @@ def main() -> int:
         if not idx:
             print("★このファイルを壊す試験はありません★: " + ", ".join(sorted(want)))
             return 0
+        if a.jobs > 1:
+            return check_parallel(idx, a.fast, a.jobs)
         return check("", fast=a.fast, only_index=set(idx))
+    if a.ids:
+        idx, why = ids_from_text(a.ids)
+        if why:
+            print("❌ ★" + why + "★")
+            return 2
+        return check("", fast=a.fast, only_index=idx)
+    if a.only and a.jobs > 1:
+        want = [x.strip() for x in a.only.split(",") if x.strip()]
+        idx = [i for i, m in enumerate(MUTATIONS, 1) if _selected(i, m, None, want, None)]
+        if not idx:
+            print("★1件も試していません★（--only が何にも一致しませんでした）")
+            return 1
+        return check_parallel(idx, a.fast, a.jobs)
     shard = None
     if a.shard_env:
         shard, why = shard_from_env(a.shard_env, os.environ)
