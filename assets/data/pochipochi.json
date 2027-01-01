@@ -3293,6 +3293,35 @@
         6
       ]
     },
+    "milliongod_kiseki": {
+      "fields": [
+        {
+          "id": "gg",
+          "label": "GG初当たり",
+          "rateKey": "gg",
+          "sub": "AT当選の回数"
+        }
+      ],
+      "note": "小役の出現率は全設定共通のため、GGの初当たりだけで見ます。GG中のストックやループによる継続は数えません。初当たりは偶数設定のほうが軽く、設定5は設定2より重めです。",
+      "rates": {
+        "gg": {
+          "1": "1/533",
+          "2": "1/420",
+          "3": "1/496",
+          "4": "1/338",
+          "5": "1/455",
+          "6": "1/295"
+        }
+      },
+      "settings": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
     "monkeyv": {
       "fields": [
         {
@@ -5885,9 +5914,6 @@
     "mhrise": {
       "checked": "2026-12-06"
     },
-    "milliongod_kiseki": {
-      "checked": "2026-12-01"
-    },
     "neoplanet": {
       "checked": "2026-12-06"
     },
@@ -6204,6 +6230,10 @@
     "midoridon_viva": {
       "checked": "2026-12-18",
       "result": "HAS"
+    },
+    "milliongod_kiseki": {
+      "checked": "2027-01-02",
+      "result": "NONE"
     },
     "monkeyv": {
       "checked": "2026-12-31",
