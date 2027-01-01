@@ -4618,13 +4618,15 @@
     "caution": 550,
     "good": 650,
     "target": 650,
-    "excellent": 800
+    "excellent": 750,
+    "ceiling": 999
    },
    "reset": {
-    "caution": 300,
+    "caution": 250,
     "good": 350,
     "target": 350,
-    "excellent": 450
+    "excellent": 400,
+    "ceiling": 600
    },
    "modes": [
     {
@@ -4635,7 +4637,8 @@
      "key": "reset",
      "label": "設定変更後"
     }
-   ]
+   ],
+   "coinRate": 30
   },
   "series": ""
  },
