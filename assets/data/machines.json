@@ -13208,7 +13208,7 @@
    "title": "L ToLOVEるダークネス 狙い目・天井・期待値まとめ"
   },
   "info": "スマスロAT",
-  "strategy": "チェッカー基準 ST間（通常）500G〜 / リセット後250G〜",
+  "strategy": "チェッカー基準 ST間（通常）600G〜 / リセット後300G〜",
   "aliases": [
    "とらぶるダークネス",
    "ToLOVEる",
@@ -13232,20 +13232,21 @@
    ],
    "normal": {
     "excellent": 700,
-    "good": 500,
-    "caution": 380,
+    "good": 600,
+    "caution": 500,
     "note": "ST間天井999G+α。",
     "ceiling": 999,
-    "target": 500
+    "target": 600
    },
    "reset": {
-    "excellent": 500,
-    "good": 250,
-    "caution": 150,
+    "excellent": 350,
+    "good": 300,
+    "caution": 250,
     "note": "設定変更後は天井650G+αに短縮。",
     "ceiling": 650,
-    "target": 250
-   }
+    "target": 300
+   },
+   "coinRate": 30.0
   },
   "limit": 999,
   "original": {
